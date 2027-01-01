@@ -2243,7 +2243,10 @@
       },
       "installedFiles": {
         "illuminate/queue/DatabaseQueue.php": "4a72d2a02e37ee174e484b73e814aa287141e274a08206f28e602a406a8f4951",
-        "illuminate/queue/Jobs/InspectedJob.php": "f7dcfbfc68dcbea5f70793352f90a3d05676fdcefb0b5eb4951e34e820d89ba6"
+        "illuminate/queue/Jobs/InspectedJob.php": "f7dcfbfc68dcbea5f70793352f90a3d05676fdcefb0b5eb4951e34e820d89ba6",
+        "illuminate/queue/Jobs/DatabaseJob.php": "8a4fc764b1b7ee69721e03876d67996ccc1d9ad5837a73e05ae3e6d9e1afb394",
+        "illuminate/queue/Jobs/DatabaseJobRecord.php": "114725953f8c311f6cb641d051457773090ee0355ad116f14ed32d04174b2a78",
+        "illuminate/database/ConcurrencyErrorDetector.php": "d2e8b04b6d87b880c13aa6ba3d04dedd38316a91cc321d0c2b55239c79272921"
       }
     }
   }

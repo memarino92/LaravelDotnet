@@ -1,0 +1,91 @@
+using System.Data.Common;
+using System.Globalization;
+using System.Text.Json;
+using LaravelDotnet.Database;
+
+namespace LaravelDotnet.Queue;
+
+public sealed record DatabaseJobRecord(long Id, string Queue, string Payload, int Attempts, long? ReservedAt, long AvailableAt, long CreatedAt);
+
+public partial class DatabaseQueue
+{
+    public string? ConnectionName { get; set; }
+    public long PushRaw(string payload, string? queue = null) => InsertPayload(GetQueue(queue), payload, 0, 0, null);
+    public int Clear(string? queue = null) => ForQueue(queue).Delete(database);
+    public DatabaseJob? Pop(string? queue = null)
+    {
+        DatabaseJobRecord? selected = null;
+        try
+        {
+            return DatabaseTransactions.Execute(database, null, transaction =>
+            {
+                var now = time.GetUtcNow().ToUnixTimeSeconds();
+                var row = ForQueue(queue).Where(query => query
+                    .Where(available => available.WhereNull("reserved_at").Where("available_at", "<=", now))
+                    .OrWhere("reserved_at", "<=", now - retryAfter)).OrderBy("id").Limit(1).Get(database, transaction: transaction).FirstOrDefault();
+                if (row is null) return null;
+                selected = ReadRecord(row);
+                var attempts = checked(selected.Attempts + 1);
+                selected = selected with { Attempts = attempts, ReservedAt = now };
+                GetTable().Where("id", selected.Id).Update(database, new Dictionary<string, object?> { ["reserved_at"] = now, ["attempts"] = attempts }, transaction);
+                return Job(selected);
+            });
+        }
+        catch (Exception error)
+        {
+            if (selected is not null && !IsConcurrencyError(error))
+                try { Job(selected).Fail(error); } catch { /* Keep the original reservation error. */ }
+            throw;
+        }
+    }
+    public void DeleteReserved(string? queue, long id) => DatabaseTransactions.Execute(database, null, transaction => GetTable().Where("id", id).Delete(database, transaction: transaction));
+    public long Release(string? queue, DatabaseJobRecord job, double delay = 0) => InsertPayload(GetQueue(queue), job.Payload, delay, job.Attempts, null);
+    public void DeleteAndRelease(string? queue, DatabaseJob job, double delay = 0) => DatabaseTransactions.Execute(database, null, transaction =>
+    {
+        GetTable().Where("id", job.Record.Id).Delete(database, transaction: transaction);
+        return InsertPayload(GetQueue(queue), job.Record.Payload, delay, job.Attempts, transaction);
+    });
+    private long InsertPayload(string queue, string payload, double delay, int attempts, DbTransaction? transaction)
+    {
+        var now = time.GetUtcNow();
+        return GetTable().InsertGetId(database, new Dictionary<string, object?> { ["queue"] = queue, ["payload"] = payload, ["attempts"] = attempts,
+            ["reserved_at"] = null, ["available_at"] = now.AddSeconds(delay).ToUnixTimeSeconds(), ["created_at"] = now.ToUnixTimeSeconds() }, transaction: transaction);
+    }
+    private DatabaseJob Job(DatabaseJobRecord record) => new(this, record, ConnectionName, value => { events?.DispatchEvent(value); });
+    private static DatabaseJobRecord ReadRecord(IReadOnlyDictionary<string, object?> row) => new(Convert.ToInt64(row["id"], CultureInfo.InvariantCulture), (string)row["queue"]!, (string)row["payload"]!,
+        Convert.ToInt32(row["attempts"], CultureInfo.InvariantCulture), row["reserved_at"] is null ? null : Convert.ToInt64(row["reserved_at"], CultureInfo.InvariantCulture),
+        Convert.ToInt64(row["available_at"], CultureInfo.InvariantCulture), Convert.ToInt64(row["created_at"], CultureInfo.InvariantCulture));
+    private static bool IsConcurrencyError(Exception error) => error is DbException { SqlState: "40001" } ||
+        new[] { "Deadlock found when trying to get lock", "deadlock detected", "The database file is locked", "database is locked", "database table is locked", "A table in the database is locked", "has been chosen as the deadlock victim", "Lock wait timeout exceeded; try restarting transaction", "WSREP detected deadlock/conflict and aborted the transaction. Try restarting the transaction", "Record has changed since last read in table" }
+            .Any(message => error.Message.Contains(message, StringComparison.Ordinal));
+}
+
+public sealed class DatabaseJob : QueueJob
+{
+    private readonly DatabaseQueue database;
+    internal DatabaseJob(DatabaseQueue database, DatabaseJobRecord record, string? connection, Action<Events.JobFailed> dispatchFailed)
+        : base(new(), record.Payload, connection, _ => { }, dispatchFailed) { this.database = database; Record = record; }
+    public DatabaseJobRecord Record { get; }
+    public override string Id => Record.Id.ToString(CultureInfo.InvariantCulture);
+    public override string Queue => Record.Queue;
+    public override int Attempts => Record.Attempts;
+    public override object? Backoff => Payload.GetValueOrDefault("backoff") ?? Payload.GetValueOrDefault("delay");
+    public override Dictionary<string, object?> Payload
+    {
+        get
+        {
+            using var json = JsonDocument.Parse(RawBody);
+            return json.RootElement.EnumerateObject().ToDictionary(property => property.Name, property => Read(property.Value), StringComparer.Ordinal);
+        }
+    }
+    public override void Delete() { base.Delete(); database.DeleteReserved(Queue, Record.Id); }
+    public override void Release(object? delay) { base.Release(delay); database.DeleteAndRelease(Queue, this, delay is null ? 0 : Convert.ToDouble(delay, CultureInfo.InvariantCulture)); }
+    private static object? Read(JsonElement value) => value.ValueKind switch
+    {
+        JsonValueKind.Null => null, JsonValueKind.True => true, JsonValueKind.False => false, JsonValueKind.String => value.GetString(),
+        JsonValueKind.Number => value.TryGetInt64(out var integer) ? (object)integer : value.GetDouble(),
+        JsonValueKind.Array => value.EnumerateArray().Select(Read).ToArray(),
+        JsonValueKind.Object => value.EnumerateObject().ToDictionary(field => field.Name, field => Read(field.Value), StringComparer.Ordinal),
+        _ => null
+    };
+}

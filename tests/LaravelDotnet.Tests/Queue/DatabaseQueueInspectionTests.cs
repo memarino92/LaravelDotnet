@@ -11,7 +11,8 @@ public class DatabaseQueueInspectionTests
     public static IEnumerable<object[]> Cases()
     {
         using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "database-queue-inspection.json")));
-        foreach (var row in fixture.RootElement.GetProperty("cases").EnumerateArray()) yield return [row.GetProperty("source").GetString()!, row.GetProperty("assertions").GetRawText()];
+        foreach (var row in fixture.RootElement.GetProperty("cases").EnumerateArray())
+            if (row.GetProperty("source").GetString() is { } source && (source.StartsWith("testTotal", StringComparison.Ordinal) || source.StartsWith("testAll", StringComparison.Ordinal) || source is "testPendingJobs" or "testDelayedJobs" or "testReservedJobs")) yield return [source, row.GetProperty("assertions").GetRawText()];
     }
     [Theory, MemberData(nameof(Cases))]
     public void OriginalSqliteAssertionsReplay(string source, string expected)

@@ -19,7 +19,7 @@ public sealed record InspectedJob(string? Uuid, string? Queue, string? Name, int
 }
 
 /// <summary>SQLite queue storage on an application-owned connection.</summary>
-public partial class DatabaseQueue(DbConnection database, string table = "jobs", string defaultQueue = "default", TimeProvider? clock = null)
+public partial class DatabaseQueue(DbConnection database, string table = "jobs", string defaultQueue = "default", TimeProvider? clock = null, int retryAfter = 60, LaravelDotnet.Events.EventDispatcher? events = null)
 {
     private readonly TimeProvider time = clock ?? TimeProvider.System;
     public SqliteQueryBuilder GetTable() => new(table);

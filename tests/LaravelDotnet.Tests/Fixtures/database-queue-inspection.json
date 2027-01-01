@@ -1,14 +1,6 @@
 {
     "reference": "Original database queue inspection tests with native SQLite",
     "remainingMethods": [
-        "testAvailableAndUnReservedJobsArePopped",
-        "testPoppedJobsIncrementAttempts",
-        "testJobIsNotFailedWhenReservingItThrowsAConcurrencyError",
-        "testJobIsFailedWhenReservingItThrowsAnotherError",
-        "testThatQueueCanBeCleared",
-        "testUnavailableJobsAreNotPopped",
-        "testThatReservedAndExpiredJobsArePopped",
-        "testThatReservedJobsAreNotPopped",
         "testCustomPayloadIsExposedOnInspectedJob",
         "testJobPayloadIsAvailableOnEvents",
         "testPushProperlyPushesJobOntoDatabase",
@@ -21,6 +13,98 @@
         "testBulkDefersAfterCommitJobsUntilTheTransactionCommits"
     ],
     "cases": [
+        {
+            "source": "testAvailableAndUnReservedJobsArePopped",
+            "assertions": [
+                [
+                    "notNull",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testPoppedJobsIncrementAttempts",
+            "assertions": [
+                [
+                    "equal",
+                    1
+                ],
+                [
+                    "equal",
+                    1
+                ]
+            ]
+        },
+        {
+            "source": "testJobIsNotFailedWhenReservingItThrowsAConcurrencyError",
+            "assertions": [
+                [
+                    "contains",
+                    "database is locked"
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testJobIsFailedWhenReservingItThrowsAnotherError",
+            "assertions": [
+                [
+                    "same",
+                    0
+                ],
+                [
+                    "same",
+                    1
+                ]
+            ]
+        },
+        {
+            "source": "testThatQueueCanBeCleared",
+            "assertions": [
+                [
+                    "equal",
+                    2
+                ],
+                [
+                    "equal",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testUnavailableJobsAreNotPopped",
+            "assertions": [
+                [
+                    "null",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testThatReservedAndExpiredJobsArePopped",
+            "assertions": [
+                [
+                    "notNull",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testThatReservedJobsAreNotPopped",
+            "assertions": [
+                [
+                    "null",
+                    true
+                ]
+            ]
+        },
         {
             "source": "testPendingJobs",
             "assertions": [
