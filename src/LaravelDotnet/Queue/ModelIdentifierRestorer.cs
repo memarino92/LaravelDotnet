@@ -48,7 +48,7 @@ public sealed class ModelIdentifierRestorer(Func<string?, DbConnection> connecti
     }
     private static object?[]? CollectionIds(object? value)
     {
-        if (value is not Array array) return null;
+        if (value is byte[] || value is not Array array) return null;
         if (array.Rank != 1) throw new ArgumentException("Model collection IDs require a one-dimensional array.", nameof(ModelIdentifier.Id));
         return array.Cast<object?>().ToArray();
     }

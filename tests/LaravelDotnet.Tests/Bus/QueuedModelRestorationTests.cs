@@ -65,12 +65,11 @@ public class QueuedModelRestorationTests
     [InlineData("int")]
     [InlineData("long")]
     [InlineData("nullable")]
-    [InlineData("byte")]
     public void ValueTypedModelIdArraysReplayNativeCollectionRestoration(string kind)
     {
         using var fixture = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "queued-model-identifiers.json")));
         var expected = fixture.RootElement.GetProperty("cases").EnumerateArray().Single(row => row.GetProperty("kind").GetString() == "restore-collection").GetProperty("output");
-        Array ids = kind switch { "int" => new int[] { 2, 99, 1, 2 }, "long" => new long[] { 2, 99, 1, 2 }, "nullable" => new int?[] { 2, 99, 1, 2 }, _ => new byte[] { 2, 99, 1, 2 } };
+        Array ids = kind switch { "int" => new int[] { 2, 99, 1, 2 }, "long" => new long[] { 2, 99, 1, 2 }, _ => new int?[] { 2, 99, 1, 2 } };
         using var db = Open(); var identifier = new ModelIdentifier(typeof(Record), ids, [], "write"); var models = Assert.IsType<ModelCollection>(new ModelIdentifierRestorer(_ => db).Restore(identifier));
         var actual = models.Select((model, index) => (key: models.RestoredKeys![index].ToString(), value: new { id = model.GetKey(), name = model.GetAttribute("name"), connection = model.ConnectionName })).ToDictionary(entry => entry.key, entry => entry.value);
         Assert.True(System.Text.Json.Nodes.JsonNode.DeepEquals(System.Text.Json.Nodes.JsonNode.Parse(expected.GetRawText()), System.Text.Json.JsonSerializer.SerializeToNode(actual))); Assert.Same(ids, identifier.Id); Assert.Same(models[0], models[2]);
@@ -81,6 +80,15 @@ public class QueuedModelRestorationTests
         var restorer = new ModelIdentifierRestorer(_ => throw new Exception("Unexpected connection"));
         Assert.Empty(Assert.IsType<CustomModels>(restorer.Restore(new ModelIdentifier(null, Array.Empty<int>(), [], null).UseCollectionClass(typeof(CustomModels)))));
         var error = Assert.Throws<ArgumentException>(() => restorer.Restore(new ModelIdentifier(typeof(Record), new int[1, 2], [], null))); Assert.Equal("Id", error.ParamName);
+    }
+    [Fact]
+    public void ByteArraysKeepSingleModelBinaryPrimaryKeySemantics()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:"); db.Open(); byte[] key = [0, 1, 2, 255];
+        using (var schema = db.CreateCommand()) { schema.CommandText = "CREATE TABLE records (id BLOB PRIMARY KEY, name TEXT, deleted_at TEXT)"; schema.ExecuteNonQuery(); }
+        using (var insert = db.CreateCommand()) { insert.CommandText = "INSERT INTO records (id,name) VALUES (@id,'binary')"; insert.Parameters.AddWithValue("@id", key); insert.ExecuteNonQuery(); }
+        var model = Assert.IsType<BinaryRecord>(new ModelIdentifierRestorer(_ => db).Restore(new ModelIdentifier(typeof(BinaryRecord), key, [], null)));
+        Assert.Equal(key, Assert.IsType<byte[]>(model.GetKey())); Assert.Equal("binary", model.GetAttribute("name"));
     }
     private sealed class Command : Queueable { public Record Model { get; set; } = null!; public string Label { get; set; } = ""; }
     [Fact]
@@ -267,6 +275,7 @@ public class QueuedModelRestorationTests
         var db = new SqliteConnection("Data Source=:memory:"); db.Open();
         using var command = db.CreateCommand(); command.CommandText = "CREATE TABLE records (id INTEGER PRIMARY KEY, name TEXT, deleted_at TEXT); INSERT INTO records VALUES (1,'first',NULL),(2,'deleted','2026-01-01')"; command.ExecuteNonQuery(); return db;
     }
+    public sealed class BinaryRecord : Model { public override string Table => "records"; public override bool Incrementing => false; }
     public sealed class Record : Model { public override string Table => "records"; public override bool UsesSoftDeletes => true; }
     public sealed class CustomModels : ModelCollection { }
 }
