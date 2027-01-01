@@ -94,6 +94,13 @@ if (args.Length == 0)
     if (retryProvider.GetRequiredService<BatchFailedJobRetrier>().Retry(new BatchFailedJobRetryOptions { Ids = [retryBatch.Id], Isolated = true }) != 0 || retryFailures.Find(batchRetryUuid) is not null) throw new Exception("Packaged batch retry did not requeue its stored failure.");
     await retryProvider.GetRequiredService<Worker>().ProcessAsync("database", retryQueue.Pop() ?? throw new Exception("A packaged batch retry was not delivered."));
     if (!retryTrace.SequenceEqual(new[] { "retried", "batch-retried" }) || retryBatches.Find(retryBatch.Id)!.FailedJobIds.Length != 0) throw new Exception("Packaged batch retry lost successful delivery accounting.");
+    var failureMaintenance = retryProvider.GetRequiredService<FailedJobMaintenance>();
+    var maintenanceForgetId = retryFailures.Log("database", "maintenance", "{\"uuid\":\"packaged-maintenance-forget\"}", new Exception("maintenance"));
+    var maintenanceFlushId = retryFailures.Log("database", "maintenance", "{\"uuid\":\"packaged-maintenance-flush\"}", new Exception("maintenance"));
+    if (failureMaintenance.Forget(new[] { maintenanceForgetId }) != 0 || retryFailures.Find(maintenanceForgetId) is not null) throw new Exception("Packaged failed-job forgetting did not remove the selected record.");
+    if (failureMaintenance.Flush(new FailedJobFlushOptions { Prohibited = true }) != 0 || retryFailures.Find(maintenanceFlushId) is null) throw new Exception("Packaged flush prohibition did not preserve stored failures.");
+    if (failureMaintenance.Prune(24) != 0 || retryFailures.Find(maintenanceFlushId) is null) throw new Exception("Packaged pruning did not retain a fresh failure.");
+    if (failureMaintenance.Flush(new FailedJobFlushOptions { Hours = 0, Queue = "maintenance" }) != 0 || retryFailures.Find(maintenanceFlushId) is not null) throw new Exception("Packaged failed-job flushing did not apply the queue filter.");
     var credentialStore = new LaravelDotnet.Cache.CacheRepository(new LaravelDotnet.Cache.ArrayCacheStore()); var credentialSource = new PackagedCredentialProvider();
     var credentialConnector = SqsConnector.ForRepositories(_ => credentialStore, (_, _) => Task.FromResult<Amazon.Runtime.AWSCredentials>(credentialSource));
     var credentialSelection = credentialConnector.ResolveCredentials(new SqsCredentialOptions { CacheEnabled = true, Region = "us-east-1" }) ?? throw new Exception("A packaged cached provider was not selected.");

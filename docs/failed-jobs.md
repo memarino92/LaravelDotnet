@@ -1,5 +1,7 @@
 # Failed-job storage
 
+Application/CLI hosts can use [failed-job maintenance](failed-job-maintenance.md) for forgetting, filtered flushing and capability-based pruning, or [failed-job retries](failed-job-retries.md) to requeue stored payloads.
+
 `DatabaseFailedJobProvider` and `DatabaseUuidFailedJobProvider` live in `LaravelDotnet.Queue.Failed`. They use SQLite through an open application-owned DbConnection. Provision schema explicitly:
 
 ```csharp
