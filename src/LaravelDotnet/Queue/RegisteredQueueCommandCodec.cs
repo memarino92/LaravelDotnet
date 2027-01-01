@@ -10,6 +10,7 @@ public interface IQueueCommandCodecProvider { IQueueCommandCodec CommandCodec { 
 public interface IQueueCommandCodec : IQueueCommandSerializer
 {
     IQueueCommandSnapshot Decode(string body);
+    bool TryDecode(string body, out IQueueCommandSnapshot? snapshot) { snapshot = Decode(body); return true; }
 }
 
 /// <summary>Durable, application-registered command schemas with stable aliases.</summary>
@@ -61,6 +62,16 @@ public sealed partial class RegisteredQueueCommandCodec : IQueueCommandCodec
         root.GetProperty("data"); Schema schema;
         lock (gate) schema = aliases.GetValueOrDefault(alias) ?? (alias == ChainedBatchAlias ? chainedBatchSchema : throw new InvalidOperationException("Unknown durable command alias: " + alias));
         return new Snapshot(this, schema, body);
+    }
+    public bool TryDecode(string body, out IQueueCommandSnapshot? snapshot)
+    {
+        using var json = JsonDocument.Parse(body); var root = json.RootElement;
+        if (root.GetProperty("format").GetString() != "laraveldotnet-command-v1") throw new InvalidOperationException("Unsupported durable command format.");
+        var alias = root.GetProperty("alias").GetString() ?? throw new InvalidOperationException("A durable command alias is required.");
+        root.GetProperty("data"); Schema? schema;
+        lock (gate) schema = aliases.GetValueOrDefault(alias) ?? (alias == ChainedBatchAlias ? chainedBatchSchema : null);
+        snapshot = schema is null ? null : new Snapshot(this, schema, body);
+        return snapshot is not null;
     }
     private sealed class Snapshot(RegisteredQueueCommandCodec codec, Schema schema, string body) : IQueueCommandSnapshot
     {

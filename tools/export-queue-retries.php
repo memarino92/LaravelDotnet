@@ -61,6 +61,10 @@ class RetryReferenceApplication extends \Illuminate\Foundation\Application {
     }
 }
 class ObservedRetryCommand extends \Illuminate\Queue\Console\RetryCommand {
+    public function selectedIdsForProbe(array $ranges):array {
+        $this->input=new \Symfony\Component\Console\Input\ArrayInput(['--range'=>$ranges]);$this->input->bind($this->getDefinition());
+        return $this->getJobIds();
+    }
     public function run(\Symfony\Component\Console\Input\InputInterface $input,\Symfony\Component\Console\Output\OutputInterface $output):int {
         $failure=null;
         try { return parent::run($input,$output); }
@@ -82,7 +86,11 @@ function retryNative($value) {
     if(is_string($value)&&str_starts_with($value,'{')) {
         $decoded=json_decode($value,true);
         if(is_array($decoded)&&isset($decoded['data']['command'])) {
-            $decoded['data']['command']=['serializedClass'=>$decoded['data']['commandName']??null];return ['payload'=>$decoded];
+            $body=$decoded['data']['command'];
+            // Disallow every class: inspect inert serialized fields without autoload,
+            // model restoration or invoking __unserialize hooks a second time.
+            $state=is_string($body)&&str_starts_with($body,'O:')?(array)unserialize($body,['allowed_classes'=>false]):[];
+            $decoded['data']['command']=['serializedClass'=>$decoded['data']['commandName']??null,'state'=>retryNative($state)];return ['payload'=>$decoded];
         }
     }
     if(is_object($value))return ['class'=>get_class($value),'properties'=>retryNative(get_object_vars($value))];
@@ -98,4 +106,5 @@ foreach(get_class_methods($class)as$method) {
     $cases[]=['source'=>$method,'runs'=>RetryTrace::$runs,'calls'=>retryNative(RetryTrace::$calls),'assertions'=>RetryTrace::$assertions];
 }
 \Illuminate\Support\Carbon::setTestNow();
-file_put_contents($argv[2],json_encode(['reference'=>'All 32 original QueueRetryCommandTest methods; native command extends only run for input/output observation and the application adapter bypasses environment bootstrap. Configured service boundaries validate original arguments/call counts, assertions run before volatile duration/padding and serialized command normalization. Lazy inputs are never enumerated by the recorder.','cases'=>$cases],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");
+$ranges=[];foreach([['1-3'],['9-7'],['01-03'],['1-12'],['0-2'],['1-3','03-01'],['invalid','3.0-4','-1-2','10-12']]as$input)$ranges[]=['input'=>$input,'ids'=>(new ObservedRetryCommand)->selectedIdsForProbe($input)];
+file_put_contents($argv[2],json_encode(['reference'=>'All 32 original QueueRetryCommandTest methods; native command extends run for input/output observation and exposes selected IDs for supplemental range probes. Application adapter bypasses environment bootstrap. Configured service boundaries validate original arguments/call counts, assertions run before volatile duration/padding and serialized command normalization. Lazy inputs are never enumerated by the recorder.','cases'=>$cases,'ranges'=>$ranges],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");
