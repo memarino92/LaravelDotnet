@@ -38,4 +38,35 @@ foreach([\Illuminate\Tests\Queue\QueueBeanstalkdQueueTest::class,\Illuminate\Tes
     try{$test=new$class;$test->$method();SqsDoubles::verifyAll();$cases[]=['source'=>$method,'calls'=>beanstalkObservation(BeanstalkTrace::$calls),'assertions'=>beanstalkObservation(RetryTrace::$assertions)];}
     finally{\Illuminate\Support\Carbon::setTestNow();\Illuminate\Support\Str::createUuidsNormally();}
 }
-file_put_contents($argv[2],json_encode(['reference'=>'All six original QueueBeanstalkdQueueTest and five QueueBeanstalkdJobTest methods execute unchanged with real production queue/job and Pheanstalk 8.0.2 value classes. Strict configured client boundaries validate argument values/types and call counts. The typed job-ID double uses the original mock string-default behavior when no result is configured. Clock/UUID are fixed before originals; inert serialized state normalizes only after original assertions pass.','cases'=>$cases],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");
+$policies=[];
+$client=new BeanstalkClientDouble;
+$queue=new \Illuminate\Queue\BeanstalkdQueue($client,'default',60);
+$stats=new \Pheanstalk\Values\TubeStats(new \Pheanstalk\Values\TubeName('emails'),1,3,2,5,9,20,1,0,1,0,0,0,0);
+$client->expects('statsTube')->with(SqsArgument::satisfies(fn($tube)=>$tube instanceof \Pheanstalk\Values\TubeName&&$tube->value==='emails'))->returns($stats)->times(4);
+BeanstalkTrace::$calls=[];
+$metrics=[$queue->size('emails'),$queue->pendingSize('emails'),$queue->delayedSize('emails'),$queue->reservedSize('emails')];
+if($metrics!==[10,3,5,2])throw new \RuntimeException('Native metrics no longer exclude buried jobs.');
+$client->verify();$policies[]=['source'=>'nativeTubeStatistics','metrics'=>$metrics,'calls'=>beanstalkObservation(BeanstalkTrace::$calls)];
+BeanstalkTrace::$calls=[];
+$unsupported=['totals'=>[$queue->totalSize(),$queue->totalPendingSize(),$queue->totalDelayedSize(),$queue->totalReservedSize()],
+    'browsing'=>[$queue->pendingJobs()->all(),$queue->delayedJobs()->all(),$queue->reservedJobs()->all(),$queue->allPendingJobs()->all(),$queue->allDelayedJobs()->all(),$queue->allReservedJobs()->all()],
+    'oldest'=>$queue->creationTimeOfOldestPendingJob(),'clearable'=>$queue instanceof \Illuminate\Contracts\Queue\ClearableQueue];
+$policies[]=['source'=>'nativeUnsupportedInspection','result'=>$unsupported,'calls'=>BeanstalkTrace::$calls];
+BeanstalkTrace::$calls=[];
+$default=new \Pheanstalk\Values\TubeName('default');$selected=new \Pheanstalk\Values\TubeName('emails');$other=new \Pheanstalk\Values\TubeName('other');
+$client->expects('watch')->with(SqsArgument::satisfies(fn($tube)=>$tube instanceof \Pheanstalk\Values\TubeName&&$tube->value==='emails'));
+$client->expects('listTubesWatched')->with(SqsArgument::none())->returns(new \Pheanstalk\Values\TubeList($default,$selected,$other));
+$client->expects('ignore')->with($default);$client->expects('ignore')->with($other);
+$client->expects('reserveWithTimeout')->with(0)->returns(null);
+$result=$queue->pop('emails');$client->verify();
+$policies[]=['source'=>'nativeWatchReplacementAndEmptyReserve','result'=>$result,'calls'=>beanstalkObservation(BeanstalkTrace::$calls)];
+foreach([0,1,4]as$reserves){
+    BeanstalkTrace::$calls=[];$client=new BeanstalkClientDouble;
+    $id=new \Pheanstalk\Values\JobId('18446744073709551615');$message=new \Pheanstalk\Values\Job($id,'{"job":"handler","data":null}');
+    $stats=new \Pheanstalk\Values\JobStats($id,$selected,\Pheanstalk\Values\JobState::RESERVED,1024,0,0,60,60,0,$reserves,0,0,0,0);
+    $client->expects('statsJob')->with($message)->returns($stats);
+    $job=new \Illuminate\Queue\Jobs\BeanstalkdJob(new \Illuminate\Container\Container,$client,$message,'beanstalkd','emails');
+    $attempts=$job->attempts();if($attempts!==$reserves)throw new \RuntimeException('Native attempts differ from reserves.');$client->verify();
+    $policies[]=['source'=>'nativeReservationAttempts','reserves'=>$reserves,'attempts'=>$attempts,'job'=>beanstalkObservation($job),'calls'=>beanstalkObservation(BeanstalkTrace::$calls)];
+}
+file_put_contents($argv[2],json_encode(['reference'=>'All six original QueueBeanstalkdQueueTest and five QueueBeanstalkdJobTest methods execute unchanged with real production queue/job and Pheanstalk 8.0.2 value classes. Strict configured client boundaries validate argument values/types and call counts. The typed job-ID double uses the original mock string-default behavior when no result is configured. Clock/UUID are fixed before originals; inert serialized state normalizes only after original assertions pass. Additional native production observations retain actual typed statistics.','cases'=>$cases,'policies'=>$policies],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");

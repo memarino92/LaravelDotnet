@@ -6,7 +6,11 @@ The `beanstalkd-queue` fixture executes all six original `QueueBeanstalkdQueueTe
 
 Laravel's pinned queue package accepts Pheanstalk 7 or 8. The reference runtime pins 8.0.2 without updating existing locked packages. Source hashes cover the production queue/job/base lifecycle and the client's actual job/tube value classes.
 
-The original cases cover handler payloads, immediate/delayed submission, delay attributes in bulk, ordinary/blocking reservation, deletion, handler execution/failure callbacks, release and burying. Additional production observations and real-server integration remain necessary for the full transport:
+The original cases cover handler payloads, immediate/delayed submission, delay attributes in bulk, ordinary/blocking reservation, deletion, handler execution/failure callbacks, release and burying.
+
+Six additional native production observations capture ready/delayed/reserved counts while excluding buried jobs, unsupported aggregate/browsing capabilities, watch-list replacement with an empty reservation, and attempt counts of zero, one and four. These use the real Pheanstalk statistics classes with pinned source hashes and preserve a uint64-sized job ID as a string. They establish expected behavior for the upcoming CLR replay; no .NET transport is claimed yet.
+
+Further implementation and real-server integration remain necessary for the full transport:
 
 - Tube validation, selection, watch-list replacement and timeout/empty reservation behavior.
 - Ready/delayed/reserved counts and reservation statistics used for attempt counts.

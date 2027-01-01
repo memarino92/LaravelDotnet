@@ -2940,7 +2940,10 @@
         "pda/pheanstalk/src/Values/JobId.php": "4d0c1c9d42f8e0b36e03f573006fce564afe6e8111023a4218031b63eb672a46",
         "pda/pheanstalk/src/Values/TubeName.php": "87d05811e3484ba7d5469a43e934066b511c812127e8bfa9a09194769e77a20d",
         "pda/pheanstalk/src/Values/TubeList.php": "fa872363d8b420e31a28dd974ab593b0c98ceb4d3aadb4b50d0f2fae58a6a890",
-        "pda/pheanstalk/src/Contract/JobIdInterface.php": "329c42b140151207293b21434b6e5aac5f0b6e780a7e4e1afccfc1a539b75fb3"
+        "pda/pheanstalk/src/Contract/JobIdInterface.php": "329c42b140151207293b21434b6e5aac5f0b6e780a7e4e1afccfc1a539b75fb3",
+        "pda/pheanstalk/src/Values/TubeStats.php": "2f0a738b86926e6cfdbd1fa3a2b1ac15d958921a59cfec529ef6be55282c956a",
+        "pda/pheanstalk/src/Values/JobStats.php": "90088813d04691071247c80c0dc0a20c3a2e2b272c04c79e0401319b99e115fa",
+        "pda/pheanstalk/src/Values/JobState.php": "7b83c6e32979abcb94e5e02a79bb74f2cb105c1ccac03a2e41941b6cef4139e4"
       }
     }
   }
