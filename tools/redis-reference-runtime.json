@@ -1,0 +1,14 @@
+{
+  "server": {
+    "version": "7.2.12",
+    "url": "https://download.redis.io/releases/redis-7.2.12.tar.gz",
+    "sha256": "97c60478a7c777ac914ca9d87a7e88ba265926456107e758c62d8f971d0196bc"
+  },
+  "phpredis": {
+    "version": "6.2.0",
+    "url": "https://downloads.php.net/~windows/pecl/releases/redis/6.2.0/php_redis-6.2.0-8.4-nts-vs17-x64.zip",
+    "sha256": "314b78cab38f47a68ea116a7acae28271ec0d9855b4ecb7d8706db8d51771490",
+    "dllSha256": "6a345e2a734f7612e754effa6e847a7f881f398f7e3b509446e7fc199eba5015"
+  },
+  "dotnetClient": { "package": "StackExchange.Redis", "version": "3.6.0" }
+}

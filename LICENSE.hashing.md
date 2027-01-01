@@ -2,7 +2,7 @@
 
 HashLib4CSharp 1.5.0: Xor-el/HashLib4CSharp, commit 7048856346c0b2315c9899f4671c185d4cd4445c.
 
-System.IO.Hashing 10.0.15: dotnet/dotnet, commit 8e0f8ed2312954727f8919d7d1c2f78b483b4ee7 (MIT, with the xxHash BSD notice below). Copyright (c) Microsoft Corporation. All rights reserved.
+System.IO.Hashing 10.0.16: dotnet/dotnet, commit 70751fcf866e05a69b085a8d9e233b5da81aef80 (MIT, with the xxHash BSD notice below). Copyright (c) Microsoft Corporation. All rights reserved.
 
 BouncyCastle.Cryptography 2.7.0: bcgit/bc-csharp, commit 4007498b13582d90ee1eda5d9920c324428b98b3 (MIT). Its bundled Bzip2 component retains Apache-2.0 terms; it is based on work by Keiron Liddle, Aftex Software, contributed to Apache Ant.
 

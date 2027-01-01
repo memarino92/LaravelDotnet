@@ -1,8 +1,21 @@
 {
-    "reference": "Original Redis queue key/cluster discovery and Redis job unit methods execute unchanged with strict configured service boundaries; the real extension-gated scan case remains explicit when unavailable. Native job metadata policies supplement the originals. Real Redis integration methods are inventoried as pending, not replaced by an in-memory simulation.",
+    "reference": "Original Redis queue key/cluster discovery and Redis job unit methods execute unchanged with strict configured service boundaries; the real extension-gated scan case remains explicit when unavailable. Native job metadata policies and exact Lua source supplement the originals. The separate redis-queue-integration fixture executes real-server integration methods; the source inventory here is not an in-memory substitute.",
     "cases": [
         {
             "source": "testGetQueueRemainsUnchangedForNonCluster",
+            "defaultQueue": "default",
+            "operations": [
+                {
+                    "kind": "queue",
+                    "argument": null,
+                    "result": "queues:default"
+                },
+                {
+                    "kind": "queue",
+                    "argument": "emails",
+                    "result": "queues:emails"
+                }
+            ],
             "calls": [],
             "assertions": [
                 [
@@ -17,6 +30,19 @@
         },
         {
             "source": "testGetQueueRemainsUnchangedForCluster",
+            "defaultQueue": "default",
+            "operations": [
+                {
+                    "kind": "queue",
+                    "argument": null,
+                    "result": "queues:default"
+                },
+                {
+                    "kind": "queue",
+                    "argument": "emails",
+                    "result": "queues:emails"
+                }
+            ],
             "calls": [],
             "assertions": [
                 [
@@ -31,6 +57,19 @@
         },
         {
             "source": "testGetRedisKeyReturnsPlainKeyForNonCluster",
+            "defaultQueue": "default",
+            "operations": [
+                {
+                    "kind": "key",
+                    "argument": null,
+                    "result": "queues:default"
+                },
+                {
+                    "kind": "key",
+                    "argument": "emails",
+                    "result": "queues:emails"
+                }
+            ],
             "calls": [
                 {
                     "kind": "connection",
@@ -39,7 +78,8 @@
                     ]
                 },
                 {
-                    "kind": "isCluster"
+                    "kind": "isCluster",
+                    "result": false
                 }
             ],
             "assertions": [
@@ -55,6 +95,19 @@
         },
         {
             "source": "testGetRedisKeyWrapsWithHashTagsForPhpRedisCluster",
+            "defaultQueue": "default",
+            "operations": [
+                {
+                    "kind": "key",
+                    "argument": null,
+                    "result": "queues:{default}"
+                },
+                {
+                    "kind": "key",
+                    "argument": "emails",
+                    "result": "queues:{emails}"
+                }
+            ],
             "calls": [
                 {
                     "kind": "connection",
@@ -63,7 +116,8 @@
                     ]
                 },
                 {
-                    "kind": "isCluster"
+                    "kind": "isCluster",
+                    "result": true
                 }
             ],
             "assertions": [
@@ -79,6 +133,19 @@
         },
         {
             "source": "testGetRedisKeyWrapsWithHashTagsForPredisCluster",
+            "defaultQueue": "default",
+            "operations": [
+                {
+                    "kind": "key",
+                    "argument": null,
+                    "result": "queues:{default}"
+                },
+                {
+                    "kind": "key",
+                    "argument": "emails",
+                    "result": "queues:{emails}"
+                }
+            ],
             "calls": [
                 {
                     "kind": "connection",
@@ -87,7 +154,8 @@
                     ]
                 },
                 {
-                    "kind": "isCluster"
+                    "kind": "isCluster",
+                    "result": true
                 }
             ],
             "assertions": [
@@ -103,6 +171,19 @@
         },
         {
             "source": "testGetRedisKeyDoesNotDoubleWrapExistingHashTags",
+            "defaultQueue": "{default}",
+            "operations": [
+                {
+                    "kind": "key",
+                    "argument": null,
+                    "result": "queues:{default}"
+                },
+                {
+                    "kind": "key",
+                    "argument": "{custom}",
+                    "result": "queues:{custom}"
+                }
+            ],
             "calls": [
                 {
                     "kind": "connection",
@@ -111,7 +192,8 @@
                     ]
                 },
                 {
-                    "kind": "isCluster"
+                    "kind": "isCluster",
+                    "result": true
                 }
             ],
             "assertions": [
@@ -127,6 +209,14 @@
         },
         {
             "source": "testGetRedisKeySkipsWrappingWhenQueueNameContainsBraces",
+            "defaultQueue": "default",
+            "operations": [
+                {
+                    "kind": "key",
+                    "argument": "process-{batch}-results",
+                    "result": "queues:process-{batch}-results"
+                }
+            ],
             "calls": [
                 {
                     "kind": "connection",
@@ -135,7 +225,8 @@
                     ]
                 },
                 {
-                    "kind": "isCluster"
+                    "kind": "isCluster",
+                    "result": true
                 }
             ],
             "assertions": [
@@ -147,6 +238,14 @@
         },
         {
             "source": "testGetRedisKeyWrapsEmptyHashTagOnCluster",
+            "defaultQueue": "default",
+            "operations": [
+                {
+                    "kind": "key",
+                    "argument": "my{}queue",
+                    "result": "queues:{my{}queue}"
+                }
+            ],
             "calls": [
                 {
                     "kind": "connection",
@@ -155,7 +254,8 @@
                     ]
                 },
                 {
-                    "kind": "isCluster"
+                    "kind": "isCluster",
+                    "result": true
                 }
             ],
             "assertions": [
@@ -167,6 +267,14 @@
         },
         {
             "source": "testGetRedisKeyWrapsUnmatchedOpeningBrace",
+            "defaultQueue": "default",
+            "operations": [
+                {
+                    "kind": "key",
+                    "argument": "my{broken",
+                    "result": "queues:{my{broken}"
+                }
+            ],
             "calls": [
                 {
                     "kind": "connection",
@@ -175,7 +283,8 @@
                     ]
                 },
                 {
-                    "kind": "isCluster"
+                    "kind": "isCluster",
+                    "result": true
                 }
             ],
             "assertions": [
@@ -187,6 +296,14 @@
         },
         {
             "source": "testGetRedisKeyWrapsUnmatchedClosingBrace",
+            "defaultQueue": "default",
+            "operations": [
+                {
+                    "kind": "key",
+                    "argument": "broken}queue",
+                    "result": "queues:{broken}queue}"
+                }
+            ],
             "calls": [
                 {
                     "kind": "connection",
@@ -195,7 +312,8 @@
                     ]
                 },
                 {
-                    "kind": "isCluster"
+                    "kind": "isCluster",
+                    "result": true
                 }
             ],
             "assertions": [
@@ -207,6 +325,14 @@
         },
         {
             "source": "testGetRedisKeyWrapsEmptyFirstHashTagFollowedByValidPair",
+            "defaultQueue": "default",
+            "operations": [
+                {
+                    "kind": "key",
+                    "argument": "foo{}{bar}",
+                    "result": "queues:{foo{}{bar}}"
+                }
+            ],
             "calls": [
                 {
                     "kind": "connection",
@@ -215,7 +341,8 @@
                     ]
                 },
                 {
-                    "kind": "isCluster"
+                    "kind": "isCluster",
+                    "result": true
                 }
             ],
             "assertions": [
@@ -227,6 +354,21 @@
         },
         {
             "source": "testIsClusterConnectionCachesResult",
+            "defaultQueue": "default",
+            "operations": [
+                {
+                    "kind": "cluster",
+                    "result": true
+                },
+                {
+                    "kind": "cluster",
+                    "result": true
+                },
+                {
+                    "kind": "cluster",
+                    "result": true
+                }
+            ],
             "calls": [
                 {
                     "kind": "connection",
@@ -235,7 +377,8 @@
                     ]
                 },
                 {
-                    "kind": "isCluster"
+                    "kind": "isCluster",
+                    "result": true
                 }
             ],
             "assertions": [
@@ -255,6 +398,16 @@
         },
         {
             "source": "testAllQueueNamesStripsClusterBraces",
+            "defaultQueue": "default",
+            "operations": [
+                {
+                    "kind": "names",
+                    "result": [
+                        "default",
+                        "emails"
+                    ]
+                }
+            ],
             "calls": [
                 {
                     "kind": "connection",
@@ -267,6 +420,11 @@
                     "method": "keys",
                     "arguments": [
                         "queues:*"
+                    ],
+                    "result": [
+                        "queues:{default}",
+                        "queues:{default}:delayed",
+                        "queues:{emails}"
                     ]
                 }
             ],
@@ -281,7 +439,51 @@
             ]
         },
         {
+            "source": "testScanningQueueNamesDoesNotDoublePrefixTheMatchPattern",
+            "defaultQueue": "default",
+            "operations": [
+                {
+                    "kind": "names",
+                    "result": [
+                        "default"
+                    ]
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        null
+                    ]
+                },
+                {
+                    "kind": "scan",
+                    "cursor": null,
+                    "options": {
+                        "match": "queues:*",
+                        "count": 1000
+                    },
+                    "result": [
+                        null,
+                        [
+                            "test_queues:{default}"
+                        ]
+                    ]
+                }
+            ],
+            "assertions": [
+                [
+                    "same",
+                    [
+                        "default"
+                    ]
+                ]
+            ]
+        },
+        {
             "source": "testFireProperlyCallsTheJobHandler",
+            "defaultQueue": "default",
+            "operations": [],
             "calls": [],
             "assertions": [
                 [
@@ -308,6 +510,8 @@
         },
         {
             "source": "testDeleteRemovesTheJobFromRedis",
+            "defaultQueue": "default",
+            "operations": [],
             "calls": [
                 {
                     "kind": "deleteReserved",
@@ -330,6 +534,8 @@
         },
         {
             "source": "testReleaseProperlyReleasesJobOntoRedis",
+            "defaultQueue": "default",
+            "operations": [],
             "calls": [
                 {
                     "kind": "deleteAndRelease",
@@ -352,12 +558,7 @@
             "assertions": []
         }
     ],
-    "remainingMethods": [
-        {
-            "source": "testScanningQueueNamesDoesNotDoublePrefixTheMatchPattern",
-            "reason": "Requires the real redis PHP extension; no replacement Redis class/constants are fabricated."
-        }
-    ],
+    "remainingMethods": [],
     "jobs": [
         {
             "input": {
@@ -420,7 +621,17 @@
             }
         }
     ],
-    "remainingIntegrationMethods": [
+    "lua": {
+        "size": "return redis.call('llen', KEYS[1]) + redis.call('zcard', KEYS[2]) + redis.call('zcard', KEYS[3])",
+        "push": "-- Push the job onto the queue...\nredis.call('rpush', KEYS[1], ARGV[1])\n-- Push a notification onto the \"notify\" queue...\nredis.call('rpush', KEYS[2], 1)",
+        "bulkPush": "-- Push the jobs onto the queue in chunks of 100...\nfor i = 1, #ARGV, 100 do\n    redis.call('rpush', KEYS[1], unpack(ARGV, i, math.min(i+99, #ARGV)))\nend\n\n-- Push a notification for every job that was pushed...\nlocal notifications = {}\nfor i = 1, math.min(#ARGV, 100) do\n    notifications[i] = 1\nend\n\nfor i = 1, #ARGV, 100 do\n    redis.call('rpush', KEYS[2], unpack(notifications, 1, math.min(100, #ARGV - i + 1)))\nend",
+        "later": "-- Push the job onto the delayed queue...\nredis.call('zadd', KEYS[1], ARGV[1], ARGV[2])",
+        "pop": "-- Pop the first job off of the queue...\nlocal job = redis.call('lpop', KEYS[1])\nlocal reserved = false\n\nif(job ~= false) then\n    -- Increment the attempt count and place job on the reserved queue...\n    reserved = cjson.decode(job)\n    reserved['attempts'] = reserved['attempts'] + 1\n    reserved = cjson.encode(reserved)\n    redis.call('zadd', KEYS[2], ARGV[1], reserved)\n    redis.call('lpop', KEYS[3])\nend\n\nreturn {job, reserved}",
+        "release": "-- Remove the job from the current queue...\nredis.call('zrem', KEYS[2], ARGV[1])\n\n-- Add the job onto the \"delayed\" queue...\nredis.call('zadd', KEYS[1], ARGV[2], ARGV[1])\n\nreturn true",
+        "migrateExpiredJobs": "-- Get all of the jobs with an expired \"score\"...\nlocal val = redis.call('zrangebyscore', KEYS[1], '-inf', ARGV[1], 'limit', 0, ARGV[2])\n\n-- If we have values in the array, we will remove them from the first queue\n-- and add them onto the destination queue in chunks of 100, which moves\n-- all of the appropriate jobs onto the destination queue very safely.\nif(next(val) ~= nil) then\n    redis.call('zremrangebyrank', KEYS[1], 0, #val - 1)\n\n    for i = 1, #val, 100 do\n        redis.call('rpush', KEYS[2], unpack(val, i, math.min(i+99, #val)))\n        -- Push a notification for every job that was migrated...\n        for j = i, math.min(i+99, #val) do\n            redis.call('rpush', KEYS[3], 1)\n        end\n    end\nend\n\nreturn val",
+        "clear": "local size = redis.call('llen', KEYS[1]) + redis.call('zcard', KEYS[2]) + redis.call('zcard', KEYS[3])\nredis.call('del', KEYS[1], KEYS[2], KEYS[3], KEYS[4])\nreturn size"
+    },
+    "integrationMethods": [
         "testExpiredJobsArePopped",
         "testBlockingPop",
         "testPopProperlyPopsJobOffOfRedis",
@@ -456,5 +667,6 @@
         "testBulkPushesManyJobsOntoQueue",
         "testBulkPushScriptCreatesOneNotificationPerJob",
         "testAllQueueNamesReturnsQueuesAcrossMultipleQueues"
-    ]
+    ],
+    "integrationFixture": "redis-queue-integration.json"
 }

@@ -3,11 +3,12 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <ItemGroup>
+    <PackageVersion Include="StackExchange.Redis" Version="3.6.0" />
     <PackageVersion Include="AWSSDK.DynamoDBv2" Version="4.0.110.3" />
     <PackageVersion Include="AWSSDK.SQS" Version="4.0.100.26" />
     <PackageVersion Include="HashLib4CSharp" Version="1.5.0" />
     <PackageVersion Include="BouncyCastle.Cryptography" Version="2.7.0" />
-    <PackageVersion Include="System.IO.Hashing" Version="10.0.15" />
+    <PackageVersion Include="System.IO.Hashing" Version="10.0.16" />
     <PackageVersion Include="Icu4C.Runtime.win-x64" Version="77.1.6" />
     <PackageVersion Include="Icu4C.Runtime.win-arm64" Version="77.1.6" />
     <PackageVersion Include="Icu4C.Runtime.linux-x64" Version="77.1.6" />
