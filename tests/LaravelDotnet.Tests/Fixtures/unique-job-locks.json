@@ -1,0 +1,41 @@
+{
+    "reference": "Native UniqueLock with ArrayStore and controlled Carbon clock",
+    "cases": [
+        {
+            "duration": 0,
+            "results": [
+                true,
+                true,
+                false,
+                true,
+                false,
+                true,
+                true
+            ]
+        },
+        {
+            "duration": 1,
+            "results": [
+                true,
+                true,
+                false,
+                true,
+                true,
+                false,
+                true
+            ]
+        },
+        {
+            "duration": 5,
+            "results": [
+                true,
+                true,
+                false,
+                true,
+                true,
+                false,
+                true
+            ]
+        }
+    ]
+}

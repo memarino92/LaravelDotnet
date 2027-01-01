@@ -2153,6 +2153,19 @@
         "illuminate/bus/Queueable.php": "cab21df5c45052cbbe17c0f840ef45d0ee32595fc54929dcbcdea5ebbe5b761b",
         "illuminate/support/Testing/Fakes/QueueFake.php": "91cef16cb0eac045cb28513ee892f35d3bd3a945033575191d29fd1e50bf1ad9"
       }
+    },
+    "unique-job-locks": {
+      "reference": true,
+      "exporter": "export-unique-job-locks.php",
+      "files": {},
+      "installedFiles": {
+        "illuminate/bus/UniqueLock.php": "6a34d6dacda6ee1f4a66c4cc8d7ad729fd711708ef93537a05c53c6b4c059fa6",
+        "illuminate/bus/Queueable.php": "cab21df5c45052cbbe17c0f840ef45d0ee32595fc54929dcbcdea5ebbe5b761b",
+        "illuminate/cache/ArrayStore.php": "ae10e361f0b0ea28d6dc232773bb02e1e288c09ba950f5e49a22ef21e119126d",
+        "illuminate/cache/ArrayLock.php": "3892be6df8312bb428f7cc739f8ccac289f8f9357b61596f543a5c1b81f5e147",
+        "illuminate/support/Traits/ReadsClassAttributes.php": "59928cfc02453092238efb65d9d7b430e5bdfe4d0d27d4dd4dbc7c37a743e55d",
+        "illuminate/queue/Attributes/UniqueFor.php": "6c6f2d6f7a626a8b3f0345e8aacf6df7749d47e5b556e22c906dd91b086bbe18"
+      }
     }
   }
 }
