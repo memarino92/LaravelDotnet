@@ -118,10 +118,10 @@ public sealed partial class ConsoleApplication
                 var target = application.Get(Input().String("command_name").ToString());
                 var format = Input().String("format").ToString();
                 var hidden = Arr.Truthy(Option("show-hidden-options"));
-                Output.Write(format switch { "txt" => application.DescribeText(target, Arr.Truthy(Option("raw")), hidden), "json" => application.DescribeJson(target, hidden), "md" => application.DescribeMarkdown(target, hidden), "xml" => application.DescribeXml(target, hidden), _ => throw new ArgumentException($"Unsupported format \"{format}\".") });
+                Output.Write(format switch { "txt" => application.DescribeText(target, Arr.Truthy(Option("raw")), hidden), "json" => application.DescribeJson(target, hidden), "md" => application.DescribeMarkdown(target, hidden), "xml" => application.DescribeXml(target, hidden), "rst" => application.DescribeRst(target, hidden), _ => throw new ArgumentException($"Unsupported format \"{format}\".") });
                 return ValueTask.FromResult(0);
             }
-            throw new NotSupportedException($"The {key} builtin handler is still being ported.");
+            throw new InvalidOperationException($"Unknown builtin command \"{key}\".");
         }
     }
 }
