@@ -61,6 +61,27 @@ public class QueuedModelRestorationTests
         var tail = Assert.IsType<Command>(Assert.IsAssignableFrom<IServiceAwareQueueCommandSnapshot>(Assert.Single(restored.Chained)).Restore(services));
         Assert.Equal("first", tail.Model.GetAttribute("name"));
     }
+    [Theory]
+    [InlineData("int")]
+    [InlineData("long")]
+    [InlineData("nullable")]
+    [InlineData("byte")]
+    public void ValueTypedModelIdArraysReplayNativeCollectionRestoration(string kind)
+    {
+        using var fixture = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "queued-model-identifiers.json")));
+        var expected = fixture.RootElement.GetProperty("cases").EnumerateArray().Single(row => row.GetProperty("kind").GetString() == "restore-collection").GetProperty("output");
+        Array ids = kind switch { "int" => new int[] { 2, 99, 1, 2 }, "long" => new long[] { 2, 99, 1, 2 }, "nullable" => new int?[] { 2, 99, 1, 2 }, _ => new byte[] { 2, 99, 1, 2 } };
+        using var db = Open(); var identifier = new ModelIdentifier(typeof(Record), ids, [], "write"); var models = Assert.IsType<ModelCollection>(new ModelIdentifierRestorer(_ => db).Restore(identifier));
+        var actual = models.Select((model, index) => (key: models.RestoredKeys![index].ToString(), value: new { id = model.GetKey(), name = model.GetAttribute("name"), connection = model.ConnectionName })).ToDictionary(entry => entry.key, entry => entry.value);
+        Assert.True(System.Text.Json.Nodes.JsonNode.DeepEquals(System.Text.Json.Nodes.JsonNode.Parse(expected.GetRawText()), System.Text.Json.JsonSerializer.SerializeToNode(actual))); Assert.Same(ids, identifier.Id); Assert.Same(models[0], models[2]);
+    }
+    [Fact]
+    public void EmptyTypedArraysRetainCollectionClassWithoutOpeningAConnectionAndRectangularArraysFailClearly()
+    {
+        var restorer = new ModelIdentifierRestorer(_ => throw new Exception("Unexpected connection"));
+        Assert.Empty(Assert.IsType<CustomModels>(restorer.Restore(new ModelIdentifier(null, Array.Empty<int>(), [], null).UseCollectionClass(typeof(CustomModels)))));
+        var error = Assert.Throws<ArgumentException>(() => restorer.Restore(new ModelIdentifier(typeof(Record), new int[1, 2], [], null))); Assert.Equal("Id", error.ParamName);
+    }
     private sealed class Command : Queueable { public Record Model { get; set; } = null!; public string Label { get; set; } = ""; }
     [Fact]
     public void NativeSqliteRestorationResultsMatch()
@@ -70,7 +91,9 @@ public class QueuedModelRestorationTests
         {
             var kind = row.GetProperty("kind").GetString()!; if (!kind.StartsWith("restore-", StringComparison.Ordinal)) continue;
             using var db = Open(); var restorer = new ModelIdentifierRestorer(_ => db);
-            object id = kind == "restore-collection" ? new object?[] { 2, 99, 1, 2 } : kind == "restore-missing" ? 99 : 2;
+            object id;
+            if (kind == "restore-offset-collection") { var array = Array.CreateInstance(typeof(int), new[] { 4 }, new[] { 5 }); foreach (var (value, index) in new[] { 2, 99, 1, 2 }.Select((value, index) => (value, index))) array.SetValue(value, index + 5); id = array; }
+            else id = kind == "restore-collection" ? new int[] { 2, 99, 1, 2 } : kind == "restore-missing" ? 99 : 2;
             var identifier = new ModelIdentifier(typeof(Record), id, [], "write");
             if (kind == "restore-missing")
             {

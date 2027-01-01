@@ -288,6 +288,9 @@ using (var batchDatabase = new Microsoft.Data.Sqlite.SqliteConnection("Data Sour
         var queuedModel = new PackagedQueuedModel(); queuedModel.SetAttribute("id", 1); queuedModel.SetAttribute("name", "stale");
         var queuedIdentifier = (LaravelDotnet.Database.Eloquent.ModelIdentifier)modelScope.ServiceProvider.GetRequiredService<ModelIdentifierSerializer>().Serialize(queuedModel)!;
         if (queuedIdentifier.MorphAlias != "packaged-model" || queuedIdentifier.GetClass(queuedMorphMap) != typeof(PackagedQueuedModel)) throw new Exception("Packaged model aliases were not configured.");
+        var typedModelIds = new LaravelDotnet.Database.Eloquent.ModelIdentifier(typeof(PackagedQueuedModel), new int[] { 1, 999, 1 }, Array.Empty<string>(), null);
+        var typedModels = (LaravelDotnet.Database.Eloquent.ModelCollection)modelScope.ServiceProvider.GetRequiredService<ModelIdentifierRestorer>().Restore(typedModelIds)!;
+        if (typedModels.Count != 2 || !ReferenceEquals(typedModels[0], typedModels[1]) || !typedModels.RestoredKeys!.SequenceEqual(new[] { 0, 2 })) throw new Exception("Packaged typed model IDs lost collection restoration or original keys.");
         var modelProperties = new ModelIdentifierSerializer().SerializeProperties(new PackagedModelCommand { Model = queuedModel });
         if (modelProperties["Model"] is not LaravelDotnet.Database.Eloquent.ModelIdentifier) throw new Exception("Packaged model property view lost auto-property identity.");
         modelScope.ServiceProvider.GetRequiredService<BusDispatcher>().Dispatch(new PackagedModelCommand { Model = queuedModel });
