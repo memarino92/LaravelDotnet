@@ -4,7 +4,7 @@ using LaravelDotnet.ConsoleSupport.Attributes;
 namespace LaravelDotnet.ConsoleSupport;
 
 /// <summary>A command with Laravel metadata and input helpers, using constructor injection for dependencies.</summary>
-public partial class Command
+public partial class Command : IConsoleCommand
 {
     private readonly Lazy<Metadata> metadata;
     private readonly string? suppliedSignature;
@@ -38,6 +38,9 @@ public partial class Command
     public string Help => metadata.Value.Help;
     public IReadOnlyList<string> Usages => metadata.Value.Usages;
     public bool IsHidden => hidden ?? metadata.Value.Hidden;
+    public IServiceProvider? Services { get; private set; }
+    public ConsoleApplication? Application { get; private set; }
+    internal void Attach(ConsoleApplication application, IServiceProvider services) { Application = application; Services = services; }
     public Command SetHidden(bool value = true) { hidden = value; return this; }
 
     protected TextWriter Output => output;
@@ -73,10 +76,15 @@ public partial class Command
         {
             SetInput(values); SetOutput(writer); SetReader(inputReader); runner = commandRunner; invocationToken = cancellationToken;
             cancellationToken.ThrowIfCancellationRequested();
+            await CompleteMissingArgumentsAsync(cancellationToken).ConfigureAwait(false);
+            CommandInputBinder.Validate(input, Definition);
             return await HandleAsync(cancellationToken).ConfigureAwait(false);
         }
         finally { runner = null; invocationToken = default; Volatile.Write(ref running, 0); }
     }
+
+    ValueTask<int> IConsoleCommand.ExecuteAsync(CommandInput values, CommandRunner commandRunner, TextWriter writer, TextReader inputReader, CancellationToken cancellationToken) =>
+        ExecuteAsync(values, commandRunner, writer, inputReader, cancellationToken);
 
     private Metadata BuildMetadata()
     {

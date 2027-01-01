@@ -30,13 +30,13 @@ public sealed class CommandRunner(IServiceProvider services)
     public ValueTask<int> RunAsync(Command command, IEnumerable<string> tokens, TextWriter? output = null, TextReader? input = null, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(command);
-        return command.ExecuteAsync(CommandInputBinder.Bind(command.Definition, tokens), this, output ?? TextWriter.Null, input ?? TextReader.Null, cancellationToken);
+        return command.ExecuteAsync(CommandInputBinder.Bind(command.Definition, tokens, command is not IPromptsForMissingInput), this, output ?? TextWriter.Null, input ?? TextReader.Null, cancellationToken);
     }
 
     public ValueTask<int> RunValuesAsync(Command command, IReadOnlyDictionary<string, object?> values, TextWriter? output = null, TextReader? input = null, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(command);
-        return command.ExecuteAsync(CommandInputBinder.BindValues(command.Definition, values), this, output ?? TextWriter.Null, input ?? TextReader.Null, cancellationToken);
+        return command.ExecuteAsync(CommandInputBinder.BindValues(command.Definition, values, command is not IPromptsForMissingInput), this, output ?? TextWriter.Null, input ?? TextReader.Null, cancellationToken);
     }
 }
 
@@ -45,6 +45,8 @@ public static class ConsoleServiceCollectionExtensions
     public static IServiceCollection AddLaravelConsole(this IServiceCollection services)
     {
         services.TryAddScoped<CommandRunner>();
+        services.TryAddScoped<LaravelDotnet.Events.EventDispatcher>();
+        services.TryAddScoped<ConsoleApplication>();
         return services;
     }
     public static IServiceCollection AddLaravelCommand<T>(this IServiceCollection services) where T : Command

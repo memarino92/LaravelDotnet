@@ -15,7 +15,8 @@ public static class CommandInputBinder
     public static CommandInput BindValues(string signature, IReadOnlyDictionary<string, object?> values) => BindValues(CommandSignatureParser.Parse(signature), values);
 
     /// <summary>Binds named arguments, prefixed option keys and numeric positional keys without stringifying values.</summary>
-    public static CommandInput BindValues(CommandSignatureDefinition definition, IReadOnlyDictionary<string, object?> values)
+    public static CommandInput BindValues(CommandSignatureDefinition definition, IReadOnlyDictionary<string, object?> values) => BindValues(definition, values, true);
+    internal static CommandInput BindValues(CommandSignatureDefinition definition, IReadOnlyDictionary<string, object?> values, bool validateRequired)
     {
         ArgumentNullException.ThrowIfNull(definition); ArgumentNullException.ThrowIfNull(values);
         var (arguments, options, shortcuts) = ValidateDefinition(definition);
@@ -30,6 +31,8 @@ public static class CommandInputBinder
                 var longName = key.StartsWith("--", StringComparison.Ordinal);
                 var name = key[(longName ? 2 : 1)..];
                 var known = (longName ? options : shortcuts).TryGetValue(name, out var option);
+                if (!known && longName && Negation(options, name) is { } negated)
+                { givenOptions[negated.Name] = false; continue; }
                 if (!known) BadOption($"The \"{key}\" option does not exist.");
                 var value = supplied;
                 if (value is null)
@@ -56,13 +59,14 @@ public static class CommandInputBinder
             }
             else givenArguments[argument.Name] = supplied;
         }
-        ValidateRequired(definition, givenArguments);
+        if (validateRequired) ValidateRequired(definition, givenArguments);
         return CreateInput(arguments, options, givenArguments, givenOptions);
     }
 
     public static CommandInput Bind(string signature, IEnumerable<string> tokens) => Bind(CommandSignatureParser.Parse(signature), tokens);
 
-    public static CommandInput Bind(CommandSignatureDefinition definition, IEnumerable<string> tokens)
+    public static CommandInput Bind(CommandSignatureDefinition definition, IEnumerable<string> tokens) => Bind(definition, tokens, true);
+    internal static CommandInput Bind(CommandSignatureDefinition definition, IEnumerable<string> tokens, bool validateRequired)
     {
         ArgumentNullException.ThrowIfNull(definition);
         ArgumentNullException.ThrowIfNull(tokens);
@@ -82,7 +86,15 @@ public static class CommandInputBinder
                 var name = token[2..]; var separator = name.IndexOf('=');
                 var value = separator < 0 ? null : name[(separator + 1)..];
                 if (separator >= 0) name = name[..separator];
-                if (!options.TryGetValue(name, out var option)) BadOption($"The \"--{name}\" option does not exist.");
+                if (!options.TryGetValue(name, out var option))
+                {
+                    if (Negation(options, name) is { } negated)
+                    {
+                        if (value is not null) BadOption($"The \"--{name}\" option does not accept a value.");
+                        givenOptions[negated.Name] = false; continue;
+                    }
+                    BadOption($"The \"--{name}\" option does not exist.");
+                }
                 Add(option!, value, ref index);
             }
             else if (parseOptions && token.Length > 1 && token[0] == '-')
@@ -119,7 +131,7 @@ public static class CommandInputBinder
                 }
             }
         }
-        ValidateRequired(definition, givenArguments);
+        if (validateRequired) ValidateRequired(definition, givenArguments);
         return CreateInput(arguments, options, givenArguments, givenOptions);
 
         void Add(CommandOptionDefinition option, string? value, ref int index)
@@ -150,13 +162,21 @@ public static class CommandInputBinder
         }
         var options = new Dictionary<string, CommandOptionDefinition>(StringComparer.Ordinal);
         var shortcuts = new Dictionary<string, CommandOptionDefinition>(StringComparer.Ordinal);
+        var negations = new HashSet<string>(StringComparer.Ordinal);
         foreach (var option in definition.Options)
         {
             if (options.TryGetValue(option.Name, out var existing) && !Equal(existing, option)) Invalid($"An option named \"{option.Name}\" already exists.");
+            if (negations.Contains(option.Name)) Invalid($"An option named \"{option.Name}\" already exists.");
             foreach (var shortcut in option.Shortcut?.Split('|') ?? [])
             {
                 if (shortcuts.TryGetValue(shortcut, out existing) && !Equal(existing, option)) Invalid($"An option with shortcut \"{shortcut}\" already exists.");
                 shortcuts[shortcut] = option;
+            }
+            if (option.IsNegatable)
+            {
+                var name = "no-" + option.Name;
+                if (options.ContainsKey(name)) Invalid($"An option named \"{name}\" already exists.");
+                negations.Add(name);
             }
             options[option.Name] = option;
         }
@@ -173,7 +193,24 @@ public static class CommandInputBinder
         var argumentValues = Merge(argumentDefaults, givenArguments); var optionValues = Merge(optionDefaults, givenOptions);
         foreach (var pair in givenArguments) argumentDefaults[pair.Key] = pair.Value;
         foreach (var pair in givenOptions) optionDefaults[pair.Key] = pair.Value;
-        return new CommandInput(argumentValues, optionValues, argumentDefaults, optionDefaults);
+        foreach (var option in options.Values.Where(option => option.IsNegatable))
+        {
+            var value = optionDefaults[option.Name];
+            optionDefaults["no-" + option.Name] = value is null ? null : !Arr.Truthy(value);
+        }
+        return new CommandInput(argumentValues, optionValues, argumentDefaults, optionDefaults)
+        {
+            BoundDefinition = new CommandSignatureDefinition("", arguments.Values, options.Values),
+            SuppliedArguments = givenArguments.Keys.ToHashSet(StringComparer.Ordinal),
+            SuppliedOptions = givenOptions.Keys.ToHashSet(StringComparer.Ordinal)
+        };
+    }
+    internal static void Validate(CommandInput input, CommandSignatureDefinition fallback)
+    {
+        var definition = input.BoundDefinition ?? fallback;
+        var arguments = definition.Arguments.Where(argument => input.SuppliedArguments?.Contains(argument.Name) ?? input.TryArgument(argument.Name, out _))
+            .ToDictionary(argument => argument.Name, argument => { input.TryArgument(argument.Name, out var value); return value; });
+        ValidateRequired(definition, arguments);
     }
     private static void ValidateRequired(CommandSignatureDefinition definition, Dictionary<string, object?> givenArguments)
     {
@@ -181,8 +218,10 @@ public static class CommandInputBinder
         if (missing.Length > 0) BadOption($"Not enough arguments (missing: \"{string.Join(", ", missing)}\").");
     }
     private static bool Equal(CommandOptionDefinition first, CommandOptionDefinition second) =>
-        first.Name == second.Name && first.Shortcut == second.Shortcut && first.AcceptsValue == second.AcceptsValue && first.IsValueRequired == second.IsValueRequired && first.IsArray == second.IsArray &&
+        first.Name == second.Name && first.Shortcut == second.Shortcut && first.AcceptsValue == second.AcceptsValue && first.IsValueRequired == second.IsValueRequired && first.IsArray == second.IsArray && first.IsNegatable == second.IsNegatable &&
         Arr.ValuesEqual(first.DefaultValue, second.DefaultValue, true);
     private static void Invalid(string message) => throw new CommandInputException(CommandInputError.InvalidDefinition, message);
     private static void BadOption(string message) => throw new CommandInputException(CommandInputError.InvalidOption, message);
+    private static CommandOptionDefinition? Negation(Dictionary<string, CommandOptionDefinition> options, string name) =>
+        name.StartsWith("no-", StringComparison.Ordinal) && options.TryGetValue(name[3..], out var option) && option.IsNegatable ? option : null;
 }

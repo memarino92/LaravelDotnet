@@ -12,6 +12,9 @@ public sealed class CommandInput : IReadOnlyCollection<KeyValuePair<string, obje
     private readonly Fluent data;
     private readonly Fluent boundArguments;
     private readonly Fluent boundOptions;
+    internal CommandSignatureDefinition? BoundDefinition { get; init; }
+    internal IReadOnlySet<string>? SuppliedArguments { get; init; }
+    internal IReadOnlySet<string>? SuppliedOptions { get; init; }
 
     public CommandInput(IEnumerable<KeyValuePair<string, object?>>? arguments = null, IEnumerable<KeyValuePair<string, object?>>? options = null)
     {

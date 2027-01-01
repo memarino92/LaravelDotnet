@@ -36,7 +36,7 @@ public sealed class CommandArgumentDefinition
 public sealed class CommandOptionDefinition
 {
     private readonly object? defaultValue;
-    public CommandOptionDefinition(string name, string? shortcut = null, bool acceptsValue = false, bool array = false, string description = "", object? value = null, bool valueRequired = false)
+    public CommandOptionDefinition(string name, string? shortcut = null, bool acceptsValue = false, bool array = false, string description = "", object? value = null, bool valueRequired = false, bool negatable = false)
     {
         ArgumentNullException.ThrowIfNull(name);
         if (name.StartsWith("--", StringComparison.Ordinal)) name = name[2..];
@@ -47,10 +47,12 @@ public sealed class CommandOptionDefinition
             shortcut = string.Join('|', shortcut.TrimStart('-').Split('|').Select(part => part.StartsWith('-') ? part[1..] : part).Where(part => part.Length > 0));
             if (shortcut.Length == 0) throw new ArgumentException("An option shortcut cannot be empty.");
         }
-        Name = name; Shortcut = shortcut; AcceptsValue = acceptsValue || valueRequired; IsArray = array; Description = description; IsValueRequired = valueRequired;
+        Name = name; Shortcut = shortcut; AcceptsValue = acceptsValue || valueRequired; IsArray = array; Description = description; IsValueRequired = valueRequired; IsNegatable = negatable;
         if (array && !AcceptsValue) throw new ArgumentException("Impossible to have an option mode VALUE_IS_ARRAY if the option does not accept a value.");
-        if (!AcceptsValue && value is not null) throw new InvalidOperationException("Cannot set a default value when using InputOption::VALUE_NONE mode.");
-        defaultValue = AcceptsValue ? CommandDefinitionDefaults.Snapshot(value, array, "option") : false;
+        if (negatable && AcceptsValue) throw new ArgumentException("Impossible to have an option mode VALUE_NEGATABLE if the option also accepts a value.");
+        if (negatable && value is not null and not bool) throw new InvalidOperationException("A default value for a negatable option must be a boolean or null.");
+        if (!AcceptsValue && !negatable && value is not null) throw new InvalidOperationException("Cannot set a default value when using InputOption::VALUE_NONE mode.");
+        defaultValue = AcceptsValue || negatable ? CommandDefinitionDefaults.Snapshot(value, array, "option") : false;
     }
     public string Name { get; }
     public string? Shortcut { get; }
@@ -58,7 +60,7 @@ public sealed class CommandOptionDefinition
     public bool IsValueRequired { get; }
     public bool IsValueOptional => AcceptsValue && !IsValueRequired;
     public bool IsArray { get; }
-    public bool IsNegatable => false;
+    public bool IsNegatable { get; }
     public string Description { get; }
     public object? DefaultValue => CommandDefinitionDefaults.Snapshot(defaultValue, IsArray, "option");
 }
