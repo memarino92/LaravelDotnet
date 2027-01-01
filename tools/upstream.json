@@ -2482,6 +2482,20 @@
         "illuminate/queue/SyncQueue.php": "38c2c9aca4a3558d83157851f32e8018c1bbf3cb0041bfae1952251f112d445e",
         "illuminate/queue/QueueManager.php": "78365cabf033cee037d55dbe7b45ff0aa5c13ccff25f8154345d3d08bc7f3188"
       }
+    },
+    "queued-listener-callbacks": {
+      "reference": true,
+      "exporter": "export-queued-listener-callbacks.php",
+      "files": {
+        "tests/Events/QueuedEventsTest.php": "b034c704fe79dc7f4149c221076faffa99af09ac7c23526462ae2676faf15431"
+      },
+      "installedFiles": {
+        "illuminate/events/Dispatcher.php": "2b162bc6a32c255c8c5a9d9c862367114b938b6d445bb70bca5e17e5e1c4c1fe",
+        "illuminate/events/CallQueuedListener.php": "87bde250028a7889226cb00182f744480c2b47208b76ccf4a567ee527c78fb6e",
+        "illuminate/bus/Queueable.php": "cab21df5c45052cbbe17c0f840ef45d0ee32595fc54929dcbcdea5ebbe5b761b",
+        "illuminate/support/Testing/Fakes/QueueFake.php": "91cef16cb0eac045cb28513ee892f35d3bd3a945033575191d29fd1e50bf1ad9",
+        "laravel/serializable-closure/src/SerializableClosure.php": "4cd73688e3954d96355e9bf13d6da83a36a7372bd40703f288db3b10987784e2"
+      }
     }
   }
 }

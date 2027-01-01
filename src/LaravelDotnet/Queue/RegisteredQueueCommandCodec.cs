@@ -48,6 +48,7 @@ public sealed partial class RegisteredQueueCommandCodec : IQueueCommandCodec
         if (depth > 64) throw new InvalidOperationException("A durable command chain exceeds the supported nesting depth.");
         ArgumentNullException.ThrowIfNull(command); Schema schema;
         lock (gate) schema = types.GetValueOrDefault(command.GetType()) ?? (command is ChainedBatch ? chainedBatchSchema : throw new InvalidOperationException("No durable schema is registered for " + command.GetType().FullName + "."));
+        if (schema.Json && command is IDurableQueueCallbackCommand callbacks) callbacks.ValidateDurableCallbacks();
         var body = JsonSerializer.Serialize(new { format = "laraveldotnet-command-v1", alias = schema.Alias, data = schema.Write(command, depth), queueable = command is Queueable options ? CaptureQueueable(options, depth, schema.Json) : null });
         return new Snapshot(this, schema, body);
     }

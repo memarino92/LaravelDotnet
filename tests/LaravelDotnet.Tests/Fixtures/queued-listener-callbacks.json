@@ -1,0 +1,47 @@
+{
+    "reference": "Original deduplication/middleware methods unchanged with production Dispatcher/QueueFake/SerializableClosure; original assertions and callback invocations execute, no JMac calls in selected methods",
+    "sourceSha256": "b034c704fe79dc7f4149c221076faffa99af09ac7c23526462ae2676faf15431",
+    "totalUnitMethods": 33,
+    "selectedMethods": [
+        "testQueuePropagateDeduplicationIdMethod",
+        "testQueuePropagateDeduplicatorMethodOverDeduplicationIdMethod",
+        "testQueuePropagateMiddleware"
+    ],
+    "cases": [
+        {
+            "source": "testQueuePropagateDeduplicationIdMethod",
+            "assertions": [
+                [
+                    "instanceOf",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testQueuePropagateDeduplicatorMethodOverDeduplicationIdMethod",
+            "assertions": [
+                [
+                    "instanceOf",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testQueuePropagateMiddleware",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ]
+            ]
+        }
+    ]
+}

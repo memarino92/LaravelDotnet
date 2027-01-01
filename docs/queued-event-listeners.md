@@ -29,9 +29,22 @@ Named registrations use `Listen<TListener>("event.name")` with `IEventListener<E
 
 `ViaConnection`, `ViaQueue` and `WithDelay` methods take precedence over their corresponding properties/attributes. They can accept the event or no arguments. Queue routes apply to the listener type, including forwarded connection selection. Queue/connection enums use existing framework name conversion. Retry deadlines, tries, maximum exceptions, timeout/failure/crash settings, backoff, missing-model policy, message groups and commit choice propagate to the wrapper. `IShouldQueueAfterCommit` enables after-commit dispatch. `IShouldBeEncrypted` enables command-body encryption when an encrypter is configured. Listener `RetryUntil()` takes precedence over `[RetryFor]`; relative windows use the producer queue clock.
 
-Middleware comes from the consuming listener's `IQueueMiddlewareProvider`, `Middleware(event)` or `Middleware()` method. This allows factories to use current scoped dependencies without persisting those scopes. Middleware wraps the complete asynchronous handler. A public `Failed(event, exception)` method runs on failure and is awaited before the job's failure event; additional parameters must have defaults. It receives a listener resolved in the failure's consuming scope and the restored event.
+Middleware comes from the consuming listener's `IQueueMiddlewareProvider`, `Middleware(event)` or `Middleware()` method, followed by stages in its public `Middleware` property/field. This allows factories to use current scoped dependencies without persisting those scopes. Middleware wraps the complete asynchronous handler. A public `Failed(event, exception)` method runs on failure and is awaited before the job's failure event; additional parameters must have defaults. It receives a listener resolved in the failure's consuming scope and the restored event.
 
-Deduplication callback policies are still pending and currently throw before submission. Their two native methods and the remaining middleware observation are inventoried in the fixture. No complete queued-listener parity is claimed.
+`Deduplicator(event)` or `Deduplicator()` runs once during dispatch and returns a delegate accepting the transport payload and queue. It takes precedence over `DeduplicationId(string payload, string? queue)`, including when the factory returns null. The fallback method is bound without executing it at dispatch. Deduplication remains metadata for transports that support it; SQLite does not automatically suppress jobs by this value.
+
+Managed queues can capture ordinary delegates and their state. Durable JSON requires the fallback method or a named callback with JSON state:
+
+```csharp
+public QueueDeduplicator Deduplicator(OrderPlaced message) =>
+    QueueDeduplicators.Named("orders.notify", new { message.Id });
+
+// Register on the consumer; services is the current command scope.
+registry.Register("orders.notify", (services, state, payload, queue) =>
+    "order:" + state.GetProperty("Id").GetInt32());
+```
+
+`AddLaravelBus` supplies `QueueDeduplicatorRegistry` and `IQueueDeduplicatorRegistry` without replacing application registrations. Producers capture the JSON state once; consumers register the same stable name. `GetDeduplicator(services)` binds a restored listener command for transport inspection. `RegisterQueuedListener` persists the binding and excludes the delegate itself. Unnamed delegates are rejected before JSON capture; an application-owned custom codec schema can define a different representation. No payload can select arbitrary CLR listener types.
 
 ## Unique listeners
 
@@ -64,7 +77,7 @@ Ownership uses the existing cache contract and its TTL (at least 300 seconds). A
 
 ## Reference verification
 
-The `queued-listeners` fixture runs the original optional-queueing integration method and 30 original `QueuedEventsTest` unit methods unchanged, including all nine uniqueness and five debounce methods. Production dispatcher, queued listener, unique/debounce locks, queue fake and queued handler execute. Strict cache/lock/connection/submission adapters verify configured arguments, predicates, call counts and ordered calls; original assertions run before CLR-name/owner normalization, and native names/keys remain recorded. Three unit methods remain listed in the fixture.
+The `queued-listeners` fixture runs the original optional-queueing integration method and 30 original `QueuedEventsTest` unit methods unchanged, including all nine uniqueness and five debounce methods. The complementary `queued-listener-callbacks` fixture runs its remaining three original methods using production Dispatcher, QueueFake and SerializableClosure. Together they cover all 33 methods in that pinned unit class. Production dispatcher, queued listener, unique/debounce locks, queue fake and queued handler execute. Strict cache/lock/connection/submission adapters verify configured arguments, predicates, call counts and ordered calls; original assertions run before CLR-name/owner normalization, and native names/keys remain recorded. Native SerializableClosure observations map to managed delegate observations.
 
 CLR tests add scope disposal, durable snapshots, async middleware/failure ordering, named managed execution, clone isolation, duplicate suppression, release boundaries, custom stores, missing-model cleanup, owner fencing, legacy flags, debounce delay/max-wait/eviction and rollback. Package verification closes a producer, executes its unique event in a new process with a fresh scope/registry, and verifies that completing the old job preserves a replacement lease. It also verifies latest-owner debounce behavior across scopes.
 

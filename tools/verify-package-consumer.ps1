@@ -118,6 +118,18 @@ if (args.Length == 2 && args[0] == "--read-queued-listener")
     using var listenerConsumerDb = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=" + args[1] + ";Pooling=False"); listenerConsumerDb.Open();
     using var listenerConsumerServices = new ServiceCollection().AddScoped<PackagedListenerScope>().AddScoped<PackagedQueuedListener>().AddSingleton<TimeProvider>(new PackagedRetryClock()).AddLaravelDatabaseQueue(_ => listenerConsumerDb, _ => PackagedListenerCodec()).BuildServiceProvider(validateScopes: true);
     using var listenerConsumerScope = listenerConsumerServices.CreateScope(); var listenerConsumerProvider = listenerConsumerScope.ServiceProvider;
+    listenerConsumerProvider.GetRequiredService<QueueDeduplicatorRegistry>().Register("packaged-listener-key", (services, state, payload, queue) =>
+    {
+        if (state.GetProperty("ProducerPid").GetInt32() == Environment.ProcessId) throw new Exception("Listener callback state was recomputed in its consumer.");
+        return services.GetRequiredService<PackagedListenerScope>().Id + ":" + state.GetProperty("Value").GetString() + ":" + payload + ":" + queue;
+    });
+    using (var listenerStored = listenerConsumerDb.CreateCommand())
+    {
+        listenerStored.CommandText = "SELECT payload FROM jobs LIMIT 1";
+        using var listenerPayload = System.Text.Json.JsonDocument.Parse((string)listenerStored.ExecuteScalar()!);
+        var listenerRestored = (QueuedEventListener<PackagedListenerEvent, PackagedQueuedListener>)PackagedListenerCodec().Decode(listenerPayload.RootElement.GetProperty("data").GetProperty("command").GetString()!).Restore();
+        if (!Equals(listenerRestored.GetDeduplicator(listenerConsumerProvider)!.DynamicInvoke("raw-payload", "orders"), listenerConsumerProvider.GetRequiredService<PackagedListenerScope>().Id + ":stored-event:raw-payload:orders")) throw new Exception("A packaged listener lost its named callback, producer state or consuming scope.");
+    }
     var listenerReplacementKey = UniqueLock.GetKey(new QueuedEventListener<PackagedListenerEvent, PackagedQueuedListener> { UniqueId = "stored-event" });
     var listenerReplacement = listenerConsumerProvider.GetRequiredService<LaravelDotnet.Cache.ArrayCacheStore>().Lock(listenerReplacementKey); if (!listenerReplacement.Acquire()) throw new Exception("Could not establish a replacement listener lease.");
     var listenerJob = await listenerConsumerProvider.GetRequiredService<Worker>().RunNextJobAsync("database", "default", new WorkerOptions { Sleep = 0 });
@@ -774,6 +786,7 @@ sealed class PackagedListenerScope { public string Id { get; } = Guid.NewGuid().
 [RetryFor(90)] sealed class PackagedQueuedListener(PackagedListenerScope scope) : IShouldQueue, IShouldBeUnique, IEventListener<PackagedListenerEvent>, IInteractsWithQueue
 {
     public string UniqueId(PackagedListenerEvent message) => message.Value;
+    public QueueDeduplicator Deduplicator(PackagedListenerEvent message) => QueueDeduplicators.Named("packaged-listener-key", new { message.Value, ProducerPid = Environment.ProcessId });
     public QueueJob? Job { get; set; }
     public static string? Observed;
     public object? Handle(PackagedListenerEvent message) => HandleAsync(message);
