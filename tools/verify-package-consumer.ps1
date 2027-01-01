@@ -149,6 +149,8 @@ using (var batchDatabase = new Microsoft.Data.Sqlite.SqliteConnection("Data Sour
         var queuedModel = new PackagedQueuedModel(); queuedModel.SetAttribute("id", 1); queuedModel.SetAttribute("name", "stale");
         var queuedIdentifier = (LaravelDotnet.Database.Eloquent.ModelIdentifier)modelScope.ServiceProvider.GetRequiredService<ModelIdentifierSerializer>().Serialize(queuedModel)!;
         if (queuedIdentifier.MorphAlias != "packaged-model" || queuedIdentifier.GetClass(queuedMorphMap) != typeof(PackagedQueuedModel)) throw new Exception("Packaged model aliases were not configured.");
+        var modelProperties = new ModelIdentifierSerializer().SerializeProperties(new PackagedModelCommand { Model = queuedModel });
+        if (modelProperties["Model"] is not LaravelDotnet.Database.Eloquent.ModelIdentifier) throw new Exception("Packaged model property view lost auto-property identity.");
         modelScope.ServiceProvider.GetRequiredService<BusDispatcher>().Dispatch(new PackagedModelCommand { Model = queuedModel });
         if (PackagedModelCommand.Seen != "current") throw new Exception("Packaged model queue did not reload current database values.");
     }

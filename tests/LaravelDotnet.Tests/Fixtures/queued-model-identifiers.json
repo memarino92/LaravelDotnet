@@ -1,8 +1,7 @@
 {
     "reference": "Real SerializesAndRestoresModelIdentifiers with Eloquent models/collections; class names normalized to short names",
     "remainingMethods": [
-        "testItCanRunModelBootsAndTraitInitializations",
-        "test_model_serialization_structure"
+        "testItCanRunModelBootsAndTraitInitializations"
     ],
     "cases": [
         {
@@ -679,6 +678,31 @@
             "kind": "original",
             "source": "testItCanUnserializeNestedRelationshipsWithoutPivot",
             "assertions": []
+        },
+        {
+            "kind": "original",
+            "source": "test_model_serialization_structure",
+            "assertions": [
+                [
+                    "serialized",
+                    {
+                        "user": {
+                            "class": "ModelSerializationTestUser",
+                            "id": 1,
+                            "relations": [],
+                            "connection": "testing",
+                            "collectionClass": null
+                        },
+                        "\u0000*\u0000user2": {
+                            "class": "ModelSerializationTestUser",
+                            "id": 1,
+                            "relations": [],
+                            "connection": "testing",
+                            "collectionClass": null
+                        }
+                    }
+                ]
+            ]
         }
     ]
 }
