@@ -1,6 +1,6 @@
-# Beanstalkd queue port status
+# Beanstalkd queue transport
 
-The Beanstalkd transport is in progress on its feature branch. The queue/job APIs, TCP client, owned-server automation and package delivery are implemented and verified locally. Manual CI portability and the full Release gate remain before merge.
+The Beanstalkd queue integrates application-owned TCP sessions with the existing durable command codec, worker and transaction infrastructure.
 
 `AddLaravelBeanstalkdQueue` registers a scoped queue using an application-owned `IBeanstalkdClient` and registered durable command schemas. `BeanstalkdClient` supplies the TCP implementation without an additional NuGet dependency:
 
@@ -31,12 +31,7 @@ The current focused suite passes 30 tests: native replay, TCP framing/error/canc
 
 Package verification proves encrypted durable restoration in a fresh consumer process, deletion after worker execution, and a separate producer waking a consumer whose blocked state is confirmed through real server statistics. Child processes have bounded waits, drained diagnostic output and forced cleanup on timeout. The inspection/release probe consumes one attempt, so that verification consumer explicitly allows two attempts.
 
-Further implementation and real-server integration remain necessary for the full transport:
-
-- Tube validation, selection, watch-list replacement and timeout/empty reservation behavior.
-- Ready/delayed/reserved counts and reservation statistics used for attempt counts.
-- Standard .NET durable codecs, encryption, after-commit callbacks, event order, worker delivery and connection ownership.
-- Real server/client protocol behavior, bounded waits/cancellation, package delivery and license/dependency verification.
+The default `Full` verification profile runs the entire suite and all package checks with owned Redis and Beanstalkd servers. The manually triggered workflow partitions platform coverage: `-Profile Windows` runs the Windows suite and package checks except real Beanstalkd delivery; the complementary Ubuntu `-Profile Beanstalkd` job runs all Beanstalkd tests and its package delivery checks against the pinned native server. Focused Windows profile tests and its package checks have passed locally; the complete Beanstalkd profile also passed in an isolated Linux checkout with SDK 10.0.102. The PR completion script always uses the default full gate.
 
 The native driver returns zero for aggregate counts, empty collections for job browsing and null for oldest-job creation time. It does not implement Laravel's clearable-queue capability. Preserve these explicit native boundaries rather than presenting unsupported operations as implemented.
 
