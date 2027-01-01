@@ -87,22 +87,25 @@ public sealed partial class ConsoleApplication
         {
             "help" => [new("command_name", description: "The command name", value: "help")],
             "list" => [new("namespace", description: "The namespace name")],
-            "completion" => [new("shell", description: "The shell type")], _ => []
+            "completion" => [new("shell", description: "The shell type (e.g. \"bash\"), the value of the \"$SHELL\" env var will be used if this is not given")], _ => []
         };
         protected override IEnumerable<CommandOptionDefinition> GetOptions() => key switch
         {
             "help" => [new("format", valueRequired: true, description: "The output format (txt, xml, json, or md)", value: "txt"), new("raw", description: "To output raw command help"), new("show-hidden-options", description: "Show hidden options", hidden: true)],
             "list" => [new("raw", description: "To output raw command list"), new("format", valueRequired: true, description: "The output format (txt, xml, json, or md)", value: "txt"), new("short", description: "To skip describing commands' arguments")],
+            "completion" => [new("debug", description: "Tail the completion debug log")],
             _ => []
         };
         protected override string CommandHelp => key switch
         {
             "help" => "The <info>%command.name%</info> command displays help for a given command:\n\n  <info>%command.invocation% list</info>\n\nYou can also output the help in other formats by using the <info>--format</info> option:\n\n  <info>%command.invocation% --format=xml list</info>\n\nTo display the list of available commands, please use the <info>list</info> command.",
             "list" => "The <info>%command.name%</info> command lists all commands:\n\n  <info>%command.invocation%</info>\n\nYou can also display the commands for a specific namespace:\n\n  <info>%command.invocation% test</info>\n\nYou can also output the information in other formats by using the <info>--format</info> option:\n\n  <info>%command.invocation% --format=xml</info>\n\nIt's also possible to get raw list of commands (useful for embedding command runner):\n\n  <info>%command.invocation% --raw</info>",
+            "completion" => application.CompletionHelp(),
             _ => ""
         };
         protected override ValueTask<int> HandleAsync(CancellationToken cancellationToken)
         {
+            if (key == "completion") return application.DumpCompletionAsync(Argument("shell") as string, Arr.Truthy(Option("debug")), Output, cancellationToken);
             if (key == "list")
             {
                 Output.Write(application.DescribeList(Input().String("format").ToString(), Argument("namespace") as string, Arr.Truthy(Option("raw")), Arr.Truthy(Option("short"))));
