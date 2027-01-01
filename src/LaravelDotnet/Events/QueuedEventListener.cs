@@ -32,6 +32,7 @@ public sealed class QueuedEventListener<TEvent, TListener> : Queueable, IShouldQ
     public bool ShouldBeEncrypted { get; set; }
     public string UniqueId { get; set; } = "";
     public double? UniqueFor { get; set; }
+    public string DebounceId { get; set; } = "";
     public bool ShouldBeUnique { get; set; }
     public bool ShouldBeUniqueUntilProcessing { get; set; }
     [JsonIgnore] public QueueJob? Job { get; set; }
@@ -48,6 +49,7 @@ public sealed class QueuedEventListener<TEvent, TListener> : Queueable, IShouldQ
     }
     public object? Handle() => Resolve().Handle(Event);
     public object? UniqueVia() => QueuedListenerInvocation.TryInvoke(Resolve(), "UniqueVia", Event, out var store) ? store : null;
+    public object? DebounceVia() => QueuedListenerInvocation.TryInvoke(Resolve(), "DebounceVia", Event, out var store) ? store : null;
     public IEnumerable<object?> GetMiddleware()
     {
         var current = Resolve();

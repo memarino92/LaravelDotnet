@@ -31,7 +31,7 @@ Named registrations use `Listen<TListener>("event.name")` with `IEventListener<E
 
 Middleware comes from the consuming listener's `IQueueMiddlewareProvider`, `Middleware(event)` or `Middleware()` method. This allows factories to use current scoped dependencies without persisting those scopes. Middleware wraps the complete asynchronous handler. A public `Failed(event, exception)` method runs on failure and is awaited before the job's failure event; additional parameters must have defaults. It receives a listener resolved in the failure's consuming scope and the restored event.
 
-Debounce and deduplication callback policies are still pending and currently throw before submission. The fixture inventories their native cases, along with remaining mock-based routing/delay and middleware observations. No complete queued-listener parity is claimed.
+Deduplication callback policies are still pending and currently throw before submission. Their two native methods and the remaining middleware observation are inventoried in the fixture. No complete queued-listener parity is claimed.
 
 ## Unique listeners
 
@@ -52,10 +52,20 @@ An optional `UniqueVia(event)` or `UniqueVia()` method returns a `CacheRepositor
 
 Owner tokens and uniqueness flags persist with the command. Completion cannot release a replacement owner's lease after the original expires. Older payloads without uniqueness flags retain their non-unique policy even if the listener type changes. Submission errors and rollback of after-commit submissions release the acquired owner; temporary hidden metadata is restored after dispatch. See [unique job locks](unique-job-locks.md) for the underlying lease behavior.
 
+## Debounced listeners
+
+Apply `[DebounceFor(30)]` to defer a listener while newer events replace its ownership token. Supply `DebounceId(event)` or `DebounceId()` to group events; a public property/field is also supported. Keys use `laravel_debounced_job:`, xxh128 of the listener display name, and the normalized ID. Stored IDs and owners survive typed command restoration.
+
+The debounce duration supplies a delay only when the listener did not choose one. An explicit delay, including zero, takes precedence. `[DebounceFor(30, maxWait: 60)]` starts a maximum-wait window on the first dispatch; a later dispatch at or beyond that window uses zero delay unless the listener selected an explicit delay. The timestamp resets after the limit is reached or the current handler starts.
+
+An optional `DebounceVia(event)` or `DebounceVia()` selects a `CacheRepository` or `ArrayCacheStore` in the current scope. Before execution, superseded jobs emit `JobDebounced` and delete themselves without calling the listener. The newest job runs normally. If the ownership entry has expired or been evicted, execution fails open, matching Laravel. Rolling back an older deferred submission does not erase a newer owner's entry. A listener cannot combine debounce and unique policies; the conflict throws before cache writes or lock acquisition.
+
+Ownership uses the existing cache contract and its TTL (at least 300 seconds). Array stores remain process-local: use the same application store across scopes to coordinate debounced deliveries. Separate processes do not automatically share an array store. The package check verifies stored owner data and latest-event execution across separate producing and consuming scopes within one application.
+
 ## Reference verification
 
-The `queued-listeners` fixture runs the original optional-queueing integration method and 21 original `QueuedEventsTest` unit methods unchanged, including all nine uniqueness methods. Production dispatcher, queued listener, unique lock, queue fake and queued handler execute. Strict cache/lock adapters verify every configured invocation and argument; original assertions run before CLR-name normalization, and native names/keys remain recorded. The remaining 12 unit methods are listed in the fixture.
+The `queued-listeners` fixture runs the original optional-queueing integration method and 30 original `QueuedEventsTest` unit methods unchanged, including all nine uniqueness and five debounce methods. Production dispatcher, queued listener, unique/debounce locks, queue fake and queued handler execute. Strict cache/lock/connection/submission adapters verify configured arguments, predicates, call counts and ordered calls; original assertions run before CLR-name/owner normalization, and native names/keys remain recorded. Three unit methods remain listed in the fixture.
 
-CLR tests add scope disposal, durable snapshots, async middleware/failure ordering, named managed execution, clone isolation, duplicate suppression, release boundaries, custom stores, missing-model cleanup, owner fencing, legacy flags and rollback. Package verification closes a producer, executes its unique event in a new process with a fresh scope/registry, and verifies that completing the old job preserves a replacement lease.
+CLR tests add scope disposal, durable snapshots, async middleware/failure ordering, named managed execution, clone isolation, duplicate suppression, release boundaries, custom stores, missing-model cleanup, owner fencing, legacy flags, debounce delay/max-wait/eviction and rollback. Package verification closes a producer, executes its unique event in a new process with a fresh scope/registry, and verifies that completing the old job preserves a replacement lease. It also verifies latest-owner debounce behavior across scopes.
 
 The `queue-retry-windows` fixture also runs the original queued-listener attribute method unchanged. Eight methods in that class are now replayed; the mail and notification wrapper cases remain pending.

@@ -15,8 +15,9 @@ public sealed partial class EventDispatcher
         if (copied is not TEvent captured) throw new InvalidOperationException("An event clone must preserve its event type.");
         var listener = Resolve<TListener>();
         if (QueuedListenerInvocation.TryInvoke(listener, "ShouldQueue", captured, out var selected) && !Arr.Truthy(selected)) return null;
-        if (QueueConfiguration.DebounceFor(listener) is not null)
-            throw new NotSupportedException("Queued listener debounce policies are not supported yet.");
+        var debounceFor = QueueConfiguration.DebounceFor(listener);
+        if (debounceFor is not null && listener is IShouldBeUnique)
+            throw new InvalidOperationException("A debounced listener cannot also implement ShouldBeUnique.");
         if (listener.GetType().GetMethods(BindingFlags.Public | BindingFlags.Instance).Any(method => method.Name is "Deduplicator" or "DeduplicationId")
             || listener.GetType().GetProperty("Deduplicator", BindingFlags.Public | BindingFlags.Instance)?.GetValue(listener) is not null
             || listener.GetType().GetField("Deduplicator", BindingFlags.Public | BindingFlags.Instance)?.GetValue(listener) is not null)
@@ -42,6 +43,14 @@ public sealed partial class EventDispatcher
             ShouldBeUnique = listener is IShouldBeUnique, ShouldBeUniqueUntilProcessing = listener is IShouldBeUniqueUntilProcessing,
             MessageGroup = QueueOption.Optional(Option("MessageGroup", () => Property("MessageGroup")))
         };
+        if (debounceFor is not null)
+        {
+            command.DebounceId = DataString.Read(Option("DebounceId", () => Property("DebounceId")), false) ?? "";
+            ((IQueueRuntimeAwareCommand)command).SetQueueServices(provider);
+            var lease = provider.GetRequiredService<DebounceLock>().Acquire(command, Convert.ToInt32(debounceFor, System.Globalization.CultureInfo.InvariantCulture), listener.GetType().GetCustomAttribute<DebounceForAttribute>(inherit: true)?.MaxWait);
+            command.DebounceOwner = lease.Owner;
+            if (command.Delay is null) command.WithDelay(lease.MaxWaitExceeded ? 0 : debounceFor);
+        }
         if (!command.ShouldBeUnique) { bus.DispatchToQueue(command); return null; }
         command.UniqueId = DataString.Read(Option("UniqueId", () => Property("UniqueId")), false) ?? "";
         var duration = Option("UniqueFor", () => QueueConfiguration.UniqueFor(listener)); command.UniqueFor = duration is null ? null : Convert.ToDouble(duration, System.Globalization.CultureInfo.InvariantCulture);

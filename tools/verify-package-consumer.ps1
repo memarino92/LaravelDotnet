@@ -94,6 +94,25 @@ if (disabledFailures.Log("db", "q", "invalid-json", new Exception("ignored")) !=
 }
 static RegisteredQueueCommandCodec PackagedCodec() => new RegisteredQueueCommandCodec().RegisterJson<PackagedDurableCommand>("packaged-v1").RegisterJson<PackagedFailingChainCommand>("packaged-fail-v1").RegisterJson<PackagedBatchedCommand>("packaged-batched-v1");
 static RegisteredQueueCommandCodec PackagedListenerCodec() => new RegisteredQueueCommandCodec().RegisterQueuedListener<PackagedListenerEvent, PackagedQueuedListener>("packaged-listener-v1");
+{
+    using var debounceListenerDb = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:"); debounceListenerDb.Open(); var debounceListenerClock = new PackagedDebounceClock();
+    using var debounceListenerServices = new ServiceCollection().AddSingleton<TimeProvider>(debounceListenerClock).AddSingleton(new LaravelDotnet.Cache.ArrayCacheStore(debounceListenerClock)).AddSingleton<PackagedDebounceTrace>().AddScoped<PackagedDebouncedListener>()
+        .AddLaravelDatabaseQueue(_ => debounceListenerDb, _ => new RegisteredQueueCommandCodec().RegisterQueuedListener<PackagedDebouncedEvent, PackagedDebouncedListener>("packaged-debounced-listener-v1"))
+        .AddLaravelEvents(events => events.Listen<PackagedDebouncedEvent, PackagedDebouncedListener>()).BuildServiceProvider(validateScopes: true);
+    using (var debounceListenerProducer = debounceListenerServices.CreateScope())
+    {
+        var debounceListenerProvider = debounceListenerProducer.ServiceProvider; var debounceListenerQueue = (DatabaseQueue)debounceListenerProvider.GetRequiredService<QueueManager>().Connection(); debounceListenerQueue.CreateRepository();
+        var debounceListenerEvents = debounceListenerProvider.GetRequiredService<EventDispatcher>(); debounceListenerEvents.DispatchEvent(new PackagedDebouncedEvent { Id = "one", Value = 1 }); debounceListenerClock.Now = debounceListenerClock.Now.AddSeconds(10); debounceListenerEvents.DispatchEvent(new PackagedDebouncedEvent { Id = "one", Value = 2 });
+        if (debounceListenerQueue.DelayedSize() != 2) throw new Exception("Packaged debounced listeners lost their scheduling delay.");
+    }
+    debounceListenerClock.Now = debounceListenerClock.Now.AddSeconds(30); using var debounceListenerConsumer = debounceListenerServices.CreateScope(); var debounceListenerWorker = debounceListenerConsumer.ServiceProvider.GetRequiredService<Worker>();
+    for (var debounceListenerIndex = 0; debounceListenerIndex < 2; debounceListenerIndex++)
+    {
+        var debounceListenerJob = await debounceListenerWorker.RunNextJobAsync("database", "default", new WorkerOptions { Sleep = 0 });
+        if (debounceListenerJob is null || !debounceListenerJob.IsDeleted || debounceListenerJob.HasFailed) throw new Exception("A packaged debounced listener failed to consume.");
+    }
+    if (!debounceListenerServices.GetRequiredService<PackagedDebounceTrace>().Values.SequenceEqual(new[] { 2 })) throw new Exception("A superseded packaged listener executed or the latest event was lost.");
+}
 if (args.Length == 2 && args[0] == "--read-queued-listener")
 {
     using var listenerConsumerDb = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=" + args[1] + ";Pooling=False"); listenerConsumerDb.Open();
@@ -743,6 +762,14 @@ if (reader.ReadToEnd() != "Hello World!") throw new Exception("Packaged validati
 Console.WriteLine("Verified file policies, image dimensions, encoding tables, native/database assets and stream ownership through the NuGet package.");
 sealed class PackagedSecretCommand : IShouldQueue, IShouldBeEncrypted { public string Secret { get; set; } = ""; public static string? Observed; public void Handle() => Observed = Secret; }
 sealed class PackagedListenerEvent { public string Value { get; set; } = ""; }
+sealed class PackagedDebouncedEvent { public string Id { get; set; } = ""; public int Value { get; set; } }
+sealed class PackagedDebounceTrace { public List<int> Values { get; } = []; }
+sealed class PackagedDebounceClock : TimeProvider { public DateTimeOffset Now = new(2026, 1, 1, 0, 0, 0, TimeSpan.Zero); public override DateTimeOffset GetUtcNow() => Now; }
+[DebounceFor(30, maxWait: 60)] sealed class PackagedDebouncedListener(PackagedDebounceTrace trace) : IShouldQueue, IEventListener<PackagedDebouncedEvent>
+{
+    public string DebounceId(PackagedDebouncedEvent message) => message.Id;
+    public object? Handle(PackagedDebouncedEvent message) { trace.Values.Add(message.Value); return null; }
+}
 sealed class PackagedListenerScope { public string Id { get; } = Guid.NewGuid().ToString("N"); }
 [RetryFor(90)] sealed class PackagedQueuedListener(PackagedListenerScope scope) : IShouldQueue, IShouldBeUnique, IEventListener<PackagedListenerEvent>, IInteractsWithQueue
 {
