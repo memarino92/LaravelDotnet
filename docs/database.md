@@ -708,3 +708,16 @@ var users = Model.Query<User>(connection).WhereExists(q => q.From("orders")
 Callbacks run once when the predicate is configured. SQL and bindings are captured independently, so later source changes and outer clones do not rerun callbacks or alter the captured source. Correlated predicates, nested sources, unions and empty results retain native SQLite existence semantics. An existence source's selected values may be null; existence depends on rows, not their projected values.
 
 The `existence-subqueries` fixture expands Laravel's pinned `DatabaseQueryBuilderTest::testWhereExists` across conjunctions, negation, raw/model roots, callback/builder/model sources, nested and union queries, empty results and a filtering global scope. It checks native SQL, positional bindings and selected IDs.
+
+
+### Fluent model predicates
+
+Model queries expose the raw builder's ordinary OR/negation, null, column, row-value, range, pattern, raw SQL and all/any/none predicates directly. Dictionary and `ValueComparison` collections provide grouped conditions; nested callbacks receive a `SqliteQueryBuilder` and retain the outer model query's fluent return type.
+
+```csharp
+var users = Model.Query<User>(connection).WhereBetween("age", 18, 65)
+    .WhereNotNull("email").WhereColumn("age", ">=", "min_age")
+    .Where(q => q.Where("active", true).OrWhere("role", "admin")).Get();
+```
+
+The 64 additional overloads are generated from `tools/model-predicate-forwarders.json`. Run `python tools/generate-model-predicate-forwarders.py` after reviewing metadata changes. The generator checks each source signature against `SqliteQueryBuilder`; the local gate runs `--check` to reject drift. The `model-predicates` fixture executes 144 scenarios through native Eloquent, expanding the pinned Laravel ordinary, negated, null, pattern, column, range, row-value and all/any/none query-builder tests and comparing SQL, bindings and selected model IDs.

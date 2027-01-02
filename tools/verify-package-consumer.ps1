@@ -291,6 +291,9 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         var packagedNotExists = new LaravelDotnet.Database.SqliteQueryBuilder("items")
             .WhereNotExists(q => q.SelectRaw("1").WhereRaw("1 = ?", 0)).Get(packagedSimpleDb);
         if (packagedExists.Count != 1 || packagedNotExists.Count != 3) throw new Exception("Packaged existence callbacks lost correlated or tableless sources.");
+        var packagedPredicates = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb)
+            .WhereBetween("id", 1, 3).Where(q => q.Where("id", 1).OrWhere("id", 2)).WhereColumn("id", "id").WhereNot("id", 2).Get();
+        if (packagedPredicates.Count != 1 || !Equals(packagedPredicates[0]["id"], 1L)) throw new Exception("Packaged model predicates lost fluent ranges, nesting, columns or negation.");
     }
     var packagedCursorPage = new LaravelDotnet.Pagination.CursorPaginator<int>(new[] { 1, 2, 3 }, 2, id => new Dictionary<string, object?> { ["id"] = id }, null, new Dictionary<string, object?> { ["path"] = "/items/", ["cursorName"] = "after" });
     if (packagedCursorPage.NextPageUrl != "/items?after=" + packagedCursorPage.NextCursor!.Encode() || packagedCursorPage.ToDictionary()["prev_cursor"] is not null) throw new Exception("Packaged cursor paginator lost URL metadata.");
