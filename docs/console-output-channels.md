@@ -31,3 +31,5 @@ All external writers remain caller-owned, including replaced error channels. Dis
 The reference is Laravel 13.45.0 with Symfony Console 8.2.3. All five original `ConsoleOutputTest` methods execute unchanged through `tools/test-native-framework.ps1 -Suite console-output-channels` (ten assertions). The deterministic `console-output-channels` fixture contains 48 channel/state/capture programs, 24 in-memory buffer programs and three real application calls, checked against hash-pinned production sources. The 81 CLR tests also check formatter identity, async cancellation, failed writes and writer ownership; the fresh NuGet consumer exercises both channels, section creation, capture reset and application buffer fetching.
 
 For fresh diagnostic message spacing over stderr or the current output, see [error output styles](console-error-style.md).
+
+See [cursor controls](console-cursor.md) for explicit movement, visibility and clearing sequences over a selected channel.

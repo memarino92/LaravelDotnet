@@ -40,6 +40,7 @@ Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post sl
 | --- | --- |
 | [Console commands](docs/console-commands.md) | Signatures, structured/argv input, scoped execution and interactive choices |
 | [Console application](docs/console-application.md) | Command discovery, named calls, five descriptor formats and shell completion |
+| [Cursor controls](docs/console-cursor.md) | Fluent cursor movement, clearing, visibility and host position lookup |
 | [Progress indicators](docs/console-progress-indicator.md) | Indeterminate animation, clock injection and section-aware redraws |
 | [Console progress](docs/console-progress.md) | Progress callbacks, iterator tracking, redrawable sections and taskbar indicators |
 | [Table rendering](docs/console-tables.md) | Command tables, spans, layouts, widths, styles and section appends |
