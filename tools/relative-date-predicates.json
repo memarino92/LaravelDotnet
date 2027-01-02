@@ -1,0 +1,11 @@
+[
+  { "name": "Past", "comparison": "<", "dateOnly": false },
+  { "name": "NowOrPast", "comparison": "<=", "dateOnly": false },
+  { "name": "Future", "comparison": ">", "dateOnly": false },
+  { "name": "NowOrFuture", "comparison": ">=", "dateOnly": false },
+  { "name": "Today", "comparison": "=", "dateOnly": true },
+  { "name": "BeforeToday", "comparison": "<", "dateOnly": true },
+  { "name": "TodayOrBefore", "comparison": "<=", "dateOnly": true },
+  { "name": "AfterToday", "comparison": ">", "dateOnly": true },
+  { "name": "TodayOrAfter", "comparison": ">=", "dateOnly": true }
+]

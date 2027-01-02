@@ -79,6 +79,7 @@ try {
         ./tools/fixtures.ps1 -Suite key-based-query-batches -Php $Php -Check
         ./tools/fixtures.ps1 -Suite streaming-query-cursors -Php $Php -Check
         ./tools/fixtures.ps1 -Suite query-callback-composition -Php $Php -Check
+        ./tools/fixtures.ps1 -Suite relative-date-predicates -Php $Php -Check
         ./tools/fixtures.ps1 -Suite simple-paginator -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-process-helper -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-debug-formatter -Php $Php -Check
@@ -94,6 +95,7 @@ try {
         ./tools/fixtures.ps1 -Suite console-ascii-data -Php $Php -Check
     }
     python ./tools/generate-conditional-rule-builders.py --check
+    python ./tools/generate-relative-date-predicates.py --check
     ./tools/test-test-result-verification.ps1
     python ./tools/generate-parameterized-rule-builders.py --check
     python ./tools/generate-macro-hosts.py --check

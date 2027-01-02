@@ -604,3 +604,9 @@ var query = Model.Query<User>(connection)
 if (query.Pipe(q => q.Count()) is long count)
     ProcessCount(count);
 ```
+
+Relative-date filters are available on raw/model queries: `WherePast`, `WhereNowOrPast`, `WhereFuture`, `WhereNowOrFuture`, `WhereToday`, `WhereBeforeToday`, `WhereTodayOrBefore`, `WhereAfterToday` and `WhereTodayOrAfter`, with corresponding `OrWhere...` variants. Each accepts one column or an `IEnumerable<string>`. Multiple columns use the method's AND/OR conjunction directly; an empty collection adds no predicates.
+
+An optional `TimeProvider` supplies the clock; the default is `TimeProvider.System`. Predicates capture one UTC reading when configured and bind fixed values, so later clock changes and cloning do not change the comparison. Instant comparisons use the SQL timestamp's second precision; today-relative comparisons use the UTC calendar date. Supply a fixed provider for deterministic tests or application clocks. No clock/provider is retained by the query.
+
+The 72 single/multiple-column raw/model wrappers are generated from `tools/relative-date-predicates.json`. Regenerate with `python tools/generate-relative-date-predicates.py`; the local release gate runs `--check` to detect drift. The native exporter invokes Laravel's methods independently to verify the metadata's comparisons against the pinned behavior.
