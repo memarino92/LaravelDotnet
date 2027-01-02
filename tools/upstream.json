@@ -3448,6 +3448,34 @@
       "files": {
         "Tests/Helper/OutputWrapperTest.php": "3112069a8a89fa75c5d5c19033bd92534dbb62d8a0be07f4ecee98c2bfa68fc1"
       }
+    },
+    "console-terminal-questions": {
+      "dependency": "symfony-console",
+      "exporter": "export-console-terminal-questions.php",
+      "reference": true,
+      "referenceFramework": true,
+      "files": {
+        "Tests/Helper/QuestionHelperTest.php": "525715185a4b2e5ee958916c87ff672d34daa7f522a399e1e59d0c534f4d00cd",
+        "Tests/Helper/AbstractQuestionHelperTestCase.php": "831fd32558dd3928f717eba4cf564e7f592b8be24ab93815a7c8305c165c06ff"
+      },
+      "runtimeFiles": {
+        "symfony/console/Helper/QuestionHelper.php": "9299a201811a4e95579180afef8ce7e6d9a3c8e55d3df4bce15104d3a1f5ffbc",
+        "symfony/console/Helper/TerminalInputHelper.php": "f978da9790dfb7cb6bf84532e7ab25d6cdd12b813a0265778e27e91b0a74df55",
+        "symfony/console/Cursor.php": "1782e372ba454978134222cf5d0277eed2f0a65a3bc149ed89468b6ac0454e9f",
+        "symfony/console/Question/Question.php": "d3bb2aa9863c28e44db02437befeb0766f2ac1a4858a3bdaabd2e1f22e5f26ba",
+        "symfony/console/Question/ChoiceQuestion.php": "b9b7c2413d9508c5706b7dd9400f751e33653e2d97a4c930053369526112a3f2",
+        "symfony/console/Formatter/OutputFormatterStyleStack.php": "a43bfd30604abd2de70dea91b67c3463a039c1abae4b5964c39ae2dd46995dd1",
+        "symfony/string/UnicodeString.php": "343d7e474f20240787bbc6c02d36fae51aee2a84c44d524ff4f55aa1e3dc2160",
+        "symfony/string/ByteString.php": "c84efedcc3ed3cbbcf364d7dda1ef04bfc24b7f73353605ccfc65f1967493ad3",
+        "symfony/console/Terminal.php": "9a85ee807097da2a57f4b66c102c997e4491a2b605de405b6db04dcc5fd77212",
+        "symfony/string/AbstractUnicodeString.php": "78541a0c8797e4b674e28dabf465438d12d82408795bed9f866058b882b75245",
+        "symfony/console/Helper/Helper.php": "1d15aec15bdcabcfdfdddaafbd3ef4f6d0d45dad3922cf55b7829d7c8bb83dee",
+        "symfony/string/AbstractString.php": "cdbd319c1e863733d4dd160f4ccd71fc919ba0772b877d10a1ce3f9b540029cb",
+        "symfony/console/Formatter/OutputFormatter.php": "b3000e762528fa3f159d07131921ef2b59d85c2887176de6b425cb0bcff3f17f",
+        "symfony/console/Color.php": "dd16929ef3d2d794aa0ba2e6727aa6936cf40ffc67f756ca0380a1f9734004ca",
+        "symfony/console/Formatter/OutputFormatterStyle.php": "94ebd077bc6cd93771fdac9e63970d4fe37eb340392a89470f9fcc2d0c60c11c",
+        "symfony/console/Output/AnsiColorMode.php": "f570bb139f2c4806905f092c50a583e748c744b99938d0c7af5967a9fe8ee574"
+      }
     }
   }
 }
