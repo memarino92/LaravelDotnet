@@ -20,7 +20,7 @@ $emit=function($description,$width,$decorated,$verbosity,$kind,$milliseconds,$mi
     putenv('COLUMNS='.$width); $buffer=new Symfony\Component\Console\Output\BufferedOutput($verbosity,$decorated); $output=new Illuminate\Console\OutputStyle(new Symfony\Component\Console\Input\ArrayInput([]),$buffer);
     $component=new FixedTask($output); $component->elapsed=$milliseconds; $called=0; $error=null;
     $callback=$kind==='none'?null:function() use ($kind,&$called) {$called++; return match($kind) {'success'=>1,'failure'=>2,'skipped'=>3,'false'=>false,'true'=>true,'null'=>null,'string'=>'2','float'=>2.0,'throw'=>throw new RuntimeException('task failed')};};
-    try {$component->render($description,$callback,$minimum);} catch(Throwable $failure) {$error=$failure->getMessage();}
+    try {$component->render($description,$callback,$minimum);} catch(Throwable $failure) {if($failure instanceof ErrorException) throw $failure; $error=$failure->getMessage();}
     $cases[]=compact('description','width','decorated','verbosity','kind','milliseconds','minimum','called','error')+['basePath'=>'/app','output'=>$buffer->fetch(),'newline'=>PHP_EOL,'newLines'=>$output->newLinesWritten(),'newLineWritten'=>$output->newLineWritten()];
 };
 try {

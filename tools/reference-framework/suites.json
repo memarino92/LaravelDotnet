@@ -700,7 +700,9 @@
       "nunomaduro/termwind/src/Termwind.php": "5e371b2f7948635963e665c73e0962e2a974f186d20b4600b3957c8b33e69f0a",
       "nunomaduro/termwind/src/ValueObjects/Node.php": "5d7e6236763a76037804a4bbfa50eed9e8e900f4af7440ac18aa8db6ee2fc64a",
       "nunomaduro/termwind/src/ValueObjects/Style.php": "11d6fe4993ba33b03f2f64733f8065f3eaaa8088ba2b3709e52ea1d65c5e89de",
-      "nunomaduro/termwind/src/ValueObjects/Styles.php": "5ae012db05aa61a4b00763e28a7ff78d3042c33d7e6656f28ed4d7221cbced8a"
+      "nunomaduro/termwind/src/ValueObjects/Styles.php": "5ae012db05aa61a4b00763e28a7ff78d3042c33d7e6656f28ed4d7221cbced8a",
+      "laravel/framework/src/Illuminate/Collections/Collection.php": "508332f2b85e553f4b1599a3fa3818b0a5a88e95d8faf070487675f72e08b199",
+      "laravel/framework/src/Illuminate/Collections/Traits/EnumeratesValues.php": "7a678daf4b3ffa9c33801a7311ff2ccad1ac3b6bcb1e052acba12b0247e19a58"
     }
   }
 }

@@ -185,6 +185,17 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         if (markupBuffer.ToString() != "\u001b[32mx\u001b[39m\n<info>raw</info>plain" || !ReferenceEquals(inner.Formatter, outer.Formatter)) throw new Exception("Packaged nested normal/raw/plain formatting changed.");
     }
     var formatter = new ConsoleFormatter(colorMode: ConsoleColorMode.Ansi4, supportsHyperlinks: false);
+    using (var viewBuffer = new StringWriter { NewLine = "\n" })
+    {
+        var viewComponents = new ConsoleComponents(viewBuffer, () => 40, basePath: "/app");
+        viewComponents.Info("Read [/app/file]"); viewComponents.BulletList(new[] { "one.", "two!" }); viewComponents.TwoColumnDetail("Status", "Ready!");
+        if (!viewBuffer.ToString().Contains("INFO  Read [file].") || !viewBuffer.ToString().Contains("⇂ one") || !viewBuffer.ToString().Contains("Ready!")) throw new Exception("Packaged view messages or layout changed.");
+        var viewCommand = new Command(); viewCommand.SetOutput(viewBuffer); var viewFactory = viewCommand.OutputComponents();
+        if (!ReferenceEquals(viewFactory, viewCommand.OutputComponents())) throw new Exception("Packaged command component factory was not retained.");
+        viewFactory.Success("Complete"); if (!viewBuffer.ToString().Contains("SUCCESS")) throw new Exception("Packaged command components lost their output.");
+        await viewComponents.TaskAsync("Async view task", _ => ValueTask.FromResult(ConsoleTaskResult.Success));
+        if (!viewBuffer.ToString().Contains("DONE")) throw new Exception("Packaged view tasks lost async forwarding.");
+    }
     using (var taskComponentBuffer = new StringWriter { NewLine = "\n" })
     {
         var taskComponent = new ConsoleTaskComponent(taskComponentBuffer, () => 40, basePath: "/app");

@@ -47,7 +47,7 @@
     <None Include="../../LICENSE.redis-client.md" Pack="true" PackagePath="" />
     <None Include="../../LICENSE.colormath.md" Pack="true" PackagePath="" />
     <None Include="../../LICENSE.wcwidth.md" Pack="true" PackagePath="" />
-    <None Include="../../LICENSE;../../LICENSE.laravel.md;../../LICENSE.symfony.md;../../LICENSE.doctrine.md;../../LICENSE.unicode.md;../../LICENSE.timelib.md;../../LICENSE.egulias.md;../../LICENSE.icu.md;../../LICENSE.libmagic.md;../../LICENSE.libgnurx.md;../../LICENSE.avifinfo.md;../../LICENSE.pcre.md;../../LICENSE.php.md;../../LICENSE.zend.md;../../LICENSE.tcl.md;../../LICENSE.portable-ascii.md;../../LICENSE.icu-runtime.md;../../LICENSE.hashing.md;../../LICENSE.aws-sdk.md;../../LICENSE.uri.md;../../LICENSE.markdig.md;../../LICENSE.commonmark.md;../../LICENSE.carbon.md;../../README.md" Pack="true" PackagePath="" />
+    <None Include="../../LICENSE;../../LICENSE.laravel.md;../../LICENSE.symfony.md;../../LICENSE.doctrine.md;../../LICENSE.unicode.md;../../LICENSE.timelib.md;../../LICENSE.egulias.md;../../LICENSE.icu.md;../../LICENSE.libmagic.md;../../LICENSE.libgnurx.md;../../LICENSE.avifinfo.md;../../LICENSE.pcre.md;../../LICENSE.php.md;../../LICENSE.zend.md;../../LICENSE.tcl.md;../../LICENSE.portable-ascii.md;../../LICENSE.icu-runtime.md;../../LICENSE.hashing.md;../../LICENSE.aws-sdk.md;../../LICENSE.uri.md;../../LICENSE.markdig.md;../../LICENSE.commonmark.md;../../LICENSE.carbon.md;../../LICENSE.termwind.md;../../README.md" Pack="true" PackagePath="" />
     <None Include="../../third-party/libgnurx-source.zip" Pack="true" PackagePath="third-party/" />
   </ItemGroup>
 </Project>

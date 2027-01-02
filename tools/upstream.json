@@ -330,6 +330,16 @@
         "sha256": "70b98a95a2144eb70af8017fa8c6d95ce247e40867436e8bc649e137fe13d21a",
         "spdx": "MIT"
       }
+    },
+    "termwind": {
+      "repository": "nunomaduro/termwind",
+      "release": "v2.4.1",
+      "commit": "9b85ae4d802403bfc004ea633ce542bc262ee5c3",
+      "license": {
+        "spdx": "MIT",
+        "path": "LICENSE.md",
+        "sha256": "90c8b018f3de7647f2584e2ffd5e5d5d6e14771b3d1091ffb59096968a904f71"
+      }
     }
   },
   "fixtures": {
@@ -3399,6 +3409,14 @@
     },
     "console-task-components": {
       "exporter": "export-console-task-components.php",
+      "reference": true,
+      "referenceFramework": true,
+      "files": {
+        "tests/Console/View/ComponentsTest.php": "d27e502a0b2bf5ce9aac567cb505c222fba5a63e509498b91c0420c9a5d7cd2d"
+      }
+    },
+    "console-view-messages": {
+      "exporter": "export-console-view-messages.php",
       "reference": true,
       "referenceFramework": true,
       "files": {
