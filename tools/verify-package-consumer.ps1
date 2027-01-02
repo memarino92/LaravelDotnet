@@ -1494,13 +1494,13 @@ sealed class PackagedConsoleTrace
     public List<string> Calls { get; } = new();
     public List<PackagedConsoleMarker> Markers { get; } = new();
 }
-[LaravelDotnet.ConsoleSupport.Attributes.Signature("greet {user} {--times=1}", Aliases = new[] { "hello" })]
 sealed class PackagedIsolatedCommand : Command, IIsolatable
 {
     protected override string Signature => "package:isolated";
     public int Ran { get; private set; }
     protected override ValueTask<int> HandleAsync(CancellationToken cancellationToken) { Ran++; return ValueTask.FromResult(7); }
 }
+[LaravelDotnet.ConsoleSupport.Attributes.Signature("greet {user} {--times=1}", Aliases = new[] { "hello" })]
 sealed class PackagedConsoleParent(PackagedConsoleTrace trace, PackagedConsoleMarker marker) : Command
 {
     protected override async ValueTask<int> HandleAsync(CancellationToken cancellationToken)
