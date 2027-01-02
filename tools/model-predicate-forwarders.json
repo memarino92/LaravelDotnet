@@ -508,5 +508,85 @@
     "name": "OrWhere",
     "parameters": "ISqlConditionExpression condition",
     "arguments": "condition"
+  },
+  {
+    "name": "WhereColumn",
+    "parameters": "object first, object second",
+    "arguments": "first, second"
+  },
+  {
+    "name": "WhereColumn",
+    "parameters": "object first, string comparison, object second",
+    "arguments": "first, comparison, second"
+  },
+  {
+    "name": "WhereBetween",
+    "parameters": "ISqlExpression column, object? lower, object? upper",
+    "arguments": "column, lower, upper"
+  },
+  {
+    "name": "WhereNull",
+    "parameters": "ISqlExpression column",
+    "arguments": "column"
+  },
+  {
+    "name": "WhereNull",
+    "parameters": "IEnumerable<ISqlExpression> columns",
+    "arguments": "columns"
+  },
+  {
+    "name": "WhereNotBetween",
+    "parameters": "ISqlExpression column, object? lower, object? upper",
+    "arguments": "column, lower, upper"
+  },
+  {
+    "name": "WhereNotNull",
+    "parameters": "ISqlExpression column",
+    "arguments": "column"
+  },
+  {
+    "name": "WhereNotNull",
+    "parameters": "IEnumerable<ISqlExpression> columns",
+    "arguments": "columns"
+  },
+  {
+    "name": "OrWhereColumn",
+    "parameters": "object first, object second",
+    "arguments": "first, second"
+  },
+  {
+    "name": "OrWhereColumn",
+    "parameters": "object first, string comparison, object second",
+    "arguments": "first, comparison, second"
+  },
+  {
+    "name": "OrWhereBetween",
+    "parameters": "ISqlExpression column, object? lower, object? upper",
+    "arguments": "column, lower, upper"
+  },
+  {
+    "name": "OrWhereNull",
+    "parameters": "ISqlExpression column",
+    "arguments": "column"
+  },
+  {
+    "name": "OrWhereNull",
+    "parameters": "IEnumerable<ISqlExpression> columns",
+    "arguments": "columns"
+  },
+  {
+    "name": "OrWhereNotBetween",
+    "parameters": "ISqlExpression column, object? lower, object? upper",
+    "arguments": "column, lower, upper"
+  },
+  {
+    "name": "OrWhereNotNull",
+    "parameters": "ISqlExpression column",
+    "arguments": "column"
+  },
+  {
+    "name": "OrWhereNotNull",
+    "parameters": "IEnumerable<ISqlExpression> columns",
+    "arguments": "columns"
   }
 ]

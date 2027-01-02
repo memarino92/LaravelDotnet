@@ -20,7 +20,7 @@ def main() -> int:
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--group", choices=GROUPS)
     args = parser.parse_args()
-    raw = normalize((ROOT / "src/LaravelDotnet/Database/SqliteQueryBuilder.cs").read_text(encoding="utf-8"))
+    raw = normalize("\n".join(path.read_text(encoding="utf-8") for path in sorted((ROOT / "src/LaravelDotnet/Database").glob("SqliteQueryBuilder*.cs"))))
     seen = set()
     for group in ([args.group] if args.group else GROUPS):
         metadata, filename, label = GROUPS[group]

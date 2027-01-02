@@ -720,7 +720,7 @@ var users = Model.Query<User>(connection).WhereBetween("age", 18, 65)
     .Where(q => q.Where("active", true).OrWhere("role", "admin")).Get();
 ```
 
-The 102 additional overloads are generated from `tools/model-predicate-forwarders.json`. Run `python tools/generate-model-predicate-forwarders.py` after reviewing metadata changes. The generator checks each source signature against `SqliteQueryBuilder`; the local gate runs `--check` to reject drift. The `model-predicates` fixture executes 144 scenarios through native Eloquent, expanding the pinned Laravel ordinary, negated, null, pattern, column, range, row-value and all/any/none query-builder tests and comparing SQL, bindings and selected model IDs.
+The 118 additional overloads are generated from `tools/model-predicate-forwarders.json`. Run `python tools/generate-model-predicate-forwarders.py` after reviewing metadata changes. The generator checks each source signature against `SqliteQueryBuilder`; the local gate runs `--check` to reject drift. The `model-predicates` fixture executes 144 scenarios through native Eloquent, expanding the pinned Laravel ordinary, negated, null, pattern, column, range, row-value and all/any/none query-builder tests and comparing SQL, bindings and selected model IDs.
 
 
 ### Absolute date and time predicates
@@ -749,7 +749,7 @@ var departments = Model.Query<Sale>(connection).Select("department")
 
 Raw grouping, HAVING and ordering each maintain their own binding namespace. `Reorder()` clears ordinary and compound order bindings; `Reorder(column, direction)` replaces them. Grouped pagination counts retain grouping/HAVING bindings and omit ordering with its bindings.
 
-The 28 forwarding overloads are reviewed in `tools/model-clause-forwarders.json`. The existing generator handles all metadata sets by default; use `python tools/generate-model-predicate-forwarders.py --group clauses` to regenerate only these clauses. Its `--check` mode validates source signatures and generated output for all groups. The `model-clauses` reference fixture expands Laravel's pinned grouping, ordering, reordering, ordinary/nested/raw HAVING tests into 168 native Eloquent scenarios, comparing SQL, bindings, hydrated attributes and pagination counts.
+The 42 forwarding overloads are reviewed in `tools/model-clause-forwarders.json`. The existing generator handles all metadata sets by default; use `python tools/generate-model-predicate-forwarders.py --group clauses` to regenerate only these clauses. Its `--check` mode validates source signatures and generated output for all groups. The `model-clauses` reference fixture expands Laravel's pinned grouping, ordering, reordering, ordinary/nested/raw HAVING tests into 168 native Eloquent scenarios, comparing SQL, bindings, hydrated attributes and pagination counts.
 
 
 ### Model joins
@@ -830,3 +830,17 @@ Expression-valued INSERT, batch INSERT, ignore, identity-returning and UPSERT ro
 Model `WithAggregate` and `WithSum`/`WithAvg`/`WithMin`/`WithMax` accept expression arguments, as do pivot/through aggregate expression APIs. Default aliases use Laravel's naming rules, including numeric expression suffixes. A condition expression used as the first WHERE argument retains condition dispatch, even through an `ISqlExpression` reference.
 
 The `expression-contracts` fixture expands pinned expression, date, membership, insert/identity and aggregate cases into 150 native scenarios across built-in expressions, custom value expressions and condition expressions. It compares executed SQL, prepared bindings and results across read/write paths; the identity case accounts for the documented SQLite RETURNING adaptation. Additional checks verify custom schema defaults, returning inserts, conflict handling and rejected expression text.
+
+
+### Expression columns in predicates and grouping
+
+Raw and model queries accept `ISqlExpression` columns in ordinary BETWEEN predicates, single/list null predicates, grouping and ordinary/null/range HAVING clauses. Column comparisons accept mixed column-name/expression pairs with equality shorthand or an explicit operator. Null/group expression lists capture all fragments before appending clauses, so invalid expressions leave the query unchanged.
+
+```csharp
+var items = Model.Query<Item>(connection).WhereNull(new SqlExpression("nullif(score, 3)"))
+    .WhereColumn(new SqlExpression("score + 1"), ">", "baseline").Get();
+```
+
+Expression columns and groups add no bindings of their own; comparison values and range bounds keep their normal WHERE/HAVING parameter namespaces. A condition-marker expression in the first ordinary HAVING argument retains native condition dispatch. Use parentheses within an expression when its SQL precedence requires them.
+
+The metadata generator validates signatures across every `SqliteQueryBuilder` partial file and generates the matching model APIs. The `expression-columns` fixture expands pinned column/null/range/grouping/HAVING tests into 240 native raw/model cases across built-in, custom and condition expressions, comparing SQL, bindings and rows. Additional checks cover invalid-list isolation, snapshots and parameterless compatibility.

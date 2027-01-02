@@ -117,4 +117,60 @@ public partial class ModelQuery<T> where T : Model, new()
     {
         QueryBuilder.OrHaving(condition); return this;
     }
+    public ModelQuery<T> Having(ISqlExpression column, object? value)
+    {
+        QueryBuilder.Having(column, value); return this;
+    }
+    public ModelQuery<T> Having(ISqlExpression column, string comparison, object? value)
+    {
+        QueryBuilder.Having(column, comparison, value); return this;
+    }
+    public ModelQuery<T> HavingNull(ISqlExpression column)
+    {
+        QueryBuilder.HavingNull(column); return this;
+    }
+    public ModelQuery<T> HavingBetween(ISqlExpression column, params object?[] bounds)
+    {
+        QueryBuilder.HavingBetween(column, bounds); return this;
+    }
+    public ModelQuery<T> HavingNotNull(ISqlExpression column)
+    {
+        QueryBuilder.HavingNotNull(column); return this;
+    }
+    public ModelQuery<T> HavingNotBetween(ISqlExpression column, params object?[] bounds)
+    {
+        QueryBuilder.HavingNotBetween(column, bounds); return this;
+    }
+    public ModelQuery<T> OrHaving(ISqlExpression column, object? value)
+    {
+        QueryBuilder.OrHaving(column, value); return this;
+    }
+    public ModelQuery<T> OrHaving(ISqlExpression column, string comparison, object? value)
+    {
+        QueryBuilder.OrHaving(column, comparison, value); return this;
+    }
+    public ModelQuery<T> OrHavingNull(ISqlExpression column)
+    {
+        QueryBuilder.OrHavingNull(column); return this;
+    }
+    public ModelQuery<T> OrHavingBetween(ISqlExpression column, params object?[] bounds)
+    {
+        QueryBuilder.OrHavingBetween(column, bounds); return this;
+    }
+    public ModelQuery<T> OrHavingNotNull(ISqlExpression column)
+    {
+        QueryBuilder.OrHavingNotNull(column); return this;
+    }
+    public ModelQuery<T> OrHavingNotBetween(ISqlExpression column, params object?[] bounds)
+    {
+        QueryBuilder.OrHavingNotBetween(column, bounds); return this;
+    }
+    public ModelQuery<T> GroupBy(ISqlExpression column)
+    {
+        QueryBuilder.GroupBy(column); return this;
+    }
+    public ModelQuery<T> GroupBy(IEnumerable<ISqlExpression> columns)
+    {
+        QueryBuilder.GroupBy(columns); return this;
+    }
 }
