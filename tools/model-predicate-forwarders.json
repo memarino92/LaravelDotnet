@@ -848,5 +848,15 @@
     "name": "OrWhereYear",
     "parameters": "ISqlExpression column, string comparison, object value",
     "arguments": "column, comparison, value"
+  },
+  {
+    "name": "WhereRaw",
+    "parameters": "ISqlExpression sql, params object?[] values",
+    "arguments": "sql, values"
+  },
+  {
+    "name": "OrWhereRaw",
+    "parameters": "ISqlExpression sql, params object?[] values",
+    "arguments": "sql, values"
   }
 ]
