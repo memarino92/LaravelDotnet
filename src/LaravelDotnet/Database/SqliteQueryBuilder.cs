@@ -402,6 +402,24 @@ public sealed partial class SqliteQueryBuilder
 
     public SqliteQueryBuilder Where(string column, object? value) => Where(column, "=", value);
 
+    public SqliteQueryBuilder Where(ISqlConditionExpression condition) => AddConditionExpression("and", condition);
+
+    public SqliteQueryBuilder OrWhere(ISqlConditionExpression condition) => AddConditionExpression("or", condition);
+
+    private SqliteQueryBuilder AddConditionExpression(string conjunction, ISqlConditionExpression condition)
+    {
+        AddPredicate(conjunction, CaptureConditionExpression(condition));
+        return this;
+    }
+
+    private static string CaptureConditionExpression(ISqlConditionExpression condition)
+    {
+        ArgumentNullException.ThrowIfNull(condition);
+        var sql = condition.Sql;
+        ArgumentException.ThrowIfNullOrEmpty(sql);
+        return sql;
+    }
+
     public SqliteQueryBuilder Where(string column, string comparison, object? value) =>
         AddValueComparison("and", column, comparison, value);
 
@@ -977,6 +995,10 @@ public sealed partial class SqliteQueryBuilder
     }
 
     public SqliteQueryBuilder Having(string column, object? value) => Having(column, "=", value);
+
+    public SqliteQueryBuilder Having(ISqlConditionExpression condition) => AddHavingCondition("and", CaptureConditionExpression(condition));
+
+    public SqliteQueryBuilder OrHaving(ISqlConditionExpression condition) => AddHavingCondition("or", CaptureConditionExpression(condition));
 
     public SqliteQueryBuilder Having(string column, string comparison, object? value) =>
         AddHaving("and", column, comparison, value);
