@@ -300,6 +300,14 @@ public partial class ModelQuery<T> where T : Model, new()
     public ModelQuery<T> Where(string column, object? value) { QueryBuilder.Where(column, value); return this; }
     public ModelQuery<T> Where(string column, string comparison, object? value) { QueryBuilder.Where(column, comparison, value); return this; }
     public ModelQuery<T> OrderBy(string column, string direction = "asc") { QueryBuilder.OrderBy(column, direction); return this; }
+    public ModelQuery<T> Latest(string? column = null) => OrderBy(TimestampOrderColumn(column), "desc");
+    public ModelQuery<T> Oldest(string? column = null) => OrderBy(TimestampOrderColumn(column));
+    private string TimestampOrderColumn(string? column)
+    {
+        if (column is not null) return column;
+        var timestamp = new T().CreatedAtColumn ?? "created_at";
+        return QueryBuilder.HasJoins ? Qualify(timestamp) : timestamp;
+    }
     public ModelQuery<T> Limit(long count)
     {
         if (eagerGroupColumn is not null) QueryBuilder.GroupLimit(count, eagerGroupColumn);

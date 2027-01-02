@@ -8,6 +8,7 @@ public sealed class SqliteQueryBuilder(string table)
     private readonly string from = Wrap(table);
     private readonly string tableQualifier = Quote(GetTableName(table));
     private readonly List<string> joins = [];
+    internal bool HasJoins => joins.Count > 0;
     private int nextJoinScope;
     private List<string>? columns;
     private readonly List<object?> selectValues = [];
