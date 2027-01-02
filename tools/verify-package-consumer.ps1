@@ -206,6 +206,13 @@ static async Task VerifyPackagedConsoleCommandsAsync()
     }
     if (ConsoleOutputWrapper.Wrap("one two", 3, "$1") != "one$1two" || ConsoleOutputWrapper.Wrap("日本語", 4) != "日本\n語") throw new Exception("Packaged output wrapping lost custom breaks or wide columns.");
     if (ConsoleOutputWrapper.Wrap("https://example.com/", 3) != "https://example.com/" || ConsoleOutputWrapper.Wrap(new byte[] { 0x61, 0xff, 0x62 }, 2) != "a�\nb") throw new Exception("Packaged output wrapping lost URL preservation or malformed UTF-8 replacement.");
+    using (var packagedStyleProgressBuffer = new StringWriter { NewLine = "\n" })
+    {
+        using var packagedStyleProgress = new OutputStyle(packagedStyleProgressBuffer) { UseShadedProgressCharacters = false };
+        packagedStyleProgress.ProgressStart(2, "%current%/%max%"); packagedStyleProgress.ProgressAdvance(2); packagedStyleProgress.ProgressFinish();
+        if (!packagedStyleProgressBuffer.ToString().Contains("2/2\n\n")) throw new Exception("Packaged retained style progress lost completion spacing.");
+        if (!packagedStyleProgress.ProgressIterate(new[] { "one", "two" }, format: "%current%/%max%").SequenceEqual(new[] { "one", "two" })) throw new Exception("Packaged style progress iteration lost values.");
+    }
     using (var packagedTreeBuffer = new StringWriter { NewLine = "\n" })
     {
         var packagedTreeRoot = new ConsoleTreeNode("Root").AddChild("Child");

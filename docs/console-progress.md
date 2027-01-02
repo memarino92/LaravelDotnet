@@ -1,5 +1,7 @@
 # Console progress and sections
 
+The [style-guide progress helpers](console-style-progress.md) add retained start/advance/finish operations, themed bar factories and lazy progress iteration on `OutputStyle`.
+
 `ConsoleProgressBar` provides determinate and indeterminate progress over a caller-owned `TextWriter` or `OutputStyle`. It supports restart/resume, explicit or inferred maximums, progress estimates, redraw throttling, custom characters/messages/formats, multiline output and OSC 9;4 taskbar progress. Progress frames flush buffered writers. Disposing a bar removes its active registration and resets its taskbar state while leaving the writer open.
 
 ```csharp

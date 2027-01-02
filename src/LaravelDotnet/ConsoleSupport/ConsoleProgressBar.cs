@@ -26,7 +26,7 @@ public sealed partial class ConsoleProgressBar : IDisposable
     public ConsoleProgressBar(TextWriter output, int max = 0, double minSecondsBetweenRedraws = 1d / 25,
         TimeProvider? timeProvider = null, Func<int>? terminalWidth = null, Func<long>? memoryUsage = null)
     {
-        ArgumentNullException.ThrowIfNull(output); Output = output as OutputStyle ?? new OutputStyle(output);
+        ArgumentNullException.ThrowIfNull(output); Output = output is ConsoleOutput channel ? channel.ErrorOutput : output as OutputStyle ?? new OutputStyle(output);
         clock = timeProvider ?? TimeProvider.System; this.terminalWidth = terminalWidth ?? ConsoleTerminalWidth.Read;
         this.memoryUsage = memoryUsage ?? (() => GC.GetTotalMemory(false)); SetMaxSteps(max);
         if(minSecondsBetweenRedraws > 0) { redrawFrequency = null; minimumRedraw = minSecondsBetweenRedraws; }
@@ -152,6 +152,7 @@ public sealed partial class ConsoleProgressBar : IDisposable
         if(Output.Decorated) WriteTerminal("\u001b]9;4;0;0\u001b\\");
     }
     public void Dispose() { if(disposed) return; Unregister(); ResetOsc(); disposed = true; }
+    internal void Abandon() { if(disposed) return; Unregister(); disposed = true; }
     internal static bool TryCount<T>(IEnumerable<T> values, out int count)
     {
         if(values is IReadOnlyCollection<T> collection) { count = collection.Count; return true; }
