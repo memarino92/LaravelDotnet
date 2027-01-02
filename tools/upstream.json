@@ -3889,6 +3889,23 @@
         "laravel/framework/src/Illuminate/Collections/Arr.php": "aeb21c168b22366e0e5204930f141b11b3a0582162f4a299698ec8cbd0bc058a",
         "laravel/framework/src/Illuminate/Collections/Traits/EnumeratesValues.php": "7a678daf4b3ffa9c33801a7311ff2ccad1ac3b6bcb1e052acba12b0247e19a58"
       }
+    },
+    "database-simple-pagination": {
+      "exporter": "export-database-simple-pagination.php",
+      "reference": true,
+      "referenceFramework": true,
+      "files": {
+        "tests/Database/DatabaseEloquentSoftDeletesIntegrationTest.php": "e441eac9030601bd15a2191cb15ac1633f6fd601499fe393ee19ac1f68a16aff"
+      },
+      "runtimeFiles": {
+        "laravel/framework/src/Illuminate/Database/Query/Builder.php": "8e3418e3944fdb86165d85a97ec5e611a7c1473add47705124ae4132d96411a3",
+        "laravel/framework/src/Illuminate/Database/Eloquent/Builder.php": "fd227cbfe507575d339e3ddd93f2fe51c6dd9d1b7e0ca73e9a19caffe2287faa",
+        "laravel/framework/src/Illuminate/Database/Eloquent/SoftDeletingScope.php": "50e277d4e57713bcb8a73dfdab6cf3371a85296857b5d47c7d6f609dba9bd414",
+        "laravel/framework/src/Illuminate/Database/Eloquent/SoftDeletes.php": "8b2e86482b44cad900e57bf26b0eb8153a3c32d42b3f7600c06976de305d113c",
+        "laravel/framework/src/Illuminate/Pagination/Paginator.php": "71c282222fc5e90a13fffc7d66ea3dfaa26549eda5f21861c8d52aa4a9d9fcda",
+        "laravel/framework/src/Illuminate/Pagination/AbstractPaginator.php": "116a8a701ed0e6b3dc37227180086de97a5df74b8ad679832c90de38cbb286a1",
+        "laravel/framework/src/Illuminate/Database/Eloquent/Model.php": "6cc643f12225f160a2005735cb33a33ac248d6834cd396ae99cfd4d1e2b2d4b2"
+      }
     }
   }
 }

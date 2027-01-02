@@ -8,6 +8,7 @@ internal sealed class CountingDbConnection(DbConnection inner) : DbConnection
 {
     public int ReaderCount { get; private set; }
     public int InsertCount { get; private set; }
+    public int ScalarCount { get; private set; }
     [AllowNull] public override string ConnectionString { get => inner.ConnectionString; set => inner.ConnectionString = value; }
     public override string Database => inner.Database;
     public override string DataSource => inner.DataSource;
@@ -31,7 +32,7 @@ internal sealed class CountingDbConnection(DbConnection inner) : DbConnection
         protected override DbParameterCollection DbParameterCollection => inner.Parameters;
         public override void Cancel() => inner.Cancel();
         public override int ExecuteNonQuery() { if (CommandText.TrimStart().StartsWith("insert", StringComparison.OrdinalIgnoreCase)) owner.InsertCount++; return inner.ExecuteNonQuery(); }
-        public override object? ExecuteScalar() => inner.ExecuteScalar();
+        public override object? ExecuteScalar() { owner.ScalarCount++; return inner.ExecuteScalar(); }
         public override void Prepare() => inner.Prepare();
         protected override DbParameter CreateDbParameter() => inner.CreateParameter();
         protected override DbDataReader ExecuteDbDataReader(CommandBehavior behavior)

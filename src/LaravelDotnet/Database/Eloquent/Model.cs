@@ -8,6 +8,7 @@ namespace LaravelDotnet.Database.Eloquent;
 
 public abstract partial class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDictionary<string, object?>
 {
+    public virtual int PerPage => 15;
     public IEnumerable<string> Keys => ToDictionary().Keys;
     public IEnumerable<object?> Values => ToDictionary().Values;
     public int Count => ToDictionary().Count;

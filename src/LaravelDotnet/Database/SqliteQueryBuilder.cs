@@ -1228,6 +1228,15 @@ public sealed class SqliteQueryBuilder(string table)
         return Wrap(column);
     }
 
+    public LaravelDotnet.Pagination.Paginator<IReadOnlyDictionary<string, object?>> SimplePaginate(
+        DbConnection connection, int perPage = 15, int page = 1, string pageName = "page", DbTransaction? transaction = null)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(perPage); ArgumentNullException.ThrowIfNull(pageName);
+        page = Math.Max(1, page);
+        var items = Offset(((long)page - 1) * perPage).Limit((long)perPage + 1).Get(connection, transaction: transaction);
+        return new(items, perPage, page, new Dictionary<string, object?> { ["path"] = "/", ["pageName"] = pageName });
+    }
+
     public LaravelDotnet.Pagination.LengthAwarePaginator<IReadOnlyDictionary<string, object?>> Paginate(
         DbConnection connection, int perPage = 15, int page = 1, DbTransaction? transaction = null)
     {

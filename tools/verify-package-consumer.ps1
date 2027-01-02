@@ -215,6 +215,13 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         packagedDiagnostic.Write("diagnostic"); packagedErrorParent.Write("result");
         if (packagedErrorStdout.ToString() != "result" || packagedErrorStderr.ToString() != "diagnostic") throw new Exception("Packaged error styles lost channel selection.");
     }
+    using (var packagedSimpleDb = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:"))
+    {
+        packagedSimpleDb.Open(); using var packagedSimpleSetup = packagedSimpleDb.CreateCommand();
+        packagedSimpleSetup.CommandText = "create table items (id integer); insert into items values (1), (2), (3)"; packagedSimpleSetup.ExecuteNonQuery();
+        var packagedQueryPage = new LaravelDotnet.Database.SqliteQueryBuilder("items").OrderBy("id").SimplePaginate(packagedSimpleDb, 2);
+        if (packagedQueryPage.Count != 2 || !packagedQueryPage.HasMorePages) throw new Exception("Packaged simple query pagination lost look-ahead delivery.");
+    }
     var packagedSimplePage = new LaravelDotnet.Pagination.Paginator<int>(new[] { 3, 4, 5 }, 2, 2);
     if (!packagedSimplePage.HasMorePages || packagedSimplePage.Count != 2 || packagedSimplePage.NextPageUrl != "/?page=3" || packagedSimplePage.FirstItem != 3) throw new Exception("Packaged simple paginator lost look-ahead metadata.");
     var packagedProcessResult = await new ConsoleProcessHelper().MustRunAsync(TextWriter.Null, new ConsoleProcess("dotnet", new[] { "--version" }, timeout: TimeSpan.FromSeconds(20)));
