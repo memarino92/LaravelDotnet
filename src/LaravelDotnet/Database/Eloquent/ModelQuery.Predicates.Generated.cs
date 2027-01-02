@@ -413,4 +413,68 @@ public partial class ModelQuery<T> where T : Model, new()
     {
         QueryBuilder.OrWhere(condition); return this;
     }
+    public ModelQuery<T> WhereColumn(object first, object second)
+    {
+        QueryBuilder.WhereColumn(first, second); return this;
+    }
+    public ModelQuery<T> WhereColumn(object first, string comparison, object second)
+    {
+        QueryBuilder.WhereColumn(first, comparison, second); return this;
+    }
+    public ModelQuery<T> WhereBetween(ISqlExpression column, object? lower, object? upper)
+    {
+        QueryBuilder.WhereBetween(column, lower, upper); return this;
+    }
+    public ModelQuery<T> WhereNull(ISqlExpression column)
+    {
+        QueryBuilder.WhereNull(column); return this;
+    }
+    public ModelQuery<T> WhereNull(IEnumerable<ISqlExpression> columns)
+    {
+        QueryBuilder.WhereNull(columns); return this;
+    }
+    public ModelQuery<T> WhereNotBetween(ISqlExpression column, object? lower, object? upper)
+    {
+        QueryBuilder.WhereNotBetween(column, lower, upper); return this;
+    }
+    public ModelQuery<T> WhereNotNull(ISqlExpression column)
+    {
+        QueryBuilder.WhereNotNull(column); return this;
+    }
+    public ModelQuery<T> WhereNotNull(IEnumerable<ISqlExpression> columns)
+    {
+        QueryBuilder.WhereNotNull(columns); return this;
+    }
+    public ModelQuery<T> OrWhereColumn(object first, object second)
+    {
+        QueryBuilder.OrWhereColumn(first, second); return this;
+    }
+    public ModelQuery<T> OrWhereColumn(object first, string comparison, object second)
+    {
+        QueryBuilder.OrWhereColumn(first, comparison, second); return this;
+    }
+    public ModelQuery<T> OrWhereBetween(ISqlExpression column, object? lower, object? upper)
+    {
+        QueryBuilder.OrWhereBetween(column, lower, upper); return this;
+    }
+    public ModelQuery<T> OrWhereNull(ISqlExpression column)
+    {
+        QueryBuilder.OrWhereNull(column); return this;
+    }
+    public ModelQuery<T> OrWhereNull(IEnumerable<ISqlExpression> columns)
+    {
+        QueryBuilder.OrWhereNull(columns); return this;
+    }
+    public ModelQuery<T> OrWhereNotBetween(ISqlExpression column, object? lower, object? upper)
+    {
+        QueryBuilder.OrWhereNotBetween(column, lower, upper); return this;
+    }
+    public ModelQuery<T> OrWhereNotNull(ISqlExpression column)
+    {
+        QueryBuilder.OrWhereNotNull(column); return this;
+    }
+    public ModelQuery<T> OrWhereNotNull(IEnumerable<ISqlExpression> columns)
+    {
+        QueryBuilder.OrWhereNotNull(columns); return this;
+    }
 }

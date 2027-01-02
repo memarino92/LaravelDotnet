@@ -840,9 +840,9 @@ public sealed partial class SqliteQueryBuilder
     public SqliteQueryBuilder OrWhereNotBetween(string column, object? lower, object? upper) =>
         AddRange("or", column, "not between", lower, upper);
 
-    private SqliteQueryBuilder AddRange(string conjunction, string column, string comparison, object? lower, object? upper)
+    private SqliteQueryBuilder AddRange(string conjunction, object column, string comparison, object? lower, object? upper)
     {
-        AddPredicate(conjunction, $"{Wrap(column)} {comparison} {Bind(lower)} and {Bind(upper)}");
+        AddPredicate(conjunction, $"{WrapRangeOperand(column)} {comparison} {Bind(lower)} and {Bind(upper)}");
         return this;
     }
 
@@ -1107,13 +1107,13 @@ public sealed partial class SqliteQueryBuilder
     public SqliteQueryBuilder OrHavingNotBetween(string column, params object?[] bounds)
         => AddHavingBetween("or", column, bounds, true);
 
-    private SqliteQueryBuilder AddHavingBetween(string conjunction, string column, object?[] bounds, bool not = false)
+    private SqliteQueryBuilder AddHavingBetween(string conjunction, object column, object?[] bounds, bool not = false)
     {
         var values = FlattenBounds(bounds).Take(2).ToArray();
         if (values.Length < 2)
             throw new ArgumentException("A range requires two bounds.", nameof(bounds));
         var comparison = not ? "not between" : "between";
-        return AddHavingCondition(conjunction, $"{Wrap(column)} {comparison} {BindHaving(values[0])} and {BindHaving(values[1])}");
+        return AddHavingCondition(conjunction, $"{WrapRangeOperand(column)} {comparison} {BindHaving(values[0])} and {BindHaving(values[1])}");
     }
 
     private static IEnumerable<object?> FlattenBounds(Array bounds)

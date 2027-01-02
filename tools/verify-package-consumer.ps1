@@ -329,6 +329,13 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         var packagedExpressionInsert = new LaravelDotnet.Database.SqliteQueryBuilder("items").Insert(packagedSimpleDb,
             new Dictionary<string, object?> { ["created_at"] = new PackagedSqlValue("'2000-01-01 00:04:00'"), ["id"] = new PackagedSqlValue("4") });
         if (packagedCustomExpression.Count != 1 || !Equals(packagedCustomExpression[0]["next"], 3L) || !packagedExpressionInsert || new LaravelDotnet.Database.SqliteQueryBuilder("items").Where("id", 4).Count(packagedSimpleDb) != 1) throw new Exception("Packaged custom expressions lost scalar, projection or INSERT handling.");
+        var packagedExpressionColumns = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb)
+            .WhereNull(new PackagedSqlValue("nullif(id, 2)")).WhereColumn(new PackagedSqlValue("id + 1"), ">", "id")
+            .WhereBetween(new PackagedSqlValue("id + 1"), 1, 3).Get();
+        var packagedExpressionGroups = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb)
+            .SelectRaw("substr(created_at, 1, 4) as year").SelectRaw("count(*) as total").GroupBy(new PackagedSqlValue("substr(created_at, 1, 4)"))
+            .Having(new PackagedSqlValue("count(*)"), ">", 3).Get();
+        if (packagedExpressionColumns.Count != 1 || !Equals(packagedExpressionColumns[0]["id"], 2L) || packagedExpressionGroups.Count != 1) throw new Exception("Packaged expression columns lost null, column, range, grouping or HAVING handling.");
     }
     var packagedCursorPage = new LaravelDotnet.Pagination.CursorPaginator<int>(new[] { 1, 2, 3 }, 2, id => new Dictionary<string, object?> { ["id"] = id }, null, new Dictionary<string, object?> { ["path"] = "/items/", ["cursorName"] = "after" });
     if (packagedCursorPage.NextPageUrl != "/items?after=" + packagedCursorPage.NextCursor!.Encode() || packagedCursorPage.ToDictionary()["prev_cursor"] is not null) throw new Exception("Packaged cursor paginator lost URL metadata.");

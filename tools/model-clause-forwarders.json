@@ -138,5 +138,75 @@
     "name": "OrHaving",
     "parameters": "ISqlConditionExpression condition",
     "arguments": "condition"
+  },
+  {
+    "name": "Having",
+    "parameters": "ISqlExpression column, object? value",
+    "arguments": "column, value"
+  },
+  {
+    "name": "Having",
+    "parameters": "ISqlExpression column, string comparison, object? value",
+    "arguments": "column, comparison, value"
+  },
+  {
+    "name": "HavingNull",
+    "parameters": "ISqlExpression column",
+    "arguments": "column"
+  },
+  {
+    "name": "HavingBetween",
+    "parameters": "ISqlExpression column, params object?[] bounds",
+    "arguments": "column, bounds"
+  },
+  {
+    "name": "HavingNotNull",
+    "parameters": "ISqlExpression column",
+    "arguments": "column"
+  },
+  {
+    "name": "HavingNotBetween",
+    "parameters": "ISqlExpression column, params object?[] bounds",
+    "arguments": "column, bounds"
+  },
+  {
+    "name": "OrHaving",
+    "parameters": "ISqlExpression column, object? value",
+    "arguments": "column, value"
+  },
+  {
+    "name": "OrHaving",
+    "parameters": "ISqlExpression column, string comparison, object? value",
+    "arguments": "column, comparison, value"
+  },
+  {
+    "name": "OrHavingNull",
+    "parameters": "ISqlExpression column",
+    "arguments": "column"
+  },
+  {
+    "name": "OrHavingBetween",
+    "parameters": "ISqlExpression column, params object?[] bounds",
+    "arguments": "column, bounds"
+  },
+  {
+    "name": "OrHavingNotNull",
+    "parameters": "ISqlExpression column",
+    "arguments": "column"
+  },
+  {
+    "name": "OrHavingNotBetween",
+    "parameters": "ISqlExpression column, params object?[] bounds",
+    "arguments": "column, bounds"
+  },
+  {
+    "name": "GroupBy",
+    "parameters": "ISqlExpression column",
+    "arguments": "column"
+  },
+  {
+    "name": "GroupBy",
+    "parameters": "IEnumerable<ISqlExpression> columns",
+    "arguments": "columns"
   }
 ]

@@ -352,3 +352,6 @@ Model grouping/HAVING/ordering forwarders use a second metadata set, `tools/mode
 
 
 Model joins use `tools/model-join-forwarders.json`. A reviewed `modelSource: true` entry generates both the raw-builder source overload and a constrained model-source overload through `ScalarModelSource`; validation requires the first source parameter and argument to be named `query`. Native `model-joins` fixtures verify table/subquery joins, callback bindings, filtered scopes, unmatched rows and counts.
+
+
+The model-forwarder generator validates reviewed signatures across all `SqliteQueryBuilder*.cs` partial files, allowing focused raw API files without weakening drift checks. Add predicate/clause entries to the relevant metadata set and regenerate all groups before running the native fixture and release gates.
