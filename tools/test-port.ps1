@@ -45,6 +45,7 @@ try {
         ./tools/fixtures.ps1 -Suite console-option-defaults -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-interactivity -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-select-prompts -Php $Php -Check
+        ./tools/fixtures.ps1 -Suite console-confirmation -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-ascii-data -Php $Php -Check
     }
     python ./tools/generate-conditional-rule-builders.py --check
