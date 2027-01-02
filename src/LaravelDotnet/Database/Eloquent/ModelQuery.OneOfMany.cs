@@ -43,7 +43,7 @@ public partial class ModelQuery<T> where T : Model, new()
         foreach (var (column, aggregate) in aggregates)
         {
             var candidate = NewOneOfManyCandidate();
-            candidate.QueryBuilder.Select();
+            candidate.QueryBuilder.Select(Array.Empty<string>());
             if (softDeleteScopeRemoved) candidate.WithTrashed();
             candidate.QueryBuilder.SelectRaw($"{aggregate.ToLowerInvariant()}({SqliteQueryBuilder.Wrap(candidate.Qualify(column))}) as {SqliteQueryBuilder.Wrap(AggregateAlias(column))}");
             foreach (var prior in priorColumns)
