@@ -7,15 +7,23 @@ namespace LaravelDotnet.ConsoleSupport;
 /// <summary>Detached command arguments and options with Laravel's shared data-access contract.</summary>
 public sealed class CommandInput : IReadOnlyCollection<KeyValuePair<string, object?>>, IArrayable, IJsonable
 {
-    private readonly Fluent arguments;
-    private readonly Fluent options;
-    private readonly Fluent data;
-    private readonly Fluent boundArguments;
-    private readonly Fluent boundOptions;
-    internal CommandSignatureDefinition? BoundDefinition { get; init; }
-    internal IReadOnlySet<string>? SuppliedArguments { get; init; }
-    internal IReadOnlySet<string>? SuppliedOptions { get; init; }
-    internal IReadOnlyList<string> UnparsedTokens { get; init; } = [];
+    private Fluent arguments;
+    private Fluent options;
+    private Fluent data;
+    private Fluent boundArguments;
+    private Fluent boundOptions;
+    internal CommandSignatureDefinition? BoundDefinition { get; set; }
+    internal IReadOnlySet<string>? SuppliedArguments { get; set; }
+    internal IReadOnlySet<string>? SuppliedOptions { get; set; }
+    internal IReadOnlyList<string> UnparsedTokens { get; set; } = [];
+    public bool IsInteractive { get; set; } = true;
+    internal void ReplaceValues(CommandInput values)
+    {
+        arguments = values.arguments; options = values.options; data = values.data;
+        boundArguments = values.boundArguments; boundOptions = values.boundOptions;
+        BoundDefinition = values.BoundDefinition; SuppliedArguments = values.SuppliedArguments;
+        SuppliedOptions = values.SuppliedOptions; UnparsedTokens = values.UnparsedTokens;
+    }
 
     public CommandInput(IEnumerable<KeyValuePair<string, object?>>? arguments = null, IEnumerable<KeyValuePair<string, object?>>? options = null)
     {

@@ -64,7 +64,8 @@ public sealed partial class ConsoleApplication
             var command = Get(name);
             ReleaseOwnedOutput(); lastOutput = output ?? (ownedOutput = new StringWriter(CultureInfo.InvariantCulture));
             var writer = lastOutput as OutputStyle ?? new OutputStyle(lastOutput);
-            writer.Verbosity = options.Verbosity ?? ReadShellVerbosity() switch
+            var shellVerbosity = ReadShellVerbosity();
+            writer.Verbosity = options.Verbosity ?? shellVerbosity switch
             {
                 -2 => ConsoleVerbosity.Silent, -1 => ConsoleVerbosity.Quiet,
                 1 => ConsoleVerbosity.Verbose, 2 => ConsoleVerbosity.VeryVerbose, 3 => ConsoleVerbosity.Debug,
@@ -75,7 +76,8 @@ public sealed partial class ConsoleApplication
                 writer.WriteLine(PlainMarkdown(Version == "UNKNOWN" ? Name : Name + " " + Version));
                 return 0;
             }
-            var tree = ResolveTree(command, name, rawTokens, parameters);
+            var interactive = !options.NoInteraction && !(options.Verbosity is ConsoleVerbosity.Silent or ConsoleVerbosity.Quiet || options.Verbosity is null && shellVerbosity is -2 or -1);
+            var tree = ResolveTree(command, name, rawTokens, parameters, interactive);
             if (tree is not null) command = tree.Command;
             if (options.Help)
             {
@@ -84,6 +86,7 @@ public sealed partial class ConsoleApplication
                 command = help;
             }
             var values = CommandInputBinder.NormalizeCommand(tree is null ? bind(command) : BindTokens(command, tree.Tokens), command.Definition.Name);
+            values.IsInteractive = interactive;
             commandChain = new CommandChain((tree?.Ancestors ?? []).Append(new CommandChainLevel(tree?.Command ?? command, values)));
             return await ExecuteAsync(command, values, writer, input ?? TextReader.Null, cancellationToken).ConfigureAwait(false);
         }
@@ -140,6 +143,8 @@ public sealed partial class ConsoleApplication
         var context = caller.Options();
         foreach (var name in new[] { "ansi", "no-ansi", "no-interaction", "quiet", "verbose" })
             if (!input.SuppliedOptions!.Contains(name) && context.TryGetValue(name, out var value) && Arr.Truthy(value)) parameters["--" + name] = value;
-        return CommandInputBinder.BindValues(definition, parameters, false);
+        var inherited = CommandInputBinder.BindValues(definition, parameters, false);
+        inherited.IsInteractive = !(inherited.TryOption("no-interaction", out var noInteraction) && Arr.Truthy(noInteraction));
+        return inherited;
     }
 }

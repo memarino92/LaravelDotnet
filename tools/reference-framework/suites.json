@@ -116,7 +116,11 @@
       "symfony/console/Descriptor/TextDescriptor.php": "755c08680120509c88bcbdce469a5cd44765a4f15036abe66914a12b37e2877c",
       "symfony/console/Helper/DescriptorHelper.php": "be7c0087f4b019952b39b43437deeba76b1f217cf28dcb252a35631ac3cf22c2",
       "symfony/console/Helper/CommandInvocation.php": "46630c08c869cbdbc4b0c9d7efd402f937e5f6342157746a9daf40ae32307302",
-      "symfony/console/Output/NullOutput.php": "1be363b532c2540561495e93bb3105b2b172f69b8f83d4daaa52a43a13028678"
+      "symfony/console/Output/NullOutput.php": "1be363b532c2540561495e93bb3105b2b172f69b8f83d4daaa52a43a13028678",
+      "symfony/console/Input/Input.php": "106b9da42e44219bba82bb9262b6287e7756ec9270926aaa2e5a324974296594",
+      "symfony/console/Helper/QuestionHelper.php": "9299a201811a4e95579180afef8ce7e6d9a3c8e55d3df4bce15104d3a1f5ffbc",
+      "symfony/console/Question/Question.php": "d3bb2aa9863c28e44db02437befeb0766f2ac1a4858a3bdaabd2e1f22e5f26ba",
+      "symfony/console/Question/ChoiceQuestion.php": "b9b7c2413d9508c5706b7dd9400f751e33653e2d97a4c930053369526112a3f2"
     }
   },
   "console-output-style": {

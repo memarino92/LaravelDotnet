@@ -5,13 +5,16 @@ namespace LaravelDotnet.ConsoleSupport;
 
 public partial class Command
 {
-    public async ValueTask<string> ChoiceAsync(string question, IReadOnlyList<string> choices, string? fallback = null, int? attempts = null, CancellationToken cancellationToken = default) =>
-        (await ReadChoicesAsync(question, choices, fallback, attempts, false, cancellationToken).ConfigureAwait(false))[0];
+    public async ValueTask<string?> ChoiceAsync(string question, IReadOnlyList<string> choices, string? fallback = null, int? attempts = null, CancellationToken cancellationToken = default)
+    {
+        var answers = await ReadChoicesAsync(question, choices, fallback, attempts, false, cancellationToken).ConfigureAwait(false);
+        return answers is null ? null : answers[0];
+    }
 
-    public ValueTask<IReadOnlyList<string>> ChoicesAsync(string question, IReadOnlyList<string> choices, string? fallback = null, int? attempts = null, CancellationToken cancellationToken = default) =>
+    public ValueTask<IReadOnlyList<string>?> ChoicesAsync(string question, IReadOnlyList<string> choices, string? fallback = null, int? attempts = null, CancellationToken cancellationToken = default) =>
         ReadChoicesAsync(question, choices, fallback, attempts, true, cancellationToken);
 
-    private async ValueTask<IReadOnlyList<string>> ReadChoicesAsync(string question, IReadOnlyList<string> choices, string? fallback, int? attempts, bool multiple, CancellationToken cancellationToken)
+    private async ValueTask<IReadOnlyList<string>?> ReadChoicesAsync(string question, IReadOnlyList<string> choices, string? fallback, int? attempts, bool multiple, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(question);
         ArgumentNullException.ThrowIfNull(choices);
@@ -19,6 +22,8 @@ public partial class Command
         if (choices.Count == 0) throw new InvalidOperationException("Choice question must have at least 1 choice available.");
         if (attempts is <= 0) throw new ArgumentException("Maximum number of attempts must be a positive value.");
         var values = choices.ToArray();
+        cancellationToken.ThrowIfCancellationRequested();
+        if (!input.IsInteractive) return fallback is null ? null : ValidateChoices(values, fallback, multiple);
         var remaining = attempts;
         ArgumentException? lastFailure = null;
         while (true)

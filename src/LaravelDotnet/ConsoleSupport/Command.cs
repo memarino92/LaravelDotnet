@@ -64,6 +64,7 @@ public partial class Command : IConsoleCommand
     public virtual void Complete(CompletionInput input, CompletionSuggestions suggestions) => CommandCompletion.Complete(input.Input.BoundDefinition ?? Definition, input, suggestions);
 
     protected virtual ValueTask<int> HandleAsync(CancellationToken cancellationToken) => throw new InvalidOperationException("The command does not define a handler.");
+    protected virtual ValueTask InitializeAsync(CancellationToken cancellationToken) => ValueTask.CompletedTask;
 
     public ValueTask<int> CallAsync<T>(IEnumerable<string>? tokens = null, CancellationToken cancellationToken = default) where T : Command =>
         ActiveRunner().ForCaller(input).RunAsync<T>(tokens ?? [], output, reader, cancellationToken.CanBeCanceled ? cancellationToken : invocationToken);
@@ -87,6 +88,8 @@ public partial class Command : IConsoleCommand
         {
             SetInput(values); SetOutput(writer); SetReader(inputReader); runner = commandRunner; invocationToken = cancellationToken;
             Application = commandRunner.Application; Services = commandRunner.Services;
+            cancellationToken.ThrowIfCancellationRequested();
+            await InitializeAsync(cancellationToken).ConfigureAwait(false);
             cancellationToken.ThrowIfCancellationRequested();
             await CompleteMissingArgumentsAsync(cancellationToken).ConfigureAwait(false);
             CommandInputBinder.Validate(input, Definition);

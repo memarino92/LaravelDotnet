@@ -35,7 +35,9 @@ public partial class Command
     public async ValueTask<string?> AskAsync(string question, string? fallback = null, CancellationToken cancellationToken = default)
     {
         if (!cancellationToken.CanBeCanceled) cancellationToken = invocationToken;
-        cancellationToken.ThrowIfCancellationRequested(); Output.Write(question + " ");
+        cancellationToken.ThrowIfCancellationRequested();
+        if (!input.IsInteractive) return fallback;
+        Output.Write(question + " ");
         var answer = await Reader.ReadLineAsync(cancellationToken).ConfigureAwait(false);
         if (answer is null && fallback is null) throw new InvalidOperationException("Aborted.");
         answer = answer?.Trim(' ', '\t', '\n', '\r', '\0', '\v');
@@ -44,7 +46,7 @@ public partial class Command
 
     private async ValueTask CompleteMissingArgumentsAsync(CancellationToken cancellationToken)
     {
-        if (this is not IPromptsForMissingInput || (input.TryOption("no-interaction", out var interactive) && Arr.Truthy(interactive))) return;
+        if (this is not IPromptsForMissingInput || !input.IsInteractive) return;
         var definition = input.BoundDefinition ?? Definition;
         var supplied = input.SuppliedArguments?.ToHashSet(StringComparer.Ordinal) ?? input.Arguments().Keys.ToHashSet(StringComparer.Ordinal);
         var parameters = new Dictionary<string, object?>(StringComparer.Ordinal);
@@ -67,7 +69,7 @@ public partial class Command
             if (input.SuppliedOptions is not null && !input.SuppliedOptions.Contains(option.Name)) continue;
             if (input.TryOption(option.Name, out var value)) parameters["--" + option.Name] = value;
         }
-        SetInput(CommandInputBinder.BindValues(definition, parameters));
+        input.ReplaceValues(CommandInputBinder.BindValues(definition, parameters));
         await AfterPromptingForMissingArgumentsAsync(cancellationToken).ConfigureAwait(false);
     }
 }

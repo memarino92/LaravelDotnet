@@ -217,7 +217,15 @@ static async Task VerifyPackagedConsoleApplicationAsync()
     application.Add(new PackagedOptionDefaultsCommand());
     if (await application.CallValuesAsync("package:defaults", new Dictionary<string, object?> { ["--name"] = "default-name", ["--force"] = false }) != 0 || application.Output() != "defaults" + Environment.NewLine) throw new Exception("Packaged explicitly supplied default options counted as changes.");
     if (await application.CallAsync("package:defaults --force") != 1 || application.Output() != "changed" + Environment.NewLine) throw new Exception("Packaged changed option was not detected.");
-    Console.WriteLine("Verified packaged application aliases, typed/string/named calls, five descriptors, Unicode ASCII assets, namespaces, verbosity, option defaults and real completion protocols.");
+    application.Add(new PackagedNoninteractivePrompt()); application.Add(new PackagedRequiredPrompt());
+    using (var untouched = new StringReader("yes\nunused\n"))
+    {
+        if (await application.CallValuesAsync("package:prompt", new Dictionary<string, object?> { ["--no-interaction"] = false }, input: untouched) != 0 || application.Output() != "fallback|<null>" + Environment.NewLine || untouched.ReadToEnd() != "yes\nunused\n") throw new Exception("Packaged noninteractive defaults consumed input or ignored raw flag presence.");
+    }
+    try { await application.CallAsync("package:required --quiet"); throw new Exception("Packaged quiet missing argument was accepted."); }
+    catch (CommandInputException error) when (error.Message == "Not enough arguments (missing: \"name\").") { }
+    if (application.Output() != "") throw new Exception("Packaged quiet missing-input validation emitted output.");
+    Console.WriteLine("Verified packaged application aliases, typed/string/named calls, five descriptors, Unicode ASCII assets, namespaces, verbosity, option defaults, noninteractive prompts and real completion protocols.");
 }
 static void VerifyPackagedDatabaseUnitContracts()
 {
@@ -1384,6 +1392,23 @@ sealed class PackagedVerbosityCommand : Command
     {
         Line("quiet", ConsoleVerbosity.Quiet); Info("debug", ConsoleVerbosity.Debug); return ValueTask.FromResult(0);
     }
+}
+sealed class PackagedNoninteractivePrompt : Command
+{
+    private bool initialized;
+    protected override string Signature => "package:prompt";
+    protected override ValueTask InitializeAsync(CancellationToken cancellationToken) { initialized = true; return ValueTask.CompletedTask; }
+    protected override async ValueTask<int> HandleAsync(CancellationToken cancellationToken)
+    {
+        if (!initialized || Input().IsInteractive) throw new Exception("Packaged initialization or input interactivity was lost.");
+        var answer = await AskAsync("Question", "fallback"); var choice = await ChoiceAsync("Choose", new[] { "yes", "no" });
+        Line(answer + "|" + (choice ?? "<null>")); return 0;
+    }
+}
+sealed class PackagedRequiredPrompt : Command, IPromptsForMissingInput
+{
+    protected override string Signature => "package:required {name}";
+    protected override ValueTask<object?> PromptForMissingArgumentAsync(CommandArgumentDefinition argument, CancellationToken cancellationToken) => throw new Exception("Quiet command must not prompt.");
 }
 sealed class PackagedOptionDefaultsCommand : Command
 {

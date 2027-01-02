@@ -12,7 +12,7 @@ public sealed partial class ConsoleApplication
         var prefix = path + ":";
         return registrations.Where(pair => pair.Key.StartsWith(prefix, StringComparison.Ordinal) && pair.Key != prefix && pair.Value.Existing?.Definition.Name != path).Select(pair => pair.Key).ToArray();
     }
-    private TreeResolution? ResolveTree(IConsoleCommand command, string selectedName, IReadOnlyList<string>? rawTokens, IReadOnlyDictionary<string, object?>? parameters)
+    private TreeResolution? ResolveTree(IConsoleCommand command, string selectedName, IReadOnlyList<string>? rawTokens, IReadOnlyDictionary<string, object?>? parameters, bool interactive)
     {
         var path = command.Definition.Name;
         if (path.Length == 0 || TreeDescendants(path).Length == 0) return null;
@@ -29,6 +29,7 @@ public sealed partial class ConsoleApplication
                     : CommandInputBinder.Bind(definition, tokens, false, ignoreExtraArguments: true);
             }
             catch (CommandInputException failure) when (failure.Error != CommandInputError.InvalidDefinition) { break; }
+            if (tokens is null) level.IsInteractive = interactive;
             var unparsed = level.UnparsedTokens.ToArray();
             var consumed = tokens is null ? [] : tokens.Take(tokens.Length - unparsed.Length).ToArray();
             if (unparsed.Length == 0 || consumed.LastOrDefault() == "--" || unparsed[0] == "--") break;
