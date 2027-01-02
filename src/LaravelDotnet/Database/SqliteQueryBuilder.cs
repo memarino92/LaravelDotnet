@@ -5,7 +5,7 @@ namespace LaravelDotnet.Database;
 
 public sealed partial class SqliteQueryBuilder
 {
-    private readonly string? table;
+    private string? table;
     private string from;
     private string tableQualifier;
     private readonly List<object?> fromValues = [];
@@ -80,6 +80,22 @@ public sealed partial class SqliteQueryBuilder
     }
 
     private static object? CloneBinding(object? value) => value is byte[] bytes ? bytes.ToArray() : value;
+
+    /// <summary>Replaces the query source with a table and optional alias.</summary>
+    public SqliteQueryBuilder From(string table, string? alias = null)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(table);
+        if (alias is not null) ArgumentException.ThrowIfNullOrEmpty(alias);
+        var source = alias is null ? table : table + " as " + alias;
+        var wrapped = Wrap(source);
+        var qualifier = Quote(GetTableName(source));
+        this.table = source;
+        from = wrapped;
+        tableQualifier = qualifier;
+        fromValues.Clear();
+        HasSubquerySource = false;
+        return this;
+    }
 
     /// <summary>Replaces the source with an independently bound subquery snapshot.</summary>
     public SqliteQueryBuilder FromSub(SqliteQueryBuilder query, string alias)
