@@ -6,10 +6,15 @@ namespace LaravelDotnet.ConsoleSupport;
 // Adapted from Symfony Console OutputWrapper (Fabien Potencier and Krisztián Ferenczi).
 // See LICENSE.symfony.md. Its wrapping expression credits user557597 (SLN):
 // https://stackoverflow.com/a/20434776/1476819
-internal static class ConsoleOutputWrapper
+/// <summary>Column-aware wrapping for tagged console text and UTF-8 input.</summary>
+public static class ConsoleOutputWrapper
 {
-    internal static string Wrap(string text, int width)
+    /// <summary>Wraps tagged terminal text by display columns, keeping URLs whole unless explicitly allowed to cut them.</summary>
+    public static string Wrap(string text, int width, string lineBreak = "\n", bool allowCutUrls = false)
     {
+        ArgumentNullException.ThrowIfNull(text);
+        ArgumentNullException.ThrowIfNull(lineBreak);
+        ArgumentOutOfRangeException.ThrowIfNegative(width);
         if (width == 0) return text;
         const string filler = "\ufdd0";
         var wide = new Dictionary<string, string>(StringComparer.Ordinal); var clusters = false;
@@ -24,7 +29,7 @@ internal static class ConsoleOutputWrapper
         const string tagPattern = @"(?<!\\)<(?:(?:[a-z](?:[^\\<>]++|\\.)*+)|/(?:[a-z][^<>]*+)?)>";
         text = Str.ReplaceMatches("#" + tagPattern + "#iux", (Func<IReadOnlyDictionary<string, string>, object?>)(match => { tags.Add(match["0"]); return marker; }), text)!;
         var escapes = text.Contains(@"\<", StringComparison.Ordinal) || text.Contains(@"\>", StringComparison.Ordinal);
-        var urls = Str.IsMatch(@"#https?://\S+#i", text); width = Math.Min(width, tags.Count > 0 || escapes || urls || clusters ? 900 : 65535);
+        var urls = !allowCutUrls && Str.IsMatch(@"#https?://\S+#i", text); width = Math.Min(width, tags.Count > 0 || escapes || urls || clusters ? 900 : 65535);
         var characterPattern = escapes || clusters ? "(?&char)" : "."; var cutCharacter = urls ? "(?!(?&url))" + characterPattern : characterPattern;
         var row = tags.Count > 0 ? $"(?:(?:{marker}*+{characterPattern}){{1,{width}}}{marker}*+|{marker}++)" : $"{characterPattern}{{1,{width}}}";
         var cut = tags.Count > 0 ? $"(?:(?:{marker}*+{cutCharacter}){{1,{width}}}|{marker}++)" : urls ? $"(?:{cutCharacter}){{1,{width}}}" : row;
@@ -39,6 +44,10 @@ internal static class ConsoleOutputWrapper
             for (var index = 1; index < parts.Length; index++) restored.Append(tags[index - 1]).Append(parts[index]); result = restored.ToString();
         }
         if (wide.Count > 0) result = result.Replace(filler, "", StringComparison.Ordinal);
-        return result.Replace(" \n", "\n", StringComparison.Ordinal);
+        return result.Replace(" \n", "\n", StringComparison.Ordinal).Replace("\n", lineBreak, StringComparison.Ordinal);
     }
+
+    /// <summary>Decodes UTF-8 input, replacing malformed byte sequences, then wraps the resulting text.</summary>
+    public static string Wrap(ReadOnlySpan<byte> utf8, int width, string lineBreak = "\n", bool allowCutUrls = false)
+        => Wrap(Encoding.UTF8.GetString(utf8), width, lineBreak, allowCutUrls);
 }
