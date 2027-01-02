@@ -1,0 +1,1794 @@
+{
+    "cases": [
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "column": "coalesce(score, 0)",
+            "shape": "list",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(score, 0) in (1, 3)",
+            "ids": [
+                1,
+                3
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "column": "coalesce(score, 0)",
+            "shape": "expressions",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(score, 0) in (1, 1 + 2)",
+            "ids": [
+                1,
+                3
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "column": "coalesce(score, 0)",
+            "shape": "empty",
+            "sql": "select * from \"users\" where \"id\" > 0 and 0 = 1",
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "column": "coalesce(score, 0)",
+            "shape": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(score, 0) in (null, 2)",
+            "ids": [
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "column": "coalesce(score, 0)",
+            "shape": "integer",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(score, 0) in (1, 3)",
+            "ids": [
+                1,
+                3
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "column": "coalesce(score, 0)",
+            "shape": "integer-empty",
+            "sql": "select * from \"users\" where \"id\" > 0 and 0 = 1",
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "column": "coalesce(score, 0)",
+            "shape": "subquery",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(score, 0) in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                1,
+                2,
+                3
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "column": "coalesce(score, 0)",
+            "shape": "callback",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(score, 0) in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                1,
+                2,
+                3
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "column": "coalesce(score, 0)",
+            "shape": "model-source",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(score, 0) in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                1,
+                2,
+                3
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "column": "score is not null",
+            "shape": "list",
+            "sql": "select * from \"users\" where \"id\" > 0 and score is not null in (1, 3)",
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "column": "score is not null",
+            "shape": "expressions",
+            "sql": "select * from \"users\" where \"id\" > 0 and score is not null in (1, 1 + 2)",
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "column": "score is not null",
+            "shape": "empty",
+            "sql": "select * from \"users\" where \"id\" > 0 and 0 = 1",
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "column": "score is not null",
+            "shape": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and score is not null in (null, 2)",
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "column": "score is not null",
+            "shape": "integer",
+            "sql": "select * from \"users\" where \"id\" > 0 and score is not null in (1, 3)",
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "column": "score is not null",
+            "shape": "integer-empty",
+            "sql": "select * from \"users\" where \"id\" > 0 and 0 = 1",
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "column": "score is not null",
+            "shape": "subquery",
+            "sql": "select * from \"users\" where \"id\" > 0 and score is not null in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "column": "score is not null",
+            "shape": "callback",
+            "sql": "select * from \"users\" where \"id\" > 0 and score is not null in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "column": "score is not null",
+            "shape": "model-source",
+            "sql": "select * from \"users\" where \"id\" > 0 and score is not null in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "column": "coalesce(score, 0)",
+            "shape": "list",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(score, 0) in (1, 3)",
+            "ids": [
+                1,
+                3
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "column": "coalesce(score, 0)",
+            "shape": "expressions",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(score, 0) in (1, 1 + 2)",
+            "ids": [
+                1,
+                3
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "column": "coalesce(score, 0)",
+            "shape": "empty",
+            "sql": "select * from \"users\" where \"id\" = 1 or 0 = 1",
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "column": "coalesce(score, 0)",
+            "shape": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(score, 0) in (null, 2)",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "column": "coalesce(score, 0)",
+            "shape": "integer",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(score, 0) in (1, 3)",
+            "ids": [
+                1,
+                3
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "column": "coalesce(score, 0)",
+            "shape": "integer-empty",
+            "sql": "select * from \"users\" where \"id\" = 1 or 0 = 1",
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "column": "coalesce(score, 0)",
+            "shape": "subquery",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(score, 0) in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                1,
+                2,
+                3
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "column": "coalesce(score, 0)",
+            "shape": "callback",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(score, 0) in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                1,
+                2,
+                3
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "column": "coalesce(score, 0)",
+            "shape": "model-source",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(score, 0) in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                1,
+                2,
+                3
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "column": "score is not null",
+            "shape": "list",
+            "sql": "select * from \"users\" where \"id\" = 1 or score is not null in (1, 3)",
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "column": "score is not null",
+            "shape": "expressions",
+            "sql": "select * from \"users\" where \"id\" = 1 or score is not null in (1, 1 + 2)",
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "column": "score is not null",
+            "shape": "empty",
+            "sql": "select * from \"users\" where \"id\" = 1 or 0 = 1",
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "column": "score is not null",
+            "shape": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or score is not null in (null, 2)",
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "column": "score is not null",
+            "shape": "integer",
+            "sql": "select * from \"users\" where \"id\" = 1 or score is not null in (1, 3)",
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "column": "score is not null",
+            "shape": "integer-empty",
+            "sql": "select * from \"users\" where \"id\" = 1 or 0 = 1",
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "column": "score is not null",
+            "shape": "subquery",
+            "sql": "select * from \"users\" where \"id\" = 1 or score is not null in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "column": "score is not null",
+            "shape": "callback",
+            "sql": "select * from \"users\" where \"id\" = 1 or score is not null in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "column": "score is not null",
+            "shape": "model-source",
+            "sql": "select * from \"users\" where \"id\" = 1 or score is not null in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "column": "coalesce(score, 0)",
+            "shape": "list",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(score, 0) not in (1, 3)",
+            "ids": [
+                2,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "column": "coalesce(score, 0)",
+            "shape": "expressions",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(score, 0) not in (1, 1 + 2)",
+            "ids": [
+                2,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "column": "coalesce(score, 0)",
+            "shape": "empty",
+            "sql": "select * from \"users\" where \"id\" > 0 and 1 = 1",
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "column": "coalesce(score, 0)",
+            "shape": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(score, 0) not in (null, 2)",
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "column": "coalesce(score, 0)",
+            "shape": "integer",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(score, 0) not in (1, 3)",
+            "ids": [
+                2,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "column": "coalesce(score, 0)",
+            "shape": "integer-empty",
+            "sql": "select * from \"users\" where \"id\" > 0 and 1 = 1",
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "column": "coalesce(score, 0)",
+            "shape": "subquery",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(score, 0) not in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "column": "coalesce(score, 0)",
+            "shape": "callback",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(score, 0) not in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "column": "coalesce(score, 0)",
+            "shape": "model-source",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(score, 0) not in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "column": "score is not null",
+            "shape": "list",
+            "sql": "select * from \"users\" where \"id\" > 0 and score is not null not in (1, 3)",
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "column": "score is not null",
+            "shape": "expressions",
+            "sql": "select * from \"users\" where \"id\" > 0 and score is not null not in (1, 1 + 2)",
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "column": "score is not null",
+            "shape": "empty",
+            "sql": "select * from \"users\" where \"id\" > 0 and 1 = 1",
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "column": "score is not null",
+            "shape": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and score is not null not in (null, 2)",
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "column": "score is not null",
+            "shape": "integer",
+            "sql": "select * from \"users\" where \"id\" > 0 and score is not null not in (1, 3)",
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "column": "score is not null",
+            "shape": "integer-empty",
+            "sql": "select * from \"users\" where \"id\" > 0 and 1 = 1",
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "column": "score is not null",
+            "shape": "subquery",
+            "sql": "select * from \"users\" where \"id\" > 0 and score is not null not in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "column": "score is not null",
+            "shape": "callback",
+            "sql": "select * from \"users\" where \"id\" > 0 and score is not null not in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "column": "score is not null",
+            "shape": "model-source",
+            "sql": "select * from \"users\" where \"id\" > 0 and score is not null not in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "column": "coalesce(score, 0)",
+            "shape": "list",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(score, 0) not in (1, 3)",
+            "ids": [
+                1,
+                2,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "column": "coalesce(score, 0)",
+            "shape": "expressions",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(score, 0) not in (1, 1 + 2)",
+            "ids": [
+                1,
+                2,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "column": "coalesce(score, 0)",
+            "shape": "empty",
+            "sql": "select * from \"users\" where \"id\" = 1 or 1 = 1",
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "column": "coalesce(score, 0)",
+            "shape": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(score, 0) not in (null, 2)",
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "column": "coalesce(score, 0)",
+            "shape": "integer",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(score, 0) not in (1, 3)",
+            "ids": [
+                1,
+                2,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "column": "coalesce(score, 0)",
+            "shape": "integer-empty",
+            "sql": "select * from \"users\" where \"id\" = 1 or 1 = 1",
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "column": "coalesce(score, 0)",
+            "shape": "subquery",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(score, 0) not in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                1,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "column": "coalesce(score, 0)",
+            "shape": "callback",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(score, 0) not in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                1,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "column": "coalesce(score, 0)",
+            "shape": "model-source",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(score, 0) not in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                1,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "column": "score is not null",
+            "shape": "list",
+            "sql": "select * from \"users\" where \"id\" = 1 or score is not null not in (1, 3)",
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "column": "score is not null",
+            "shape": "expressions",
+            "sql": "select * from \"users\" where \"id\" = 1 or score is not null not in (1, 1 + 2)",
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "column": "score is not null",
+            "shape": "empty",
+            "sql": "select * from \"users\" where \"id\" = 1 or 1 = 1",
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "column": "score is not null",
+            "shape": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or score is not null not in (null, 2)",
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "column": "score is not null",
+            "shape": "integer",
+            "sql": "select * from \"users\" where \"id\" = 1 or score is not null not in (1, 3)",
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "column": "score is not null",
+            "shape": "integer-empty",
+            "sql": "select * from \"users\" where \"id\" = 1 or 1 = 1",
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "column": "score is not null",
+            "shape": "subquery",
+            "sql": "select * from \"users\" where \"id\" = 1 or score is not null not in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "column": "score is not null",
+            "shape": "callback",
+            "sql": "select * from \"users\" where \"id\" = 1 or score is not null not in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "column": "score is not null",
+            "shape": "model-source",
+            "sql": "select * from \"users\" where \"id\" = 1 or score is not null not in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "column": "coalesce(score, 0)",
+            "shape": "list",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(score, 0) in (1, 3)",
+            "ids": [
+                1,
+                3
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "column": "coalesce(score, 0)",
+            "shape": "expressions",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(score, 0) in (1, 1 + 2)",
+            "ids": [
+                1,
+                3
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "column": "coalesce(score, 0)",
+            "shape": "empty",
+            "sql": "select * from \"users\" where \"id\" > 0 and 0 = 1",
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "column": "coalesce(score, 0)",
+            "shape": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(score, 0) in (null, 2)",
+            "ids": [
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "column": "coalesce(score, 0)",
+            "shape": "integer",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(score, 0) in (1, 3)",
+            "ids": [
+                1,
+                3
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "column": "coalesce(score, 0)",
+            "shape": "integer-empty",
+            "sql": "select * from \"users\" where \"id\" > 0 and 0 = 1",
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "column": "coalesce(score, 0)",
+            "shape": "subquery",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(score, 0) in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                1,
+                2,
+                3
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "column": "coalesce(score, 0)",
+            "shape": "callback",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(score, 0) in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                1,
+                2,
+                3
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "column": "coalesce(score, 0)",
+            "shape": "model-source",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(score, 0) in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                1,
+                2,
+                3
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "column": "score is not null",
+            "shape": "list",
+            "sql": "select * from \"users\" where \"id\" > 0 and score is not null in (1, 3)",
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "column": "score is not null",
+            "shape": "expressions",
+            "sql": "select * from \"users\" where \"id\" > 0 and score is not null in (1, 1 + 2)",
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "column": "score is not null",
+            "shape": "empty",
+            "sql": "select * from \"users\" where \"id\" > 0 and 0 = 1",
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "column": "score is not null",
+            "shape": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and score is not null in (null, 2)",
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "column": "score is not null",
+            "shape": "integer",
+            "sql": "select * from \"users\" where \"id\" > 0 and score is not null in (1, 3)",
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "column": "score is not null",
+            "shape": "integer-empty",
+            "sql": "select * from \"users\" where \"id\" > 0 and 0 = 1",
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "column": "score is not null",
+            "shape": "subquery",
+            "sql": "select * from \"users\" where \"id\" > 0 and score is not null in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "column": "score is not null",
+            "shape": "callback",
+            "sql": "select * from \"users\" where \"id\" > 0 and score is not null in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "column": "score is not null",
+            "shape": "model-source",
+            "sql": "select * from \"users\" where \"id\" > 0 and score is not null in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "column": "coalesce(score, 0)",
+            "shape": "list",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(score, 0) in (1, 3)",
+            "ids": [
+                1,
+                3
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "column": "coalesce(score, 0)",
+            "shape": "expressions",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(score, 0) in (1, 1 + 2)",
+            "ids": [
+                1,
+                3
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "column": "coalesce(score, 0)",
+            "shape": "empty",
+            "sql": "select * from \"users\" where \"id\" = 1 or 0 = 1",
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "column": "coalesce(score, 0)",
+            "shape": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(score, 0) in (null, 2)",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "column": "coalesce(score, 0)",
+            "shape": "integer",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(score, 0) in (1, 3)",
+            "ids": [
+                1,
+                3
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "column": "coalesce(score, 0)",
+            "shape": "integer-empty",
+            "sql": "select * from \"users\" where \"id\" = 1 or 0 = 1",
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "column": "coalesce(score, 0)",
+            "shape": "subquery",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(score, 0) in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                1,
+                2,
+                3
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "column": "coalesce(score, 0)",
+            "shape": "callback",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(score, 0) in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                1,
+                2,
+                3
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "column": "coalesce(score, 0)",
+            "shape": "model-source",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(score, 0) in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                1,
+                2,
+                3
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "column": "score is not null",
+            "shape": "list",
+            "sql": "select * from \"users\" where \"id\" = 1 or score is not null in (1, 3)",
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "column": "score is not null",
+            "shape": "expressions",
+            "sql": "select * from \"users\" where \"id\" = 1 or score is not null in (1, 1 + 2)",
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "column": "score is not null",
+            "shape": "empty",
+            "sql": "select * from \"users\" where \"id\" = 1 or 0 = 1",
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "column": "score is not null",
+            "shape": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or score is not null in (null, 2)",
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "column": "score is not null",
+            "shape": "integer",
+            "sql": "select * from \"users\" where \"id\" = 1 or score is not null in (1, 3)",
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "column": "score is not null",
+            "shape": "integer-empty",
+            "sql": "select * from \"users\" where \"id\" = 1 or 0 = 1",
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "column": "score is not null",
+            "shape": "subquery",
+            "sql": "select * from \"users\" where \"id\" = 1 or score is not null in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "column": "score is not null",
+            "shape": "callback",
+            "sql": "select * from \"users\" where \"id\" = 1 or score is not null in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "column": "score is not null",
+            "shape": "model-source",
+            "sql": "select * from \"users\" where \"id\" = 1 or score is not null in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "column": "coalesce(score, 0)",
+            "shape": "list",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(score, 0) not in (1, 3)",
+            "ids": [
+                2,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "column": "coalesce(score, 0)",
+            "shape": "expressions",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(score, 0) not in (1, 1 + 2)",
+            "ids": [
+                2,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "column": "coalesce(score, 0)",
+            "shape": "empty",
+            "sql": "select * from \"users\" where \"id\" > 0 and 1 = 1",
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "column": "coalesce(score, 0)",
+            "shape": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(score, 0) not in (null, 2)",
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "column": "coalesce(score, 0)",
+            "shape": "integer",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(score, 0) not in (1, 3)",
+            "ids": [
+                2,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "column": "coalesce(score, 0)",
+            "shape": "integer-empty",
+            "sql": "select * from \"users\" where \"id\" > 0 and 1 = 1",
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "column": "coalesce(score, 0)",
+            "shape": "subquery",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(score, 0) not in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "column": "coalesce(score, 0)",
+            "shape": "callback",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(score, 0) not in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "column": "coalesce(score, 0)",
+            "shape": "model-source",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(score, 0) not in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "column": "score is not null",
+            "shape": "list",
+            "sql": "select * from \"users\" where \"id\" > 0 and score is not null not in (1, 3)",
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "column": "score is not null",
+            "shape": "expressions",
+            "sql": "select * from \"users\" where \"id\" > 0 and score is not null not in (1, 1 + 2)",
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "column": "score is not null",
+            "shape": "empty",
+            "sql": "select * from \"users\" where \"id\" > 0 and 1 = 1",
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "column": "score is not null",
+            "shape": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and score is not null not in (null, 2)",
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "column": "score is not null",
+            "shape": "integer",
+            "sql": "select * from \"users\" where \"id\" > 0 and score is not null not in (1, 3)",
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "column": "score is not null",
+            "shape": "integer-empty",
+            "sql": "select * from \"users\" where \"id\" > 0 and 1 = 1",
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "column": "score is not null",
+            "shape": "subquery",
+            "sql": "select * from \"users\" where \"id\" > 0 and score is not null not in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "column": "score is not null",
+            "shape": "callback",
+            "sql": "select * from \"users\" where \"id\" > 0 and score is not null not in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "column": "score is not null",
+            "shape": "model-source",
+            "sql": "select * from \"users\" where \"id\" > 0 and score is not null not in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "column": "coalesce(score, 0)",
+            "shape": "list",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(score, 0) not in (1, 3)",
+            "ids": [
+                1,
+                2,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "column": "coalesce(score, 0)",
+            "shape": "expressions",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(score, 0) not in (1, 1 + 2)",
+            "ids": [
+                1,
+                2,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "column": "coalesce(score, 0)",
+            "shape": "empty",
+            "sql": "select * from \"users\" where \"id\" = 1 or 1 = 1",
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "column": "coalesce(score, 0)",
+            "shape": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(score, 0) not in (null, 2)",
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "column": "coalesce(score, 0)",
+            "shape": "integer",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(score, 0) not in (1, 3)",
+            "ids": [
+                1,
+                2,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "column": "coalesce(score, 0)",
+            "shape": "integer-empty",
+            "sql": "select * from \"users\" where \"id\" = 1 or 1 = 1",
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "column": "coalesce(score, 0)",
+            "shape": "subquery",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(score, 0) not in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                1,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "column": "coalesce(score, 0)",
+            "shape": "callback",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(score, 0) not in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                1,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "column": "coalesce(score, 0)",
+            "shape": "model-source",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(score, 0) not in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                1,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "column": "score is not null",
+            "shape": "list",
+            "sql": "select * from \"users\" where \"id\" = 1 or score is not null not in (1, 3)",
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "column": "score is not null",
+            "shape": "expressions",
+            "sql": "select * from \"users\" where \"id\" = 1 or score is not null not in (1, 1 + 2)",
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "column": "score is not null",
+            "shape": "empty",
+            "sql": "select * from \"users\" where \"id\" = 1 or 1 = 1",
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "column": "score is not null",
+            "shape": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or score is not null not in (null, 2)",
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "column": "score is not null",
+            "shape": "integer",
+            "sql": "select * from \"users\" where \"id\" = 1 or score is not null not in (1, 3)",
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "column": "score is not null",
+            "shape": "integer-empty",
+            "sql": "select * from \"users\" where \"id\" = 1 or 1 = 1",
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "column": "score is not null",
+            "shape": "subquery",
+            "sql": "select * from \"users\" where \"id\" = 1 or score is not null not in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "column": "score is not null",
+            "shape": "callback",
+            "sql": "select * from \"users\" where \"id\" = 1 or score is not null not in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "column": "score is not null",
+            "shape": "model-source",
+            "sql": "select * from \"users\" where \"id\" = 1 or score is not null not in (select \"score\" from \"users\" where \"id\" <= 3)",
+            "ids": [
+                1,
+                4
+            ]
+        }
+    ]
+}
