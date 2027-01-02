@@ -43,4 +43,5 @@ public sealed class ConsoleDebugFormatter
         return sessions.TryGetValue(id, out var session) ? session : throw new InvalidOperationException($"Debug formatting session \"{id}\" has not been started.");
     }
     private static string Border(Session session) => $"<bg={Colors[session.Color]}> </>";
+    internal void Forget(string id) => sessions.Remove(id);
 }
