@@ -159,4 +159,4 @@ Date and interval creation retain [Carbon's MIT notice](LICENSE.carbon.md); date
 
 Native regex validation uses PCRE.NET and PCRE2, with their BSD and sljit notices in [LICENSE.pcre.md](LICENSE.pcre.md).
 
-ANSI color conversion retains the credited [colormath MIT notice](LICENSE.colormath.md), alongside the Symfony Console notice.
+ANSI color conversion retains the credited [colormath MIT notice](LICENSE.colormath.md), alongside the Symfony Console notice. Terminal wrapping retains the [wcwidth MIT notice](LICENSE.wcwidth.md) for the pinned Unicode width tables.

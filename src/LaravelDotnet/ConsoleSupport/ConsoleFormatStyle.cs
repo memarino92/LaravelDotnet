@@ -6,7 +6,7 @@ namespace LaravelDotnet.ConsoleSupport;
 public enum ConsoleColorMode { Ansi4, Ansi8, Ansi24 }
 
 /// <summary>ANSI foreground/background, ordered style options and optional OSC 8 hyperlinks.</summary>
-public sealed class ConsoleFormatStyle
+public sealed class ConsoleFormatStyle : IConsoleFormatStyle
 {
     private static readonly string[] Colors = ["black", "red", "green", "yellow", "blue", "magenta", "cyan", "white", "default", "gray", "bright-red", "bright-green", "bright-yellow", "bright-blue", "bright-magenta", "bright-cyan", "bright-white"];
     private static readonly Dictionary<string, (int Set, int Unset)> Options = new(StringComparer.Ordinal)
@@ -46,6 +46,7 @@ public sealed class ConsoleFormatStyle
     public ConsoleFormatStyle UnsetOption(string option) => SetOptions(options.Where(value => value != option));
     public ConsoleFormatStyle SetHref(string url) { ArgumentNullException.ThrowIfNull(url); href = url; return this; }
     public ConsoleFormatStyle Clone() => new(foreground, background, options, ColorMode, supportsHyperlinks) { href = href };
+    IConsoleFormatStyle IConsoleFormatStyle.Clone() => Clone();
     public string Apply(string text)
     {
         ArgumentNullException.ThrowIfNull(text);
