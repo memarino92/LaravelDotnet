@@ -62,6 +62,7 @@ try {
         ./tools/fixtures.ps1 -Suite console-command-mutex -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-task-components -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-view-messages -Php $Php -Check
+        ./tools/fixtures.ps1 -Suite console-manual-failure -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-ascii-data -Php $Php -Check
     }
     python ./tools/generate-conditional-rule-builders.py --check
@@ -88,6 +89,7 @@ try {
     }
     $results = [IO.Directory]::CreateTempSubdirectory('laravel-tests-').FullName
     $built = [bool]$NoBuild
+    [long] $totalPassed = 0
     foreach ($partition in $partitions) {
         $arguments = @('test', '--no-restore', '-c', 'Release', '--filter', $partition.Filter, '--logger', "trx;LogFileName=$($partition.Name).trx", '--results-directory', $results)
         if ($built) { $arguments += '--no-build' }
@@ -97,9 +99,11 @@ try {
         $report = Join-Path $results "$($partition.Name).trx"
         if (!(Test-Path -LiteralPath $report)) { throw "The $($partition.Name) test partition produced no verification report." }
         $verification = Assert-LaravelTestReport -Path $report
+        $totalPassed += [long]$verification.Passed
         Write-Output "Verified $($verification.Passed) passed results in the $($partition.Name) partition without loading the report into memory."
     }
     if (@(Get-ChildItem -LiteralPath $results -Filter '*.trx' -File).Count -ne $partitions.Count) { throw 'Test partitions did not produce exactly one verification report each.' }
+    Write-Output "Verified $totalPassed passed results across $($partitions.Count) test partitions."
     if ($VerifyPackage) { ./tools/verify-package.ps1 -Profile $Profile }
 } finally {
     try {

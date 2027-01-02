@@ -3422,6 +3422,14 @@
       "files": {
         "tests/Console/View/ComponentsTest.php": "d27e502a0b2bf5ce9aac567cb505c222fba5a63e509498b91c0420c9a5d7cd2d"
       }
+    },
+    "console-manual-failure": {
+      "exporter": "export-console-manual-failure.php",
+      "reference": true,
+      "referenceFramework": true,
+      "files": {
+        "tests/Integration/Console/CommandManualFailTest.php": "878ed560d7faf7d9ff7b7494b0ecc788aaac67a546a62d98c944a274ab5c22ad"
+      }
     }
   }
 }
