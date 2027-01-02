@@ -41,6 +41,7 @@ Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post sl
 | [Console commands](docs/console-commands.md) | Signatures, structured/argv input, scoped execution and interactive choices |
 | [Console application](docs/console-application.md) | Command discovery, named calls, five descriptor formats and shell completion |
 | [Console progress](docs/console-progress.md) | Progress callbacks, iterator tracking, redrawable sections and taskbar indicators |
+| [Table rendering](docs/console-tables.md) | Command tables, spans, layouts, widths, styles and section appends |
 | [Table cells and styles](docs/console-table-styles.md) | Cell values, span metadata, separators, alignment and table style configuration |
 | [Database](docs/database.md) | SQLite select queries, migration history, and batch ordering |
 | [Authentication and authorization](docs/auth.md) | ASP.NET Core guards, credential providers, abilities, policies, and endpoint filters |
