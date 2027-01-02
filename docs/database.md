@@ -559,3 +559,19 @@ Typed model queries expose `Union(otherModelQuery)` and `UnionAll(otherModelQuer
 `FromSub(source, alias)` replaces a raw or model query's source with an independent subquery snapshot. Source bindings remain isolated from outer predicates, selections and joins; nested and union sources compose normally. Replacing the source discards the previous source bindings, and cloning preserves an independent copy. A model query accepts another model query as the source, applying its read preparation and scopes through `ToBase` first. The outer query controls execution and model hydration.
 
 For model scopes and relationship predicates that use the model's qualified table name, use that table name as the subquery alias and retain the required columns. With a subquery source, `Latest()`/`Oldest()` keep the default creation timestamp unqualified even when joins exist, matching Laravel. Supply an explicit qualified column if multiple projected sources expose the timestamp.
+
+`Chunk(count, callback)` processes ordered query results a batch at a time; the callback receives a read-only batch and a one-based page number. Return `false` to stop immediately. Raw queries take the connection first and an optional transaction last; model queries retain their connection, transaction, scopes, hydration and eager loading. A raw query requires explicit ordering. A model query defaults to its qualified primary key. Initial limits and offsets constrain the entire traversal. `Chunk(0, ...)` performs no reads after ordering validation; negative sizes throw.
+
+`Each(callback, count: 1000)` calls a boolean callback for every item, stopping on `false`; its zero-based callback index resets in each batch, matching Laravel. `ChunkMap(callback, count: 1000)` transforms items batch by batch and returns a materialized read-only list containing every mapped value.
+
+`Lazy(chunkSize: 1000)` returns a deferred `IEnumerable` and requires a positive size. It captures the initial bounds when created, reads only when enumerated and releases completed batches before fetching another. Early disposal or LINQ `Take` stops further reads; repeated enumeration starts from the captured bounds. Keep the caller's connection and transaction available during enumeration. Chunking/lazy reads mutate the query's page bounds, so clone the query before traversal when retaining its original state. `GetLimit()` and `GetOffset()` inspect raw query bounds, including compound-union bounds.
+
+```csharp
+var completed = Model.Query<User>(connection).Chunk(200, (users, page) =>
+{
+    ProcessBatch(users, page);
+    return true;
+});
+foreach (var user in Model.Query<User>(connection).Lazy(200))
+    ProcessUser(user);
+```
