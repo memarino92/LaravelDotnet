@@ -32,6 +32,7 @@ public partial class Command
             return IsolatedExitCode;
         }
         try {return await HandleAsync(cancellationToken).ConfigureAwait(false);}
+        catch(ManuallyFailedException error) {OutputComponents().Error(error.Message); return 1;}
         finally {if(IsolationEnabled) CommandIsolationMutex().Forget(this);}
     }
 }

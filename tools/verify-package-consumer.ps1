@@ -155,6 +155,14 @@ static async Task VerifyPackagedConsoleCommandsAsync()
     if (!isolatedPackageMutex.Create(isolatedPackageCommand) || await runner.RunAsync(isolatedPackageCommand, new[] { "--isolated=12" }) != 12 || isolatedPackageCommand.Ran != 0) throw new Exception("Packaged command isolation did not prevent contention.");
     isolatedPackageMutex.Forget(isolatedPackageCommand);
     if (await runner.RunAsync(isolatedPackageCommand, new[] { "--isolated" }) != 7 || await runner.RunAsync(isolatedPackageCommand, new[] { "--isolated" }) != 7 || isolatedPackageCommand.Ran != 2) throw new Exception("Packaged command isolation did not release the completed lease.");
+    using (var manualFailureOutput = new StringWriter())
+    {
+        var manualFailureCommand = new PackagedManualFailureCommand();
+        if (await runner.RunAsync(manualFailureCommand, new[] { "--isolated" }, manualFailureOutput) != 1 || await runner.RunAsync(manualFailureCommand, new[] { "--isolated" }, manualFailureOutput) != 1 || !manualFailureOutput.ToString().Contains("ERROR  Whoops!")) throw new Exception("Packaged manual failure lost status, rendering or mutex cleanup.");
+        var manualOriginal = new InvalidOperationException("kept"); Exception? manualObserved = null;
+        try { manualFailureCommand.Fail(manualOriginal); } catch (Exception failure) { manualObserved = failure; }
+        if (!ReferenceEquals(manualOriginal, manualObserved)) throw new Exception("Packaged command failure replaced the original exception.");
+    }
     var metadata = new PackagedConsoleParent(trace, scope.ServiceProvider.GetRequiredService<PackagedConsoleMarker>());
     if (metadata.Name != "greet" || !metadata.Aliases.SequenceEqual(new[] { "hello" })) throw new Exception("Packaged command metadata lost signature aliases.");
     var definition = new CommandSignatureDefinition("manual", new[] { new CommandArgumentDefinition("user", required: true) }, new[] { new CommandOptionDefinition("token", valueRequired: true) });
@@ -1514,6 +1522,11 @@ sealed class PackagedConsoleTrace
 {
     public List<string> Calls { get; } = new();
     public List<PackagedConsoleMarker> Markers { get; } = new();
+}
+sealed class PackagedManualFailureCommand : Command, IIsolatable
+{
+    protected override string Signature => "package:manual-failure";
+    protected override ValueTask<int> HandleAsync(CancellationToken cancellationToken) { Fail("Whoops!"); return ValueTask.FromResult(0); }
 }
 sealed class PackagedIsolatedCommand : Command, IIsolatable
 {

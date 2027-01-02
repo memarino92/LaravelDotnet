@@ -44,6 +44,7 @@ Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post sl
 | [Table rendering](docs/console-tables.md) | Command tables, spans, layouts, widths, styles and section appends |
 | [Console output channels](docs/console-output-channels.md) | Independent stdout/stderr, sections, memory buffers and capture while writing |
 | [Command isolation](docs/console-command-isolation.md) | Cache mutexes, optional isolated execution, blocked exit codes and cleanup |
+| [Manual command failure](docs/console-command-failure.md) | Deliberate failure status, rendered errors, exception identity and isolation cleanup |
 | [Task components](docs/console-task-components.md) | Task status rendering, runtime formatting, async callbacks and shared text mutators |
 | [View messages](docs/console-view-messages.md) | Labeled messages, alerts, lists, two-column details and command component access |
 | [Table cells and styles](docs/console-table-styles.md) | Cell values, span metadata, separators, alignment and table style configuration |
