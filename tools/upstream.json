@@ -3379,6 +3379,15 @@
       "files": {
         "Tests/Helper/TableTest.php": "836c28e8d2b216761bc195cc5d86e783a0c2e15f68b65aa48859eb400338c58b"
       }
+    },
+    "console-output-channels": {
+      "dependency": "symfony-console",
+      "exporter": "export-console-output-channels.php",
+      "reference": true,
+      "referenceFramework": true,
+      "files": {
+        "Tests/Output/ConsoleOutputTest.php": "fa396d22256c89de04b829d22121a88539faa95bd3679f1c5ce2570f3b0d5e17"
+      }
     }
   }
 }
