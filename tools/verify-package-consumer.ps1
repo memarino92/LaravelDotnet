@@ -318,6 +318,12 @@ static async Task VerifyPackagedConsoleCommandsAsync()
             .WhereValueBetween(2, new LaravelDotnet.Database.SqlExpression("1"), new LaravelDotnet.Database.SqlExpression("3")).Get();
         var packagedRangeSubquery = new LaravelDotnet.Database.SqliteQueryBuilder("items").WhereBetweenColumnsSubquery(q => q.SelectRaw("?", 2), "id", "id").Get(packagedSimpleDb);
         if (packagedRanges.Count != 3 || packagedRangeSubquery.Count != 1 || !Equals(packagedRangeSubquery[0]["id"], 2L)) throw new Exception("Packaged range predicates lost expression bounds, value comparisons or scalar callback bindings.");
+        var packagedCondition = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb)
+            .Where(new LaravelDotnet.Database.SqlConditionExpression("id = 2")).Get();
+        var packagedHavingCondition = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb)
+            .SelectRaw("substr(created_at, 1, 4) as year").SelectRaw("count(*) as total").GroupByRaw("substr(created_at, 1, 4)")
+            .Having(new LaravelDotnet.Database.SqlConditionExpression("count(*) = 3")).Get();
+        if (packagedCondition.Count != 1 || !Equals(packagedCondition[0]["id"], 2L) || packagedHavingCondition.Count != 1) throw new Exception("Packaged condition expressions lost WHERE or aggregate HAVING behavior.");
     }
     var packagedCursorPage = new LaravelDotnet.Pagination.CursorPaginator<int>(new[] { 1, 2, 3 }, 2, id => new Dictionary<string, object?> { ["id"] = id }, null, new Dictionary<string, object?> { ["path"] = "/items/", ["cursorName"] = "after" });
     if (packagedCursorPage.NextPageUrl != "/items?after=" + packagedCursorPage.NextCursor!.Encode() || packagedCursorPage.ToDictionary()["prev_cursor"] is not null) throw new Exception("Packaged cursor paginator lost URL metadata.");

@@ -720,7 +720,7 @@ var users = Model.Query<User>(connection).WhereBetween("age", 18, 65)
     .Where(q => q.Where("active", true).OrWhere("role", "admin")).Get();
 ```
 
-The 100 additional overloads are generated from `tools/model-predicate-forwarders.json`. Run `python tools/generate-model-predicate-forwarders.py` after reviewing metadata changes. The generator checks each source signature against `SqliteQueryBuilder`; the local gate runs `--check` to reject drift. The `model-predicates` fixture executes 144 scenarios through native Eloquent, expanding the pinned Laravel ordinary, negated, null, pattern, column, range, row-value and all/any/none query-builder tests and comparing SQL, bindings and selected model IDs.
+The 102 additional overloads are generated from `tools/model-predicate-forwarders.json`. Run `python tools/generate-model-predicate-forwarders.py` after reviewing metadata changes. The generator checks each source signature against `SqliteQueryBuilder`; the local gate runs `--check` to reject drift. The `model-predicates` fixture executes 144 scenarios through native Eloquent, expanding the pinned Laravel ordinary, negated, null, pattern, column, range, row-value and all/any/none query-builder tests and comparing SQL, bindings and selected model IDs.
 
 
 ### Absolute date and time predicates
@@ -749,7 +749,7 @@ var departments = Model.Query<Sale>(connection).Select("department")
 
 Raw grouping, HAVING and ordering each maintain their own binding namespace. `Reorder()` clears ordinary and compound order bindings; `Reorder(column, direction)` replaces them. Grouped pagination counts retain grouping/HAVING bindings and omit ordering with its bindings.
 
-The 26 forwarding overloads are reviewed in `tools/model-clause-forwarders.json`. The existing generator handles all metadata sets by default; use `python tools/generate-model-predicate-forwarders.py --group clauses` to regenerate only these clauses. Its `--check` mode validates source signatures and generated output for all groups. The `model-clauses` reference fixture expands Laravel's pinned grouping, ordering, reordering, ordinary/nested/raw HAVING tests into 168 native Eloquent scenarios, comparing SQL, bindings, hydrated attributes and pagination counts.
+The 28 forwarding overloads are reviewed in `tools/model-clause-forwarders.json`. The existing generator handles all metadata sets by default; use `python tools/generate-model-predicate-forwarders.py --group clauses` to regenerate only these clauses. Its `--check` mode validates source signatures and generated output for all groups. The `model-clauses` reference fixture expands Laravel's pinned grouping, ordering, reordering, ordinary/nested/raw HAVING tests into 168 native Eloquent scenarios, comparing SQL, bindings, hydrated attributes and pagination counts.
 
 
 ### Model joins
@@ -798,3 +798,17 @@ var ranges = Model.Query<Range>(connection)
 Use ordinary `WhereBetween` when lower/upper values should be parameters. Column-based bounds are names or explicit SQL expressions. Bounds are validated before scalar-source bindings are imported, so rejected operands do not append a partial predicate or its bindings. Nulls and inverted ranges retain SQLite's range semantics.
 
 The `expression-ranges` fixture expands the pinned Laravel column/value BETWEEN tests into 480 raw/model scenarios, comparing SQL, positional bindings and selected IDs for mixed expression bounds, scalar builder/callback/scoped model sources, values, nulls, inverted ranges and date strings. Additional checks cover snapshots, callback timing, existing string overloads and rejected-bound isolation.
+
+
+### Typed boolean SQL conditions
+
+`ISqlConditionExpression` supplies a trusted boolean SQL fragment through its `Sql` property. `SqlConditionExpression` provides an immutable implementation. Raw and model `Where`/`OrWhere` and `Having`/`OrHaving` accept this contract directly, including inside nested callbacks.
+
+```csharp
+var sales = Model.Query<Sale>(connection)
+    .Where(new SqlConditionExpression("price >= 20 or price is null")).Get();
+```
+
+Condition fragments retain the SQL precedence written by their author; add parentheses when the fragment should form a group. The SQLite adapter captures the `Sql` property once at configuration and retains that text through cloning and subquery imports. Custom implementations should provide stable SQL. Empty/null condition text is rejected before a clause is added. Conditions supply SQL without additional value bindings; use `WhereRaw`/`HavingRaw` with values for parameterized fragments. `SqlExpression` remains the scalar/value-expression API.
+
+The `condition-expressions` fixture expands Laravel's pinned `testWhereExpression` and `testHavingExpression` cases through the native condition contract, with its contract source hashes checked alongside the runtime. It compares 112 raw/model WHERE/HAVING scenarios for SQL, positional bindings and hydrated rows, including quoted parameter-like text. Additional checks cover custom condition capture, validation, nesting and imported-query parameter namespaces.

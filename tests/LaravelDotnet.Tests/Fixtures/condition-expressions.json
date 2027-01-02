@@ -1,0 +1,2516 @@
+{
+    "cases": [
+        {
+            "kind": "raw",
+            "stage": "where",
+            "expression": "1 = 1",
+            "or": false,
+            "minimum": 0,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" > ? and 1 = 1",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "department": "A",
+                    "price": 10,
+                    "note": "@p0"
+                },
+                {
+                    "id": 2,
+                    "department": "A",
+                    "price": 20,
+                    "note": "other"
+                },
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                },
+                {
+                    "id": 4,
+                    "department": "C",
+                    "price": null,
+                    "note": "other"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "where",
+            "expression": "1 = 1",
+            "or": false,
+            "minimum": 2,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" > ? and 1 = 1",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                },
+                {
+                    "id": 4,
+                    "department": "C",
+                    "price": null,
+                    "note": "other"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "where",
+            "expression": "1 = 1",
+            "or": true,
+            "minimum": 0,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" = ? or 1 = 1",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "department": "A",
+                    "price": 10,
+                    "note": "@p0"
+                },
+                {
+                    "id": 2,
+                    "department": "A",
+                    "price": 20,
+                    "note": "other"
+                },
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                },
+                {
+                    "id": 4,
+                    "department": "C",
+                    "price": null,
+                    "note": "other"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "where",
+            "expression": "1 = 1",
+            "or": true,
+            "minimum": 2,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" = ? or 1 = 1",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "department": "A",
+                    "price": 10,
+                    "note": "@p0"
+                },
+                {
+                    "id": 2,
+                    "department": "A",
+                    "price": 20,
+                    "note": "other"
+                },
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                },
+                {
+                    "id": 4,
+                    "department": "C",
+                    "price": null,
+                    "note": "other"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "where",
+            "expression": "1 = 0",
+            "or": false,
+            "minimum": 0,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" > ? and 1 = 0",
+            "bindings": [
+                0
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "stage": "where",
+            "expression": "1 = 0",
+            "or": false,
+            "minimum": 2,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" > ? and 1 = 0",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "stage": "where",
+            "expression": "1 = 0",
+            "or": true,
+            "minimum": 0,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" = ? or 1 = 0",
+            "bindings": [
+                0
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "stage": "where",
+            "expression": "1 = 0",
+            "or": true,
+            "minimum": 2,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" = ? or 1 = 0",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "department": "A",
+                    "price": 20,
+                    "note": "other"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "where",
+            "expression": "1",
+            "or": false,
+            "minimum": 0,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" > ? and 1",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "department": "A",
+                    "price": 10,
+                    "note": "@p0"
+                },
+                {
+                    "id": 2,
+                    "department": "A",
+                    "price": 20,
+                    "note": "other"
+                },
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                },
+                {
+                    "id": 4,
+                    "department": "C",
+                    "price": null,
+                    "note": "other"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "where",
+            "expression": "1",
+            "or": false,
+            "minimum": 2,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" > ? and 1",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                },
+                {
+                    "id": 4,
+                    "department": "C",
+                    "price": null,
+                    "note": "other"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "where",
+            "expression": "1",
+            "or": true,
+            "minimum": 0,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" = ? or 1",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "department": "A",
+                    "price": 10,
+                    "note": "@p0"
+                },
+                {
+                    "id": 2,
+                    "department": "A",
+                    "price": 20,
+                    "note": "other"
+                },
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                },
+                {
+                    "id": 4,
+                    "department": "C",
+                    "price": null,
+                    "note": "other"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "where",
+            "expression": "1",
+            "or": true,
+            "minimum": 2,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" = ? or 1",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "department": "A",
+                    "price": 10,
+                    "note": "@p0"
+                },
+                {
+                    "id": 2,
+                    "department": "A",
+                    "price": 20,
+                    "note": "other"
+                },
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                },
+                {
+                    "id": 4,
+                    "department": "C",
+                    "price": null,
+                    "note": "other"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "where",
+            "expression": "price >= 20",
+            "or": false,
+            "minimum": 0,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" > ? and price >= 20",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "department": "A",
+                    "price": 20,
+                    "note": "other"
+                },
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "where",
+            "expression": "price >= 20",
+            "or": false,
+            "minimum": 2,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" > ? and price >= 20",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "where",
+            "expression": "price >= 20",
+            "or": true,
+            "minimum": 0,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" = ? or price >= 20",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "department": "A",
+                    "price": 20,
+                    "note": "other"
+                },
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "where",
+            "expression": "price >= 20",
+            "or": true,
+            "minimum": 2,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" = ? or price >= 20",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "department": "A",
+                    "price": 20,
+                    "note": "other"
+                },
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "where",
+            "expression": "price is null",
+            "or": false,
+            "minimum": 0,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" > ? and price is null",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 4,
+                    "department": "C",
+                    "price": null,
+                    "note": "other"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "where",
+            "expression": "price is null",
+            "or": false,
+            "minimum": 2,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" > ? and price is null",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "id": 4,
+                    "department": "C",
+                    "price": null,
+                    "note": "other"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "where",
+            "expression": "price is null",
+            "or": true,
+            "minimum": 0,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" = ? or price is null",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 4,
+                    "department": "C",
+                    "price": null,
+                    "note": "other"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "where",
+            "expression": "price is null",
+            "or": true,
+            "minimum": 2,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" = ? or price is null",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "department": "A",
+                    "price": 20,
+                    "note": "other"
+                },
+                {
+                    "id": 4,
+                    "department": "C",
+                    "price": null,
+                    "note": "other"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "where",
+            "expression": "(price >= 20 or price is null)",
+            "or": false,
+            "minimum": 0,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" > ? and (price >= 20 or price is null)",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "department": "A",
+                    "price": 20,
+                    "note": "other"
+                },
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                },
+                {
+                    "id": 4,
+                    "department": "C",
+                    "price": null,
+                    "note": "other"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "where",
+            "expression": "(price >= 20 or price is null)",
+            "or": false,
+            "minimum": 2,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" > ? and (price >= 20 or price is null)",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                },
+                {
+                    "id": 4,
+                    "department": "C",
+                    "price": null,
+                    "note": "other"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "where",
+            "expression": "(price >= 20 or price is null)",
+            "or": true,
+            "minimum": 0,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" = ? or (price >= 20 or price is null)",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "department": "A",
+                    "price": 20,
+                    "note": "other"
+                },
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                },
+                {
+                    "id": 4,
+                    "department": "C",
+                    "price": null,
+                    "note": "other"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "where",
+            "expression": "(price >= 20 or price is null)",
+            "or": true,
+            "minimum": 2,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" = ? or (price >= 20 or price is null)",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "department": "A",
+                    "price": 20,
+                    "note": "other"
+                },
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                },
+                {
+                    "id": 4,
+                    "department": "C",
+                    "price": null,
+                    "note": "other"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "where",
+            "expression": "note = '@p0'",
+            "or": false,
+            "minimum": 0,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" > ? and note = '@p0'",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "department": "A",
+                    "price": 10,
+                    "note": "@p0"
+                },
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "where",
+            "expression": "note = '@p0'",
+            "or": false,
+            "minimum": 2,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" > ? and note = '@p0'",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "where",
+            "expression": "note = '@p0'",
+            "or": true,
+            "minimum": 0,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" = ? or note = '@p0'",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "department": "A",
+                    "price": 10,
+                    "note": "@p0"
+                },
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "where",
+            "expression": "note = '@p0'",
+            "or": true,
+            "minimum": 2,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" = ? or note = '@p0'",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "department": "A",
+                    "price": 10,
+                    "note": "@p0"
+                },
+                {
+                    "id": 2,
+                    "department": "A",
+                    "price": 20,
+                    "note": "other"
+                },
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "having",
+            "expression": "1 = 1",
+            "or": false,
+            "minimum": 0,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" > ? and 1 = 1",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "department": "A",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "B",
+                    "total": 1,
+                    "peak": 30
+                },
+                {
+                    "department": "C",
+                    "total": 1,
+                    "peak": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "having",
+            "expression": "1 = 1",
+            "or": false,
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" > ? and 1 = 1",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "stage": "having",
+            "expression": "1 = 1",
+            "or": true,
+            "minimum": 0,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" = ? or 1 = 1",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "department": "A",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "B",
+                    "total": 1,
+                    "peak": 30
+                },
+                {
+                    "department": "C",
+                    "total": 1,
+                    "peak": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "having",
+            "expression": "1 = 1",
+            "or": true,
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" = ? or 1 = 1",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "department": "A",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "B",
+                    "total": 1,
+                    "peak": 30
+                },
+                {
+                    "department": "C",
+                    "total": 1,
+                    "peak": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "having",
+            "expression": "1 = 0",
+            "or": false,
+            "minimum": 0,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" > ? and 1 = 0",
+            "bindings": [
+                0
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "stage": "having",
+            "expression": "1 = 0",
+            "or": false,
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" > ? and 1 = 0",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "stage": "having",
+            "expression": "1 = 0",
+            "or": true,
+            "minimum": 0,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" = ? or 1 = 0",
+            "bindings": [
+                0
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "stage": "having",
+            "expression": "1 = 0",
+            "or": true,
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" = ? or 1 = 0",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "department": "A",
+                    "total": 2,
+                    "peak": 20
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "having",
+            "expression": "1",
+            "or": false,
+            "minimum": 0,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" > ? and 1",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "department": "A",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "B",
+                    "total": 1,
+                    "peak": 30
+                },
+                {
+                    "department": "C",
+                    "total": 1,
+                    "peak": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "having",
+            "expression": "1",
+            "or": false,
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" > ? and 1",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "stage": "having",
+            "expression": "1",
+            "or": true,
+            "minimum": 0,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" = ? or 1",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "department": "A",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "B",
+                    "total": 1,
+                    "peak": 30
+                },
+                {
+                    "department": "C",
+                    "total": 1,
+                    "peak": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "having",
+            "expression": "1",
+            "or": true,
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" = ? or 1",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "department": "A",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "B",
+                    "total": 1,
+                    "peak": 30
+                },
+                {
+                    "department": "C",
+                    "total": 1,
+                    "peak": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "having",
+            "expression": "total >= 2",
+            "or": false,
+            "minimum": 0,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" > ? and total >= 2",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "department": "A",
+                    "total": 2,
+                    "peak": 20
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "having",
+            "expression": "total >= 2",
+            "or": false,
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" > ? and total >= 2",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "stage": "having",
+            "expression": "total >= 2",
+            "or": true,
+            "minimum": 0,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" = ? or total >= 2",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "department": "A",
+                    "total": 2,
+                    "peak": 20
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "having",
+            "expression": "total >= 2",
+            "or": true,
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" = ? or total >= 2",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "department": "A",
+                    "total": 2,
+                    "peak": 20
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "having",
+            "expression": "peak is null",
+            "or": false,
+            "minimum": 0,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" > ? and peak is null",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "department": "C",
+                    "total": 1,
+                    "peak": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "having",
+            "expression": "peak is null",
+            "or": false,
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" > ? and peak is null",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "stage": "having",
+            "expression": "peak is null",
+            "or": true,
+            "minimum": 0,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" = ? or peak is null",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "department": "C",
+                    "total": 1,
+                    "peak": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "having",
+            "expression": "peak is null",
+            "or": true,
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" = ? or peak is null",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "department": "A",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "C",
+                    "total": 1,
+                    "peak": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "having",
+            "expression": "(total >= 2 or peak is null)",
+            "or": false,
+            "minimum": 0,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" > ? and (total >= 2 or peak is null)",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "department": "A",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "C",
+                    "total": 1,
+                    "peak": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "having",
+            "expression": "(total >= 2 or peak is null)",
+            "or": false,
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" > ? and (total >= 2 or peak is null)",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "stage": "having",
+            "expression": "(total >= 2 or peak is null)",
+            "or": true,
+            "minimum": 0,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" = ? or (total >= 2 or peak is null)",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "department": "A",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "C",
+                    "total": 1,
+                    "peak": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "having",
+            "expression": "(total >= 2 or peak is null)",
+            "or": true,
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" = ? or (total >= 2 or peak is null)",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "department": "A",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "C",
+                    "total": 1,
+                    "peak": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "having",
+            "expression": "max(note) = '@p0'",
+            "or": false,
+            "minimum": 0,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" > ? and max(note) = '@p0'",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "department": "B",
+                    "total": 1,
+                    "peak": 30
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "having",
+            "expression": "max(note) = '@p0'",
+            "or": false,
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" > ? and max(note) = '@p0'",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "stage": "having",
+            "expression": "max(note) = '@p0'",
+            "or": true,
+            "minimum": 0,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" = ? or max(note) = '@p0'",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "department": "B",
+                    "total": 1,
+                    "peak": 30
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "stage": "having",
+            "expression": "max(note) = '@p0'",
+            "or": true,
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" = ? or max(note) = '@p0'",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "department": "A",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "B",
+                    "total": 1,
+                    "peak": 30
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "where",
+            "expression": "1 = 1",
+            "or": false,
+            "minimum": 0,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" > ? and 1 = 1",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "department": "A",
+                    "price": 10,
+                    "note": "@p0"
+                },
+                {
+                    "id": 2,
+                    "department": "A",
+                    "price": 20,
+                    "note": "other"
+                },
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                },
+                {
+                    "id": 4,
+                    "department": "C",
+                    "price": null,
+                    "note": "other"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "where",
+            "expression": "1 = 1",
+            "or": false,
+            "minimum": 2,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" > ? and 1 = 1",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                },
+                {
+                    "id": 4,
+                    "department": "C",
+                    "price": null,
+                    "note": "other"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "where",
+            "expression": "1 = 1",
+            "or": true,
+            "minimum": 0,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" = ? or 1 = 1",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "department": "A",
+                    "price": 10,
+                    "note": "@p0"
+                },
+                {
+                    "id": 2,
+                    "department": "A",
+                    "price": 20,
+                    "note": "other"
+                },
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                },
+                {
+                    "id": 4,
+                    "department": "C",
+                    "price": null,
+                    "note": "other"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "where",
+            "expression": "1 = 1",
+            "or": true,
+            "minimum": 2,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" = ? or 1 = 1",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "department": "A",
+                    "price": 10,
+                    "note": "@p0"
+                },
+                {
+                    "id": 2,
+                    "department": "A",
+                    "price": 20,
+                    "note": "other"
+                },
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                },
+                {
+                    "id": 4,
+                    "department": "C",
+                    "price": null,
+                    "note": "other"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "where",
+            "expression": "1 = 0",
+            "or": false,
+            "minimum": 0,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" > ? and 1 = 0",
+            "bindings": [
+                0
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "stage": "where",
+            "expression": "1 = 0",
+            "or": false,
+            "minimum": 2,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" > ? and 1 = 0",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "stage": "where",
+            "expression": "1 = 0",
+            "or": true,
+            "minimum": 0,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" = ? or 1 = 0",
+            "bindings": [
+                0
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "stage": "where",
+            "expression": "1 = 0",
+            "or": true,
+            "minimum": 2,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" = ? or 1 = 0",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "department": "A",
+                    "price": 20,
+                    "note": "other"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "where",
+            "expression": "1",
+            "or": false,
+            "minimum": 0,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" > ? and 1",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "department": "A",
+                    "price": 10,
+                    "note": "@p0"
+                },
+                {
+                    "id": 2,
+                    "department": "A",
+                    "price": 20,
+                    "note": "other"
+                },
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                },
+                {
+                    "id": 4,
+                    "department": "C",
+                    "price": null,
+                    "note": "other"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "where",
+            "expression": "1",
+            "or": false,
+            "minimum": 2,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" > ? and 1",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                },
+                {
+                    "id": 4,
+                    "department": "C",
+                    "price": null,
+                    "note": "other"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "where",
+            "expression": "1",
+            "or": true,
+            "minimum": 0,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" = ? or 1",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "department": "A",
+                    "price": 10,
+                    "note": "@p0"
+                },
+                {
+                    "id": 2,
+                    "department": "A",
+                    "price": 20,
+                    "note": "other"
+                },
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                },
+                {
+                    "id": 4,
+                    "department": "C",
+                    "price": null,
+                    "note": "other"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "where",
+            "expression": "1",
+            "or": true,
+            "minimum": 2,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" = ? or 1",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "department": "A",
+                    "price": 10,
+                    "note": "@p0"
+                },
+                {
+                    "id": 2,
+                    "department": "A",
+                    "price": 20,
+                    "note": "other"
+                },
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                },
+                {
+                    "id": 4,
+                    "department": "C",
+                    "price": null,
+                    "note": "other"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "where",
+            "expression": "price >= 20",
+            "or": false,
+            "minimum": 0,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" > ? and price >= 20",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "department": "A",
+                    "price": 20,
+                    "note": "other"
+                },
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "where",
+            "expression": "price >= 20",
+            "or": false,
+            "minimum": 2,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" > ? and price >= 20",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "where",
+            "expression": "price >= 20",
+            "or": true,
+            "minimum": 0,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" = ? or price >= 20",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "department": "A",
+                    "price": 20,
+                    "note": "other"
+                },
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "where",
+            "expression": "price >= 20",
+            "or": true,
+            "minimum": 2,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" = ? or price >= 20",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "department": "A",
+                    "price": 20,
+                    "note": "other"
+                },
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "where",
+            "expression": "price is null",
+            "or": false,
+            "minimum": 0,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" > ? and price is null",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 4,
+                    "department": "C",
+                    "price": null,
+                    "note": "other"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "where",
+            "expression": "price is null",
+            "or": false,
+            "minimum": 2,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" > ? and price is null",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "id": 4,
+                    "department": "C",
+                    "price": null,
+                    "note": "other"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "where",
+            "expression": "price is null",
+            "or": true,
+            "minimum": 0,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" = ? or price is null",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 4,
+                    "department": "C",
+                    "price": null,
+                    "note": "other"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "where",
+            "expression": "price is null",
+            "or": true,
+            "minimum": 2,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" = ? or price is null",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "department": "A",
+                    "price": 20,
+                    "note": "other"
+                },
+                {
+                    "id": 4,
+                    "department": "C",
+                    "price": null,
+                    "note": "other"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "where",
+            "expression": "(price >= 20 or price is null)",
+            "or": false,
+            "minimum": 0,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" > ? and (price >= 20 or price is null)",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "department": "A",
+                    "price": 20,
+                    "note": "other"
+                },
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                },
+                {
+                    "id": 4,
+                    "department": "C",
+                    "price": null,
+                    "note": "other"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "where",
+            "expression": "(price >= 20 or price is null)",
+            "or": false,
+            "minimum": 2,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" > ? and (price >= 20 or price is null)",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                },
+                {
+                    "id": 4,
+                    "department": "C",
+                    "price": null,
+                    "note": "other"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "where",
+            "expression": "(price >= 20 or price is null)",
+            "or": true,
+            "minimum": 0,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" = ? or (price >= 20 or price is null)",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "department": "A",
+                    "price": 20,
+                    "note": "other"
+                },
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                },
+                {
+                    "id": 4,
+                    "department": "C",
+                    "price": null,
+                    "note": "other"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "where",
+            "expression": "(price >= 20 or price is null)",
+            "or": true,
+            "minimum": 2,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" = ? or (price >= 20 or price is null)",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "department": "A",
+                    "price": 20,
+                    "note": "other"
+                },
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                },
+                {
+                    "id": 4,
+                    "department": "C",
+                    "price": null,
+                    "note": "other"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "where",
+            "expression": "note = '@p0'",
+            "or": false,
+            "minimum": 0,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" > ? and note = '@p0'",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "department": "A",
+                    "price": 10,
+                    "note": "@p0"
+                },
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "where",
+            "expression": "note = '@p0'",
+            "or": false,
+            "minimum": 2,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" > ? and note = '@p0'",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "where",
+            "expression": "note = '@p0'",
+            "or": true,
+            "minimum": 0,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" = ? or note = '@p0'",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "department": "A",
+                    "price": 10,
+                    "note": "@p0"
+                },
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "where",
+            "expression": "note = '@p0'",
+            "or": true,
+            "minimum": 2,
+            "sql": "select \"id\", \"department\", \"price\", \"note\" from \"sales\" where \"id\" = ? or note = '@p0'",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "department": "A",
+                    "price": 10,
+                    "note": "@p0"
+                },
+                {
+                    "id": 2,
+                    "department": "A",
+                    "price": 20,
+                    "note": "other"
+                },
+                {
+                    "id": 3,
+                    "department": "B",
+                    "price": 30,
+                    "note": "@p0"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "having",
+            "expression": "1 = 1",
+            "or": false,
+            "minimum": 0,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" > ? and 1 = 1",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "department": "A",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "B",
+                    "total": 1,
+                    "peak": 30
+                },
+                {
+                    "department": "C",
+                    "total": 1,
+                    "peak": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "having",
+            "expression": "1 = 1",
+            "or": false,
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" > ? and 1 = 1",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "stage": "having",
+            "expression": "1 = 1",
+            "or": true,
+            "minimum": 0,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" = ? or 1 = 1",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "department": "A",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "B",
+                    "total": 1,
+                    "peak": 30
+                },
+                {
+                    "department": "C",
+                    "total": 1,
+                    "peak": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "having",
+            "expression": "1 = 1",
+            "or": true,
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" = ? or 1 = 1",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "department": "A",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "B",
+                    "total": 1,
+                    "peak": 30
+                },
+                {
+                    "department": "C",
+                    "total": 1,
+                    "peak": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "having",
+            "expression": "1 = 0",
+            "or": false,
+            "minimum": 0,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" > ? and 1 = 0",
+            "bindings": [
+                0
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "stage": "having",
+            "expression": "1 = 0",
+            "or": false,
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" > ? and 1 = 0",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "stage": "having",
+            "expression": "1 = 0",
+            "or": true,
+            "minimum": 0,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" = ? or 1 = 0",
+            "bindings": [
+                0
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "stage": "having",
+            "expression": "1 = 0",
+            "or": true,
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" = ? or 1 = 0",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "department": "A",
+                    "total": 2,
+                    "peak": 20
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "having",
+            "expression": "1",
+            "or": false,
+            "minimum": 0,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" > ? and 1",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "department": "A",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "B",
+                    "total": 1,
+                    "peak": 30
+                },
+                {
+                    "department": "C",
+                    "total": 1,
+                    "peak": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "having",
+            "expression": "1",
+            "or": false,
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" > ? and 1",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "stage": "having",
+            "expression": "1",
+            "or": true,
+            "minimum": 0,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" = ? or 1",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "department": "A",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "B",
+                    "total": 1,
+                    "peak": 30
+                },
+                {
+                    "department": "C",
+                    "total": 1,
+                    "peak": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "having",
+            "expression": "1",
+            "or": true,
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" = ? or 1",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "department": "A",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "B",
+                    "total": 1,
+                    "peak": 30
+                },
+                {
+                    "department": "C",
+                    "total": 1,
+                    "peak": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "having",
+            "expression": "total >= 2",
+            "or": false,
+            "minimum": 0,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" > ? and total >= 2",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "department": "A",
+                    "total": 2,
+                    "peak": 20
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "having",
+            "expression": "total >= 2",
+            "or": false,
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" > ? and total >= 2",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "stage": "having",
+            "expression": "total >= 2",
+            "or": true,
+            "minimum": 0,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" = ? or total >= 2",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "department": "A",
+                    "total": 2,
+                    "peak": 20
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "having",
+            "expression": "total >= 2",
+            "or": true,
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" = ? or total >= 2",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "department": "A",
+                    "total": 2,
+                    "peak": 20
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "having",
+            "expression": "peak is null",
+            "or": false,
+            "minimum": 0,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" > ? and peak is null",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "department": "C",
+                    "total": 1,
+                    "peak": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "having",
+            "expression": "peak is null",
+            "or": false,
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" > ? and peak is null",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "stage": "having",
+            "expression": "peak is null",
+            "or": true,
+            "minimum": 0,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" = ? or peak is null",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "department": "C",
+                    "total": 1,
+                    "peak": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "having",
+            "expression": "peak is null",
+            "or": true,
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" = ? or peak is null",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "department": "A",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "C",
+                    "total": 1,
+                    "peak": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "having",
+            "expression": "(total >= 2 or peak is null)",
+            "or": false,
+            "minimum": 0,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" > ? and (total >= 2 or peak is null)",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "department": "A",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "C",
+                    "total": 1,
+                    "peak": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "having",
+            "expression": "(total >= 2 or peak is null)",
+            "or": false,
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" > ? and (total >= 2 or peak is null)",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "stage": "having",
+            "expression": "(total >= 2 or peak is null)",
+            "or": true,
+            "minimum": 0,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" = ? or (total >= 2 or peak is null)",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "department": "A",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "C",
+                    "total": 1,
+                    "peak": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "having",
+            "expression": "(total >= 2 or peak is null)",
+            "or": true,
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" = ? or (total >= 2 or peak is null)",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "department": "A",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "C",
+                    "total": 1,
+                    "peak": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "having",
+            "expression": "max(note) = '@p0'",
+            "or": false,
+            "minimum": 0,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" > ? and max(note) = '@p0'",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "department": "B",
+                    "total": 1,
+                    "peak": 30
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "having",
+            "expression": "max(note) = '@p0'",
+            "or": false,
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" > ? and max(note) = '@p0'",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "stage": "having",
+            "expression": "max(note) = '@p0'",
+            "or": true,
+            "minimum": 0,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" = ? or max(note) = '@p0'",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "department": "B",
+                    "total": 1,
+                    "peak": 30
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "stage": "having",
+            "expression": "max(note) = '@p0'",
+            "or": true,
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" group by \"department\" having \"total\" = ? or max(note) = '@p0'",
+            "bindings": [
+                2
+            ],
+            "items": [
+                {
+                    "department": "A",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "B",
+                    "total": 1,
+                    "peak": 30
+                }
+            ]
+        }
+    ]
+}

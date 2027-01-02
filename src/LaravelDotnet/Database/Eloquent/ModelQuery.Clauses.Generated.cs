@@ -109,4 +109,12 @@ public partial class ModelQuery<T> where T : Model, new()
     {
         QueryBuilder.Reorder(column, direction); return this;
     }
+    public ModelQuery<T> Having(ISqlConditionExpression condition)
+    {
+        QueryBuilder.Having(condition); return this;
+    }
+    public ModelQuery<T> OrHaving(ISqlConditionExpression condition)
+    {
+        QueryBuilder.OrHaving(condition); return this;
+    }
 }

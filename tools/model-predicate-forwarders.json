@@ -498,5 +498,15 @@
     "name": "OrWhereValueNotBetween",
     "parameters": "object? value, object lower, object upper",
     "arguments": "value, lower, upper"
+  },
+  {
+    "name": "Where",
+    "parameters": "ISqlConditionExpression condition",
+    "arguments": "condition"
+  },
+  {
+    "name": "OrWhere",
+    "parameters": "ISqlConditionExpression condition",
+    "arguments": "condition"
   }
 ]

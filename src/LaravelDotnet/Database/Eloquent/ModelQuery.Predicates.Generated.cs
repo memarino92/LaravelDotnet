@@ -405,4 +405,12 @@ public partial class ModelQuery<T> where T : Model, new()
     {
         QueryBuilder.OrWhereValueNotBetween(value, lower, upper); return this;
     }
+    public ModelQuery<T> Where(ISqlConditionExpression condition)
+    {
+        QueryBuilder.Where(condition); return this;
+    }
+    public ModelQuery<T> OrWhere(ISqlConditionExpression condition)
+    {
+        QueryBuilder.OrWhere(condition); return this;
+    }
 }

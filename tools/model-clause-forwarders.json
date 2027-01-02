@@ -128,5 +128,15 @@
     "name": "Reorder",
     "parameters": "string column, string direction = \"asc\"",
     "arguments": "column, direction"
+  },
+  {
+    "name": "Having",
+    "parameters": "ISqlConditionExpression condition",
+    "arguments": "condition"
+  },
+  {
+    "name": "OrHaving",
+    "parameters": "ISqlConditionExpression condition",
+    "arguments": "condition"
   }
 ]
