@@ -1,5 +1,7 @@
 # Console tables
 
+The [style-guide table helpers](console-style-tables.md) on `OutputStyle` provide themed tables, horizontal layouts, definition lists and section-aware `CreateTable` factories.
+
 `Command.Table` renders headers and rows through the command's configured output:
 
 ```csharp

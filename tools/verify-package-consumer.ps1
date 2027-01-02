@@ -206,6 +206,15 @@ static async Task VerifyPackagedConsoleCommandsAsync()
     }
     if (ConsoleOutputWrapper.Wrap("one two", 3, "$1") != "one$1two" || ConsoleOutputWrapper.Wrap("日本語", 4) != "日本\n語") throw new Exception("Packaged output wrapping lost custom breaks or wide columns.");
     if (ConsoleOutputWrapper.Wrap("https://example.com/", 3) != "https://example.com/" || ConsoleOutputWrapper.Wrap(new byte[] { 0x61, 0xff, 0x62 }, 2) != "a�\nb") throw new Exception("Packaged output wrapping lost URL preservation or malformed UTF-8 replacement.");
+    using (var styleTableBuffer = new StringWriter { NewLine = "\n" })
+    {
+        using var styleTables = new OutputStyle(styleTableBuffer);
+        styleTables.Table(new[] { "Name" }, new[] { new[] { "Ada" } });
+        styleTables.DefinitionList("Application", new Dictionary<string, object?> { ["Version"] = "1.0" });
+        var configuredStyleTable = styleTables.CreateTable().SetHeaders(new[] { "Live" }).SetRows(new[] { new[] { "value" } });
+        configuredStyleTable.Render();
+        if (!styleTableBuffer.ToString().Contains("Ada") || !styleTableBuffer.ToString().Contains("Application") || !styleTableBuffer.ToString().Contains("Version") || configuredStyleTable.Style.CellHeaderFormat != "<info>%s</info>") throw new Exception("Packaged style-guide table helpers changed.");
+    }
     using (var styledMessageBuffer = new StringWriter { NewLine = "\n" })
     {
         using var styledMessages = new OutputStyle(styledMessageBuffer, () => 40, windowsPlatform: false);
