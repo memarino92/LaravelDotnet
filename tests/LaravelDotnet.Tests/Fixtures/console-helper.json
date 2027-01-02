@@ -1,0 +1,6275 @@
+{
+    "reference": "Unchanged Symfony HelperTest providers and native Unicode/byte/legacy-encoding comparisons.",
+    "cases": [
+        {
+            "operation": "time",
+            "seconds": 0,
+            "precision": 1,
+            "result": "< 1 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 0.0004,
+            "precision": 1,
+            "result": "< 1 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 0.95,
+            "precision": 1,
+            "result": "950 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 1,
+            "precision": 1,
+            "result": "1 s"
+        },
+        {
+            "operation": "time",
+            "seconds": 2,
+            "precision": 2,
+            "result": "2 s"
+        },
+        {
+            "operation": "time",
+            "seconds": 59,
+            "precision": 1,
+            "result": "59 s"
+        },
+        {
+            "operation": "time",
+            "seconds": 59.21,
+            "precision": 1,
+            "result": "59 s"
+        },
+        {
+            "operation": "time",
+            "seconds": 59.21,
+            "precision": 5,
+            "result": "59 s, 210 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 60,
+            "precision": 2,
+            "result": "1 min"
+        },
+        {
+            "operation": "time",
+            "seconds": 61,
+            "precision": 2,
+            "result": "1 min, 1 s"
+        },
+        {
+            "operation": "time",
+            "seconds": 119,
+            "precision": 2,
+            "result": "1 min, 59 s"
+        },
+        {
+            "operation": "time",
+            "seconds": 120,
+            "precision": 2,
+            "result": "2 min"
+        },
+        {
+            "operation": "time",
+            "seconds": 121,
+            "precision": 2,
+            "result": "2 min, 1 s"
+        },
+        {
+            "operation": "time",
+            "seconds": 3599,
+            "precision": 2,
+            "result": "59 min, 59 s"
+        },
+        {
+            "operation": "time",
+            "seconds": 3600,
+            "precision": 2,
+            "result": "1 h"
+        },
+        {
+            "operation": "time",
+            "seconds": 7199,
+            "precision": 2,
+            "result": "1 h, 59 min"
+        },
+        {
+            "operation": "time",
+            "seconds": 7200,
+            "precision": 2,
+            "result": "2 h"
+        },
+        {
+            "operation": "time",
+            "seconds": 7201,
+            "precision": 2,
+            "result": "2 h"
+        },
+        {
+            "operation": "time",
+            "seconds": 86399,
+            "precision": 2,
+            "result": "23 h, 59 min"
+        },
+        {
+            "operation": "time",
+            "seconds": 86399,
+            "precision": 3,
+            "result": "23 h, 59 min, 59 s"
+        },
+        {
+            "operation": "time",
+            "seconds": 86400,
+            "precision": 2,
+            "result": "1 d"
+        },
+        {
+            "operation": "time",
+            "seconds": 86401,
+            "precision": 2,
+            "result": "1 d"
+        },
+        {
+            "operation": "time",
+            "seconds": 172799,
+            "precision": 2,
+            "result": "1 d, 23 h"
+        },
+        {
+            "operation": "time",
+            "seconds": 172799,
+            "precision": 4,
+            "result": "1 d, 23 h, 59 min, 59 s"
+        },
+        {
+            "operation": "time",
+            "seconds": 172799.123,
+            "precision": 5,
+            "result": "1 d, 23 h, 59 min, 59 s, 123 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 172800,
+            "precision": 2,
+            "result": "2 d"
+        },
+        {
+            "operation": "time",
+            "seconds": 172801,
+            "precision": 2,
+            "result": "2 d"
+        },
+        {
+            "operation": "time",
+            "seconds": 172801,
+            "precision": 4,
+            "result": "2 d, 1 s"
+        },
+        {
+            "operation": "time",
+            "seconds": -172801.123,
+            "precision": -1,
+            "result": "-2 d, -1 s, -123 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": -172801.123,
+            "precision": 0,
+            "result": "-2 d, -1 s, -123 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": -172801.123,
+            "precision": 1,
+            "result": "-2 d"
+        },
+        {
+            "operation": "time",
+            "seconds": -172801.123,
+            "precision": 2,
+            "result": "-2 d"
+        },
+        {
+            "operation": "time",
+            "seconds": -172801.123,
+            "precision": 3,
+            "result": "-2 d"
+        },
+        {
+            "operation": "time",
+            "seconds": -172801.123,
+            "precision": 5,
+            "result": "-2 d, -1 s, -123 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": -172801.123,
+            "precision": 8,
+            "result": "-2 d, -1 s, -123 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": -60,
+            "precision": -1,
+            "result": "-1 min"
+        },
+        {
+            "operation": "time",
+            "seconds": -60,
+            "precision": 0,
+            "result": "-1 min"
+        },
+        {
+            "operation": "time",
+            "seconds": -60,
+            "precision": 1,
+            "result": "-1 min"
+        },
+        {
+            "operation": "time",
+            "seconds": -60,
+            "precision": 2,
+            "result": "-1 min"
+        },
+        {
+            "operation": "time",
+            "seconds": -60,
+            "precision": 3,
+            "result": "-1 min"
+        },
+        {
+            "operation": "time",
+            "seconds": -60,
+            "precision": 5,
+            "result": "-1 min"
+        },
+        {
+            "operation": "time",
+            "seconds": -60,
+            "precision": 8,
+            "result": "-1 min"
+        },
+        {
+            "operation": "time",
+            "seconds": -1,
+            "precision": -1,
+            "result": "-1 s"
+        },
+        {
+            "operation": "time",
+            "seconds": -1,
+            "precision": 0,
+            "result": "-1 s"
+        },
+        {
+            "operation": "time",
+            "seconds": -1,
+            "precision": 1,
+            "result": "-1 s"
+        },
+        {
+            "operation": "time",
+            "seconds": -1,
+            "precision": 2,
+            "result": "-1 s"
+        },
+        {
+            "operation": "time",
+            "seconds": -1,
+            "precision": 3,
+            "result": "-1 s"
+        },
+        {
+            "operation": "time",
+            "seconds": -1,
+            "precision": 5,
+            "result": "-1 s"
+        },
+        {
+            "operation": "time",
+            "seconds": -1,
+            "precision": 8,
+            "result": "-1 s"
+        },
+        {
+            "operation": "time",
+            "seconds": -0.001,
+            "precision": -1,
+            "result": "-1 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": -0.001,
+            "precision": 0,
+            "result": "-1 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": -0.001,
+            "precision": 1,
+            "result": "-1 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": -0.001,
+            "precision": 2,
+            "result": "-1 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": -0.001,
+            "precision": 3,
+            "result": "-1 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": -0.001,
+            "precision": 5,
+            "result": "-1 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": -0.001,
+            "precision": 8,
+            "result": "-1 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 0.0009,
+            "precision": -1,
+            "result": "< 1 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 0.0009,
+            "precision": 0,
+            "result": "< 1 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 0.0009,
+            "precision": 1,
+            "result": "< 1 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 0.0009,
+            "precision": 2,
+            "result": "< 1 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 0.0009,
+            "precision": 3,
+            "result": "< 1 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 0.0009,
+            "precision": 5,
+            "result": "< 1 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 0.0009,
+            "precision": 8,
+            "result": "< 1 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 0.001,
+            "precision": -1,
+            "result": "1 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 0.001,
+            "precision": 0,
+            "result": "1 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 0.001,
+            "precision": 1,
+            "result": "1 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 0.001,
+            "precision": 2,
+            "result": "1 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 0.001,
+            "precision": 3,
+            "result": "1 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 0.001,
+            "precision": 5,
+            "result": "1 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 0.001,
+            "precision": 8,
+            "result": "1 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 1.999,
+            "precision": -1,
+            "result": "1 s, 999 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 1.999,
+            "precision": 0,
+            "result": "1 s, 999 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 1.999,
+            "precision": 1,
+            "result": "1 s"
+        },
+        {
+            "operation": "time",
+            "seconds": 1.999,
+            "precision": 2,
+            "result": "1 s, 999 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 1.999,
+            "precision": 3,
+            "result": "1 s, 999 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 1.999,
+            "precision": 5,
+            "result": "1 s, 999 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 1.999,
+            "precision": 8,
+            "result": "1 s, 999 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 59.999,
+            "precision": -1,
+            "result": "59 s, 999 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 59.999,
+            "precision": 0,
+            "result": "59 s, 999 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 59.999,
+            "precision": 1,
+            "result": "59 s"
+        },
+        {
+            "operation": "time",
+            "seconds": 59.999,
+            "precision": 2,
+            "result": "59 s, 999 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 59.999,
+            "precision": 3,
+            "result": "59 s, 999 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 59.999,
+            "precision": 5,
+            "result": "59 s, 999 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 59.999,
+            "precision": 8,
+            "result": "59 s, 999 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 60.001,
+            "precision": -1,
+            "result": "1 min, 1 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 60.001,
+            "precision": 0,
+            "result": "1 min, 1 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 60.001,
+            "precision": 1,
+            "result": "1 min"
+        },
+        {
+            "operation": "time",
+            "seconds": 60.001,
+            "precision": 2,
+            "result": "1 min"
+        },
+        {
+            "operation": "time",
+            "seconds": 60.001,
+            "precision": 3,
+            "result": "1 min, 1 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 60.001,
+            "precision": 5,
+            "result": "1 min, 1 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 60.001,
+            "precision": 8,
+            "result": "1 min, 1 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 7201.123,
+            "precision": -1,
+            "result": "2 h, 1 s, 123 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 7201.123,
+            "precision": 0,
+            "result": "2 h, 1 s, 123 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 7201.123,
+            "precision": 1,
+            "result": "2 h"
+        },
+        {
+            "operation": "time",
+            "seconds": 7201.123,
+            "precision": 2,
+            "result": "2 h"
+        },
+        {
+            "operation": "time",
+            "seconds": 7201.123,
+            "precision": 3,
+            "result": "2 h, 1 s"
+        },
+        {
+            "operation": "time",
+            "seconds": 7201.123,
+            "precision": 5,
+            "result": "2 h, 1 s, 123 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 7201.123,
+            "precision": 8,
+            "result": "2 h, 1 s, 123 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 1.0e+20,
+            "precision": -1,
+            "result": "2319171533 d, 16 h, 58 min, 21 s, 56 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 1.0e+20,
+            "precision": 0,
+            "result": "2319171533 d, 16 h, 58 min, 21 s, 56 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 1.0e+20,
+            "precision": 1,
+            "result": "2319171533 d"
+        },
+        {
+            "operation": "time",
+            "seconds": 1.0e+20,
+            "precision": 2,
+            "result": "2319171533 d, 16 h"
+        },
+        {
+            "operation": "time",
+            "seconds": 1.0e+20,
+            "precision": 3,
+            "result": "2319171533 d, 16 h, 58 min"
+        },
+        {
+            "operation": "time",
+            "seconds": 1.0e+20,
+            "precision": 5,
+            "result": "2319171533 d, 16 h, 58 min, 21 s, 56 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 1.0e+20,
+            "precision": 8,
+            "result": "2319171533 d, 16 h, 58 min, 21 s, 56 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 1.0e+30,
+            "precision": -1,
+            "result": "48371995997 d, 16 h, 23 min, 40 s, 288 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 1.0e+30,
+            "precision": 0,
+            "result": "48371995997 d, 16 h, 23 min, 40 s, 288 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 1.0e+30,
+            "precision": 1,
+            "result": "48371995997 d"
+        },
+        {
+            "operation": "time",
+            "seconds": 1.0e+30,
+            "precision": 2,
+            "result": "48371995997 d, 16 h"
+        },
+        {
+            "operation": "time",
+            "seconds": 1.0e+30,
+            "precision": 3,
+            "result": "48371995997 d, 16 h, 23 min"
+        },
+        {
+            "operation": "time",
+            "seconds": 1.0e+30,
+            "precision": 5,
+            "result": "48371995997 d, 16 h, 23 min, 40 s, 288 ms"
+        },
+        {
+            "operation": "time",
+            "seconds": 1.0e+30,
+            "precision": 8,
+            "result": "48371995997 d, 16 h, 23 min, 40 s, 288 ms"
+        },
+        {
+            "operation": "memory",
+            "memory": -9223372036854775808,
+            "result": "-9223372036854775808 B"
+        },
+        {
+            "operation": "memory",
+            "memory": -1073741824,
+            "result": "-1.0 GiB"
+        },
+        {
+            "operation": "memory",
+            "memory": -1572864,
+            "result": "-1.5 MiB"
+        },
+        {
+            "operation": "memory",
+            "memory": -1536,
+            "result": "-1 KiB"
+        },
+        {
+            "operation": "memory",
+            "memory": -1,
+            "result": "-1 B"
+        },
+        {
+            "operation": "memory",
+            "memory": 0,
+            "result": "0 B"
+        },
+        {
+            "operation": "memory",
+            "memory": 1,
+            "result": "1 B"
+        },
+        {
+            "operation": "memory",
+            "memory": 1023,
+            "result": "1023 B"
+        },
+        {
+            "operation": "memory",
+            "memory": 1024,
+            "result": "1 KiB"
+        },
+        {
+            "operation": "memory",
+            "memory": 1536,
+            "result": "1 KiB"
+        },
+        {
+            "operation": "memory",
+            "memory": 1048575,
+            "result": "1023 KiB"
+        },
+        {
+            "operation": "memory",
+            "memory": 1048576,
+            "result": "1.0 MiB"
+        },
+        {
+            "operation": "memory",
+            "memory": 1310720,
+            "result": "1.2 MiB"
+        },
+        {
+            "operation": "memory",
+            "memory": 1073741824,
+            "result": "1.0 GiB"
+        },
+        {
+            "operation": "memory",
+            "memory": 9223372036854775807,
+            "result": "8589934592.0 GiB"
+        },
+        {
+            "operation": "decoration",
+            "input": "YWJj",
+            "result": "abc"
+        },
+        {
+            "operation": "decoration",
+            "input": "YWJjPGZnPWRlZmF1bHQ7Ymc9ZGVmYXVsdD4=",
+            "result": "abc"
+        },
+        {
+            "operation": "decoration",
+            "input": "YRtbMTszNm1iYw==",
+            "result": "abc"
+        },
+        {
+            "operation": "decoration",
+            "input": "YRtdODs7aHR0cDovL3VybBtcYhtdODs7G1xj",
+            "result": "abc"
+        },
+        {
+            "operation": "decoration",
+            "input": "YS1cPmI=",
+            "result": "a->b"
+        },
+        {
+            "operation": "decoration",
+            "input": "YQA=",
+            "result": "a\\"
+        },
+        {
+            "input": "",
+            "encoding": null,
+            "utf8": true,
+            "operation": "length",
+            "result": 0
+        },
+        {
+            "input": "",
+            "encoding": null,
+            "utf8": true,
+            "operation": "width",
+            "result": 0
+        },
+        {
+            "input": "",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": null,
+            "result": ""
+        },
+        {
+            "input": "",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 1,
+            "result": ""
+        },
+        {
+            "input": "",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 3,
+            "result": ""
+        },
+        {
+            "input": "",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": null,
+            "result": ""
+        },
+        {
+            "input": "",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 1,
+            "result": ""
+        },
+        {
+            "input": "",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 3,
+            "result": ""
+        },
+        {
+            "input": "",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": null,
+            "result": ""
+        },
+        {
+            "input": "",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 1,
+            "result": ""
+        },
+        {
+            "input": "",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 3,
+            "result": ""
+        },
+        {
+            "input": "",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": null,
+            "result": ""
+        },
+        {
+            "input": "",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 1,
+            "result": ""
+        },
+        {
+            "input": "",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 3,
+            "result": ""
+        },
+        {
+            "input": "",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": null,
+            "result": ""
+        },
+        {
+            "input": "",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 1,
+            "result": ""
+        },
+        {
+            "input": "",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 3,
+            "result": ""
+        },
+        {
+            "input": "",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": -2,
+            "result": ""
+        },
+        {
+            "input": "",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": -1,
+            "result": ""
+        },
+        {
+            "input": "",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 0,
+            "result": ""
+        },
+        {
+            "input": "",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 1,
+            "result": ""
+        },
+        {
+            "input": "",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 2,
+            "result": ""
+        },
+        {
+            "input": "",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 4,
+            "result": ""
+        },
+        {
+            "input": "",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 7,
+            "result": ""
+        },
+        {
+            "input": "YWJj",
+            "encoding": null,
+            "utf8": true,
+            "operation": "length",
+            "result": 3
+        },
+        {
+            "input": "YWJj",
+            "encoding": null,
+            "utf8": true,
+            "operation": "width",
+            "result": 3
+        },
+        {
+            "input": "YWJj",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": null,
+            "result": "YWJj"
+        },
+        {
+            "input": "YWJj",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": -2,
+            "result": "YQ=="
+        },
+        {
+            "input": "YWJj",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "YWJj",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 1,
+            "result": "YQ=="
+        },
+        {
+            "input": "YWJj",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 3,
+            "result": "YWJj"
+        },
+        {
+            "input": "YWJj",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": null,
+            "result": "Yw=="
+        },
+        {
+            "input": "YWJj",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "YWJj",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "YWJj",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 1,
+            "result": "Yw=="
+        },
+        {
+            "input": "YWJj",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 3,
+            "result": "Yw=="
+        },
+        {
+            "input": "YWJj",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": null,
+            "result": "YWJj"
+        },
+        {
+            "input": "YWJj",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": -2,
+            "result": "YQ=="
+        },
+        {
+            "input": "YWJj",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "YWJj",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 1,
+            "result": "YQ=="
+        },
+        {
+            "input": "YWJj",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 3,
+            "result": "YWJj"
+        },
+        {
+            "input": "YWJj",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": null,
+            "result": "YmM="
+        },
+        {
+            "input": "YWJj",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "YWJj",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "YWJj",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 1,
+            "result": "Yg=="
+        },
+        {
+            "input": "YWJj",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 3,
+            "result": "YmM="
+        },
+        {
+            "input": "YWJj",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": null,
+            "result": ""
+        },
+        {
+            "input": "YWJj",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "YWJj",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "YWJj",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 1,
+            "result": ""
+        },
+        {
+            "input": "YWJj",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 3,
+            "result": ""
+        },
+        {
+            "input": "YWJj",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": -2,
+            "result": "YQ=="
+        },
+        {
+            "input": "YWJj",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": -1,
+            "result": "YWI="
+        },
+        {
+            "input": "YWJj",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 0,
+            "result": ""
+        },
+        {
+            "input": "YWJj",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 1,
+            "result": "YQ=="
+        },
+        {
+            "input": "YWJj",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 2,
+            "result": "YWI="
+        },
+        {
+            "input": "YWJj",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 4,
+            "result": "YWJj"
+        },
+        {
+            "input": "YWJj",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 7,
+            "result": "YWJj"
+        },
+        {
+            "input": "YQAJG38=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "length",
+            "result": 5
+        },
+        {
+            "input": "YQAJG38=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "width",
+            "result": 2
+        },
+        {
+            "input": "YQAJG38=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": null,
+            "result": "YQAJG38="
+        },
+        {
+            "input": "YQAJG38=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": -2,
+            "result": "YQAJ"
+        },
+        {
+            "input": "YQAJG38=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "YQAJG38=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 1,
+            "result": "YQ=="
+        },
+        {
+            "input": "YQAJG38=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 3,
+            "result": "YQAJ"
+        },
+        {
+            "input": "YQAJG38=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": null,
+            "result": "fw=="
+        },
+        {
+            "input": "YQAJG38=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "YQAJG38=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "YQAJG38=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 1,
+            "result": "fw=="
+        },
+        {
+            "input": "YQAJG38=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 3,
+            "result": "fw=="
+        },
+        {
+            "input": "YQAJG38=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": null,
+            "result": "YQAJG38="
+        },
+        {
+            "input": "YQAJG38=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": -2,
+            "result": "YQAJ"
+        },
+        {
+            "input": "YQAJG38=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "YQAJG38=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 1,
+            "result": "YQ=="
+        },
+        {
+            "input": "YQAJG38=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 3,
+            "result": "YQAJ"
+        },
+        {
+            "input": "YQAJG38=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": null,
+            "result": "AAkbfw=="
+        },
+        {
+            "input": "YQAJG38=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": -2,
+            "result": "AAk="
+        },
+        {
+            "input": "YQAJG38=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "YQAJG38=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 1,
+            "result": "AA=="
+        },
+        {
+            "input": "YQAJG38=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 3,
+            "result": "AAkb"
+        },
+        {
+            "input": "YQAJG38=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": null,
+            "result": ""
+        },
+        {
+            "input": "YQAJG38=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "YQAJG38=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "YQAJG38=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 1,
+            "result": ""
+        },
+        {
+            "input": "YQAJG38=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 3,
+            "result": ""
+        },
+        {
+            "input": "YQAJG38=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": -2,
+            "result": "YQAJ"
+        },
+        {
+            "input": "YQAJG38=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": -1,
+            "result": "YQAJGw=="
+        },
+        {
+            "input": "YQAJG38=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 0,
+            "result": ""
+        },
+        {
+            "input": "YQAJG38=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 1,
+            "result": "YQ=="
+        },
+        {
+            "input": "YQAJG38=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 2,
+            "result": "YQA="
+        },
+        {
+            "input": "YQAJG38=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 4,
+            "result": "YQAJGw=="
+        },
+        {
+            "input": "YQAJG38=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 7,
+            "result": "YQAJG38="
+        },
+        {
+            "input": "YQ0KYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "length",
+            "result": 3
+        },
+        {
+            "input": "YQ0KYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "width",
+            "result": 3
+        },
+        {
+            "input": "YQ0KYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": null,
+            "result": "YQ0KYg=="
+        },
+        {
+            "input": "YQ0KYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": -2,
+            "result": "YQ=="
+        },
+        {
+            "input": "YQ0KYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "YQ0KYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 1,
+            "result": "YQ=="
+        },
+        {
+            "input": "YQ0KYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 3,
+            "result": "YQ0KYg=="
+        },
+        {
+            "input": "YQ0KYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": null,
+            "result": "Yg=="
+        },
+        {
+            "input": "YQ0KYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "YQ0KYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "YQ0KYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 1,
+            "result": "Yg=="
+        },
+        {
+            "input": "YQ0KYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 3,
+            "result": "Yg=="
+        },
+        {
+            "input": "YQ0KYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": null,
+            "result": "YQ0KYg=="
+        },
+        {
+            "input": "YQ0KYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": -2,
+            "result": "YQ=="
+        },
+        {
+            "input": "YQ0KYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "YQ0KYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 1,
+            "result": "YQ=="
+        },
+        {
+            "input": "YQ0KYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 3,
+            "result": "YQ0KYg=="
+        },
+        {
+            "input": "YQ0KYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": null,
+            "result": "DQpi"
+        },
+        {
+            "input": "YQ0KYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "YQ0KYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "YQ0KYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 1,
+            "result": "DQo="
+        },
+        {
+            "input": "YQ0KYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 3,
+            "result": "DQpi"
+        },
+        {
+            "input": "YQ0KYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": null,
+            "result": ""
+        },
+        {
+            "input": "YQ0KYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "YQ0KYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "YQ0KYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 1,
+            "result": ""
+        },
+        {
+            "input": "YQ0KYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 3,
+            "result": ""
+        },
+        {
+            "input": "YQ0KYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": -2,
+            "result": "YQ=="
+        },
+        {
+            "input": "YQ0KYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": -1,
+            "result": "YQ0K"
+        },
+        {
+            "input": "YQ0KYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 0,
+            "result": ""
+        },
+        {
+            "input": "YQ0KYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 1,
+            "result": "YQ=="
+        },
+        {
+            "input": "YQ0KYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 2,
+            "result": "YQ0K"
+        },
+        {
+            "input": "YQ0KYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 4,
+            "result": "YQ0KYg=="
+        },
+        {
+            "input": "YQ0KYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 7,
+            "result": "YQ0KYg=="
+        },
+        {
+            "input": "YQoNYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "length",
+            "result": 4
+        },
+        {
+            "input": "YQoNYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "width",
+            "result": 3
+        },
+        {
+            "input": "YQoNYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": null,
+            "result": "YQoNYg=="
+        },
+        {
+            "input": "YQoNYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": -2,
+            "result": "YQo="
+        },
+        {
+            "input": "YQoNYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "YQoNYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 1,
+            "result": "YQ=="
+        },
+        {
+            "input": "YQoNYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 3,
+            "result": "YQoN"
+        },
+        {
+            "input": "YQoNYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": null,
+            "result": "Yg=="
+        },
+        {
+            "input": "YQoNYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "YQoNYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "YQoNYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 1,
+            "result": "Yg=="
+        },
+        {
+            "input": "YQoNYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 3,
+            "result": "Yg=="
+        },
+        {
+            "input": "YQoNYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": null,
+            "result": "YQoNYg=="
+        },
+        {
+            "input": "YQoNYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": -2,
+            "result": "YQo="
+        },
+        {
+            "input": "YQoNYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "YQoNYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 1,
+            "result": "YQ=="
+        },
+        {
+            "input": "YQoNYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 3,
+            "result": "YQoN"
+        },
+        {
+            "input": "YQoNYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": null,
+            "result": "Cg1i"
+        },
+        {
+            "input": "YQoNYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": -2,
+            "result": "Cg=="
+        },
+        {
+            "input": "YQoNYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "YQoNYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 1,
+            "result": "Cg=="
+        },
+        {
+            "input": "YQoNYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 3,
+            "result": "Cg1i"
+        },
+        {
+            "input": "YQoNYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": null,
+            "result": ""
+        },
+        {
+            "input": "YQoNYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "YQoNYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "YQoNYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 1,
+            "result": ""
+        },
+        {
+            "input": "YQoNYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 3,
+            "result": ""
+        },
+        {
+            "input": "YQoNYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": -2,
+            "result": "YQo="
+        },
+        {
+            "input": "YQoNYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": -1,
+            "result": "YQoN"
+        },
+        {
+            "input": "YQoNYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 0,
+            "result": ""
+        },
+        {
+            "input": "YQoNYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 1,
+            "result": "YQ=="
+        },
+        {
+            "input": "YQoNYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 2,
+            "result": "YQo="
+        },
+        {
+            "input": "YQoNYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 4,
+            "result": "YQoNYg=="
+        },
+        {
+            "input": "YQoNYg==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 7,
+            "result": "YQoNYg=="
+        },
+        {
+            "input": "DQ0=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "length",
+            "result": 2
+        },
+        {
+            "input": "DQ0=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "width",
+            "result": 1
+        },
+        {
+            "input": "DQ0=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": null,
+            "result": "DQ0="
+        },
+        {
+            "input": "DQ0=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "DQ0=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "DQ0=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 1,
+            "result": "DQ=="
+        },
+        {
+            "input": "DQ0=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 3,
+            "result": "DQ0="
+        },
+        {
+            "input": "DQ0=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": null,
+            "result": "DQ=="
+        },
+        {
+            "input": "DQ0=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "DQ0=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "DQ0=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 1,
+            "result": "DQ=="
+        },
+        {
+            "input": "DQ0=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 3,
+            "result": "DQ=="
+        },
+        {
+            "input": "DQ0=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": null,
+            "result": "DQ0="
+        },
+        {
+            "input": "DQ0=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "DQ0=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "DQ0=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 1,
+            "result": "DQ=="
+        },
+        {
+            "input": "DQ0=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 3,
+            "result": "DQ0="
+        },
+        {
+            "input": "DQ0=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": null,
+            "result": "DQ=="
+        },
+        {
+            "input": "DQ0=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "DQ0=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "DQ0=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 1,
+            "result": "DQ=="
+        },
+        {
+            "input": "DQ0=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 3,
+            "result": "DQ=="
+        },
+        {
+            "input": "DQ0=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": null,
+            "result": ""
+        },
+        {
+            "input": "DQ0=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "DQ0=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "DQ0=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 1,
+            "result": ""
+        },
+        {
+            "input": "DQ0=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 3,
+            "result": ""
+        },
+        {
+            "input": "DQ0=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": -2,
+            "result": ""
+        },
+        {
+            "input": "DQ0=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": -1,
+            "result": "DQ=="
+        },
+        {
+            "input": "DQ0=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 0,
+            "result": ""
+        },
+        {
+            "input": "DQ0=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 1,
+            "result": "DQ=="
+        },
+        {
+            "input": "DQ0=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 2,
+            "result": "DQ0="
+        },
+        {
+            "input": "DQ0=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 4,
+            "result": "DQ0="
+        },
+        {
+            "input": "DQ0=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 7,
+            "result": "DQ0="
+        },
+        {
+            "input": "ZMOpasOg",
+            "encoding": null,
+            "utf8": true,
+            "operation": "length",
+            "result": 4
+        },
+        {
+            "input": "ZMOpasOg",
+            "encoding": null,
+            "utf8": true,
+            "operation": "width",
+            "result": 4
+        },
+        {
+            "input": "ZMOpasOg",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": null,
+            "result": "ZMOpasOg"
+        },
+        {
+            "input": "ZMOpasOg",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": -2,
+            "result": "ZMOp"
+        },
+        {
+            "input": "ZMOpasOg",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "ZMOpasOg",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 1,
+            "result": "ZA=="
+        },
+        {
+            "input": "ZMOpasOg",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 3,
+            "result": "ZMOpag=="
+        },
+        {
+            "input": "ZMOpasOg",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": null,
+            "result": "w6A="
+        },
+        {
+            "input": "ZMOpasOg",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "ZMOpasOg",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "ZMOpasOg",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 1,
+            "result": "w6A="
+        },
+        {
+            "input": "ZMOpasOg",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 3,
+            "result": "w6A="
+        },
+        {
+            "input": "ZMOpasOg",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": null,
+            "result": "ZMOpasOg"
+        },
+        {
+            "input": "ZMOpasOg",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": -2,
+            "result": "ZMOp"
+        },
+        {
+            "input": "ZMOpasOg",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "ZMOpasOg",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 1,
+            "result": "ZA=="
+        },
+        {
+            "input": "ZMOpasOg",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 3,
+            "result": "ZMOpag=="
+        },
+        {
+            "input": "ZMOpasOg",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": null,
+            "result": "w6lqw6A="
+        },
+        {
+            "input": "ZMOpasOg",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": -2,
+            "result": "w6k="
+        },
+        {
+            "input": "ZMOpasOg",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "ZMOpasOg",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 1,
+            "result": "w6k="
+        },
+        {
+            "input": "ZMOpasOg",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 3,
+            "result": "w6lqw6A="
+        },
+        {
+            "input": "ZMOpasOg",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": null,
+            "result": ""
+        },
+        {
+            "input": "ZMOpasOg",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "ZMOpasOg",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "ZMOpasOg",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 1,
+            "result": ""
+        },
+        {
+            "input": "ZMOpasOg",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 3,
+            "result": ""
+        },
+        {
+            "input": "ZMOpasOg",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": -2,
+            "result": "ZMOp"
+        },
+        {
+            "input": "ZMOpasOg",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": -1,
+            "result": "ZMOpag=="
+        },
+        {
+            "input": "ZMOpasOg",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 0,
+            "result": ""
+        },
+        {
+            "input": "ZMOpasOg",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 1,
+            "result": "ZA=="
+        },
+        {
+            "input": "ZMOpasOg",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 2,
+            "result": "ZMOp"
+        },
+        {
+            "input": "ZMOpasOg",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 4,
+            "result": "ZMOpasOg"
+        },
+        {
+            "input": "ZMOpasOg",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 7,
+            "result": "ZMOpasOg"
+        },
+        {
+            "input": "ZcyB",
+            "encoding": null,
+            "utf8": true,
+            "operation": "length",
+            "result": 1
+        },
+        {
+            "input": "ZcyB",
+            "encoding": null,
+            "utf8": true,
+            "operation": "width",
+            "result": 1
+        },
+        {
+            "input": "ZcyB",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": null,
+            "result": "w6k="
+        },
+        {
+            "input": "ZcyB",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "ZcyB",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "ZcyB",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 1,
+            "result": "w6k="
+        },
+        {
+            "input": "ZcyB",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 3,
+            "result": "w6k="
+        },
+        {
+            "input": "ZcyB",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": null,
+            "result": "w6k="
+        },
+        {
+            "input": "ZcyB",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "ZcyB",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "ZcyB",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 1,
+            "result": "w6k="
+        },
+        {
+            "input": "ZcyB",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 3,
+            "result": "w6k="
+        },
+        {
+            "input": "ZcyB",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": null,
+            "result": "w6k="
+        },
+        {
+            "input": "ZcyB",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "ZcyB",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "ZcyB",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 1,
+            "result": "w6k="
+        },
+        {
+            "input": "ZcyB",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 3,
+            "result": "w6k="
+        },
+        {
+            "input": "ZcyB",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": null,
+            "result": ""
+        },
+        {
+            "input": "ZcyB",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "ZcyB",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "ZcyB",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 1,
+            "result": ""
+        },
+        {
+            "input": "ZcyB",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 3,
+            "result": ""
+        },
+        {
+            "input": "ZcyB",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": null,
+            "result": ""
+        },
+        {
+            "input": "ZcyB",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "ZcyB",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "ZcyB",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 1,
+            "result": ""
+        },
+        {
+            "input": "ZcyB",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 3,
+            "result": ""
+        },
+        {
+            "input": "ZcyB",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": -2,
+            "result": ""
+        },
+        {
+            "input": "ZcyB",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": -1,
+            "result": ""
+        },
+        {
+            "input": "ZcyB",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 0,
+            "result": ""
+        },
+        {
+            "input": "ZcyB",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 1,
+            "result": "w6k="
+        },
+        {
+            "input": "ZcyB",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 2,
+            "result": "w6k="
+        },
+        {
+            "input": "ZcyB",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 4,
+            "result": "w6k="
+        },
+        {
+            "input": "ZcyB",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 7,
+            "result": "w6k="
+        },
+        {
+            "input": "YWJj/w==",
+            "encoding": null,
+            "utf8": false,
+            "operation": "length",
+            "result": 4
+        },
+        {
+            "input": "YWJj/w==",
+            "encoding": null,
+            "utf8": false,
+            "operation": "width",
+            "result": 4
+        },
+        {
+            "input": "YWJj/w==",
+            "encoding": null,
+            "utf8": false,
+            "operation": "substring",
+            "from": -5,
+            "length": null,
+            "result": "YWJj/w=="
+        },
+        {
+            "input": "YWJj/w==",
+            "encoding": null,
+            "utf8": false,
+            "operation": "substring",
+            "from": -5,
+            "length": -2,
+            "result": "YWI="
+        },
+        {
+            "input": "YWJj/w==",
+            "encoding": null,
+            "utf8": false,
+            "operation": "substring",
+            "from": -5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "YWJj/w==",
+            "encoding": null,
+            "utf8": false,
+            "operation": "substring",
+            "from": -5,
+            "length": 1,
+            "result": "YQ=="
+        },
+        {
+            "input": "YWJj/w==",
+            "encoding": null,
+            "utf8": false,
+            "operation": "substring",
+            "from": -5,
+            "length": 3,
+            "result": "YWJj"
+        },
+        {
+            "input": "YWJj/w==",
+            "encoding": null,
+            "utf8": false,
+            "operation": "substring",
+            "from": -1,
+            "length": null,
+            "result": "/w=="
+        },
+        {
+            "input": "YWJj/w==",
+            "encoding": null,
+            "utf8": false,
+            "operation": "substring",
+            "from": -1,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "YWJj/w==",
+            "encoding": null,
+            "utf8": false,
+            "operation": "substring",
+            "from": -1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "YWJj/w==",
+            "encoding": null,
+            "utf8": false,
+            "operation": "substring",
+            "from": -1,
+            "length": 1,
+            "result": "/w=="
+        },
+        {
+            "input": "YWJj/w==",
+            "encoding": null,
+            "utf8": false,
+            "operation": "substring",
+            "from": -1,
+            "length": 3,
+            "result": "/w=="
+        },
+        {
+            "input": "YWJj/w==",
+            "encoding": null,
+            "utf8": false,
+            "operation": "substring",
+            "from": 0,
+            "length": null,
+            "result": "YWJj/w=="
+        },
+        {
+            "input": "YWJj/w==",
+            "encoding": null,
+            "utf8": false,
+            "operation": "substring",
+            "from": 0,
+            "length": -2,
+            "result": "YWI="
+        },
+        {
+            "input": "YWJj/w==",
+            "encoding": null,
+            "utf8": false,
+            "operation": "substring",
+            "from": 0,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "YWJj/w==",
+            "encoding": null,
+            "utf8": false,
+            "operation": "substring",
+            "from": 0,
+            "length": 1,
+            "result": "YQ=="
+        },
+        {
+            "input": "YWJj/w==",
+            "encoding": null,
+            "utf8": false,
+            "operation": "substring",
+            "from": 0,
+            "length": 3,
+            "result": "YWJj"
+        },
+        {
+            "input": "YWJj/w==",
+            "encoding": null,
+            "utf8": false,
+            "operation": "substring",
+            "from": 1,
+            "length": null,
+            "result": "YmP/"
+        },
+        {
+            "input": "YWJj/w==",
+            "encoding": null,
+            "utf8": false,
+            "operation": "substring",
+            "from": 1,
+            "length": -2,
+            "result": "Yg=="
+        },
+        {
+            "input": "YWJj/w==",
+            "encoding": null,
+            "utf8": false,
+            "operation": "substring",
+            "from": 1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "YWJj/w==",
+            "encoding": null,
+            "utf8": false,
+            "operation": "substring",
+            "from": 1,
+            "length": 1,
+            "result": "Yg=="
+        },
+        {
+            "input": "YWJj/w==",
+            "encoding": null,
+            "utf8": false,
+            "operation": "substring",
+            "from": 1,
+            "length": 3,
+            "result": "YmP/"
+        },
+        {
+            "input": "YWJj/w==",
+            "encoding": null,
+            "utf8": false,
+            "operation": "substring",
+            "from": 5,
+            "length": null,
+            "result": ""
+        },
+        {
+            "input": "YWJj/w==",
+            "encoding": null,
+            "utf8": false,
+            "operation": "substring",
+            "from": 5,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "YWJj/w==",
+            "encoding": null,
+            "utf8": false,
+            "operation": "substring",
+            "from": 5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "YWJj/w==",
+            "encoding": null,
+            "utf8": false,
+            "operation": "substring",
+            "from": 5,
+            "length": 1,
+            "result": ""
+        },
+        {
+            "input": "YWJj/w==",
+            "encoding": null,
+            "utf8": false,
+            "operation": "substring",
+            "from": 5,
+            "length": 3,
+            "result": ""
+        },
+        {
+            "input": "5pel5pys6Kqe",
+            "encoding": null,
+            "utf8": true,
+            "operation": "length",
+            "result": 3
+        },
+        {
+            "input": "5pel5pys6Kqe",
+            "encoding": null,
+            "utf8": true,
+            "operation": "width",
+            "result": 6
+        },
+        {
+            "input": "5pel5pys6Kqe",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": null,
+            "result": "5pel5pys6Kqe"
+        },
+        {
+            "input": "5pel5pys6Kqe",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": -2,
+            "result": "5pel"
+        },
+        {
+            "input": "5pel5pys6Kqe",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "5pel5pys6Kqe",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 1,
+            "result": "5pel"
+        },
+        {
+            "input": "5pel5pys6Kqe",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 3,
+            "result": "5pel5pys6Kqe"
+        },
+        {
+            "input": "5pel5pys6Kqe",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": null,
+            "result": "6Kqe"
+        },
+        {
+            "input": "5pel5pys6Kqe",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "5pel5pys6Kqe",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "5pel5pys6Kqe",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 1,
+            "result": "6Kqe"
+        },
+        {
+            "input": "5pel5pys6Kqe",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 3,
+            "result": "6Kqe"
+        },
+        {
+            "input": "5pel5pys6Kqe",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": null,
+            "result": "5pel5pys6Kqe"
+        },
+        {
+            "input": "5pel5pys6Kqe",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": -2,
+            "result": "5pel"
+        },
+        {
+            "input": "5pel5pys6Kqe",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "5pel5pys6Kqe",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 1,
+            "result": "5pel"
+        },
+        {
+            "input": "5pel5pys6Kqe",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 3,
+            "result": "5pel5pys6Kqe"
+        },
+        {
+            "input": "5pel5pys6Kqe",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": null,
+            "result": "5pys6Kqe"
+        },
+        {
+            "input": "5pel5pys6Kqe",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "5pel5pys6Kqe",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "5pel5pys6Kqe",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 1,
+            "result": "5pys"
+        },
+        {
+            "input": "5pel5pys6Kqe",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 3,
+            "result": "5pys6Kqe"
+        },
+        {
+            "input": "5pel5pys6Kqe",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": null,
+            "result": ""
+        },
+        {
+            "input": "5pel5pys6Kqe",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "5pel5pys6Kqe",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "5pel5pys6Kqe",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 1,
+            "result": ""
+        },
+        {
+            "input": "5pel5pys6Kqe",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 3,
+            "result": ""
+        },
+        {
+            "input": "5pel5pys6Kqe",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": -2,
+            "result": "5pel"
+        },
+        {
+            "input": "5pel5pys6Kqe",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": -1,
+            "result": "5pel5pys"
+        },
+        {
+            "input": "5pel5pys6Kqe",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 0,
+            "result": ""
+        },
+        {
+            "input": "5pel5pys6Kqe",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 1,
+            "result": ""
+        },
+        {
+            "input": "5pel5pys6Kqe",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 2,
+            "result": "5pel"
+        },
+        {
+            "input": "5pel5pys6Kqe",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 4,
+            "result": "5pel5pys"
+        },
+        {
+            "input": "5pel5pys6Kqe",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 7,
+            "result": "5pel5pys6Kqe"
+        },
+        {
+            "input": "8J+RqeKAjfCfkrs=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "length",
+            "result": 1
+        },
+        {
+            "input": "8J+RqeKAjfCfkrs=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "width",
+            "result": 2
+        },
+        {
+            "input": "8J+RqeKAjfCfkrs=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": null,
+            "result": "8J+RqeKAjfCfkrs="
+        },
+        {
+            "input": "8J+RqeKAjfCfkrs=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "8J+RqeKAjfCfkrs=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "8J+RqeKAjfCfkrs=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 1,
+            "result": "8J+RqeKAjfCfkrs="
+        },
+        {
+            "input": "8J+RqeKAjfCfkrs=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 3,
+            "result": "8J+RqeKAjfCfkrs="
+        },
+        {
+            "input": "8J+RqeKAjfCfkrs=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": null,
+            "result": "8J+RqeKAjfCfkrs="
+        },
+        {
+            "input": "8J+RqeKAjfCfkrs=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "8J+RqeKAjfCfkrs=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "8J+RqeKAjfCfkrs=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 1,
+            "result": "8J+RqeKAjfCfkrs="
+        },
+        {
+            "input": "8J+RqeKAjfCfkrs=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 3,
+            "result": "8J+RqeKAjfCfkrs="
+        },
+        {
+            "input": "8J+RqeKAjfCfkrs=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": null,
+            "result": "8J+RqeKAjfCfkrs="
+        },
+        {
+            "input": "8J+RqeKAjfCfkrs=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "8J+RqeKAjfCfkrs=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "8J+RqeKAjfCfkrs=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 1,
+            "result": "8J+RqeKAjfCfkrs="
+        },
+        {
+            "input": "8J+RqeKAjfCfkrs=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 3,
+            "result": "8J+RqeKAjfCfkrs="
+        },
+        {
+            "input": "8J+RqeKAjfCfkrs=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": null,
+            "result": ""
+        },
+        {
+            "input": "8J+RqeKAjfCfkrs=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "8J+RqeKAjfCfkrs=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "8J+RqeKAjfCfkrs=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 1,
+            "result": ""
+        },
+        {
+            "input": "8J+RqeKAjfCfkrs=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 3,
+            "result": ""
+        },
+        {
+            "input": "8J+RqeKAjfCfkrs=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": null,
+            "result": ""
+        },
+        {
+            "input": "8J+RqeKAjfCfkrs=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "8J+RqeKAjfCfkrs=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "8J+RqeKAjfCfkrs=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 1,
+            "result": ""
+        },
+        {
+            "input": "8J+RqeKAjfCfkrs=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 3,
+            "result": ""
+        },
+        {
+            "input": "8J+RqeKAjfCfkrs=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": -2,
+            "result": ""
+        },
+        {
+            "input": "8J+RqeKAjfCfkrs=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": -1,
+            "result": ""
+        },
+        {
+            "input": "8J+RqeKAjfCfkrs=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 0,
+            "result": ""
+        },
+        {
+            "input": "8J+RqeKAjfCfkrs=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 1,
+            "result": ""
+        },
+        {
+            "input": "8J+RqeKAjfCfkrs=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 2,
+            "result": "8J+RqeKAjfCfkrs="
+        },
+        {
+            "input": "8J+RqeKAjfCfkrs=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 4,
+            "result": "8J+RqeKAjfCfkrs="
+        },
+        {
+            "input": "8J+RqeKAjfCfkrs=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 7,
+            "result": "8J+RqeKAjfCfkrs="
+        },
+        {
+            "input": "8J+HqPCfh6Y=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "length",
+            "result": 1
+        },
+        {
+            "input": "8J+HqPCfh6Y=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "width",
+            "result": 2
+        },
+        {
+            "input": "8J+HqPCfh6Y=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": null,
+            "result": "8J+HqPCfh6Y="
+        },
+        {
+            "input": "8J+HqPCfh6Y=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "8J+HqPCfh6Y=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "8J+HqPCfh6Y=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 1,
+            "result": "8J+HqPCfh6Y="
+        },
+        {
+            "input": "8J+HqPCfh6Y=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 3,
+            "result": "8J+HqPCfh6Y="
+        },
+        {
+            "input": "8J+HqPCfh6Y=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": null,
+            "result": "8J+HqPCfh6Y="
+        },
+        {
+            "input": "8J+HqPCfh6Y=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "8J+HqPCfh6Y=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "8J+HqPCfh6Y=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 1,
+            "result": "8J+HqPCfh6Y="
+        },
+        {
+            "input": "8J+HqPCfh6Y=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 3,
+            "result": "8J+HqPCfh6Y="
+        },
+        {
+            "input": "8J+HqPCfh6Y=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": null,
+            "result": "8J+HqPCfh6Y="
+        },
+        {
+            "input": "8J+HqPCfh6Y=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "8J+HqPCfh6Y=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "8J+HqPCfh6Y=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 1,
+            "result": "8J+HqPCfh6Y="
+        },
+        {
+            "input": "8J+HqPCfh6Y=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 3,
+            "result": "8J+HqPCfh6Y="
+        },
+        {
+            "input": "8J+HqPCfh6Y=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": null,
+            "result": ""
+        },
+        {
+            "input": "8J+HqPCfh6Y=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "8J+HqPCfh6Y=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "8J+HqPCfh6Y=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 1,
+            "result": ""
+        },
+        {
+            "input": "8J+HqPCfh6Y=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 3,
+            "result": ""
+        },
+        {
+            "input": "8J+HqPCfh6Y=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": null,
+            "result": ""
+        },
+        {
+            "input": "8J+HqPCfh6Y=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "8J+HqPCfh6Y=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "8J+HqPCfh6Y=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 1,
+            "result": ""
+        },
+        {
+            "input": "8J+HqPCfh6Y=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 3,
+            "result": ""
+        },
+        {
+            "input": "8J+HqPCfh6Y=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": -2,
+            "result": ""
+        },
+        {
+            "input": "8J+HqPCfh6Y=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": -1,
+            "result": ""
+        },
+        {
+            "input": "8J+HqPCfh6Y=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 0,
+            "result": ""
+        },
+        {
+            "input": "8J+HqPCfh6Y=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 1,
+            "result": ""
+        },
+        {
+            "input": "8J+HqPCfh6Y=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 2,
+            "result": "8J+HqPCfh6Y="
+        },
+        {
+            "input": "8J+HqPCfh6Y=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 4,
+            "result": "8J+HqPCfh6Y="
+        },
+        {
+            "input": "8J+HqPCfh6Y=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 7,
+            "result": "8J+HqPCfh6Y="
+        },
+        {
+            "input": "4p2k77iO",
+            "encoding": null,
+            "utf8": true,
+            "operation": "length",
+            "result": 1
+        },
+        {
+            "input": "4p2k77iO",
+            "encoding": null,
+            "utf8": true,
+            "operation": "width",
+            "result": 1
+        },
+        {
+            "input": "4p2k77iO",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": null,
+            "result": "4p2k77iO"
+        },
+        {
+            "input": "4p2k77iO",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iO",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iO",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 1,
+            "result": "4p2k77iO"
+        },
+        {
+            "input": "4p2k77iO",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 3,
+            "result": "4p2k77iO"
+        },
+        {
+            "input": "4p2k77iO",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": null,
+            "result": "4p2k77iO"
+        },
+        {
+            "input": "4p2k77iO",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iO",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iO",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 1,
+            "result": "4p2k77iO"
+        },
+        {
+            "input": "4p2k77iO",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 3,
+            "result": "4p2k77iO"
+        },
+        {
+            "input": "4p2k77iO",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": null,
+            "result": "4p2k77iO"
+        },
+        {
+            "input": "4p2k77iO",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iO",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iO",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 1,
+            "result": "4p2k77iO"
+        },
+        {
+            "input": "4p2k77iO",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 3,
+            "result": "4p2k77iO"
+        },
+        {
+            "input": "4p2k77iO",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": null,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iO",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iO",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iO",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 1,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iO",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 3,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iO",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": null,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iO",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iO",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iO",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 1,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iO",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 3,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iO",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": -2,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iO",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": -1,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iO",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 0,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iO",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 1,
+            "result": "4p2k77iO"
+        },
+        {
+            "input": "4p2k77iO",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 2,
+            "result": "4p2k77iO"
+        },
+        {
+            "input": "4p2k77iO",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 4,
+            "result": "4p2k77iO"
+        },
+        {
+            "input": "4p2k77iO",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 7,
+            "result": "4p2k77iO"
+        },
+        {
+            "input": "4p2k77iP",
+            "encoding": null,
+            "utf8": true,
+            "operation": "length",
+            "result": 1
+        },
+        {
+            "input": "4p2k77iP",
+            "encoding": null,
+            "utf8": true,
+            "operation": "width",
+            "result": 2
+        },
+        {
+            "input": "4p2k77iP",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": null,
+            "result": "4p2k77iP"
+        },
+        {
+            "input": "4p2k77iP",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iP",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iP",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 1,
+            "result": "4p2k77iP"
+        },
+        {
+            "input": "4p2k77iP",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 3,
+            "result": "4p2k77iP"
+        },
+        {
+            "input": "4p2k77iP",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": null,
+            "result": "4p2k77iP"
+        },
+        {
+            "input": "4p2k77iP",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iP",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iP",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 1,
+            "result": "4p2k77iP"
+        },
+        {
+            "input": "4p2k77iP",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 3,
+            "result": "4p2k77iP"
+        },
+        {
+            "input": "4p2k77iP",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": null,
+            "result": "4p2k77iP"
+        },
+        {
+            "input": "4p2k77iP",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iP",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iP",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 1,
+            "result": "4p2k77iP"
+        },
+        {
+            "input": "4p2k77iP",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 3,
+            "result": "4p2k77iP"
+        },
+        {
+            "input": "4p2k77iP",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": null,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iP",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iP",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iP",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 1,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iP",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 3,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iP",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": null,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iP",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iP",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iP",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 1,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iP",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 3,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iP",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": -2,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iP",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": -1,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iP",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 0,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iP",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 1,
+            "result": ""
+        },
+        {
+            "input": "4p2k77iP",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 2,
+            "result": "4p2k77iP"
+        },
+        {
+            "input": "4p2k77iP",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 4,
+            "result": "4p2k77iP"
+        },
+        {
+            "input": "4p2k77iP",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 7,
+            "result": "4p2k77iP"
+        },
+        {
+            "input": "ZcyBY29sZQ==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "length",
+            "result": 5
+        },
+        {
+            "input": "ZcyBY29sZQ==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "width",
+            "result": 5
+        },
+        {
+            "input": "ZcyBY29sZQ==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": null,
+            "result": "w6ljb2xl"
+        },
+        {
+            "input": "ZcyBY29sZQ==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": -2,
+            "result": "w6ljbw=="
+        },
+        {
+            "input": "ZcyBY29sZQ==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "ZcyBY29sZQ==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 1,
+            "result": "w6k="
+        },
+        {
+            "input": "ZcyBY29sZQ==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 3,
+            "result": "w6ljbw=="
+        },
+        {
+            "input": "ZcyBY29sZQ==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": null,
+            "result": "ZQ=="
+        },
+        {
+            "input": "ZcyBY29sZQ==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "ZcyBY29sZQ==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "ZcyBY29sZQ==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 1,
+            "result": "ZQ=="
+        },
+        {
+            "input": "ZcyBY29sZQ==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 3,
+            "result": "ZQ=="
+        },
+        {
+            "input": "ZcyBY29sZQ==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": null,
+            "result": "w6ljb2xl"
+        },
+        {
+            "input": "ZcyBY29sZQ==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": -2,
+            "result": "w6ljbw=="
+        },
+        {
+            "input": "ZcyBY29sZQ==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "ZcyBY29sZQ==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 1,
+            "result": "w6k="
+        },
+        {
+            "input": "ZcyBY29sZQ==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 3,
+            "result": "w6ljbw=="
+        },
+        {
+            "input": "ZcyBY29sZQ==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": null,
+            "result": "Y29sZQ=="
+        },
+        {
+            "input": "ZcyBY29sZQ==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": -2,
+            "result": "Y28="
+        },
+        {
+            "input": "ZcyBY29sZQ==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "ZcyBY29sZQ==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 1,
+            "result": "Yw=="
+        },
+        {
+            "input": "ZcyBY29sZQ==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 3,
+            "result": "Y29s"
+        },
+        {
+            "input": "ZcyBY29sZQ==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": null,
+            "result": ""
+        },
+        {
+            "input": "ZcyBY29sZQ==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "ZcyBY29sZQ==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "ZcyBY29sZQ==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 1,
+            "result": ""
+        },
+        {
+            "input": "ZcyBY29sZQ==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 3,
+            "result": ""
+        },
+        {
+            "input": "ZcyBY29sZQ==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": -2,
+            "result": "w6ljbw=="
+        },
+        {
+            "input": "ZcyBY29sZQ==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": -1,
+            "result": "w6ljb2w="
+        },
+        {
+            "input": "ZcyBY29sZQ==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 0,
+            "result": ""
+        },
+        {
+            "input": "ZcyBY29sZQ==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 1,
+            "result": "w6k="
+        },
+        {
+            "input": "ZcyBY29sZQ==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 2,
+            "result": "w6lj"
+        },
+        {
+            "input": "ZcyBY29sZQ==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 4,
+            "result": "w6ljb2w="
+        },
+        {
+            "input": "ZcyBY29sZQ==",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 7,
+            "result": "w6ljb2xl"
+        },
+        {
+            "input": "G1szMm1ncmVlbhtbMzlt",
+            "encoding": null,
+            "utf8": true,
+            "operation": "length",
+            "result": 15
+        },
+        {
+            "input": "G1szMm1ncmVlbhtbMzlt",
+            "encoding": null,
+            "utf8": true,
+            "operation": "width",
+            "result": 15
+        },
+        {
+            "input": "G1szMm1ncmVlbhtbMzlt",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": null,
+            "result": "G1szOW0="
+        },
+        {
+            "input": "G1szMm1ncmVlbhtbMzlt",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": -2,
+            "result": "G1sz"
+        },
+        {
+            "input": "G1szMm1ncmVlbhtbMzlt",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "G1szMm1ncmVlbhtbMzlt",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 1,
+            "result": "Gw=="
+        },
+        {
+            "input": "G1szMm1ncmVlbhtbMzlt",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 3,
+            "result": "G1sz"
+        },
+        {
+            "input": "G1szMm1ncmVlbhtbMzlt",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": null,
+            "result": "bQ=="
+        },
+        {
+            "input": "G1szMm1ncmVlbhtbMzlt",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "G1szMm1ncmVlbhtbMzlt",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "G1szMm1ncmVlbhtbMzlt",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 1,
+            "result": "bQ=="
+        },
+        {
+            "input": "G1szMm1ncmVlbhtbMzlt",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 3,
+            "result": "bQ=="
+        },
+        {
+            "input": "G1szMm1ncmVlbhtbMzlt",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": null,
+            "result": "G1szMm1ncmVlbhtbMzlt"
+        },
+        {
+            "input": "G1szMm1ncmVlbhtbMzlt",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": -2,
+            "result": "G1szMm1ncmVlbhtbMw=="
+        },
+        {
+            "input": "G1szMm1ncmVlbhtbMzlt",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "G1szMm1ncmVlbhtbMzlt",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 1,
+            "result": "Gw=="
+        },
+        {
+            "input": "G1szMm1ncmVlbhtbMzlt",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 3,
+            "result": "G1sz"
+        },
+        {
+            "input": "G1szMm1ncmVlbhtbMzlt",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": null,
+            "result": "WzMybWdyZWVuG1szOW0="
+        },
+        {
+            "input": "G1szMm1ncmVlbhtbMzlt",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": -2,
+            "result": "WzMybWdyZWVuG1sz"
+        },
+        {
+            "input": "G1szMm1ncmVlbhtbMzlt",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "G1szMm1ncmVlbhtbMzlt",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 1,
+            "result": "Ww=="
+        },
+        {
+            "input": "G1szMm1ncmVlbhtbMzlt",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 3,
+            "result": "WzMy"
+        },
+        {
+            "input": "G1szMm1ncmVlbhtbMzlt",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": null,
+            "result": "Z3JlZW4bWzM5bQ=="
+        },
+        {
+            "input": "G1szMm1ncmVlbhtbMzlt",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": -2,
+            "result": "Z3JlZW4bWzM="
+        },
+        {
+            "input": "G1szMm1ncmVlbhtbMzlt",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "G1szMm1ncmVlbhtbMzlt",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 1,
+            "result": "Zw=="
+        },
+        {
+            "input": "G1szMm1ncmVlbhtbMzlt",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 3,
+            "result": "Z3Jl"
+        },
+        {
+            "input": "G1szMm1ncmVlbhtbMzlt",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": -2,
+            "result": "G1szMm1ncmVlbhtbMw=="
+        },
+        {
+            "input": "G1szMm1ncmVlbhtbMzlt",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": -1,
+            "result": "G1szMm1ncmVlbhtbMzk="
+        },
+        {
+            "input": "G1szMm1ncmVlbhtbMzlt",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 0,
+            "result": ""
+        },
+        {
+            "input": "G1szMm1ncmVlbhtbMzlt",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 1,
+            "result": "Gw=="
+        },
+        {
+            "input": "G1szMm1ncmVlbhtbMzlt",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 2,
+            "result": "G1s="
+        },
+        {
+            "input": "G1szMm1ncmVlbhtbMzlt",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 4,
+            "result": "G1szMg=="
+        },
+        {
+            "input": "G1szMm1ncmVlbhtbMzlt",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 7,
+            "result": "G1szMm1ncg=="
+        },
+        {
+            "input": "YfCfmIDml6Vi",
+            "encoding": null,
+            "utf8": true,
+            "operation": "length",
+            "result": 4
+        },
+        {
+            "input": "YfCfmIDml6Vi",
+            "encoding": null,
+            "utf8": true,
+            "operation": "width",
+            "result": 6
+        },
+        {
+            "input": "YfCfmIDml6Vi",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": null,
+            "result": "YfCfmIDml6Vi"
+        },
+        {
+            "input": "YfCfmIDml6Vi",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": -2,
+            "result": "YfCfmIA="
+        },
+        {
+            "input": "YfCfmIDml6Vi",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "YfCfmIDml6Vi",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 1,
+            "result": "YQ=="
+        },
+        {
+            "input": "YfCfmIDml6Vi",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 3,
+            "result": "YfCfmIDml6U="
+        },
+        {
+            "input": "YfCfmIDml6Vi",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": null,
+            "result": "Yg=="
+        },
+        {
+            "input": "YfCfmIDml6Vi",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "YfCfmIDml6Vi",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "YfCfmIDml6Vi",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 1,
+            "result": "Yg=="
+        },
+        {
+            "input": "YfCfmIDml6Vi",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 3,
+            "result": "Yg=="
+        },
+        {
+            "input": "YfCfmIDml6Vi",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": null,
+            "result": "YfCfmIDml6Vi"
+        },
+        {
+            "input": "YfCfmIDml6Vi",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": -2,
+            "result": "YfCfmIA="
+        },
+        {
+            "input": "YfCfmIDml6Vi",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "YfCfmIDml6Vi",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 1,
+            "result": "YQ=="
+        },
+        {
+            "input": "YfCfmIDml6Vi",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 3,
+            "result": "YfCfmIDml6U="
+        },
+        {
+            "input": "YfCfmIDml6Vi",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": null,
+            "result": "8J+YgOaXpWI="
+        },
+        {
+            "input": "YfCfmIDml6Vi",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": -2,
+            "result": "8J+YgA=="
+        },
+        {
+            "input": "YfCfmIDml6Vi",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "YfCfmIDml6Vi",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 1,
+            "result": "8J+YgA=="
+        },
+        {
+            "input": "YfCfmIDml6Vi",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 3,
+            "result": "8J+YgOaXpWI="
+        },
+        {
+            "input": "YfCfmIDml6Vi",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": null,
+            "result": ""
+        },
+        {
+            "input": "YfCfmIDml6Vi",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "YfCfmIDml6Vi",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "YfCfmIDml6Vi",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 1,
+            "result": ""
+        },
+        {
+            "input": "YfCfmIDml6Vi",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 3,
+            "result": ""
+        },
+        {
+            "input": "YfCfmIDml6Vi",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": -2,
+            "result": "YfCfmIA="
+        },
+        {
+            "input": "YfCfmIDml6Vi",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": -1,
+            "result": "YfCfmIDml6U="
+        },
+        {
+            "input": "YfCfmIDml6Vi",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 0,
+            "result": ""
+        },
+        {
+            "input": "YfCfmIDml6Vi",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 1,
+            "result": "YQ=="
+        },
+        {
+            "input": "YfCfmIDml6Vi",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 2,
+            "result": "YQ=="
+        },
+        {
+            "input": "YfCfmIDml6Vi",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 4,
+            "result": "YfCfmIA="
+        },
+        {
+            "input": "YfCfmIDml6Vi",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 7,
+            "result": "YfCfmIDml6Vi"
+        },
+        {
+            "input": "YQoKCWI=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "length",
+            "result": 5
+        },
+        {
+            "input": "YQoKCWI=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "width",
+            "result": 3
+        },
+        {
+            "input": "YQoKCWI=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": null,
+            "result": "YQoKCWI="
+        },
+        {
+            "input": "YQoKCWI=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": -2,
+            "result": "YQoK"
+        },
+        {
+            "input": "YQoKCWI=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "YQoKCWI=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 1,
+            "result": "YQ=="
+        },
+        {
+            "input": "YQoKCWI=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -5,
+            "length": 3,
+            "result": "YQoK"
+        },
+        {
+            "input": "YQoKCWI=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": null,
+            "result": "Yg=="
+        },
+        {
+            "input": "YQoKCWI=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "YQoKCWI=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "YQoKCWI=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 1,
+            "result": "Yg=="
+        },
+        {
+            "input": "YQoKCWI=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": -1,
+            "length": 3,
+            "result": "Yg=="
+        },
+        {
+            "input": "YQoKCWI=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": null,
+            "result": "YQoKCWI="
+        },
+        {
+            "input": "YQoKCWI=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": -2,
+            "result": "YQoK"
+        },
+        {
+            "input": "YQoKCWI=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "YQoKCWI=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 1,
+            "result": "YQ=="
+        },
+        {
+            "input": "YQoKCWI=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 0,
+            "length": 3,
+            "result": "YQoK"
+        },
+        {
+            "input": "YQoKCWI=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": null,
+            "result": "CgoJYg=="
+        },
+        {
+            "input": "YQoKCWI=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": -2,
+            "result": "Cgo="
+        },
+        {
+            "input": "YQoKCWI=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "YQoKCWI=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 1,
+            "result": "Cg=="
+        },
+        {
+            "input": "YQoKCWI=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 1,
+            "length": 3,
+            "result": "CgoJ"
+        },
+        {
+            "input": "YQoKCWI=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": null,
+            "result": ""
+        },
+        {
+            "input": "YQoKCWI=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "YQoKCWI=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "YQoKCWI=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 1,
+            "result": ""
+        },
+        {
+            "input": "YQoKCWI=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "substring",
+            "from": 5,
+            "length": 3,
+            "result": ""
+        },
+        {
+            "input": "YQoKCWI=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": -2,
+            "result": "YQoK"
+        },
+        {
+            "input": "YQoKCWI=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": -1,
+            "result": "YQoKCQ=="
+        },
+        {
+            "input": "YQoKCWI=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 0,
+            "result": ""
+        },
+        {
+            "input": "YQoKCWI=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 1,
+            "result": "YQ=="
+        },
+        {
+            "input": "YQoKCWI=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 2,
+            "result": "YQo="
+        },
+        {
+            "input": "YQoKCWI=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 4,
+            "result": "YQoKCQ=="
+        },
+        {
+            "input": "YQoKCWI=",
+            "encoding": null,
+            "utf8": true,
+            "operation": "prefix",
+            "width": 7,
+            "result": "YQoKCWI="
+        },
+        {
+            "input": "gqCCog==",
+            "encoding": "SJIS",
+            "utf8": false,
+            "operation": "length",
+            "result": 2
+        },
+        {
+            "input": "gqCCog==",
+            "encoding": "SJIS",
+            "utf8": false,
+            "operation": "width",
+            "result": 4
+        },
+        {
+            "input": "gqCCog==",
+            "encoding": "SJIS",
+            "utf8": false,
+            "operation": "substring",
+            "from": -5,
+            "length": null,
+            "result": "gqCCog=="
+        },
+        {
+            "input": "gqCCog==",
+            "encoding": "SJIS",
+            "utf8": false,
+            "operation": "substring",
+            "from": -5,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "gqCCog==",
+            "encoding": "SJIS",
+            "utf8": false,
+            "operation": "substring",
+            "from": -5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "gqCCog==",
+            "encoding": "SJIS",
+            "utf8": false,
+            "operation": "substring",
+            "from": -5,
+            "length": 1,
+            "result": "gqA="
+        },
+        {
+            "input": "gqCCog==",
+            "encoding": "SJIS",
+            "utf8": false,
+            "operation": "substring",
+            "from": -5,
+            "length": 3,
+            "result": "gqCCog=="
+        },
+        {
+            "input": "gqCCog==",
+            "encoding": "SJIS",
+            "utf8": false,
+            "operation": "substring",
+            "from": -1,
+            "length": null,
+            "result": "gqI="
+        },
+        {
+            "input": "gqCCog==",
+            "encoding": "SJIS",
+            "utf8": false,
+            "operation": "substring",
+            "from": -1,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "gqCCog==",
+            "encoding": "SJIS",
+            "utf8": false,
+            "operation": "substring",
+            "from": -1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "gqCCog==",
+            "encoding": "SJIS",
+            "utf8": false,
+            "operation": "substring",
+            "from": -1,
+            "length": 1,
+            "result": "gqI="
+        },
+        {
+            "input": "gqCCog==",
+            "encoding": "SJIS",
+            "utf8": false,
+            "operation": "substring",
+            "from": -1,
+            "length": 3,
+            "result": "gqI="
+        },
+        {
+            "input": "gqCCog==",
+            "encoding": "SJIS",
+            "utf8": false,
+            "operation": "substring",
+            "from": 0,
+            "length": null,
+            "result": "gqCCog=="
+        },
+        {
+            "input": "gqCCog==",
+            "encoding": "SJIS",
+            "utf8": false,
+            "operation": "substring",
+            "from": 0,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "gqCCog==",
+            "encoding": "SJIS",
+            "utf8": false,
+            "operation": "substring",
+            "from": 0,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "gqCCog==",
+            "encoding": "SJIS",
+            "utf8": false,
+            "operation": "substring",
+            "from": 0,
+            "length": 1,
+            "result": "gqA="
+        },
+        {
+            "input": "gqCCog==",
+            "encoding": "SJIS",
+            "utf8": false,
+            "operation": "substring",
+            "from": 0,
+            "length": 3,
+            "result": "gqCCog=="
+        },
+        {
+            "input": "gqCCog==",
+            "encoding": "SJIS",
+            "utf8": false,
+            "operation": "substring",
+            "from": 1,
+            "length": null,
+            "result": "gqI="
+        },
+        {
+            "input": "gqCCog==",
+            "encoding": "SJIS",
+            "utf8": false,
+            "operation": "substring",
+            "from": 1,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "gqCCog==",
+            "encoding": "SJIS",
+            "utf8": false,
+            "operation": "substring",
+            "from": 1,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "gqCCog==",
+            "encoding": "SJIS",
+            "utf8": false,
+            "operation": "substring",
+            "from": 1,
+            "length": 1,
+            "result": "gqI="
+        },
+        {
+            "input": "gqCCog==",
+            "encoding": "SJIS",
+            "utf8": false,
+            "operation": "substring",
+            "from": 1,
+            "length": 3,
+            "result": "gqI="
+        },
+        {
+            "input": "gqCCog==",
+            "encoding": "SJIS",
+            "utf8": false,
+            "operation": "substring",
+            "from": 5,
+            "length": null,
+            "result": ""
+        },
+        {
+            "input": "gqCCog==",
+            "encoding": "SJIS",
+            "utf8": false,
+            "operation": "substring",
+            "from": 5,
+            "length": -2,
+            "result": ""
+        },
+        {
+            "input": "gqCCog==",
+            "encoding": "SJIS",
+            "utf8": false,
+            "operation": "substring",
+            "from": 5,
+            "length": 0,
+            "result": ""
+        },
+        {
+            "input": "gqCCog==",
+            "encoding": "SJIS",
+            "utf8": false,
+            "operation": "substring",
+            "from": 5,
+            "length": 1,
+            "result": ""
+        },
+        {
+            "input": "gqCCog==",
+            "encoding": "SJIS",
+            "utf8": false,
+            "operation": "substring",
+            "from": 5,
+            "length": 3,
+            "result": ""
+        }
+    ]
+}
