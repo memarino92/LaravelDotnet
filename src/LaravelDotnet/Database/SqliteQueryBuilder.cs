@@ -1116,15 +1116,17 @@ public sealed partial class SqliteQueryBuilder
 
     public SqliteQueryBuilder OrderByRaw(string sql, params object?[] values)
     {
-        var expression = BindRaw(sql, values, value =>
-        {
-            var target = HasUnions ? unionOrderValues : orderValues;
-            var name = HasUnions ? FormattableString.Invariant($"@uo{target.Count}") : FormattableString.Invariant($"@o{target.Count}");
-            target.Add(value);
-            return name;
-        });
+        var expression = BindRaw(sql, values, BindOrder);
         (HasUnions ? unionOrders : orders).Add(("", expression));
         return this;
+    }
+
+    private string BindOrder(object? value)
+    {
+        var target = HasUnions ? unionOrderValues : orderValues;
+        var name = HasUnions ? FormattableString.Invariant($"@uo{target.Count}") : FormattableString.Invariant($"@o{target.Count}");
+        target.Add(value);
+        return name;
     }
 
     public SqliteQueryBuilder InRandomOrder() => OrderByRaw("RANDOM()");

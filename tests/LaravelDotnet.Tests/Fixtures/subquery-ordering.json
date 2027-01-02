@@ -1,0 +1,2866 @@
+{
+    "cases": [
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "latest",
+            "direction": "asc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                4,
+                2,
+                3,
+                1
+            ],
+            "count": 4
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "latest",
+            "direction": "asc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "ids": [
+                4,
+                2,
+                3
+            ],
+            "count": 3
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "latest",
+            "direction": "asc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                4,
+                3
+            ],
+            "count": 2
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "latest",
+            "direction": "desc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                3,
+                2,
+                4
+            ],
+            "count": 4
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "latest",
+            "direction": "desc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                4
+            ],
+            "count": 3
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "latest",
+            "direction": "desc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                3,
+                4
+            ],
+            "count": 2
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "latest",
+            "direction": "helper-desc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                3,
+                2,
+                4
+            ],
+            "count": 4
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "latest",
+            "direction": "helper-desc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                4
+            ],
+            "count": 3
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "latest",
+            "direction": "helper-desc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                3,
+                4
+            ],
+            "count": 2
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "active",
+            "direction": "asc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "ids": [
+                4,
+                1,
+                2,
+                3
+            ],
+            "count": 4
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "active",
+            "direction": "asc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                1,
+                1
+            ],
+            "ids": [
+                4,
+                2,
+                3
+            ],
+            "count": 3
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "active",
+            "direction": "asc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                2,
+                1
+            ],
+            "ids": [
+                4,
+                3
+            ],
+            "count": 2
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "active",
+            "direction": "desc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                1,
+                4
+            ],
+            "count": 4
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "active",
+            "direction": "desc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                1,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                4
+            ],
+            "count": 3
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "active",
+            "direction": "desc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                2,
+                1
+            ],
+            "ids": [
+                3,
+                4
+            ],
+            "count": 2
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "active",
+            "direction": "helper-desc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                1,
+                4
+            ],
+            "count": 4
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "active",
+            "direction": "helper-desc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                1,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                4
+            ],
+            "count": 3
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "active",
+            "direction": "helper-desc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                2,
+                1
+            ],
+            "ids": [
+                3,
+                4
+            ],
+            "count": 2
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "nested",
+            "direction": "asc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "ids": [
+                4,
+                1,
+                2,
+                3
+            ],
+            "count": 4
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "nested",
+            "direction": "asc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                1,
+                1
+            ],
+            "ids": [
+                4,
+                2,
+                3
+            ],
+            "count": 3
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "nested",
+            "direction": "asc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                2,
+                1
+            ],
+            "ids": [
+                4,
+                3
+            ],
+            "count": 2
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "nested",
+            "direction": "desc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                1,
+                4
+            ],
+            "count": 4
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "nested",
+            "direction": "desc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                1,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                4
+            ],
+            "count": 3
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "nested",
+            "direction": "desc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                2,
+                1
+            ],
+            "ids": [
+                3,
+                4
+            ],
+            "count": 2
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "nested",
+            "direction": "helper-desc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                1,
+                4
+            ],
+            "count": 4
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "nested",
+            "direction": "helper-desc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                1,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                4
+            ],
+            "count": 3
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "nested",
+            "direction": "helper-desc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                2,
+                1
+            ],
+            "ids": [
+                3,
+                4
+            ],
+            "count": 2
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "latest",
+            "direction": "asc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                4,
+                2,
+                3,
+                1
+            ],
+            "count": 4
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "latest",
+            "direction": "asc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "ids": [
+                4,
+                2,
+                3
+            ],
+            "count": 3
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "latest",
+            "direction": "asc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                4,
+                3
+            ],
+            "count": 2
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "latest",
+            "direction": "desc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                3,
+                2,
+                4
+            ],
+            "count": 4
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "latest",
+            "direction": "desc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                4
+            ],
+            "count": 3
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "latest",
+            "direction": "desc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                3,
+                4
+            ],
+            "count": 2
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "latest",
+            "direction": "helper-desc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                3,
+                2,
+                4
+            ],
+            "count": 4
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "latest",
+            "direction": "helper-desc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                4
+            ],
+            "count": 3
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "latest",
+            "direction": "helper-desc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                3,
+                4
+            ],
+            "count": 2
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "active",
+            "direction": "asc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "ids": [
+                4,
+                1,
+                2,
+                3
+            ],
+            "count": 4
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "active",
+            "direction": "asc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                1,
+                1
+            ],
+            "ids": [
+                4,
+                2,
+                3
+            ],
+            "count": 3
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "active",
+            "direction": "asc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                2,
+                1
+            ],
+            "ids": [
+                4,
+                3
+            ],
+            "count": 2
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "active",
+            "direction": "desc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                1,
+                4
+            ],
+            "count": 4
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "active",
+            "direction": "desc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                1,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                4
+            ],
+            "count": 3
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "active",
+            "direction": "desc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                2,
+                1
+            ],
+            "ids": [
+                3,
+                4
+            ],
+            "count": 2
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "active",
+            "direction": "helper-desc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                1,
+                4
+            ],
+            "count": 4
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "active",
+            "direction": "helper-desc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                1,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                4
+            ],
+            "count": 3
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "active",
+            "direction": "helper-desc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                2,
+                1
+            ],
+            "ids": [
+                3,
+                4
+            ],
+            "count": 2
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "nested",
+            "direction": "asc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "ids": [
+                4,
+                1,
+                2,
+                3
+            ],
+            "count": 4
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "nested",
+            "direction": "asc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                1,
+                1
+            ],
+            "ids": [
+                4,
+                2,
+                3
+            ],
+            "count": 3
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "nested",
+            "direction": "asc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                2,
+                1
+            ],
+            "ids": [
+                4,
+                3
+            ],
+            "count": 2
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "nested",
+            "direction": "desc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                1,
+                4
+            ],
+            "count": 4
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "nested",
+            "direction": "desc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                1,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                4
+            ],
+            "count": 3
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "nested",
+            "direction": "desc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                2,
+                1
+            ],
+            "ids": [
+                3,
+                4
+            ],
+            "count": 2
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "nested",
+            "direction": "helper-desc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                1,
+                4
+            ],
+            "count": 4
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "nested",
+            "direction": "helper-desc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                1,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                4
+            ],
+            "count": 3
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "nested",
+            "direction": "helper-desc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                2,
+                1
+            ],
+            "ids": [
+                3,
+                4
+            ],
+            "count": 2
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "latest",
+            "direction": "asc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                4,
+                2,
+                3,
+                1
+            ],
+            "count": 4
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "latest",
+            "direction": "asc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "ids": [
+                4,
+                2,
+                3
+            ],
+            "count": 3
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "latest",
+            "direction": "asc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                4,
+                3
+            ],
+            "count": 2
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "latest",
+            "direction": "desc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                3,
+                2,
+                4
+            ],
+            "count": 4
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "latest",
+            "direction": "desc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                4
+            ],
+            "count": 3
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "latest",
+            "direction": "desc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                3,
+                4
+            ],
+            "count": 2
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "latest",
+            "direction": "helper-desc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                3,
+                2,
+                4
+            ],
+            "count": 4
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "latest",
+            "direction": "helper-desc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                4
+            ],
+            "count": 3
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "latest",
+            "direction": "helper-desc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                3,
+                4
+            ],
+            "count": 2
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "active",
+            "direction": "asc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "ids": [
+                4,
+                1,
+                2,
+                3
+            ],
+            "count": 4
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "active",
+            "direction": "asc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                1,
+                1
+            ],
+            "ids": [
+                4,
+                2,
+                3
+            ],
+            "count": 3
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "active",
+            "direction": "asc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                2,
+                1
+            ],
+            "ids": [
+                4,
+                3
+            ],
+            "count": 2
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "active",
+            "direction": "desc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                1,
+                4
+            ],
+            "count": 4
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "active",
+            "direction": "desc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                1,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                4
+            ],
+            "count": 3
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "active",
+            "direction": "desc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                2,
+                1
+            ],
+            "ids": [
+                3,
+                4
+            ],
+            "count": 2
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "active",
+            "direction": "helper-desc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                1,
+                4
+            ],
+            "count": 4
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "active",
+            "direction": "helper-desc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                1,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                4
+            ],
+            "count": 3
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "active",
+            "direction": "helper-desc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                2,
+                1
+            ],
+            "ids": [
+                3,
+                4
+            ],
+            "count": 2
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "nested",
+            "direction": "asc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "ids": [
+                4,
+                1,
+                2,
+                3
+            ],
+            "count": 4
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "nested",
+            "direction": "asc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                1,
+                1
+            ],
+            "ids": [
+                4,
+                2,
+                3
+            ],
+            "count": 3
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "nested",
+            "direction": "asc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                2,
+                1
+            ],
+            "ids": [
+                4,
+                3
+            ],
+            "count": 2
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "nested",
+            "direction": "desc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                1,
+                4
+            ],
+            "count": 4
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "nested",
+            "direction": "desc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                1,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                4
+            ],
+            "count": 3
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "nested",
+            "direction": "desc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                2,
+                1
+            ],
+            "ids": [
+                3,
+                4
+            ],
+            "count": 2
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "nested",
+            "direction": "helper-desc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                1,
+                4
+            ],
+            "count": 4
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "nested",
+            "direction": "helper-desc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                1,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                4
+            ],
+            "count": 3
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "nested",
+            "direction": "helper-desc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                2,
+                1
+            ],
+            "ids": [
+                3,
+                4
+            ],
+            "count": 2
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "latest",
+            "direction": "asc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                4,
+                2,
+                3,
+                1
+            ],
+            "count": 4
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "latest",
+            "direction": "asc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "ids": [
+                4,
+                2,
+                3
+            ],
+            "count": 3
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "latest",
+            "direction": "asc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                4,
+                3
+            ],
+            "count": 2
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "latest",
+            "direction": "desc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                3,
+                2,
+                4
+            ],
+            "count": 4
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "latest",
+            "direction": "desc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                4
+            ],
+            "count": 3
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "latest",
+            "direction": "desc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                3,
+                4
+            ],
+            "count": 2
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "latest",
+            "direction": "helper-desc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                3,
+                2,
+                4
+            ],
+            "count": 4
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "latest",
+            "direction": "helper-desc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                4
+            ],
+            "count": 3
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "latest",
+            "direction": "helper-desc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                3,
+                4
+            ],
+            "count": 2
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "active",
+            "direction": "asc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "ids": [
+                4,
+                1,
+                2,
+                3
+            ],
+            "count": 4
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "active",
+            "direction": "asc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                1,
+                1
+            ],
+            "ids": [
+                4,
+                2,
+                3
+            ],
+            "count": 3
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "active",
+            "direction": "asc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                2,
+                1
+            ],
+            "ids": [
+                4,
+                3
+            ],
+            "count": 2
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "active",
+            "direction": "desc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                1,
+                4
+            ],
+            "count": 4
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "active",
+            "direction": "desc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                1,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                4
+            ],
+            "count": 3
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "active",
+            "direction": "desc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                2,
+                1
+            ],
+            "ids": [
+                3,
+                4
+            ],
+            "count": 2
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "active",
+            "direction": "helper-desc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                1,
+                4
+            ],
+            "count": 4
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "active",
+            "direction": "helper-desc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                1,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                4
+            ],
+            "count": 3
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "active",
+            "direction": "helper-desc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                2,
+                1
+            ],
+            "ids": [
+                3,
+                4
+            ],
+            "count": 2
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "nested",
+            "direction": "asc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "ids": [
+                4,
+                1,
+                2,
+                3
+            ],
+            "count": 4
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "nested",
+            "direction": "asc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                1,
+                1
+            ],
+            "ids": [
+                4,
+                2,
+                3
+            ],
+            "count": 3
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "nested",
+            "direction": "asc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                2,
+                1
+            ],
+            "ids": [
+                4,
+                3
+            ],
+            "count": 2
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "nested",
+            "direction": "desc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                1,
+                4
+            ],
+            "count": 4
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "nested",
+            "direction": "desc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                1,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                4
+            ],
+            "count": 3
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "nested",
+            "direction": "desc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                2,
+                1
+            ],
+            "ids": [
+                3,
+                4
+            ],
+            "count": 2
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "nested",
+            "direction": "helper-desc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                1,
+                4
+            ],
+            "count": 4
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "nested",
+            "direction": "helper-desc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                1,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                4
+            ],
+            "count": 3
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "nested",
+            "direction": "helper-desc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                2,
+                1
+            ],
+            "ids": [
+                3,
+                4
+            ],
+            "count": 2
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "latest",
+            "direction": "asc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                4,
+                2,
+                3,
+                1
+            ],
+            "count": 4
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "latest",
+            "direction": "asc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "ids": [
+                4,
+                2,
+                3
+            ],
+            "count": 3
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "latest",
+            "direction": "asc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                4,
+                3
+            ],
+            "count": 2
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "latest",
+            "direction": "desc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                3,
+                2,
+                4
+            ],
+            "count": 4
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "latest",
+            "direction": "desc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                4
+            ],
+            "count": 3
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "latest",
+            "direction": "desc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                3,
+                4
+            ],
+            "count": 2
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "latest",
+            "direction": "helper-desc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                3,
+                2,
+                4
+            ],
+            "count": 4
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "latest",
+            "direction": "helper-desc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                4
+            ],
+            "count": 3
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "latest",
+            "direction": "helper-desc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                3,
+                4
+            ],
+            "count": 2
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "active",
+            "direction": "asc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "ids": [
+                4,
+                1,
+                2,
+                3
+            ],
+            "count": 4
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "active",
+            "direction": "asc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                1,
+                1
+            ],
+            "ids": [
+                4,
+                2,
+                3
+            ],
+            "count": 3
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "active",
+            "direction": "asc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                2,
+                1
+            ],
+            "ids": [
+                4,
+                3
+            ],
+            "count": 2
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "active",
+            "direction": "desc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                1,
+                4
+            ],
+            "count": 4
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "active",
+            "direction": "desc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                1,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                4
+            ],
+            "count": 3
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "active",
+            "direction": "desc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                2,
+                1
+            ],
+            "ids": [
+                3,
+                4
+            ],
+            "count": 2
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "active",
+            "direction": "helper-desc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                1,
+                4
+            ],
+            "count": 4
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "active",
+            "direction": "helper-desc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                1,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                4
+            ],
+            "count": 3
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "active",
+            "direction": "helper-desc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                2,
+                1
+            ],
+            "ids": [
+                3,
+                4
+            ],
+            "count": 2
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "nested",
+            "direction": "asc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "ids": [
+                4,
+                1,
+                2,
+                3
+            ],
+            "count": 4
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "nested",
+            "direction": "asc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                1,
+                1
+            ],
+            "ids": [
+                4,
+                2,
+                3
+            ],
+            "count": 3
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "nested",
+            "direction": "asc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                2,
+                1
+            ],
+            "ids": [
+                4,
+                3
+            ],
+            "count": 2
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "nested",
+            "direction": "desc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                1,
+                4
+            ],
+            "count": 4
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "nested",
+            "direction": "desc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                1,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                4
+            ],
+            "count": 3
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "nested",
+            "direction": "desc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                2,
+                1
+            ],
+            "ids": [
+                3,
+                4
+            ],
+            "count": 2
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "nested",
+            "direction": "helper-desc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                1,
+                4
+            ],
+            "count": 4
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "nested",
+            "direction": "helper-desc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                1,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                4
+            ],
+            "count": 3
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "nested",
+            "direction": "helper-desc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                2,
+                1
+            ],
+            "ids": [
+                3,
+                4
+            ],
+            "count": 2
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "latest",
+            "direction": "asc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                4,
+                2,
+                3,
+                1
+            ],
+            "count": 4
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "latest",
+            "direction": "asc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "ids": [
+                4,
+                2,
+                3
+            ],
+            "count": 3
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "latest",
+            "direction": "asc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                4,
+                3
+            ],
+            "count": 2
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "latest",
+            "direction": "desc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                3,
+                2,
+                4
+            ],
+            "count": 4
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "latest",
+            "direction": "desc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                4
+            ],
+            "count": 3
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "latest",
+            "direction": "desc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                3,
+                4
+            ],
+            "count": 2
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "latest",
+            "direction": "helper-desc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                3,
+                2,
+                4
+            ],
+            "count": 4
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "latest",
+            "direction": "helper-desc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                4
+            ],
+            "count": 3
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "latest",
+            "direction": "helper-desc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                3,
+                4
+            ],
+            "count": 2
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "active",
+            "direction": "asc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "ids": [
+                4,
+                1,
+                2,
+                3
+            ],
+            "count": 4
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "active",
+            "direction": "asc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                1,
+                1
+            ],
+            "ids": [
+                4,
+                2,
+                3
+            ],
+            "count": 3
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "active",
+            "direction": "asc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                2,
+                1
+            ],
+            "ids": [
+                4,
+                3
+            ],
+            "count": 2
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "active",
+            "direction": "desc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                1,
+                4
+            ],
+            "count": 4
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "active",
+            "direction": "desc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                1,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                4
+            ],
+            "count": 3
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "active",
+            "direction": "desc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                2,
+                1
+            ],
+            "ids": [
+                3,
+                4
+            ],
+            "count": 2
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "active",
+            "direction": "helper-desc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                1,
+                4
+            ],
+            "count": 4
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "active",
+            "direction": "helper-desc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                1,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                4
+            ],
+            "count": 3
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "active",
+            "direction": "helper-desc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from \"logins\" where \"user_id\" = \"users\".\"id\" and \"active\" = ? order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                2,
+                1
+            ],
+            "ids": [
+                3,
+                4
+            ],
+            "count": 2
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "nested",
+            "direction": "asc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "ids": [
+                4,
+                1,
+                2,
+                3
+            ],
+            "count": 4
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "nested",
+            "direction": "asc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                1,
+                1
+            ],
+            "ids": [
+                4,
+                2,
+                3
+            ],
+            "count": 3
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "nested",
+            "direction": "asc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) asc, \"users\".\"id\" asc",
+            "bindings": [
+                2,
+                1
+            ],
+            "ids": [
+                4,
+                3
+            ],
+            "count": 2
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "nested",
+            "direction": "desc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                1,
+                4
+            ],
+            "count": 4
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "nested",
+            "direction": "desc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                1,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                4
+            ],
+            "count": 3
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "nested",
+            "direction": "desc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                2,
+                1
+            ],
+            "ids": [
+                3,
+                4
+            ],
+            "count": 2
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "nested",
+            "direction": "helper-desc",
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                1,
+                4
+            ],
+            "count": 4
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "nested",
+            "direction": "helper-desc",
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                1,
+                1
+            ],
+            "ids": [
+                3,
+                2,
+                4
+            ],
+            "count": 3
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "nested",
+            "direction": "helper-desc",
+            "minimum": 2,
+            "sql": "select * from \"users\" where \"users\".\"id\" > ? order by (select \"created_at\" from (select * from \"logins\" where \"active\" = ?) as \"logins\" where \"user_id\" = \"users\".\"id\" order by \"created_at\" desc limit 1) desc, \"users\".\"id\" asc",
+            "bindings": [
+                2,
+                1
+            ],
+            "ids": [
+                3,
+                4
+            ],
+            "count": 2
+        }
+    ]
+}

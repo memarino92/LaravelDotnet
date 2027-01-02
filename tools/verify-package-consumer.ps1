@@ -278,6 +278,11 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         var packagedMembership = new LaravelDotnet.Database.SqliteQueryBuilder("items").WhereIn("id", q => q.From("items", "source").Select("source.id").Where("source.id", 1)).Get(packagedSimpleDb);
         var packagedMembershipModels = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb).WhereNotIn("id", new LaravelDotnet.Database.SqliteQueryBuilder().SelectRaw("?", 1)).Get();
         if (packagedMembership.Count != 1 || packagedMembershipModels.Count != 2) throw new Exception("Packaged subquery membership lost callback sources or model forwarding.");
+        var packagedSubqueryOrder = new LaravelDotnet.Database.SqliteQueryBuilder("items")
+            .OrderBy(q => q.SelectRaw("case when items.id = ? then ? else ? end", 2, 0, 1)).OrderBy("id").Get(packagedSimpleDb);
+        var packagedModelOrder = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb)
+            .OrderByDesc(new LaravelDotnet.Database.SqliteQueryBuilder().SelectRaw("case when items.id = ? then ? else ? end", 3, 1, 0)).Get();
+        if (!Equals(packagedSubqueryOrder[0]["id"], 2L) || !Equals(packagedModelOrder[0]["id"], 3L)) throw new Exception("Packaged scalar ordering lost callback or model bindings.");
     }
     var packagedCursorPage = new LaravelDotnet.Pagination.CursorPaginator<int>(new[] { 1, 2, 3 }, 2, id => new Dictionary<string, object?> { ["id"] = id }, null, new Dictionary<string, object?> { ["path"] = "/items/", ["cursorName"] = "after" });
     if (packagedCursorPage.NextPageUrl != "/items?after=" + packagedCursorPage.NextCursor!.Encode() || packagedCursorPage.ToDictionary()["prev_cursor"] is not null) throw new Exception("Packaged cursor paginator lost URL metadata.");
