@@ -798,11 +798,17 @@ public sealed partial class SqliteQueryBuilder
     private SqliteQueryBuilder AddPattern(string conjunction, string column, string pattern, bool caseSensitive, bool negate)
     {
         ArgumentNullException.ThrowIfNull(pattern);
+        return AddPatternSql(conjunction, Wrap(column), pattern, caseSensitive, negate);
+    }
+
+    private SqliteQueryBuilder AddPatternSql(string conjunction, string identifier, string pattern, bool caseSensitive, bool negate)
+    {
+        ArgumentNullException.ThrowIfNull(pattern);
         var comparison = caseSensitive ? "glob" : "like";
         if (negate) comparison = "not " + comparison;
         if (caseSensitive)
             pattern = pattern.Replace("*", "[*]").Replace("?", "[?]").Replace("%", "*").Replace("_", "?");
-        AddPredicate(conjunction, $"{Wrap(column)} {comparison} {Bind(pattern)}");
+        AddPredicate(conjunction, $"{identifier} {comparison} {Bind(pattern)}");
         return this;
     }
 
