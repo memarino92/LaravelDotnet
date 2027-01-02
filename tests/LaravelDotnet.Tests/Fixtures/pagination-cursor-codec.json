@@ -1,0 +1,2432 @@
+{
+    "cases": [
+        {
+            "kind": "construct",
+            "parameters": {
+                "id": 422,
+                "created_at": "2000-01-01 00:00:00"
+            },
+            "next": false,
+            "float": null,
+            "names": [
+                "id",
+                "created_at"
+            ],
+            "values": [
+                422,
+                "2000-01-01 00:00:00"
+            ],
+            "expected": {
+                "array": {
+                    "id": 422,
+                    "created_at": "2000-01-01 00:00:00",
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJpZCI6NDIyLCJjcmVhdGVkX2F0IjoiMjAwMC0wMS0wMSAwMDowMDowMCIsIl9wb2ludHNUb05leHRJdGVtcyI6ZmFsc2V9",
+                "next": false,
+                "previous": true
+            },
+            "decoded": {
+                "array": {
+                    "id": 422,
+                    "created_at": "2000-01-01 00:00:00",
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJpZCI6NDIyLCJjcmVhdGVkX2F0IjoiMjAwMC0wMS0wMSAwMDowMDowMCIsIl9wb2ludHNUb05leHRJdGVtcyI6ZmFsc2V9",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "id": 422,
+                "created_at": "2000-01-01 00:00:00"
+            },
+            "next": true,
+            "float": null,
+            "names": [
+                "id",
+                "created_at"
+            ],
+            "values": [
+                422,
+                "2000-01-01 00:00:00"
+            ],
+            "expected": {
+                "array": {
+                    "id": 422,
+                    "created_at": "2000-01-01 00:00:00",
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJpZCI6NDIyLCJjcmVhdGVkX2F0IjoiMjAwMC0wMS0wMSAwMDowMDowMCIsIl9wb2ludHNUb05leHRJdGVtcyI6dHJ1ZX0",
+                "next": true,
+                "previous": false
+            },
+            "decoded": {
+                "array": {
+                    "id": 422,
+                    "created_at": "2000-01-01 00:00:00",
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJpZCI6NDIyLCJjcmVhdGVkX2F0IjoiMjAwMC0wMS0wMSAwMDowMDowMCIsIl9wb2ludHNUb05leHRJdGVtcyI6dHJ1ZX0",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "text": "日本語 👩‍💻 é / <>&"
+            },
+            "next": false,
+            "float": null,
+            "names": [
+                "text"
+            ],
+            "values": [
+                "日本語 👩‍💻 é / <>&"
+            ],
+            "expected": {
+                "array": {
+                    "text": "日本語 👩‍💻 é / <>&",
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ0ZXh0IjoiXHU2NWU1XHU2NzJjXHU4YTllIFx1ZDgzZFx1ZGM2OVx1MjAwZFx1ZDgzZFx1ZGNiYiBlXHUwMzAxIFwvIDw-JiIsIl9wb2ludHNUb05leHRJdGVtcyI6ZmFsc2V9",
+                "next": false,
+                "previous": true
+            },
+            "decoded": {
+                "array": {
+                    "text": "日本語 👩‍💻 é / <>&",
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ0ZXh0IjoiXHU2NWU1XHU2NzJjXHU4YTllIFx1ZDgzZFx1ZGM2OVx1MjAwZFx1ZDgzZFx1ZGNiYiBlXHUwMzAxIFwvIDw-JiIsIl9wb2ludHNUb05leHRJdGVtcyI6ZmFsc2V9",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "text": "日本語 👩‍💻 é / <>&"
+            },
+            "next": true,
+            "float": null,
+            "names": [
+                "text"
+            ],
+            "values": [
+                "日本語 👩‍💻 é / <>&"
+            ],
+            "expected": {
+                "array": {
+                    "text": "日本語 👩‍💻 é / <>&",
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ0ZXh0IjoiXHU2NWU1XHU2NzJjXHU4YTllIFx1ZDgzZFx1ZGM2OVx1MjAwZFx1ZDgzZFx1ZGNiYiBlXHUwMzAxIFwvIDw-JiIsIl9wb2ludHNUb05leHRJdGVtcyI6dHJ1ZX0",
+                "next": true,
+                "previous": false
+            },
+            "decoded": {
+                "array": {
+                    "text": "日本語 👩‍💻 é / <>&",
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ0ZXh0IjoiXHU2NWU1XHU2NzJjXHU4YTllIFx1ZDgzZFx1ZGM2OVx1MjAwZFx1ZDgzZFx1ZGNiYiBlXHUwMzAxIFwvIDw-JiIsIl9wb2ludHNUb05leHRJdGVtcyI6dHJ1ZX0",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "text": "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+            },
+            "next": false,
+            "float": null,
+            "names": [
+                "text"
+            ],
+            "values": [
+                "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+            ],
+            "expected": {
+                "array": {
+                    "text": "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ0ZXh0IjoiXHUwMDAwXHUwMDAxXHUwMDAyXHUwMDAzXHUwMDA0XHUwMDA1XHUwMDA2XHUwMDA3XGJcdFxuXHUwMDBiXGZcclx1MDAwZVx1MDAwZlx1MDAxMFx1MDAxMVx1MDAxMlx1MDAxM1x1MDAxNFx1MDAxNVx1MDAxNlx1MDAxN1x1MDAxOFx1MDAxOVx1MDAxYVx1MDAxYlx1MDAxY1x1MDAxZFx1MDAxZVx1MDAxZiAhXCIjJCUmJygpKissLS5cLzAxMjM0NTY3ODk6Ozw9Pj9AQUJDREVGR0hJSktMTU5PUFFSU1RVVldYWVpbXFxdXl9gYWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-fyIsIl9wb2ludHNUb05leHRJdGVtcyI6ZmFsc2V9",
+                "next": false,
+                "previous": true
+            },
+            "decoded": {
+                "array": {
+                    "text": "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ0ZXh0IjoiXHUwMDAwXHUwMDAxXHUwMDAyXHUwMDAzXHUwMDA0XHUwMDA1XHUwMDA2XHUwMDA3XGJcdFxuXHUwMDBiXGZcclx1MDAwZVx1MDAwZlx1MDAxMFx1MDAxMVx1MDAxMlx1MDAxM1x1MDAxNFx1MDAxNVx1MDAxNlx1MDAxN1x1MDAxOFx1MDAxOVx1MDAxYVx1MDAxYlx1MDAxY1x1MDAxZFx1MDAxZVx1MDAxZiAhXCIjJCUmJygpKissLS5cLzAxMjM0NTY3ODk6Ozw9Pj9AQUJDREVGR0hJSktMTU5PUFFSU1RVVldYWVpbXFxdXl9gYWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-fyIsIl9wb2ludHNUb05leHRJdGVtcyI6ZmFsc2V9",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "text": "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+            },
+            "next": true,
+            "float": null,
+            "names": [
+                "text"
+            ],
+            "values": [
+                "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+            ],
+            "expected": {
+                "array": {
+                    "text": "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ0ZXh0IjoiXHUwMDAwXHUwMDAxXHUwMDAyXHUwMDAzXHUwMDA0XHUwMDA1XHUwMDA2XHUwMDA3XGJcdFxuXHUwMDBiXGZcclx1MDAwZVx1MDAwZlx1MDAxMFx1MDAxMVx1MDAxMlx1MDAxM1x1MDAxNFx1MDAxNVx1MDAxNlx1MDAxN1x1MDAxOFx1MDAxOVx1MDAxYVx1MDAxYlx1MDAxY1x1MDAxZFx1MDAxZVx1MDAxZiAhXCIjJCUmJygpKissLS5cLzAxMjM0NTY3ODk6Ozw9Pj9AQUJDREVGR0hJSktMTU5PUFFSU1RVVldYWVpbXFxdXl9gYWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-fyIsIl9wb2ludHNUb05leHRJdGVtcyI6dHJ1ZX0",
+                "next": true,
+                "previous": false
+            },
+            "decoded": {
+                "array": {
+                    "text": "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ0ZXh0IjoiXHUwMDAwXHUwMDAxXHUwMDAyXHUwMDAzXHUwMDA0XHUwMDA1XHUwMDA2XHUwMDA3XGJcdFxuXHUwMDBiXGZcclx1MDAwZVx1MDAwZlx1MDAxMFx1MDAxMVx1MDAxMlx1MDAxM1x1MDAxNFx1MDAxNVx1MDAxNlx1MDAxN1x1MDAxOFx1MDAxOVx1MDAxYVx1MDAxYlx1MDAxY1x1MDAxZFx1MDAxZVx1MDAxZiAhXCIjJCUmJygpKissLS5cLzAxMjM0NTY3ODk6Ozw9Pj9AQUJDREVGR0hJSktMTU5PUFFSU1RVVldYWVpbXFxdXl9gYWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-fyIsIl9wb2ludHNUb05leHRJdGVtcyI6dHJ1ZX0",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "text": "literal \\u007F \\u00AB \" / \\"
+            },
+            "next": false,
+            "float": null,
+            "names": [
+                "text"
+            ],
+            "values": [
+                "literal \\u007F \\u00AB \" / \\"
+            ],
+            "expected": {
+                "array": {
+                    "text": "literal \\u007F \\u00AB \" / \\",
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ0ZXh0IjoibGl0ZXJhbCBcXHUwMDdGIFxcdTAwQUIgXCIgXC8gXFwiLCJfcG9pbnRzVG9OZXh0SXRlbXMiOmZhbHNlfQ",
+                "next": false,
+                "previous": true
+            },
+            "decoded": {
+                "array": {
+                    "text": "literal \\u007F \\u00AB \" / \\",
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ0ZXh0IjoibGl0ZXJhbCBcXHUwMDdGIFxcdTAwQUIgXCIgXC8gXFwiLCJfcG9pbnRzVG9OZXh0SXRlbXMiOmZhbHNlfQ",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "text": "literal \\u007F \\u00AB \" / \\"
+            },
+            "next": true,
+            "float": null,
+            "names": [
+                "text"
+            ],
+            "values": [
+                "literal \\u007F \\u00AB \" / \\"
+            ],
+            "expected": {
+                "array": {
+                    "text": "literal \\u007F \\u00AB \" / \\",
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ0ZXh0IjoibGl0ZXJhbCBcXHUwMDdGIFxcdTAwQUIgXCIgXC8gXFwiLCJfcG9pbnRzVG9OZXh0SXRlbXMiOnRydWV9",
+                "next": true,
+                "previous": false
+            },
+            "decoded": {
+                "array": {
+                    "text": "literal \\u007F \\u00AB \" / \\",
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ0ZXh0IjoibGl0ZXJhbCBcXHUwMDdGIFxcdTAwQUIgXCIgXC8gXFwiLCJfcG9pbnRzVG9OZXh0SXRlbXMiOnRydWV9",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "5": "first",
+                "0": "second",
+                "plain": true
+            },
+            "next": false,
+            "float": null,
+            "names": [
+                5,
+                0,
+                "plain"
+            ],
+            "values": [
+                "first",
+                "second",
+                true
+            ],
+            "expected": {
+                "array": {
+                    "0": "first",
+                    "1": "second",
+                    "plain": true,
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyIwIjoiZmlyc3QiLCIxIjoic2Vjb25kIiwicGxhaW4iOnRydWUsIl9wb2ludHNUb05leHRJdGVtcyI6ZmFsc2V9",
+                "next": false,
+                "previous": true
+            },
+            "decoded": {
+                "array": {
+                    "0": "first",
+                    "1": "second",
+                    "plain": true,
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyIwIjoiZmlyc3QiLCIxIjoic2Vjb25kIiwicGxhaW4iOnRydWUsIl9wb2ludHNUb05leHRJdGVtcyI6ZmFsc2V9",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "5": "first",
+                "0": "second",
+                "plain": true
+            },
+            "next": true,
+            "float": null,
+            "names": [
+                5,
+                0,
+                "plain"
+            ],
+            "values": [
+                "first",
+                "second",
+                true
+            ],
+            "expected": {
+                "array": {
+                    "0": "first",
+                    "1": "second",
+                    "plain": true,
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyIwIjoiZmlyc3QiLCIxIjoic2Vjb25kIiwicGxhaW4iOnRydWUsIl9wb2ludHNUb05leHRJdGVtcyI6dHJ1ZX0",
+                "next": true,
+                "previous": false
+            },
+            "decoded": {
+                "array": {
+                    "0": "first",
+                    "1": "second",
+                    "plain": true,
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyIwIjoiZmlyc3QiLCIxIjoic2Vjb25kIiwicGxhaW4iOnRydWUsIl9wb2ludHNUb05leHRJdGVtcyI6dHJ1ZX0",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "list": [
+                    1,
+                    null,
+                    true,
+                    "日本"
+                ],
+                "empty": [],
+                "map": {
+                    "a": "b"
+                }
+            },
+            "next": false,
+            "float": null,
+            "names": [
+                "list",
+                "empty",
+                "map"
+            ],
+            "values": [
+                [
+                    1,
+                    null,
+                    true,
+                    "日本"
+                ],
+                [],
+                {
+                    "a": "b"
+                }
+            ],
+            "expected": {
+                "array": {
+                    "list": [
+                        1,
+                        null,
+                        true,
+                        "日本"
+                    ],
+                    "empty": [],
+                    "map": {
+                        "a": "b"
+                    },
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJsaXN0IjpbMSxudWxsLHRydWUsIlx1NjVlNVx1NjcyYyJdLCJlbXB0eSI6W10sIm1hcCI6eyJhIjoiYiJ9LCJfcG9pbnRzVG9OZXh0SXRlbXMiOmZhbHNlfQ",
+                "next": false,
+                "previous": true
+            },
+            "decoded": {
+                "array": {
+                    "list": [
+                        1,
+                        null,
+                        true,
+                        "日本"
+                    ],
+                    "empty": [],
+                    "map": {
+                        "a": "b"
+                    },
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJsaXN0IjpbMSxudWxsLHRydWUsIlx1NjVlNVx1NjcyYyJdLCJlbXB0eSI6W10sIm1hcCI6eyJhIjoiYiJ9LCJfcG9pbnRzVG9OZXh0SXRlbXMiOmZhbHNlfQ",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "list": [
+                    1,
+                    null,
+                    true,
+                    "日本"
+                ],
+                "empty": [],
+                "map": {
+                    "a": "b"
+                }
+            },
+            "next": true,
+            "float": null,
+            "names": [
+                "list",
+                "empty",
+                "map"
+            ],
+            "values": [
+                [
+                    1,
+                    null,
+                    true,
+                    "日本"
+                ],
+                [],
+                {
+                    "a": "b"
+                }
+            ],
+            "expected": {
+                "array": {
+                    "list": [
+                        1,
+                        null,
+                        true,
+                        "日本"
+                    ],
+                    "empty": [],
+                    "map": {
+                        "a": "b"
+                    },
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJsaXN0IjpbMSxudWxsLHRydWUsIlx1NjVlNVx1NjcyYyJdLCJlbXB0eSI6W10sIm1hcCI6eyJhIjoiYiJ9LCJfcG9pbnRzVG9OZXh0SXRlbXMiOnRydWV9",
+                "next": true,
+                "previous": false
+            },
+            "decoded": {
+                "array": {
+                    "list": [
+                        1,
+                        null,
+                        true,
+                        "日本"
+                    ],
+                    "empty": [],
+                    "map": {
+                        "a": "b"
+                    },
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJsaXN0IjpbMSxudWxsLHRydWUsIlx1NjVlNVx1NjcyYyJdLCJlbXB0eSI6W10sIm1hcCI6eyJhIjoiYiJ9LCJfcG9pbnRzVG9OZXh0SXRlbXMiOnRydWV9",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "_pointsToNextItems": "shadow",
+                "id": 7
+            },
+            "next": false,
+            "float": null,
+            "names": [
+                "_pointsToNextItems",
+                "id"
+            ],
+            "values": [
+                "shadow",
+                7
+            ],
+            "expected": {
+                "array": {
+                    "_pointsToNextItems": false,
+                    "id": 7
+                },
+                "encoded": "eyJfcG9pbnRzVG9OZXh0SXRlbXMiOmZhbHNlLCJpZCI6N30",
+                "next": false,
+                "previous": true
+            },
+            "decoded": {
+                "array": {
+                    "id": 7,
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJpZCI6NywiX3BvaW50c1RvTmV4dEl0ZW1zIjpmYWxzZX0",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "_pointsToNextItems": "shadow",
+                "id": 7
+            },
+            "next": true,
+            "float": null,
+            "names": [
+                "_pointsToNextItems",
+                "id"
+            ],
+            "values": [
+                "shadow",
+                7
+            ],
+            "expected": {
+                "array": {
+                    "_pointsToNextItems": true,
+                    "id": 7
+                },
+                "encoded": "eyJfcG9pbnRzVG9OZXh0SXRlbXMiOnRydWUsImlkIjo3fQ",
+                "next": true,
+                "previous": false
+            },
+            "decoded": {
+                "array": {
+                    "id": 7,
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJpZCI6NywiX3BvaW50c1RvTmV4dEl0ZW1zIjp0cnVlfQ",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "text": ""
+            },
+            "next": false,
+            "float": null,
+            "names": [
+                "text"
+            ],
+            "values": [
+                ""
+            ],
+            "expected": {
+                "array": {
+                    "text": "",
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ0ZXh0IjoiXHUwMDgwIiwiX3BvaW50c1RvTmV4dEl0ZW1zIjpmYWxzZX0",
+                "next": false,
+                "previous": true
+            },
+            "decoded": {
+                "array": {
+                    "text": "",
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ0ZXh0IjoiXHUwMDgwIiwiX3BvaW50c1RvTmV4dEl0ZW1zIjpmYWxzZX0",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "text": ""
+            },
+            "next": true,
+            "float": null,
+            "names": [
+                "text"
+            ],
+            "values": [
+                ""
+            ],
+            "expected": {
+                "array": {
+                    "text": "",
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ0ZXh0IjoiXHUwMDgwIiwiX3BvaW50c1RvTmV4dEl0ZW1zIjp0cnVlfQ",
+                "next": true,
+                "previous": false
+            },
+            "decoded": {
+                "array": {
+                    "text": "",
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ0ZXh0IjoiXHUwMDgwIiwiX3BvaW50c1RvTmV4dEl0ZW1zIjp0cnVlfQ",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "text": "ÿ"
+            },
+            "next": false,
+            "float": null,
+            "names": [
+                "text"
+            ],
+            "values": [
+                "ÿ"
+            ],
+            "expected": {
+                "array": {
+                    "text": "ÿ",
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ0ZXh0IjoiXHUwMGZmIiwiX3BvaW50c1RvTmV4dEl0ZW1zIjpmYWxzZX0",
+                "next": false,
+                "previous": true
+            },
+            "decoded": {
+                "array": {
+                    "text": "ÿ",
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ0ZXh0IjoiXHUwMGZmIiwiX3BvaW50c1RvTmV4dEl0ZW1zIjpmYWxzZX0",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "text": "ÿ"
+            },
+            "next": true,
+            "float": null,
+            "names": [
+                "text"
+            ],
+            "values": [
+                "ÿ"
+            ],
+            "expected": {
+                "array": {
+                    "text": "ÿ",
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ0ZXh0IjoiXHUwMGZmIiwiX3BvaW50c1RvTmV4dEl0ZW1zIjp0cnVlfQ",
+                "next": true,
+                "previous": false
+            },
+            "decoded": {
+                "array": {
+                    "text": "ÿ",
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ0ZXh0IjoiXHUwMGZmIiwiX3BvaW50c1RvTmV4dEl0ZW1zIjp0cnVlfQ",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "text": "Ā"
+            },
+            "next": false,
+            "float": null,
+            "names": [
+                "text"
+            ],
+            "values": [
+                "Ā"
+            ],
+            "expected": {
+                "array": {
+                    "text": "Ā",
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ0ZXh0IjoiXHUwMTAwIiwiX3BvaW50c1RvTmV4dEl0ZW1zIjpmYWxzZX0",
+                "next": false,
+                "previous": true
+            },
+            "decoded": {
+                "array": {
+                    "text": "Ā",
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ0ZXh0IjoiXHUwMTAwIiwiX3BvaW50c1RvTmV4dEl0ZW1zIjpmYWxzZX0",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "text": "Ā"
+            },
+            "next": true,
+            "float": null,
+            "names": [
+                "text"
+            ],
+            "values": [
+                "Ā"
+            ],
+            "expected": {
+                "array": {
+                    "text": "Ā",
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ0ZXh0IjoiXHUwMTAwIiwiX3BvaW50c1RvTmV4dEl0ZW1zIjp0cnVlfQ",
+                "next": true,
+                "previous": false
+            },
+            "decoded": {
+                "array": {
+                    "text": "Ā",
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ0ZXh0IjoiXHUwMTAwIiwiX3BvaW50c1RvTmV4dEl0ZW1zIjp0cnVlfQ",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "text": "ſ"
+            },
+            "next": false,
+            "float": null,
+            "names": [
+                "text"
+            ],
+            "values": [
+                "ſ"
+            ],
+            "expected": {
+                "array": {
+                    "text": "ſ",
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ0ZXh0IjoiXHUwMTdmIiwiX3BvaW50c1RvTmV4dEl0ZW1zIjpmYWxzZX0",
+                "next": false,
+                "previous": true
+            },
+            "decoded": {
+                "array": {
+                    "text": "ſ",
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ0ZXh0IjoiXHUwMTdmIiwiX3BvaW50c1RvTmV4dEl0ZW1zIjpmYWxzZX0",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "text": "ſ"
+            },
+            "next": true,
+            "float": null,
+            "names": [
+                "text"
+            ],
+            "values": [
+                "ſ"
+            ],
+            "expected": {
+                "array": {
+                    "text": "ſ",
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ0ZXh0IjoiXHUwMTdmIiwiX3BvaW50c1RvTmV4dEl0ZW1zIjp0cnVlfQ",
+                "next": true,
+                "previous": false
+            },
+            "decoded": {
+                "array": {
+                    "text": "ſ",
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ0ZXh0IjoiXHUwMTdmIiwiX3BvaW50c1RvTmV4dEl0ZW1zIjp0cnVlfQ",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "text": "\u2028"
+            },
+            "next": false,
+            "float": null,
+            "names": [
+                "text"
+            ],
+            "values": [
+                "\u2028"
+            ],
+            "expected": {
+                "array": {
+                    "text": "\u2028",
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ0ZXh0IjoiXHUyMDI4IiwiX3BvaW50c1RvTmV4dEl0ZW1zIjpmYWxzZX0",
+                "next": false,
+                "previous": true
+            },
+            "decoded": {
+                "array": {
+                    "text": "\u2028",
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ0ZXh0IjoiXHUyMDI4IiwiX3BvaW50c1RvTmV4dEl0ZW1zIjpmYWxzZX0",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "text": "\u2028"
+            },
+            "next": true,
+            "float": null,
+            "names": [
+                "text"
+            ],
+            "values": [
+                "\u2028"
+            ],
+            "expected": {
+                "array": {
+                    "text": "\u2028",
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ0ZXh0IjoiXHUyMDI4IiwiX3BvaW50c1RvTmV4dEl0ZW1zIjp0cnVlfQ",
+                "next": true,
+                "previous": false
+            },
+            "decoded": {
+                "array": {
+                    "text": "\u2028",
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ0ZXh0IjoiXHUyMDI4IiwiX3BvaW50c1RvTmV4dEl0ZW1zIjp0cnVlfQ",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "text": "\u2029"
+            },
+            "next": false,
+            "float": null,
+            "names": [
+                "text"
+            ],
+            "values": [
+                "\u2029"
+            ],
+            "expected": {
+                "array": {
+                    "text": "\u2029",
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ0ZXh0IjoiXHUyMDI5IiwiX3BvaW50c1RvTmV4dEl0ZW1zIjpmYWxzZX0",
+                "next": false,
+                "previous": true
+            },
+            "decoded": {
+                "array": {
+                    "text": "\u2029",
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ0ZXh0IjoiXHUyMDI5IiwiX3BvaW50c1RvTmV4dEl0ZW1zIjpmYWxzZX0",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "text": "\u2029"
+            },
+            "next": true,
+            "float": null,
+            "names": [
+                "text"
+            ],
+            "values": [
+                "\u2029"
+            ],
+            "expected": {
+                "array": {
+                    "text": "\u2029",
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ0ZXh0IjoiXHUyMDI5IiwiX3BvaW50c1RvTmV4dEl0ZW1zIjp0cnVlfQ",
+                "next": true,
+                "previous": false
+            },
+            "decoded": {
+                "array": {
+                    "text": "\u2029",
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ0ZXh0IjoiXHUyMDI5IiwiX3BvaW50c1RvTmV4dEl0ZW1zIjp0cnVlfQ",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "text": "　"
+            },
+            "next": false,
+            "float": null,
+            "names": [
+                "text"
+            ],
+            "values": [
+                "　"
+            ],
+            "expected": {
+                "array": {
+                    "text": "　",
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ0ZXh0IjoiXHUzMDAwIiwiX3BvaW50c1RvTmV4dEl0ZW1zIjpmYWxzZX0",
+                "next": false,
+                "previous": true
+            },
+            "decoded": {
+                "array": {
+                    "text": "　",
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ0ZXh0IjoiXHUzMDAwIiwiX3BvaW50c1RvTmV4dEl0ZW1zIjpmYWxzZX0",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "text": "　"
+            },
+            "next": true,
+            "float": null,
+            "names": [
+                "text"
+            ],
+            "values": [
+                "　"
+            ],
+            "expected": {
+                "array": {
+                    "text": "　",
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ0ZXh0IjoiXHUzMDAwIiwiX3BvaW50c1RvTmV4dEl0ZW1zIjp0cnVlfQ",
+                "next": true,
+                "previous": false
+            },
+            "decoded": {
+                "array": {
+                    "text": "　",
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ0ZXh0IjoiXHUzMDAwIiwiX3BvaW50c1RvTmV4dEl0ZW1zIjp0cnVlfQ",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "text": "一"
+            },
+            "next": false,
+            "float": null,
+            "names": [
+                "text"
+            ],
+            "values": [
+                "一"
+            ],
+            "expected": {
+                "array": {
+                    "text": "一",
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ0ZXh0IjoiXHU0ZTAwIiwiX3BvaW50c1RvTmV4dEl0ZW1zIjpmYWxzZX0",
+                "next": false,
+                "previous": true
+            },
+            "decoded": {
+                "array": {
+                    "text": "一",
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ0ZXh0IjoiXHU0ZTAwIiwiX3BvaW50c1RvTmV4dEl0ZW1zIjpmYWxzZX0",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "text": "一"
+            },
+            "next": true,
+            "float": null,
+            "names": [
+                "text"
+            ],
+            "values": [
+                "一"
+            ],
+            "expected": {
+                "array": {
+                    "text": "一",
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ0ZXh0IjoiXHU0ZTAwIiwiX3BvaW50c1RvTmV4dEl0ZW1zIjp0cnVlfQ",
+                "next": true,
+                "previous": false
+            },
+            "decoded": {
+                "array": {
+                    "text": "一",
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ0ZXh0IjoiXHU0ZTAwIiwiX3BvaW50c1RvTmV4dEl0ZW1zIjp0cnVlfQ",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "text": "👩"
+            },
+            "next": false,
+            "float": null,
+            "names": [
+                "text"
+            ],
+            "values": [
+                "👩"
+            ],
+            "expected": {
+                "array": {
+                    "text": "👩",
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ0ZXh0IjoiXHVkODNkXHVkYzY5IiwiX3BvaW50c1RvTmV4dEl0ZW1zIjpmYWxzZX0",
+                "next": false,
+                "previous": true
+            },
+            "decoded": {
+                "array": {
+                    "text": "👩",
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ0ZXh0IjoiXHVkODNkXHVkYzY5IiwiX3BvaW50c1RvTmV4dEl0ZW1zIjpmYWxzZX0",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "text": "👩"
+            },
+            "next": true,
+            "float": null,
+            "names": [
+                "text"
+            ],
+            "values": [
+                "👩"
+            ],
+            "expected": {
+                "array": {
+                    "text": "👩",
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ0ZXh0IjoiXHVkODNkXHVkYzY5IiwiX3BvaW50c1RvTmV4dEl0ZW1zIjp0cnVlfQ",
+                "next": true,
+                "previous": false
+            },
+            "decoded": {
+                "array": {
+                    "text": "👩",
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ0ZXh0IjoiXHVkODNkXHVkYzY5IiwiX3BvaW50c1RvTmV4dEl0ZW1zIjp0cnVlfQ",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "text": "􏿿"
+            },
+            "next": false,
+            "float": null,
+            "names": [
+                "text"
+            ],
+            "values": [
+                "􏿿"
+            ],
+            "expected": {
+                "array": {
+                    "text": "􏿿",
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ0ZXh0IjoiXHVkYmZmXHVkZmZmIiwiX3BvaW50c1RvTmV4dEl0ZW1zIjpmYWxzZX0",
+                "next": false,
+                "previous": true
+            },
+            "decoded": {
+                "array": {
+                    "text": "􏿿",
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ0ZXh0IjoiXHVkYmZmXHVkZmZmIiwiX3BvaW50c1RvTmV4dEl0ZW1zIjpmYWxzZX0",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "text": "􏿿"
+            },
+            "next": true,
+            "float": null,
+            "names": [
+                "text"
+            ],
+            "values": [
+                "􏿿"
+            ],
+            "expected": {
+                "array": {
+                    "text": "􏿿",
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ0ZXh0IjoiXHVkYmZmXHVkZmZmIiwiX3BvaW50c1RvTmV4dEl0ZW1zIjp0cnVlfQ",
+                "next": true,
+                "previous": false
+            },
+            "decoded": {
+                "array": {
+                    "text": "􏿿",
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ0ZXh0IjoiXHVkYmZmXHVkZmZmIiwiX3BvaW50c1RvTmV4dEl0ZW1zIjp0cnVlfQ",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "value": -0
+            },
+            "next": false,
+            "float": "8000000000000000",
+            "names": [
+                "value"
+            ],
+            "values": [
+                -0
+            ],
+            "expected": {
+                "array": {
+                    "value": -0,
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ2YWx1ZSI6LTAsIl9wb2ludHNUb05leHRJdGVtcyI6ZmFsc2V9",
+                "next": false,
+                "previous": true
+            },
+            "decoded": {
+                "array": {
+                    "value": 0,
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ2YWx1ZSI6MCwiX3BvaW50c1RvTmV4dEl0ZW1zIjpmYWxzZX0",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "value": -0
+            },
+            "next": true,
+            "float": "8000000000000000",
+            "names": [
+                "value"
+            ],
+            "values": [
+                -0
+            ],
+            "expected": {
+                "array": {
+                    "value": -0,
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ2YWx1ZSI6LTAsIl9wb2ludHNUb05leHRJdGVtcyI6dHJ1ZX0",
+                "next": true,
+                "previous": false
+            },
+            "decoded": {
+                "array": {
+                    "value": 0,
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ2YWx1ZSI6MCwiX3BvaW50c1RvTmV4dEl0ZW1zIjp0cnVlfQ",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "value": 1
+            },
+            "next": false,
+            "float": "3ff0000000000000",
+            "names": [
+                "value"
+            ],
+            "values": [
+                1
+            ],
+            "expected": {
+                "array": {
+                    "value": 1,
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ2YWx1ZSI6MSwiX3BvaW50c1RvTmV4dEl0ZW1zIjpmYWxzZX0",
+                "next": false,
+                "previous": true
+            },
+            "decoded": {
+                "array": {
+                    "value": 1,
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ2YWx1ZSI6MSwiX3BvaW50c1RvTmV4dEl0ZW1zIjpmYWxzZX0",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "value": 1
+            },
+            "next": true,
+            "float": "3ff0000000000000",
+            "names": [
+                "value"
+            ],
+            "values": [
+                1
+            ],
+            "expected": {
+                "array": {
+                    "value": 1,
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ2YWx1ZSI6MSwiX3BvaW50c1RvTmV4dEl0ZW1zIjp0cnVlfQ",
+                "next": true,
+                "previous": false
+            },
+            "decoded": {
+                "array": {
+                    "value": 1,
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ2YWx1ZSI6MSwiX3BvaW50c1RvTmV4dEl0ZW1zIjp0cnVlfQ",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "value": 1.0e-5
+            },
+            "next": false,
+            "float": "3ee4f8b588e368f1",
+            "names": [
+                "value"
+            ],
+            "values": [
+                1.0e-5
+            ],
+            "expected": {
+                "array": {
+                    "value": 1.0e-5,
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ2YWx1ZSI6MS4wZS01LCJfcG9pbnRzVG9OZXh0SXRlbXMiOmZhbHNlfQ",
+                "next": false,
+                "previous": true
+            },
+            "decoded": {
+                "array": {
+                    "value": 1.0e-5,
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ2YWx1ZSI6MS4wZS01LCJfcG9pbnRzVG9OZXh0SXRlbXMiOmZhbHNlfQ",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "value": 1.0e-5
+            },
+            "next": true,
+            "float": "3ee4f8b588e368f1",
+            "names": [
+                "value"
+            ],
+            "values": [
+                1.0e-5
+            ],
+            "expected": {
+                "array": {
+                    "value": 1.0e-5,
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ2YWx1ZSI6MS4wZS01LCJfcG9pbnRzVG9OZXh0SXRlbXMiOnRydWV9",
+                "next": true,
+                "previous": false
+            },
+            "decoded": {
+                "array": {
+                    "value": 1.0e-5,
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ2YWx1ZSI6MS4wZS01LCJfcG9pbnRzVG9OZXh0SXRlbXMiOnRydWV9",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "value": 0.0001
+            },
+            "next": false,
+            "float": "3f1a36e2eb1c432d",
+            "names": [
+                "value"
+            ],
+            "values": [
+                0.0001
+            ],
+            "expected": {
+                "array": {
+                    "value": 0.0001,
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ2YWx1ZSI6MC4wMDAxLCJfcG9pbnRzVG9OZXh0SXRlbXMiOmZhbHNlfQ",
+                "next": false,
+                "previous": true
+            },
+            "decoded": {
+                "array": {
+                    "value": 0.0001,
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ2YWx1ZSI6MC4wMDAxLCJfcG9pbnRzVG9OZXh0SXRlbXMiOmZhbHNlfQ",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "value": 0.0001
+            },
+            "next": true,
+            "float": "3f1a36e2eb1c432d",
+            "names": [
+                "value"
+            ],
+            "values": [
+                0.0001
+            ],
+            "expected": {
+                "array": {
+                    "value": 0.0001,
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ2YWx1ZSI6MC4wMDAxLCJfcG9pbnRzVG9OZXh0SXRlbXMiOnRydWV9",
+                "next": true,
+                "previous": false
+            },
+            "decoded": {
+                "array": {
+                    "value": 0.0001,
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ2YWx1ZSI6MC4wMDAxLCJfcG9pbnRzVG9OZXh0SXRlbXMiOnRydWV9",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "value": 10000000000000000
+            },
+            "next": false,
+            "float": "4341c37937e08000",
+            "names": [
+                "value"
+            ],
+            "values": [
+                10000000000000000
+            ],
+            "expected": {
+                "array": {
+                    "value": 10000000000000000,
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ2YWx1ZSI6MTAwMDAwMDAwMDAwMDAwMDAsIl9wb2ludHNUb05leHRJdGVtcyI6ZmFsc2V9",
+                "next": false,
+                "previous": true
+            },
+            "decoded": {
+                "array": {
+                    "value": 10000000000000000,
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ2YWx1ZSI6MTAwMDAwMDAwMDAwMDAwMDAsIl9wb2ludHNUb05leHRJdGVtcyI6ZmFsc2V9",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "value": 10000000000000000
+            },
+            "next": true,
+            "float": "4341c37937e08000",
+            "names": [
+                "value"
+            ],
+            "values": [
+                10000000000000000
+            ],
+            "expected": {
+                "array": {
+                    "value": 10000000000000000,
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ2YWx1ZSI6MTAwMDAwMDAwMDAwMDAwMDAsIl9wb2ludHNUb05leHRJdGVtcyI6dHJ1ZX0",
+                "next": true,
+                "previous": false
+            },
+            "decoded": {
+                "array": {
+                    "value": 10000000000000000,
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ2YWx1ZSI6MTAwMDAwMDAwMDAwMDAwMDAsIl9wb2ludHNUb05leHRJdGVtcyI6dHJ1ZX0",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "value": 1.0e+17
+            },
+            "next": false,
+            "float": "4376345785d8a000",
+            "names": [
+                "value"
+            ],
+            "values": [
+                1.0e+17
+            ],
+            "expected": {
+                "array": {
+                    "value": 1.0e+17,
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ2YWx1ZSI6MS4wZSsxNywiX3BvaW50c1RvTmV4dEl0ZW1zIjpmYWxzZX0",
+                "next": false,
+                "previous": true
+            },
+            "decoded": {
+                "array": {
+                    "value": 1.0e+17,
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ2YWx1ZSI6MS4wZSsxNywiX3BvaW50c1RvTmV4dEl0ZW1zIjpmYWxzZX0",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "value": 1.0e+17
+            },
+            "next": true,
+            "float": "4376345785d8a000",
+            "names": [
+                "value"
+            ],
+            "values": [
+                1.0e+17
+            ],
+            "expected": {
+                "array": {
+                    "value": 1.0e+17,
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ2YWx1ZSI6MS4wZSsxNywiX3BvaW50c1RvTmV4dEl0ZW1zIjp0cnVlfQ",
+                "next": true,
+                "previous": false
+            },
+            "decoded": {
+                "array": {
+                    "value": 1.0e+17,
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ2YWx1ZSI6MS4wZSsxNywiX3BvaW50c1RvTmV4dEl0ZW1zIjp0cnVlfQ",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "value": 1.0e+20
+            },
+            "next": false,
+            "float": "4415af1d78b58c40",
+            "names": [
+                "value"
+            ],
+            "values": [
+                1.0e+20
+            ],
+            "expected": {
+                "array": {
+                    "value": 1.0e+20,
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ2YWx1ZSI6MS4wZSsyMCwiX3BvaW50c1RvTmV4dEl0ZW1zIjpmYWxzZX0",
+                "next": false,
+                "previous": true
+            },
+            "decoded": {
+                "array": {
+                    "value": 1.0e+20,
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ2YWx1ZSI6MS4wZSsyMCwiX3BvaW50c1RvTmV4dEl0ZW1zIjpmYWxzZX0",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "value": 1.0e+20
+            },
+            "next": true,
+            "float": "4415af1d78b58c40",
+            "names": [
+                "value"
+            ],
+            "values": [
+                1.0e+20
+            ],
+            "expected": {
+                "array": {
+                    "value": 1.0e+20,
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ2YWx1ZSI6MS4wZSsyMCwiX3BvaW50c1RvTmV4dEl0ZW1zIjp0cnVlfQ",
+                "next": true,
+                "previous": false
+            },
+            "decoded": {
+                "array": {
+                    "value": 1.0e+20,
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ2YWx1ZSI6MS4wZSsyMCwiX3BvaW50c1RvTmV4dEl0ZW1zIjp0cnVlfQ",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "value": 1.0e-20
+            },
+            "next": false,
+            "float": "3bc79ca10c924223",
+            "names": [
+                "value"
+            ],
+            "values": [
+                1.0e-20
+            ],
+            "expected": {
+                "array": {
+                    "value": 1.0e-20,
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ2YWx1ZSI6MS4wZS0yMCwiX3BvaW50c1RvTmV4dEl0ZW1zIjpmYWxzZX0",
+                "next": false,
+                "previous": true
+            },
+            "decoded": {
+                "array": {
+                    "value": 1.0e-20,
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ2YWx1ZSI6MS4wZS0yMCwiX3BvaW50c1RvTmV4dEl0ZW1zIjpmYWxzZX0",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "value": 1.0e-20
+            },
+            "next": true,
+            "float": "3bc79ca10c924223",
+            "names": [
+                "value"
+            ],
+            "values": [
+                1.0e-20
+            ],
+            "expected": {
+                "array": {
+                    "value": 1.0e-20,
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ2YWx1ZSI6MS4wZS0yMCwiX3BvaW50c1RvTmV4dEl0ZW1zIjp0cnVlfQ",
+                "next": true,
+                "previous": false
+            },
+            "decoded": {
+                "array": {
+                    "value": 1.0e-20,
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ2YWx1ZSI6MS4wZS0yMCwiX3BvaW50c1RvTmV4dEl0ZW1zIjp0cnVlfQ",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "value": 2.2250738585072014e-308
+            },
+            "next": false,
+            "float": "0010000000000000",
+            "names": [
+                "value"
+            ],
+            "values": [
+                2.2250738585072014e-308
+            ],
+            "expected": {
+                "array": {
+                    "value": 2.2250738585072014e-308,
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ2YWx1ZSI6Mi4yMjUwNzM4NTg1MDcyMDE0ZS0zMDgsIl9wb2ludHNUb05leHRJdGVtcyI6ZmFsc2V9",
+                "next": false,
+                "previous": true
+            },
+            "decoded": {
+                "array": {
+                    "value": 2.2250738585072014e-308,
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ2YWx1ZSI6Mi4yMjUwNzM4NTg1MDcyMDE0ZS0zMDgsIl9wb2ludHNUb05leHRJdGVtcyI6ZmFsc2V9",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "value": 2.2250738585072014e-308
+            },
+            "next": true,
+            "float": "0010000000000000",
+            "names": [
+                "value"
+            ],
+            "values": [
+                2.2250738585072014e-308
+            ],
+            "expected": {
+                "array": {
+                    "value": 2.2250738585072014e-308,
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ2YWx1ZSI6Mi4yMjUwNzM4NTg1MDcyMDE0ZS0zMDgsIl9wb2ludHNUb05leHRJdGVtcyI6dHJ1ZX0",
+                "next": true,
+                "previous": false
+            },
+            "decoded": {
+                "array": {
+                    "value": 2.2250738585072014e-308,
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ2YWx1ZSI6Mi4yMjUwNzM4NTg1MDcyMDE0ZS0zMDgsIl9wb2ludHNUb05leHRJdGVtcyI6dHJ1ZX0",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "value": 1.7976931348623157e+308
+            },
+            "next": false,
+            "float": "7fefffffffffffff",
+            "names": [
+                "value"
+            ],
+            "values": [
+                1.7976931348623157e+308
+            ],
+            "expected": {
+                "array": {
+                    "value": 1.7976931348623157e+308,
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ2YWx1ZSI6MS43OTc2OTMxMzQ4NjIzMTU3ZSszMDgsIl9wb2ludHNUb05leHRJdGVtcyI6ZmFsc2V9",
+                "next": false,
+                "previous": true
+            },
+            "decoded": {
+                "array": {
+                    "value": 1.7976931348623157e+308,
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ2YWx1ZSI6MS43OTc2OTMxMzQ4NjIzMTU3ZSszMDgsIl9wb2ludHNUb05leHRJdGVtcyI6ZmFsc2V9",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "value": 1.7976931348623157e+308
+            },
+            "next": true,
+            "float": "7fefffffffffffff",
+            "names": [
+                "value"
+            ],
+            "values": [
+                1.7976931348623157e+308
+            ],
+            "expected": {
+                "array": {
+                    "value": 1.7976931348623157e+308,
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ2YWx1ZSI6MS43OTc2OTMxMzQ4NjIzMTU3ZSszMDgsIl9wb2ludHNUb05leHRJdGVtcyI6dHJ1ZX0",
+                "next": true,
+                "previous": false
+            },
+            "decoded": {
+                "array": {
+                    "value": 1.7976931348623157e+308,
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ2YWx1ZSI6MS43OTc2OTMxMzQ4NjIzMTU3ZSszMDgsIl9wb2ludHNUb05leHRJdGVtcyI6dHJ1ZX0",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "value": 5.0e-324
+            },
+            "next": false,
+            "float": "0000000000000001",
+            "names": [
+                "value"
+            ],
+            "values": [
+                5.0e-324
+            ],
+            "expected": {
+                "array": {
+                    "value": 5.0e-324,
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ2YWx1ZSI6NS4wZS0zMjQsIl9wb2ludHNUb05leHRJdGVtcyI6ZmFsc2V9",
+                "next": false,
+                "previous": true
+            },
+            "decoded": {
+                "array": {
+                    "value": 5.0e-324,
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ2YWx1ZSI6NS4wZS0zMjQsIl9wb2ludHNUb05leHRJdGVtcyI6ZmFsc2V9",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "value": 5.0e-324
+            },
+            "next": true,
+            "float": "0000000000000001",
+            "names": [
+                "value"
+            ],
+            "values": [
+                5.0e-324
+            ],
+            "expected": {
+                "array": {
+                    "value": 5.0e-324,
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ2YWx1ZSI6NS4wZS0zMjQsIl9wb2ludHNUb05leHRJdGVtcyI6dHJ1ZX0",
+                "next": true,
+                "previous": false
+            },
+            "decoded": {
+                "array": {
+                    "value": 5.0e-324,
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ2YWx1ZSI6NS4wZS0zMjQsIl9wb2ludHNUb05leHRJdGVtcyI6dHJ1ZX0",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "value": 3.141592653589793
+            },
+            "next": false,
+            "float": "400921fb54442d18",
+            "names": [
+                "value"
+            ],
+            "values": [
+                3.141592653589793
+            ],
+            "expected": {
+                "array": {
+                    "value": 3.141592653589793,
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ2YWx1ZSI6My4xNDE1OTI2NTM1ODk3OTMsIl9wb2ludHNUb05leHRJdGVtcyI6ZmFsc2V9",
+                "next": false,
+                "previous": true
+            },
+            "decoded": {
+                "array": {
+                    "value": 3.141592653589793,
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ2YWx1ZSI6My4xNDE1OTI2NTM1ODk3OTMsIl9wb2ludHNUb05leHRJdGVtcyI6ZmFsc2V9",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "value": 3.141592653589793
+            },
+            "next": true,
+            "float": "400921fb54442d18",
+            "names": [
+                "value"
+            ],
+            "values": [
+                3.141592653589793
+            ],
+            "expected": {
+                "array": {
+                    "value": 3.141592653589793,
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ2YWx1ZSI6My4xNDE1OTI2NTM1ODk3OTMsIl9wb2ludHNUb05leHRJdGVtcyI6dHJ1ZX0",
+                "next": true,
+                "previous": false
+            },
+            "decoded": {
+                "array": {
+                    "value": 3.141592653589793,
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ2YWx1ZSI6My4xNDE1OTI2NTM1ODk3OTMsIl9wb2ludHNUb05leHRJdGVtcyI6dHJ1ZX0",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "value": 0.10000000000000002
+            },
+            "next": false,
+            "float": "3fb999999999999b",
+            "names": [
+                "value"
+            ],
+            "values": [
+                0.10000000000000002
+            ],
+            "expected": {
+                "array": {
+                    "value": 0.10000000000000002,
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ2YWx1ZSI6MC4xMDAwMDAwMDAwMDAwMDAwMiwiX3BvaW50c1RvTmV4dEl0ZW1zIjpmYWxzZX0",
+                "next": false,
+                "previous": true
+            },
+            "decoded": {
+                "array": {
+                    "value": 0.10000000000000002,
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ2YWx1ZSI6MC4xMDAwMDAwMDAwMDAwMDAwMiwiX3BvaW50c1RvTmV4dEl0ZW1zIjpmYWxzZX0",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "value": 0.10000000000000002
+            },
+            "next": true,
+            "float": "3fb999999999999b",
+            "names": [
+                "value"
+            ],
+            "values": [
+                0.10000000000000002
+            ],
+            "expected": {
+                "array": {
+                    "value": 0.10000000000000002,
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ2YWx1ZSI6MC4xMDAwMDAwMDAwMDAwMDAwMiwiX3BvaW50c1RvTmV4dEl0ZW1zIjp0cnVlfQ",
+                "next": true,
+                "previous": false
+            },
+            "decoded": {
+                "array": {
+                    "value": 0.10000000000000002,
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ2YWx1ZSI6MC4xMDAwMDAwMDAwMDAwMDAwMiwiX3BvaW50c1RvTmV4dEl0ZW1zIjp0cnVlfQ",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "value": 1.2345678901234567
+            },
+            "next": false,
+            "float": "3ff3c0ca428c59fb",
+            "names": [
+                "value"
+            ],
+            "values": [
+                1.2345678901234567
+            ],
+            "expected": {
+                "array": {
+                    "value": 1.2345678901234567,
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ2YWx1ZSI6MS4yMzQ1Njc4OTAxMjM0NTY3LCJfcG9pbnRzVG9OZXh0SXRlbXMiOmZhbHNlfQ",
+                "next": false,
+                "previous": true
+            },
+            "decoded": {
+                "array": {
+                    "value": 1.2345678901234567,
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJ2YWx1ZSI6MS4yMzQ1Njc4OTAxMjM0NTY3LCJfcG9pbnRzVG9OZXh0SXRlbXMiOmZhbHNlfQ",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "construct",
+            "parameters": {
+                "value": 1.2345678901234567
+            },
+            "next": true,
+            "float": "3ff3c0ca428c59fb",
+            "names": [
+                "value"
+            ],
+            "values": [
+                1.2345678901234567
+            ],
+            "expected": {
+                "array": {
+                    "value": 1.2345678901234567,
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ2YWx1ZSI6MS4yMzQ1Njc4OTAxMjM0NTY3LCJfcG9pbnRzVG9OZXh0SXRlbXMiOnRydWV9",
+                "next": true,
+                "previous": false
+            },
+            "decoded": {
+                "array": {
+                    "value": 1.2345678901234567,
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJ2YWx1ZSI6MS4yMzQ1Njc4OTAxMjM0NTY3LCJfcG9pbnRzVG9OZXh0SXRlbXMiOnRydWV9",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "decode",
+            "input": null,
+            "expected": null
+        },
+        {
+            "kind": "decode",
+            "input": 123,
+            "expected": null
+        },
+        {
+            "kind": "decode",
+            "input": 1.5,
+            "expected": null
+        },
+        {
+            "kind": "decode",
+            "input": false,
+            "expected": null
+        },
+        {
+            "kind": "decode",
+            "input": true,
+            "expected": null
+        },
+        {
+            "kind": "decode",
+            "input": [],
+            "expected": null
+        },
+        {
+            "kind": "decode",
+            "input": {},
+            "expected": null
+        },
+        {
+            "kind": "decode",
+            "input": "",
+            "expected": null
+        },
+        {
+            "kind": "decode",
+            "input": "invalid",
+            "expected": null
+        },
+        {
+            "kind": "decode",
+            "input": "bm90LWpzb24=",
+            "expected": null
+        },
+        {
+            "kind": "decode",
+            "input": "InNjYWxhciI=",
+            "expected": null
+        },
+        {
+            "kind": "decode",
+            "input": "bnVsbA==",
+            "expected": null
+        },
+        {
+            "kind": "decode",
+            "input": "W10=",
+            "expected": null
+        },
+        {
+            "kind": "decode",
+            "input": "e30=",
+            "expected": null
+        },
+        {
+            "kind": "decode",
+            "input": "eyJpZCI6NDIyfQ==",
+            "expected": null
+        },
+        {
+            "kind": "decode",
+            "input": "eyJpZCI6NDIyLCJfcG9pbnRzVG9OZXh0SXRlbXMiOm51bGx9",
+            "expected": {
+                "array": {
+                    "id": 422,
+                    "_pointsToNextItems": null
+                },
+                "encoded": "eyJpZCI6NDIyLCJfcG9pbnRzVG9OZXh0SXRlbXMiOm51bGx9",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "decode",
+            "input": "eyJpZCI6NDIyLCJfcG9pbnRzVG9OZXh0SXRlbXMiOmZhbHNlfQ==",
+            "expected": {
+                "array": {
+                    "id": 422,
+                    "_pointsToNextItems": false
+                },
+                "encoded": "eyJpZCI6NDIyLCJfcG9pbnRzVG9OZXh0SXRlbXMiOmZhbHNlfQ",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "decode",
+            "input": "eyJpZCI6NDIyLCJfcG9pbnRzVG9OZXh0SXRlbXMiOnRydWV9",
+            "expected": {
+                "array": {
+                    "id": 422,
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJpZCI6NDIyLCJfcG9pbnRzVG9OZXh0SXRlbXMiOnRydWV9",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "decode",
+            "input": "eyJpZCI6NDIyLCJfcG9pbnRzVG9OZXh0SXRlbXMiOjB9",
+            "expected": {
+                "array": {
+                    "id": 422,
+                    "_pointsToNextItems": 0
+                },
+                "encoded": "eyJpZCI6NDIyLCJfcG9pbnRzVG9OZXh0SXRlbXMiOjB9",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "decode",
+            "input": "eyJpZCI6NDIyLCJfcG9pbnRzVG9OZXh0SXRlbXMiOjF9",
+            "expected": {
+                "array": {
+                    "id": 422,
+                    "_pointsToNextItems": 1
+                },
+                "encoded": "eyJpZCI6NDIyLCJfcG9pbnRzVG9OZXh0SXRlbXMiOjF9",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "decode",
+            "input": "eyJpZCI6NDIyLCJfcG9pbnRzVG9OZXh0SXRlbXMiOi0xfQ==",
+            "expected": {
+                "array": {
+                    "id": 422,
+                    "_pointsToNextItems": -1
+                },
+                "encoded": "eyJpZCI6NDIyLCJfcG9pbnRzVG9OZXh0SXRlbXMiOi0xfQ",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "decode",
+            "input": "eyJpZCI6NDIyLCJfcG9pbnRzVG9OZXh0SXRlbXMiOiIifQ==",
+            "expected": {
+                "array": {
+                    "id": 422,
+                    "_pointsToNextItems": ""
+                },
+                "encoded": "eyJpZCI6NDIyLCJfcG9pbnRzVG9OZXh0SXRlbXMiOiIifQ",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "decode",
+            "input": "eyJpZCI6NDIyLCJfcG9pbnRzVG9OZXh0SXRlbXMiOiIwIn0=",
+            "expected": {
+                "array": {
+                    "id": 422,
+                    "_pointsToNextItems": "0"
+                },
+                "encoded": "eyJpZCI6NDIyLCJfcG9pbnRzVG9OZXh0SXRlbXMiOiIwIn0",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "decode",
+            "input": "eyJpZCI6NDIyLCJfcG9pbnRzVG9OZXh0SXRlbXMiOiJmYWxzZSJ9",
+            "expected": {
+                "array": {
+                    "id": 422,
+                    "_pointsToNextItems": "false"
+                },
+                "encoded": "eyJpZCI6NDIyLCJfcG9pbnRzVG9OZXh0SXRlbXMiOiJmYWxzZSJ9",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "decode",
+            "input": "eyJpZCI6NDIyLCJfcG9pbnRzVG9OZXh0SXRlbXMiOltdfQ==",
+            "expected": {
+                "array": {
+                    "id": 422,
+                    "_pointsToNextItems": []
+                },
+                "encoded": "eyJpZCI6NDIyLCJfcG9pbnRzVG9OZXh0SXRlbXMiOltdfQ",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "decode",
+            "input": "eyJpZCI6NDIyLCJfcG9pbnRzVG9OZXh0SXRlbXMiOlsxXX0=",
+            "expected": {
+                "array": {
+                    "id": 422,
+                    "_pointsToNextItems": [
+                        1
+                    ]
+                },
+                "encoded": "eyJpZCI6NDIyLCJfcG9pbnRzVG9OZXh0SXRlbXMiOlsxXX0",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "decode",
+            "input": "eyJpZCI6NDIyLCJfcG9pbnRzVG9OZXh0SXRlbXMiOnt9fQ==",
+            "expected": {
+                "array": {
+                    "id": 422,
+                    "_pointsToNextItems": []
+                },
+                "encoded": "eyJpZCI6NDIyLCJfcG9pbnRzVG9OZXh0SXRlbXMiOltdfQ",
+                "next": false,
+                "previous": true
+            }
+        },
+        {
+            "kind": "decode",
+            "input": "eyJpZCI6NDIyLCJfcG9pbnRzVG9OZXh0SXRlbXMiOnsieCI6MX19",
+            "expected": {
+                "array": {
+                    "id": 422,
+                    "_pointsToNextItems": {
+                        "x": 1
+                    }
+                },
+                "encoded": "eyJpZCI6NDIyLCJfcG9pbnRzVG9OZXh0SXRlbXMiOnsieCI6MX19",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "decode",
+            "input": "eyI1IjoiZmlyc3QiLCIwIjoic2Vjb25kIiwiX3BvaW50c1RvTmV4dEl0ZW1zIjp0cnVlfQ==",
+            "expected": {
+                "array": {
+                    "0": "first",
+                    "1": "second",
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyIwIjoiZmlyc3QiLCIxIjoic2Vjb25kIiwiX3BvaW50c1RvTmV4dEl0ZW1zIjp0cnVlfQ",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "decode",
+            "input": "eyJpZCI6NDIyLCJfcG9pbnRzVG9OZXh0SXRlbXMiOnRydWV9",
+            "expected": {
+                "array": {
+                    "id": 422,
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJpZCI6NDIyLCJfcG9pbnRzVG9OZXh0SXRlbXMiOnRydWV9",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "decode",
+            "input": "!eyJpZCI6NDIyLCJfcG9pbnRzVG9OZXh0SXRlbXMiOnRydWV9?",
+            "expected": {
+                "array": {
+                    "id": 422,
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJpZCI6NDIyLCJfcG9pbnRzVG9OZXh0SXRlbXMiOnRydWV9",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "decode",
+            "input": "eyJp \r\nZCI6 \r\nNDIy \r\nLCJf \r\ncG9p \r\nbnRz \r\nVG9O \r\nZXh0 \r\nSXRl \r\nbXMi \r\nOnRy \r\ndWV9 \r\n",
+            "expected": {
+                "array": {
+                    "id": 422,
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJpZCI6NDIyLCJfcG9pbnRzVG9OZXh0SXRlbXMiOnRydWV9",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "decode",
+            "input": "===eyJpZCI6NDIyLCJfcG9pbnRzVG9OZXh0SXRlbXMiOnRydWV9====",
+            "expected": {
+                "array": {
+                    "id": 422,
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJpZCI6NDIyLCJfcG9pbnRzVG9OZXh0SXRlbXMiOnRydWV9",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "decode",
+            "input": "eyJpZCI6NDIyLCJfcG9pbnRzVG9OZXh0SXRlbXMiOnRydWV9A",
+            "expected": {
+                "array": {
+                    "id": 422,
+                    "_pointsToNextItems": true
+                },
+                "encoded": "eyJpZCI6NDIyLCJfcG9pbnRzVG9OZXh0SXRlbXMiOnRydWV9",
+                "next": true,
+                "previous": false
+            }
+        },
+        {
+            "kind": "decode",
+            "input": "eyJpZCI6NDIyLCJfcG9pbnRzVG9OZXh0SXRlbXMiOnRydWV9AA",
+            "expected": null
+        }
+    ]
+}

@@ -222,6 +222,9 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         var packagedQueryPage = new LaravelDotnet.Database.SqliteQueryBuilder("items").OrderBy("id").SimplePaginate(packagedSimpleDb, 2);
         if (packagedQueryPage.Count != 2 || !packagedQueryPage.HasMorePages) throw new Exception("Packaged simple query pagination lost look-ahead delivery.");
     }
+    var packagedUnicodeCursor = new LaravelDotnet.Pagination.Cursor(new Dictionary<string, object?> { ["name"] = "日本/" });
+    var packagedUnicodeToken = packagedUnicodeCursor.Encode();
+    if (!Equals(LaravelDotnet.Pagination.Cursor.FromEncoded("!" + packagedUnicodeToken + "?")?.Parameter("name"), "日本/")) throw new Exception("Packaged cursor codec lost Unicode or native base64 decoding.");
     var packagedOptionPage = new LaravelDotnet.Pagination.LengthAwarePaginator<int>(new[] { 1, 2 }, 5, 1, null, new Dictionary<string, object?> { ["path"] = "/items/", ["pageName"] = "comments" }, _ => 2);
     packagedOptionPage.Appends(new Dictionary<string, object?> { ["filter"] = new[] { "a b" } });
     if (packagedOptionPage.CurrentPage != 2 || packagedOptionPage.Count != 2 || packagedOptionPage.Url(2) != "/items?filter%5B0%5D=a%20b&comments=2") throw new Exception("Packaged paginator options lost URL or item contracts.");
