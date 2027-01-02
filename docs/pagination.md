@@ -58,3 +58,5 @@ var page = Model.Query<User>(connection)
 ```
 
 For chronological model cursor pages, `Model.Query<Post>(connection).Latest().CursorPaginate(15, cursor)` uses the model's configured creation timestamp. `Oldest()` reverses the order. Default timestamp columns are qualified when joins are present; explicitly supplied columns retain their names. For data with duplicate timestamps, append a unique tiebreaker with `OrderBy("posts.id")` and select both ordered fields.
+
+`SqliteQueryBuilder.Union`/`UnionAll` compose with cursor pagination. Apply result ordering after the union and select all ordered fields in every arm, using matching output aliases when source column names differ. Cursor predicates resolve each arm's source expressions; forward and backward pages retain the shared output parameter names. Nested union cursors recursively constrain all arms in .NET, extending the pinned Laravel behavior. Ensure ordering tuples are unique across arms when retaining duplicates with `UnionAll`.

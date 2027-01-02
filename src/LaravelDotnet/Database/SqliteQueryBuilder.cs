@@ -3,7 +3,7 @@ using System.Text.RegularExpressions;
 
 namespace LaravelDotnet.Database;
 
-public sealed class SqliteQueryBuilder(string table)
+public sealed partial class SqliteQueryBuilder(string table)
 {
     private readonly string from = Wrap(table);
     private readonly string tableQualifier = Quote(GetTableName(table));
@@ -55,6 +55,11 @@ public sealed class SqliteQueryBuilder(string table)
         clone.bindings.AddRange(bindings.Select(binding => (binding.Name, CloneBinding(binding.Value)!)));
         clone.orders.AddRange(orders);
         clone.orderValues.AddRange(orderValues.Select(CloneBinding));
+        clone.unions.AddRange(unions.Select(union => (union.Query.Clone(), union.All)));
+        clone.unionOrders.AddRange(unionOrders);
+        clone.unionOrderValues.AddRange(unionOrderValues.Select(CloneBinding));
+        clone.unionLimit = unionLimit;
+        clone.unionOffset = unionOffset;
         foreach (var scope in modelScopes) clone.modelScopes.Add(scope.Key, scope.Value);
         return clone;
     }
@@ -150,6 +155,12 @@ public sealed class SqliteQueryBuilder(string table)
     public string ToSql() => CompileProjection(columns);
 
     private string CompileProjection(IEnumerable<string>? selected)
+    {
+        var sql = CompileBaseProjection(selected);
+        return HasUnions ? CompileUnions(sql) : sql;
+    }
+
+    private string CompileBaseProjection(IEnumerable<string>? selected)
     {
         var projection = selected is null ? "*" : string.Join(", ", selected);
         if (groupLimit is { } grouped)
@@ -556,11 +567,7 @@ public sealed class SqliteQueryBuilder(string table)
     private string ImportSubquery(SqliteQueryBuilder query, string sql, Func<object?, string>? bind = null)
     {
         bind ??= Bind;
-        var values = query.bindings.ToDictionary(pair => pair.Name, pair => (object?)pair.Value, StringComparer.Ordinal);
-        for (var i = 0; i < query.selectValues.Count; i++) values[FormattableString.Invariant($"@s{i}")] = query.selectValues[i];
-        for (var i = 0; i < query.groupValues.Count; i++) values[FormattableString.Invariant($"@g{i}")] = query.groupValues[i];
-        for (var i = 0; i < query.havingValues.Count; i++) values[FormattableString.Invariant($"@h{query.havingBindingOffset + i}")] = query.havingValues[i];
-        for (var i = 0; i < query.orderValues.Count; i++) values[FormattableString.Invariant($"@o{i}")] = query.orderValues[i];
+        var values = query.AllBindingValues().ToDictionary(pair => pair.Name, pair => pair.Value, StringComparer.Ordinal);
         var imported = new Dictionary<string, string>(StringComparer.Ordinal);
         // Quoted tokens and comments are consumed before recognizing named SQL parameters.
         const string tokens = """'(?:''|[^'])*'|"(?:""|[^"])*"|\x60(?:\x60\x60|[^\x60])*\x60|\[[^\]]*\]|--[^\r\n]*|/\*[\s\S]*?\*/|@[A-Za-z_][A-Za-z0-9_]*""";
@@ -1012,7 +1019,7 @@ public sealed class SqliteQueryBuilder(string table)
 
     public SqliteQueryBuilder Limit(long? value)
     {
-        if (value is null or >= 0) limit = value;
+        if (value is null or >= 0) { if (HasUnions) unionLimit = value; else limit = value; }
         return this;
     }
 
@@ -1025,7 +1032,7 @@ public sealed class SqliteQueryBuilder(string table)
 
     public SqliteQueryBuilder Offset(long value)
     {
-        offset = Math.Max(0, value);
+        if (HasUnions) unionOffset = Math.Max(0, value); else offset = Math.Max(0, value);
         return this;
     }
 
@@ -1048,7 +1055,7 @@ public sealed class SqliteQueryBuilder(string table)
 
     public SqliteQueryBuilder OrderBy(string column, string direction = "asc")
     {
-        orders.Add(CompileOrder(column, direction));
+        (HasUnions ? unionOrders : orders).Add(CompileOrder(column, direction));
         return this;
     }
 
@@ -1056,11 +1063,12 @@ public sealed class SqliteQueryBuilder(string table)
     {
         var expression = BindRaw(sql, values, value =>
         {
-            var name = FormattableString.Invariant($"@o{orderValues.Count}");
-            orderValues.Add(value);
+            var target = HasUnions ? unionOrderValues : orderValues;
+            var name = HasUnions ? FormattableString.Invariant($"@uo{target.Count}") : FormattableString.Invariant($"@o{target.Count}");
+            target.Add(value);
             return name;
         });
-        orders.Add(("", expression));
+        (HasUnions ? unionOrders : orders).Add(("", expression));
         return this;
     }
 
@@ -1076,15 +1084,16 @@ public sealed class SqliteQueryBuilder(string table)
     {
         orders.Clear();
         orderValues.Clear();
+        unionOrders.Clear();
+        unionOrderValues.Clear();
         return this;
     }
 
     public SqliteQueryBuilder Reorder(string column, string direction = "asc")
     {
         var replacement = CompileOrder(column, direction);
-        orders.Clear();
-        orderValues.Clear();
-        orders.Add(replacement);
+        Reorder();
+        (HasUnions ? unionOrders : orders).Add(replacement);
         return this;
     }
 
@@ -1177,7 +1186,7 @@ public sealed class SqliteQueryBuilder(string table)
         DbConnection connection, int perPage, LaravelDotnet.Pagination.Cursor? cursor, string cursorName, DbTransaction? transaction)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(perPage); ArgumentNullException.ThrowIfNull(cursorName);
-        var columns = PrepareCursorPage(cursor); limit = (long)perPage + 1;
+        var columns = PrepareCursorPage(cursor); Limit((long)perPage + 1);
         var rows = Get(connection, transaction: transaction);
         return new(rows, perPage, row =>
         {
@@ -1194,36 +1203,19 @@ public sealed class SqliteQueryBuilder(string table)
 
     internal IReadOnlyList<(string Parameter, string Attribute)> PrepareCursorPage(LaravelDotnet.Pagination.Cursor? cursor, string? defaultOrder = null)
     {
-        if (orders.Count == 0 && defaultOrder is not null) OrderBy(defaultOrder);
-        if (orders.Count == 0 || orders.Any(order => order.Column.Length == 0))
+        if (orders.Count == 0 && unionOrders.Count == 0 && defaultOrder is not null) OrderBy(defaultOrder);
+        var selectedOrders = unionOrders.Count > 0 ? unionOrders : orders;
+        if (selectedOrders.Count == 0 || selectedOrders.Any(order => order.Column.Length == 0))
             throw new InvalidOperationException("Cursor pagination requires explicit column ordering.");
-        var ordering = orders.Select(order => (order.Column, Descending: order.Sql.EndsWith(" desc", StringComparison.Ordinal))).ToArray();
+        var ordering = selectedOrders.Select(order => (order.Column, Descending: order.Sql.EndsWith(" desc", StringComparison.Ordinal))).ToArray();
         var names = ordering.Select(order => order.Column[(order.Column.LastIndexOf('.') + 1)..]).ToArray();
-        var expressions = ordering.Select(order => ResolveCursorExpression(order.Column)).ToArray();
         var backwards = cursor?.PointsToPreviousItems == true;
         var values = cursor is null ? null : ordering.Select((order, index) => cursor.TryGetParameter(order.Column, out var value) ? value : cursor.Parameter(names[index])).ToArray();
-        if (values is not null)
-        {
-            Where(outer =>
-            {
-                for (int index = 0; index < ordering.Length; index++)
-                {
-                    var position = index;
-                    outer.OrWhere(group =>
-                    {
-                        for (int previous = 0; previous < position; previous++)
-                            group.WhereRaw(expressions[previous] + " = ?", values[previous]);
-                        var comparison = ordering[position].Descending != backwards ? "<" : ">";
-                        group.WhereRaw(expressions[position] + " " + comparison + " ?", values[position]);
-                    });
-                }
-            });
-        }
+        if (values is not null) AddCursorConditions(ordering, values, backwards);
         if (backwards)
         {
-            orders.Clear();
-            foreach (var order in ordering)
-                OrderBy(order.Column, order.Descending ? "asc" : "desc");
+            ReverseCursorOrders(orders);
+            ReverseCursorOrders(unionOrders);
         }
         return Array.AsReadOnly(ordering.Select((order, index) => (Parameter: order.Column, Attribute: names[index])).ToArray());
     }
@@ -1262,6 +1254,12 @@ public sealed class SqliteQueryBuilder(string table)
 
     public long GetCountForPagination(DbConnection connection, string column = "*", DbTransaction? transaction = null)
     {
+        if (HasUnions)
+        {
+            var query = Clone(); query.unionOrders.Clear(); query.unionOrderValues.Clear(); query.unionLimit = null; query.unionOffset = null;
+            var unionAlias = column.IndexOf(" as ", StringComparison.OrdinalIgnoreCase);
+            return Convert.ToInt64(query.UnionAggregate(connection, "count", unionAlias < 0 ? column : column[..unionAlias], transaction));
+        }
         var alias = column.IndexOf(" as ", StringComparison.OrdinalIgnoreCase);
         var argument = Wrap(alias < 0 ? column : column[..alias]);
         if (distinct && column != "*") argument = "distinct " + argument;
@@ -1277,6 +1275,7 @@ public sealed class SqliteQueryBuilder(string table)
 
     private object? Aggregate(DbConnection connection, string function, string column, DbTransaction? transaction)
     {
+        if (HasUnions) return UnionAggregate(connection, function, column, transaction);
         var argument = Wrap(column);
         if (distinct && column != "*") argument = "distinct " + argument;
         var projection = $"{function}({argument}) as \"aggregate\"";
@@ -1552,6 +1551,7 @@ public sealed class SqliteQueryBuilder(string table)
                     AddParameter(command, FormattableString.Invariant($"@o{i}"), orderValues[i]);
             }
         }
+        foreach (var binding in UnionBindingValues()) AddParameter(command, binding.Name, binding.Value);
         return command;
     }
 

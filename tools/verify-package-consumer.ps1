@@ -226,6 +226,11 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         var packagedNewest = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb).Latest().First();
         var packagedOldest = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb).Oldest().First();
         if (!Equals(packagedNewest!["id"], 3L) || !Equals(packagedOldest!["id"], 1L)) throw new Exception("Packaged model timestamp ordering lost newest/oldest selection.");
+        var packagedUnion = new LaravelDotnet.Database.SqliteQueryBuilder("items").Select("id").Where("id", "<=", 1)
+            .UnionAll(new LaravelDotnet.Database.SqliteQueryBuilder("items").Select("id").Where("id", ">", 1)).OrderBy("id");
+        var packagedUnionPage = packagedUnion.Clone().CursorPaginate(packagedSimpleDb, 2);
+        var packagedUnionNext = packagedUnion.Clone().CursorPaginate(packagedSimpleDb, 2, packagedUnionPage.NextCursor);
+        if (packagedUnion.Count(packagedSimpleDb) != 3 || packagedUnionPage.Count != 2 || !Equals(packagedUnionNext.Items.Single()["id"], 3L)) throw new Exception("Packaged union queries lost bindings or cursor propagation.");
     }
     var packagedCursorPage = new LaravelDotnet.Pagination.CursorPaginator<int>(new[] { 1, 2, 3 }, 2, id => new Dictionary<string, object?> { ["id"] = id }, null, new Dictionary<string, object?> { ["path"] = "/items/", ["cursorName"] = "after" });
     if (packagedCursorPage.NextPageUrl != "/items?after=" + packagedCursorPage.NextCursor!.Encode() || packagedCursorPage.ToDictionary()["prev_cursor"] is not null) throw new Exception("Packaged cursor paginator lost URL metadata.");
