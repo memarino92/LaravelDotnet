@@ -1,0 +1,23 @@
+# Pagination
+
+`Paginator<T>` supplies Laravel's simple pagination contract without calculating a total. Pass one look-ahead item beyond the page size: the paginator retains only the page items and records whether another page exists.
+
+```csharp
+var page = new Paginator<string>(new[] { "item3", "item4", "item5" }, perPage: 2, currentPage: 2);
+// Items: item3, item4; HasMorePages: true; NextPageUrl: /?page=3
+return Results.Json(page.ToDictionary());
+```
+
+`Items`, indexing and enumeration expose a read-only snapshot. `CurrentPage`, `PerPage`, `HasMorePages`, `HasPages`, `OnFirstPage`, `OnLastPage`, `FirstItem` and `LastItem` follow the native page context. Empty pages have null item positions. A zero page size retains no items while still detecting look-ahead input; negative sizes are rejected. Input enumerables are consumed once.
+
+Constructor options accept `path`, `pageName`, `query` and `fragment`. `Options` returns a defensive snapshot of the original supplied options. Construction strips trailing path slashes except the root `/`; subsequent `SetPath` / `WithPath` calls retain their exact strings, as upstream. Page names and paths can be empty. A null/zero current page invokes the optional `currentPageResolver` with the configured page name; without a resolver it uses page one. Invalid negative resolved/supplied pages fall back to one. Host-provided resolution avoids global request state.
+
+`Url`, `PreviousPageUrl`, `NextPageUrl` and `GetUrlRange` use the existing pinned RFC 3986 query encoder, including nested query values. `Appends` and `WithQueryString(currentQuery)` ignore the current page-name key; generated page values override constructor query values. `SetPageName` changes subsequent URL generation. Fragment `""` and `"0"` add no suffix; `Fragment(null)` leaves the fragment unchanged. `FragmentValue` reads it. Paths are retained as supplied rather than reparsed or normalized as URIs.
+
+`HasMorePagesWhen` overrides the inferred look-ahead state. `Through` transforms retained items in place, returns the same paginator and optionally receives each zero-based index. It preserves page context and replaces items only after the transformation completes successfully.
+
+`ToDictionary` returns the native simple metadata shape: current page/URL, data, first/previous/next page URLs, item positions, path and page size. It has no total or last-page count. `ToJson` and `ToPrettyJson` use the framework's .NET JSON conventions and accept `JsonSerializerOptions`; pretty JSON uses four-space indentation. JSON values match Laravel's metadata; slash and Unicode escape spelling follows the .NET serializer. The support array/JSON interfaces allow nesting a paginator in framework collection/fluent JSON. For ASP.NET Core responses, serialize `ToDictionary()` explicitly.
+
+`LengthAwarePaginator<T>` remains available when the total count is known. `CursorPaginator<T>` handles cursor-based page boundaries. Database query builders currently expose their existing count/cursor pagination methods; simple-query pagination is a separate integration step.
+
+The original nine Laravel `PaginatorTest` methods run unchanged. Reference fixtures compare look-ahead trimming, page resolution, options, metadata, URL ranges, query/fragment changes, transformations and JSON values. CLR checks cover single-use enumerables, defensive option snapshots and transformation failure behavior.

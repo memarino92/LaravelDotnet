@@ -215,6 +215,8 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         packagedDiagnostic.Write("diagnostic"); packagedErrorParent.Write("result");
         if (packagedErrorStdout.ToString() != "result" || packagedErrorStderr.ToString() != "diagnostic") throw new Exception("Packaged error styles lost channel selection.");
     }
+    var packagedSimplePage = new LaravelDotnet.Pagination.Paginator<int>(new[] { 3, 4, 5 }, 2, 2);
+    if (!packagedSimplePage.HasMorePages || packagedSimplePage.Count != 2 || packagedSimplePage.NextPageUrl != "/?page=3" || packagedSimplePage.FirstItem != 3) throw new Exception("Packaged simple paginator lost look-ahead metadata.");
     var packagedProcessResult = await new ConsoleProcessHelper().MustRunAsync(TextWriter.Null, new ConsoleProcess("dotnet", new[] { "--version" }, timeout: TimeSpan.FromSeconds(20)));
     if (!packagedProcessResult.IsSuccessful || string.IsNullOrWhiteSpace(packagedProcessResult.StandardOutput)) throw new Exception("Packaged console process lost owned execution or captured output.");
     var packagedDebugFormatter = new ConsoleDebugFormatter();

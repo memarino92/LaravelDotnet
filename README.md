@@ -61,6 +61,7 @@ Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post sl
 | [Style-guide progress](docs/console-style-progress.md) | Themed progress factories, retained progress control, lazy iteration and stderr routing |
 | [Output wrapping](docs/console-output-wrapping.md) | Tagged column widths, Unicode clusters, URL policies, custom breaks and UTF-8 input |
 | [Table cells and styles](docs/console-table-styles.md) | Cell values, span metadata, separators, alignment and table style configuration |
+| [Pagination](docs/pagination.md) | Simple look-ahead pages, count-aware and cursor paginator models |
 | [Database](docs/database.md) | SQLite select queries, migration history, and batch ordering |
 | [Authentication and authorization](docs/auth.md) | ASP.NET Core guards, credential providers, abilities, policies, and endpoint filters |
 | [Routing and model binding](https://github.com/memarino92/LaravelDotnet/blob/main/docs/routing.md) | HTTP methods, named URLs, model resolution, constraints, redirects, and fallback routes |
