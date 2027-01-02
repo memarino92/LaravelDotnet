@@ -16,8 +16,14 @@ public class OutputStyle : TextWriter
     private int newLinesWritten = 1;
     private bool newLineWritten;
     private ConsoleFormatter formatter = new();
+    private readonly ConsoleFormatter historyFormatter;
+    private byte[] questionHistory = [];
 
-    public OutputStyle(TextWriter output) => this.output = output ?? throw new ArgumentNullException(nameof(output));
+    public OutputStyle(TextWriter output)
+    {
+        this.output = output ?? throw new ArgumentNullException(nameof(output));
+        historyFormatter = (output is OutputStyle style ? style.Formatter : formatter).Clone(); historyFormatter.Decorated = false;
+    }
     public TextWriter GetOutput() => output;
     public virtual ConsoleFormatter Formatter
     {
@@ -93,7 +99,9 @@ public class OutputStyle : TextWriter
     {
         ArgumentOutOfRangeException.ThrowIfNegative(count);
         Track(checked(newLinesWritten + count));
-        Emit(string.Concat(Enumerable.Repeat(NewLine, count)), false, ConsoleOutputOptions.Normal, false);
+        // SymfonyStyle.newLine bypasses its own write hook, then buffers literal LF.
+        Emit(string.Concat(Enumerable.Repeat(NewLine, count)), false, ConsoleOutputOptions.Normal, false, remember: false);
+        AddQuestionHistory(string.Concat(Enumerable.Repeat("\n", count)));
     }
     public override void Write(string? value) => WriteMessage(value ?? "");
     public override void Write(char value) => WriteMessage(value.ToString());
@@ -113,9 +121,13 @@ public class OutputStyle : TextWriter
         cancellationToken.ThrowIfCancellationRequested();
         var message = buffer.ToString();
         if (!newline || (int)Verbosity >= (int)options) Track(Trailing(message) + (newline ? 1 : 0));
-        if (output is OutputStyle style) return style.WriteWithOptionsAsync(buffer, newline, options, cancellationToken);
+        if (output is OutputStyle style) return WriteAndRememberAsync(style.WriteWithOptionsAsync(buffer, newline, options, cancellationToken), message, newline, options);
         if (!Visible(options)) return Task.CompletedTask;
-        return WriteFormattedAsync(Format(message, options).AsMemory(), newline, cancellationToken);
+        return WriteAndRememberAsync(WriteFormattedAsync(Format(message, options).AsMemory(), newline, cancellationToken), message, newline, options);
+    }
+    private async Task WriteAndRememberAsync(Task pending, string message, bool newline, ConsoleOutputOptions options)
+    {
+        await pending.ConfigureAwait(false); if (Visible(options)) RecordQuestionHistory(message, newline, options);
     }
     public override Task WriteLineAsync() => WriteLineAsync(ReadOnlyMemory<char>.Empty);
     public override Task WriteLineAsync(string? value) => WriteLineAsync((value ?? "").AsMemory());
@@ -124,7 +136,7 @@ public class OutputStyle : TextWriter
     public override Task WriteLineAsync(ReadOnlyMemory<char> buffer, CancellationToken cancellationToken = default)
         => WriteWithOptionsAsync(buffer, true, ConsoleOutputOptions.Normal, cancellationToken);
 
-    private void Emit(string message, bool newline, ConsoleOutputOptions options, bool lineOperation)
+    private void Emit(string message, bool newline, ConsoleOutputOptions options, bool lineOperation, bool remember = true)
     {
         if (output is OutputStyle style)
         {
@@ -135,16 +147,38 @@ public class OutputStyle : TextWriter
         {
             WriteFormatted(Format(message, options), newline);
         }
+        if (remember && Visible(options)) RecordQuestionHistory(message, newline, options);
     }
+    private void RecordQuestionHistory(string message, bool newline, ConsoleOutputOptions options)
+    {
+        var text = ((int)options & 7) switch { 0 or 1 => historyFormatter.Format(message), 4 => new LaravelDotnet.Support.Stringable(historyFormatter.Format(message)).StripTags().ToString(), _ => message };
+        AppendQuestionHistory(text + (newline ? NewLine : ""));
+    }
+    internal void AddQuestionHistory(string text)
+    {
+        if (Verbosity < ConsoleVerbosity.Normal) return;
+        AppendQuestionHistory(text);
+    }
+    private void AppendQuestionHistory(string text)
+    {
+        var bytes = questionHistory.Concat(Encoding.UTF8.GetBytes(text)).ToArray(); var limit = NewLine == "\r\n" ? 4 : 2;
+        questionHistory = bytes.Length <= limit ? bytes : bytes[^limit..];
+    }
+    internal string FetchQuestionHistory()
+    {
+        var text = Encoding.UTF8.GetString(questionHistory).Replace(NewLine, "\n", StringComparison.Ordinal); questionHistory = [];
+        return text.Length <= 2 ? text : text[^2..];
+    }
+    internal void QuestionFinished() => newLinesWritten = checked(newLinesWritten + 1);
     /// <summary>Writes visible, formatted output to the non-owning sink.</summary>
     protected virtual void WriteFormatted(string message, bool newline)
     {
-        if(output is IConsoleOutputSink sink) sink.WriteOutput(message, newline);
-        else { output.Write(message); if(newline) output.Write(NewLine); }
+        if (output is IConsoleOutputSink sink) sink.WriteOutput(message, newline);
+        else { output.Write(message); if (newline) output.Write(NewLine); }
     }
     protected virtual Task WriteFormattedAsync(ReadOnlyMemory<char> message, bool newline, CancellationToken cancellationToken)
     {
-        if(output is IConsoleOutputSink sink) return sink.WriteOutputAsync(message, newline, cancellationToken);
+        if (output is IConsoleOutputSink sink) return sink.WriteOutputAsync(message, newline, cancellationToken);
         return newline ? output.WriteLineAsync(message, cancellationToken) : output.WriteAsync(message, cancellationToken);
     }
     private bool Visible(ConsoleOutputOptions options)

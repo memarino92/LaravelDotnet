@@ -204,6 +204,18 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         await viewComponents.TaskAsync("Async view task", _ => ValueTask.FromResult(ConsoleTaskResult.Success));
         if (!viewBuffer.ToString().Contains("DONE")) throw new Exception("Packaged view tasks lost async forwarding.");
     }
+    using (var questionBuffer = new StringWriter { NewLine = "\n" })
+    using (var questionReader = new StringReader("Ada\nyes\nsecond\nprivate\n"))
+    {
+        var questions = new ConsoleComponents(questionBuffer) { Input = questionReader };
+        if (await questions.AskAsync("Name") != "Ada" || !await questions.ConfirmAsync("Proceed")) throw new Exception("Packaged component text/confirmation questions changed.");
+        var choices = new Dictionary<string, object?> { ["first"] = "First", ["second"] = "Second" };
+        if (!Equals(await questions.ChoiceAsync("Choose", choices), "second")) throw new Exception("Packaged associative component choices lost keys.");
+        if (await questions.SecretAsync("Password", fallback: false) != "private" || questionBuffer.ToString().Contains("private")) throw new Exception("Packaged component secrets changed.");
+        questions.InputState.IsInteractive = false;
+        if (await questions.AskWithCompletionAsync("Fruit", new[] { "apple" }, "apple") != "apple") throw new Exception("Packaged component completion defaults changed.");
+        questionBuffer.Write("still open");
+    }
     using (var taskComponentBuffer = new StringWriter { NewLine = "\n" })
     {
         var taskComponent = new ConsoleTaskComponent(taskComponentBuffer, () => 40, basePath: "/app");
