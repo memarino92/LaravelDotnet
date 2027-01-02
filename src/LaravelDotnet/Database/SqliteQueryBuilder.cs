@@ -597,13 +597,13 @@ public sealed partial class SqliteQueryBuilder
     public SqliteQueryBuilder OrWhereRowValues(IEnumerable<string> columns, string comparison, IEnumerable<object?> values) =>
         AddRowValues("or", columns, comparison, values);
 
-    private SqliteQueryBuilder AddRowValues(string conjunction, IEnumerable<string> columns, string comparison, IEnumerable<object?> values)
+    private SqliteQueryBuilder AddRowValues(string conjunction, IEnumerable<object> columns, string comparison, IEnumerable<object?> values)
     {
         ArgumentNullException.ThrowIfNull(columns);
         ArgumentNullException.ThrowIfNull(values);
         ValidateComparison(comparison);
-        var identifiers = columns.Select(Wrap).ToArray();
-        var items = values.ToArray();
+        var identifiers = columns.Select(WrapRangeOperand).ToArray();
+        var items = values.Select(value => value is ISqlExpression expression ? new SqlExpression(SqlExpressionText.Capture(expression)) : value).ToArray();
         if (identifiers.Length == 0 || identifiers.Length != items.Length)
             throw new ArgumentException("The number of columns must match the number of values and be positive.", nameof(values));
         var parameters = items.Select(Bind).ToArray();
