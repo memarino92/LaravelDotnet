@@ -10,6 +10,7 @@ internal sealed class CountingDbConnection(DbConnection inner) : DbConnection
     public int InsertCount { get; private set; }
     public int ScalarCount { get; private set; }
     public Action<DbCommand>? BeforeNonQuery { get; set; }
+    public Action<DbCommand>? BeforeExecute { get; set; }
     [AllowNull] public override string ConnectionString { get => inner.ConnectionString; set => inner.ConnectionString = value; }
     public override string Database => inner.Database;
     public override string DataSource => inner.DataSource;
@@ -32,13 +33,14 @@ internal sealed class CountingDbConnection(DbConnection inner) : DbConnection
         protected override DbTransaction? DbTransaction { get => inner.Transaction; set => inner.Transaction = value; }
         protected override DbParameterCollection DbParameterCollection => inner.Parameters;
         public override void Cancel() => inner.Cancel();
-        public override int ExecuteNonQuery() { if (CommandText.TrimStart().StartsWith("insert", StringComparison.OrdinalIgnoreCase)) owner.InsertCount++; owner.BeforeNonQuery?.Invoke(inner); return inner.ExecuteNonQuery(); }
-        public override object? ExecuteScalar() { owner.ScalarCount++; return inner.ExecuteScalar(); }
+        public override int ExecuteNonQuery() { if (CommandText.TrimStart().StartsWith("insert", StringComparison.OrdinalIgnoreCase)) owner.InsertCount++; owner.BeforeExecute?.Invoke(inner); owner.BeforeNonQuery?.Invoke(inner); return inner.ExecuteNonQuery(); }
+        public override object? ExecuteScalar() { owner.ScalarCount++; owner.BeforeExecute?.Invoke(inner); return inner.ExecuteScalar(); }
         public override void Prepare() => inner.Prepare();
         protected override DbParameter CreateDbParameter() => inner.CreateParameter();
         protected override DbDataReader ExecuteDbDataReader(CommandBehavior behavior)
         {
             owner.ReaderCount++;
+            owner.BeforeExecute?.Invoke(inner);
             return inner.ExecuteReader(behavior);
         }
         protected override void Dispose(bool disposing) { if (disposing) inner.Dispose(); base.Dispose(disposing); }

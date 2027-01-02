@@ -324,6 +324,11 @@ static async Task VerifyPackagedConsoleCommandsAsync()
             .SelectRaw("substr(created_at, 1, 4) as year").SelectRaw("count(*) as total").GroupByRaw("substr(created_at, 1, 4)")
             .Having(new LaravelDotnet.Database.SqlConditionExpression("count(*) = 3")).Get();
         if (packagedCondition.Count != 1 || !Equals(packagedCondition[0]["id"], 2L) || packagedHavingCondition.Count != 1) throw new Exception("Packaged condition expressions lost WHERE or aggregate HAVING behavior.");
+        var packagedCustomExpression = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb)
+            .Where("id", new PackagedSqlValue("2")).Select("id").SelectExpression(new PackagedSqlValue("id + 1"), "next").Get();
+        var packagedExpressionInsert = new LaravelDotnet.Database.SqliteQueryBuilder("items").Insert(packagedSimpleDb,
+            new Dictionary<string, object?> { ["created_at"] = new PackagedSqlValue("'2000-01-01 00:04:00'"), ["id"] = new PackagedSqlValue("4") });
+        if (packagedCustomExpression.Count != 1 || !Equals(packagedCustomExpression[0]["next"], 3L) || packagedExpressionInsert != 1 || new LaravelDotnet.Database.SqliteQueryBuilder("items").Where("id", 4).Count(packagedSimpleDb) != 1) throw new Exception("Packaged custom expressions lost scalar, projection or INSERT handling.");
     }
     var packagedCursorPage = new LaravelDotnet.Pagination.CursorPaginator<int>(new[] { 1, 2, 3 }, 2, id => new Dictionary<string, object?> { ["id"] = id }, null, new Dictionary<string, object?> { ["path"] = "/items/", ["cursorName"] = "after" });
     if (packagedCursorPage.NextPageUrl != "/items?after=" + packagedCursorPage.NextCursor!.Encode() || packagedCursorPage.ToDictionary()["prev_cursor"] is not null) throw new Exception("Packaged cursor paginator lost URL metadata.");
@@ -1959,6 +1964,7 @@ sealed class PackagedLifecycleModel : LaravelDotnet.Database.Eloquent.Model
 }
 sealed class PackagedQueuedModel : LaravelDotnet.Database.Eloquent.Model { public override string Table => "packaged_models"; }
 sealed class PackagedCursorModel : LaravelDotnet.Database.Eloquent.Model { public override string Table => "items"; public override bool Timestamps => false; }
+sealed class PackagedSqlValue(string sql) : LaravelDotnet.Database.ISqlExpression { public string Sql => sql; }
 sealed class PackagedModelCommand : Queueable, IShouldQueue
 {
     public static string? Seen; public PackagedQueuedModel Model { get; set; } = null!;

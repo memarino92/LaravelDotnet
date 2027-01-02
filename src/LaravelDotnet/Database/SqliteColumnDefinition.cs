@@ -75,7 +75,7 @@ public sealed class SqliteColumnDefinition
     private static string Literal(object? value) => value switch
     {
         null => "null",
-        SqlExpression expression => expression.Sql,
+        ISqlExpression expression => SqlExpressionText.Capture(expression),
         bool boolean => boolean ? "1" : "0",
         byte or sbyte or short or ushort or int or uint or long or ulong or float or double or decimal =>
             Convert.ToString(value, CultureInfo.InvariantCulture)!,

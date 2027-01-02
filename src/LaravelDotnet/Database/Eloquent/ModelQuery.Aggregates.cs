@@ -62,6 +62,6 @@ public partial class ModelQuery<T> where T : Model, new()
     private static string AggregateAlias(string name, string function, string column)
     {
         var text = Regex.Replace(name + " " + function + " " + column.ToLowerInvariant(), @"[^\p{L}\p{N}\s_]", "").Trim();
-        return Model.SnakeName(Regex.Replace(text, @"\s+", "_"));
+        return LaravelDotnet.Support.Str.Snake(text);
     }
 }

@@ -168,7 +168,7 @@ public sealed partial class SqliteQueryBuilder
         if (function is not ("count" or "exists" or "sum" or "avg" or "min" or "max"))
             throw new ArgumentException("Unsupported relationship aggregate.", nameof(function));
         columns ??= [tableQualifier + ".*"];
-        var argument = column is SqlExpression expression ? expression.Sql : column is string name
+        var argument = column is ISqlExpression expression ? SqlExpressionText.Capture(expression) : column is string name
             ? name == "*" ? "*" : Wrap(name) : throw new ArgumentException("Expected a column or SQL expression.", nameof(column));
         var sql = function == "exists" ? "exists (" + query.CompileSelect("1", false) + ")"
             : "(" + query.CompileSelect(function + "(" + argument + ")", false) + ")";
@@ -666,7 +666,7 @@ public sealed partial class SqliteQueryBuilder
 
     private string Bind(object? value)
     {
-        if (value is SqlExpression expression) return expression.Sql;
+        if (value is ISqlExpression expression) return SqlExpressionText.Capture(expression);
         var name = FormattableString.Invariant($"@p{whereBindingOffset + bindings.Count}");
         bindings.Add((name, value ?? DBNull.Value));
         return name;
@@ -686,7 +686,7 @@ public sealed partial class SqliteQueryBuilder
     {
         object date = value switch
         {
-            SqlExpression expression => expression,
+            ISqlExpression expression => expression,
             DateOnly day => day.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture),
             DateTime time => time.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture),
             DateTimeOffset instant => instant.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture),
@@ -711,7 +711,7 @@ public sealed partial class SqliteQueryBuilder
         var culture = System.Globalization.CultureInfo.InvariantCulture;
         object time = value switch
         {
-            SqlExpression expression => expression,
+            ISqlExpression expression => expression,
             TimeOnly clock => clock.ToString("HH:mm:ss", culture),
             DateTime timestamp => timestamp.ToString("HH:mm:ss", culture),
             DateTimeOffset instant => instant.ToString("HH:mm:ss", culture),
@@ -756,7 +756,7 @@ public sealed partial class SqliteQueryBuilder
         var culture = System.Globalization.CultureInfo.InvariantCulture;
         object part = value switch
         {
-            SqlExpression expression => expression,
+            ISqlExpression expression => expression,
             DateOnly date => date.ToString(dateFormat, culture),
             DateTime time => time.ToString(dateFormat, culture),
             DateTimeOffset instant => instant.ToString(dateFormat, culture),
@@ -917,7 +917,7 @@ public sealed partial class SqliteQueryBuilder
     private static string WrapRangeOperand(object? operand) => operand switch
     {
         string column => Wrap(column),
-        SqlExpression expression => expression.Sql,
+        ISqlExpression expression => SqlExpressionText.Capture(expression),
         _ => throw new ArgumentException("Expected a column name or SQL expression.", nameof(operand))
     };
 
@@ -1130,7 +1130,7 @@ public sealed partial class SqliteQueryBuilder
 
     private string BindHaving(object? value)
     {
-        if (value is SqlExpression expression) return expression.Sql;
+        if (value is ISqlExpression expression) return SqlExpressionText.Capture(expression);
         var name = FormattableString.Invariant($"@h{havingBindingOffset + havingValues.Count}");
         havingValues.Add(value);
         return name;
@@ -1492,7 +1492,7 @@ public sealed partial class SqliteQueryBuilder
         {
             var name = FormattableString.Invariant($"@set{assignments.Count}");
             var field = Wrap(column[(column.LastIndexOf('.') + 1)..]);
-            if (value is SqlExpression expression && !jsonPatch) assignments.Add($"{field} = {expression.Sql}");
+            if (value is ISqlExpression expression && !jsonPatch) assignments.Add($"{field} = {SqlExpressionText.Capture(expression)}");
             else
             {
                 assignments.Add($"{field} = " + (jsonPatch ? $"json_patch(ifnull({field}, json('{{}}')), json({name}))" : name));
@@ -1635,7 +1635,7 @@ public sealed partial class SqliteQueryBuilder
                 ExecuteStatement(command, connection);
                 return 1;
             }
-            var assignments = (updateColumns ?? columns).Select(Wrap).Select(field => $"{field} = excluded.{field}");
+            var assignments = (updateColumns ?? columns).Select(Wrap).Select(field => $"{field} = {Quote("excluded")}.{field}");
             command.CommandText += $" on conflict ({string.Join(", ", conflictKeys)}) do update set {string.Join(", ", assignments)}";
         }
         return ignore || conflictKeys is not null ? ExecuteAffecting(command, connection) : ExecuteStatement(command, connection);
@@ -1657,6 +1657,11 @@ public sealed partial class SqliteQueryBuilder
         {
             if (!row.TryGetValue(column, out var value))
                 throw new ArgumentException("Batch rows must have the same columns.", nameof(row));
+            if (value is ISqlExpression expression)
+            {
+                placeholders.Add(SqlExpressionText.Capture(expression));
+                continue;
+            }
             var name = FormattableString.Invariant($"@p{command.Parameters.Count}");
             placeholders.Add(name);
             AddParameter(command, name, value);

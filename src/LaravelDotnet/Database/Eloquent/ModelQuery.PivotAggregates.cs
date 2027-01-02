@@ -32,6 +32,11 @@ public partial class ModelQuery<T> where T : Model, new()
     public ModelQuery<T> WithPivotAggregate<TRelated>(string name, SqlExpression expression, string function,
         Action<BelongsToManyRelation<TRelated>>? configure = null, string? table = null, string? foreignPivotKey = null,
         string? relatedPivotKey = null, string? parentKey = null, string? relatedKey = null, string? alias = null) where TRelated : Model, new()
+        => WithPivotAggregate<TRelated>(name, (ISqlExpression)expression, function, configure, table, foreignPivotKey, relatedPivotKey, parentKey, relatedKey, alias);
+
+    public ModelQuery<T> WithPivotAggregate<TRelated>(string name, ISqlExpression expression, string function,
+        Action<BelongsToManyRelation<TRelated>>? configure = null, string? table = null, string? foreignPivotKey = null,
+        string? relatedPivotKey = null, string? parentKey = null, string? relatedKey = null, string? alias = null) where TRelated : Model, new()
     {
         ArgumentNullException.ThrowIfNull(expression);
         var scope = NewRelationshipScope<TRelated>();
@@ -67,7 +72,7 @@ public partial class ModelQuery<T> where T : Model, new()
         if (column is string text) ArgumentException.ThrowIfNullOrEmpty(text);
         ArgumentException.ThrowIfNullOrEmpty(function);
         function = function.ToLowerInvariant();
-        alias ??= AggregateAlias(name, function, column is SqlExpression raw ? raw.Sql : (string)column);
+        alias ??= AggregateAlias(name, function, column is ISqlExpression raw ? SqlExpressionText.Capture(raw) : (string)column);
         relation.EventDispatcher = EventDispatcher;
         var before = relation.QueryBuilder.WhereClauseCount;
         configure?.Invoke(relation);
