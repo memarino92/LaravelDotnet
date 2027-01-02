@@ -646,3 +646,19 @@ var byCallback = Model.Query<Post>(connection).WhereSubquery("id", q => q.Select
 Use `WhereSubquery`/`OrWhereSubquery` for a callback on the right of a column comparison. These explicit names preserve the existing `Where("column", null)` overload. Sources are captured as independent SQL/binding snapshots when the predicate is configured; later source mutations do not change the outer query. Tableless builders support scalar `SelectRaw`, execution, cloning and nested predicates. `Select()` resets the projection to `*`; an explicit empty array retains its existing behavior. SQLite determines scalar semantics for empty or multirow sources.
 
 The `scalar-subqueries` fixture expands pinned Laravel integration cases `testWhereValueSubQuery`, `testWhereValueSubQueryBuilder` and `testSelect` into raw/model, callback/expression/builder, comparison and conjunction scenarios. The exporter runs these translated cases against the pinned native framework and checks SQL, positional bindings and selected IDs.
+
+
+### Subquery membership
+
+`WhereIn`, `WhereNotIn`, `OrWhereIn` and `OrWhereNotIn` accept a raw query builder or a callback configuring a fresh tableless builder. Typed model queries also accept model sources, applying their read preparation and scopes before capturing SQL and bindings. Use `modelSource.ToBase()` when passing a model source to a raw builder. Existing collection-valued predicates remain available on both raw and model queries.
+
+```csharp
+var eligible = new SqliteQueryBuilder("users").Select("id").Where("age", ">", 25).Limit(3);
+var selected = new SqliteQueryBuilder("users").WhereIn("id", eligible).Get(connection);
+var excluded = Model.Query<User>(connection).WhereNotIn("id", q =>
+    q.From("users", "source").Select("source.id").Where("source.age", ">", 25)).Get();
+```
+
+Sources are independent snapshots and can contain unions or correlated column predicates. Empty sources and null-valued projections retain SQLite's `IN`/`NOT IN` semantics. The caller must project a single column. `From(table, alias)` replaces the table source and discards any previous `FromSub` bindings; it retains the query's other clauses. Use the model's expected table name/alias when its scopes or relationships qualify columns.
+
+The `subquery-membership` reference fixture expands Laravel's pinned `DatabaseQueryBuilderTest::testSubSelectWhereIns` across raw/model roots, builder/callback/model sources, AND/OR, negation, limits, empty and null results, unions and correlated sources. Native SQL, positional bindings and selected IDs are compared with the port.

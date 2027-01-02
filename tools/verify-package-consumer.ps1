@@ -275,6 +275,9 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         var packagedScalarRows = new LaravelDotnet.Database.SqliteQueryBuilder("items").Where("id", packagedScalar).Get(packagedSimpleDb);
         var packagedScalarModels = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb).WhereSubquery("id", q => q.SelectRaw("?", 1)).Get();
         if (packagedScalarRows.Count != 1 || packagedScalarModels.Count != 1) throw new Exception("Packaged scalar subquery comparisons lost tableless sources or bindings.");
+        var packagedMembership = new LaravelDotnet.Database.SqliteQueryBuilder("items").WhereIn("id", q => q.From("items", "source").Select("source.id").Where("source.id", 1)).Get(packagedSimpleDb);
+        var packagedMembershipModels = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb).WhereNotIn("id", new LaravelDotnet.Database.SqliteQueryBuilder().SelectRaw("?", 1)).Get();
+        if (packagedMembership.Count != 1 || packagedMembershipModels.Count != 2) throw new Exception("Packaged subquery membership lost callback sources or model forwarding.");
     }
     var packagedCursorPage = new LaravelDotnet.Pagination.CursorPaginator<int>(new[] { 1, 2, 3 }, 2, id => new Dictionary<string, object?> { ["id"] = id }, null, new Dictionary<string, object?> { ["path"] = "/items/", ["cursorName"] = "after" });
     if (packagedCursorPage.NextPageUrl != "/items?after=" + packagedCursorPage.NextCursor!.Encode() || packagedCursorPage.ToDictionary()["prev_cursor"] is not null) throw new Exception("Packaged cursor paginator lost URL metadata.");
