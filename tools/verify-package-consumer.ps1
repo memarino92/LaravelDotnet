@@ -1374,7 +1374,6 @@ sealed class PackagedNamedCaller : Command
 {
     protected override ValueTask<int> HandleAsync(CancellationToken cancellationToken) => CallAsync("pkg:echo", new Dictionary<string, object?> { ["word"] = "nested" }, cancellationToken: cancellationToken);
 }
-[LaravelDotnet.ConsoleSupport.Attributes.Signature("package:tree {--scope=}")]
 sealed class PackagedVerbosityCommand : Command
 {
     protected override string Signature => "package:verbosity";
@@ -1383,6 +1382,7 @@ sealed class PackagedVerbosityCommand : Command
         Line("quiet", ConsoleVerbosity.Quiet); Info("debug", ConsoleVerbosity.Debug); return ValueTask.FromResult(0);
     }
 }
+[LaravelDotnet.ConsoleSupport.Attributes.Signature("package:tree {--scope=}")]
 sealed class PackagedTreeRoot : Command
 {
     protected override ValueTask<int> HandleAsync(CancellationToken cancellationToken) => throw new Exception("Packaged ancestor handler must not run.");
