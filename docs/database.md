@@ -541,3 +541,5 @@ history.Log("2026_01_01_create_posts", batch);
 Use `GetMigrations(steps)` to select rollback records across positive-numbered batches, newest batch first and descending by migration name within each batch. Use `GetMigrationsByBatch(batch)` to select one batch in descending migration-name order.
 
 `GetMigrationBatches()` maps each applied migration name to its batch number. If the history contains a name more than once, the lookup returns its latest batch. `DeleteRepository()` drops the configured history table.
+
+`SimplePaginate(connection, perPage: 15, page: 1, pageName: "page", transaction: transaction)` returns a [simple paginator](pagination.md) by fetching one extra row and issuing no total-count query. `ModelQuery<T>.SimplePaginate(perPage, page, pageName)` applies model and soft-delete scopes and the query's existing transaction. Both replace prior offset/limit settings; filter, projection and ordering choices remain in effect. Configure the returned paginator's path and appended query values as needed.

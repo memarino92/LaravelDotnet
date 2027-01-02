@@ -321,6 +321,15 @@ public partial class ModelQuery<T> where T : Model, new()
     public long Count() { ApplyScopes(); return QueryBuilder.Count(connection, transaction: transaction); }
     public bool Exists() { ApplyScopes(); return QueryBuilder.Exists(connection, transaction); }
 
+    public LaravelDotnet.Pagination.Paginator<T> SimplePaginate(int? perPage = null, int page = 1, string pageName = "page")
+    {
+        var size = perPage is null or 0 ? new T().PerPage : perPage.Value;
+        ArgumentOutOfRangeException.ThrowIfNegative(size); ArgumentNullException.ThrowIfNull(pageName);
+        page = Math.Max(1, page);
+        QueryBuilder.Offset(((long)page - 1) * size).Limit((long)size + 1);
+        return new(Get(), size, page, new Dictionary<string, object?> { ["path"] = "/", ["pageName"] = pageName });
+    }
+
     public LaravelDotnet.Pagination.LengthAwarePaginator<T> Paginate(int perPage = 15, int page = 1)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(perPage);
