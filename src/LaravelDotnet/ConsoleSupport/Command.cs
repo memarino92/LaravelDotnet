@@ -93,7 +93,7 @@ public partial class Command : IConsoleCommand
             cancellationToken.ThrowIfCancellationRequested();
             await CompleteMissingArgumentsAsync(cancellationToken).ConfigureAwait(false);
             CommandInputBinder.Validate(input, Definition);
-            return await HandleAsync(cancellationToken).ConfigureAwait(false);
+            return await ExecuteIsolatedAsync(cancellationToken).ConfigureAwait(false);
         }
         finally { runner = null; invocationToken = default; Volatile.Write(ref running, 0); }
     }
@@ -107,6 +107,12 @@ public partial class Command : IConsoleCommand
         var signature = type.GetCustomAttribute<SignatureAttribute>(false);
         var expression = signature?.Signature ?? suppliedSignature ?? Signature;
         var definition = expression is null ? new CommandSignatureDefinition(CommandName ?? "", GetArguments(), GetOptions()) : CommandSignatureParser.Parse(expression);
+        if(this is IIsolatable)
+        {
+            definition=new CommandSignatureDefinition(definition.Name,definition.Arguments,definition.Options.Append(new CommandOptionDefinition("isolated",acceptsValue:true,description:"Do not run the command if another instance of the command is already running",value:Isolated)));
+            CommandInputBinder.Bind(definition,[],false);
+            definition=new CommandSignatureDefinition(definition.Name,definition.Arguments,definition.Options.GroupBy(option=>option.Name,StringComparer.Ordinal).Select(group=>group.Last()));
+        }
         var aliases = type.GetCustomAttribute<AliasesAttribute>(false)?.Aliases ?? signature?.Aliases ?? CommandAliases;
         return new Metadata(definition, Array.AsReadOnly(aliases.ToArray()),
             type.GetCustomAttribute<DescriptionAttribute>(false)?.Description ?? CommandDescription,
