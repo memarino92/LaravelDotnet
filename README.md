@@ -52,6 +52,7 @@ Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post sl
 | [Styled messages](docs/console-styled-messages.md) | Background and outlined blocks, headings, lists, prefixes and shared output spacing |
 | [Style-guide tables](docs/console-style-tables.md) | Themed table factories, horizontal tables, definition lists and section-aware output |
 | [Console trees](docs/console-trees.md) | Tree nodes, lazy children, branch styles, identity checks and style-guide rendering |
+| [Error output styles](docs/console-error-style.md) | Fresh diagnostic styles, stderr selection and live output settings |
 | [Style-guide progress](docs/console-style-progress.md) | Themed progress factories, retained progress control, lazy iteration and stderr routing |
 | [Output wrapping](docs/console-output-wrapping.md) | Tagged column widths, Unicode clusters, URL policies, custom breaks and UTF-8 input |
 | [Table cells and styles](docs/console-table-styles.md) | Cell values, span metadata, separators, alignment and table style configuration |

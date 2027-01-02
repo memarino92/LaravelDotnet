@@ -206,6 +206,15 @@ static async Task VerifyPackagedConsoleCommandsAsync()
     }
     if (ConsoleOutputWrapper.Wrap("one two", 3, "$1") != "one$1two" || ConsoleOutputWrapper.Wrap("日本語", 4) != "日本\n語") throw new Exception("Packaged output wrapping lost custom breaks or wide columns.");
     if (ConsoleOutputWrapper.Wrap("https://example.com/", 3) != "https://example.com/" || ConsoleOutputWrapper.Wrap(new byte[] { 0x61, 0xff, 0x62 }, 2) != "a�\nb") throw new Exception("Packaged output wrapping lost URL preservation or malformed UTF-8 replacement.");
+    using (var packagedErrorStdout = new StringWriter())
+    using (var packagedErrorStderr = new StringWriter())
+    using (var packagedErrorChannels = new ConsoleOutput(packagedErrorStdout, packagedErrorStderr, decorated: false))
+    using (var packagedErrorParent = new OutputStyle(packagedErrorChannels))
+    {
+        using var packagedDiagnostic = packagedErrorParent.GetErrorStyle();
+        packagedDiagnostic.Write("diagnostic"); packagedErrorParent.Write("result");
+        if (packagedErrorStdout.ToString() != "result" || packagedErrorStderr.ToString() != "diagnostic") throw new Exception("Packaged error styles lost channel selection.");
+    }
     using (var packagedStyleProgressBuffer = new StringWriter { NewLine = "\n" })
     {
         using var packagedStyleProgress = new OutputStyle(packagedStyleProgressBuffer) { UseShadedProgressCharacters = false };
