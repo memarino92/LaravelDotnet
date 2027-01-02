@@ -238,6 +238,11 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         var packagedModelSource = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb)
             .FromSub(LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb).Where("id", ">", 1), "items").Oldest().Get();
         if (packagedDerived.Count(packagedSimpleDb) != 2 || packagedModelSource.Count != 2 || !Equals(packagedModelSource[0]["id"], 2L)) throw new Exception("Packaged subquery sources lost bindings or model timestamp ordering.");
+        var packagedChunks = new List<long>();
+        var packagedChunkQuery = new LaravelDotnet.Database.SqliteQueryBuilder("items").OrderBy("id");
+        if (!packagedChunkQuery.Chunk(packagedSimpleDb, 2, (rows, _) => { packagedChunks.AddRange(rows.Select(row => (long)row["id"]!)); return true; }) || !packagedChunks.SequenceEqual(new long[] { 1, 2, 3 })) throw new Exception("Packaged query chunking lost batch traversal.");
+        var packagedLazy = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb).Offset(1).Limit(2).Lazy(1).Select(item => (long)item["id"]!).ToArray();
+        if (!packagedLazy.SequenceEqual(new long[] { 2, 3 })) throw new Exception("Packaged model lazy reads lost bounded enumeration.");
     }
     var packagedCursorPage = new LaravelDotnet.Pagination.CursorPaginator<int>(new[] { 1, 2, 3 }, 2, id => new Dictionary<string, object?> { ["id"] = id }, null, new Dictionary<string, object?> { ["path"] = "/items/", ["cursorName"] = "after" });
     if (packagedCursorPage.NextPageUrl != "/items?after=" + packagedCursorPage.NextCursor!.Encode() || packagedCursorPage.ToDictionary()["prev_cursor"] is not null) throw new Exception("Packaged cursor paginator lost URL metadata.");
