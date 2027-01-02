@@ -9,7 +9,7 @@ public enum ConsoleVerbosity { Silent = 8, Quiet = 16, Normal = 32, Verbose = 64
 public enum ConsoleOutputOptions { Normal = 1, Raw = 2, Plain = 4, Quiet = 16, NormalVerbosity = 32, Verbose = 64, VeryVerbose = 128, Debug = 256 }
 
 /// <summary>A non-owning text writer with Laravel newline tracking and verbosity filtering.</summary>
-public sealed class OutputStyle : TextWriter
+public class OutputStyle : TextWriter
 {
     private readonly TextWriter output;
     private ConsoleVerbosity verbosity = ConsoleVerbosity.Normal;
@@ -116,6 +116,7 @@ public sealed class OutputStyle : TextWriter
         if (output is OutputStyle style) return style.WriteWithOptionsAsync(buffer, newline, options, cancellationToken);
         if (!Visible(options)) return Task.CompletedTask;
         var formatted = Format(message, options).AsMemory();
+        if(output is IConsoleOutputSink sink) return sink.WriteOutputAsync(formatted, newline, cancellationToken);
         return newline ? output.WriteLineAsync(formatted, cancellationToken) : output.WriteAsync(formatted, cancellationToken);
     }
     public override Task WriteLineAsync() => WriteLineAsync(ReadOnlyMemory<char>.Empty);
@@ -134,8 +135,9 @@ public sealed class OutputStyle : TextWriter
         }
         else if (Visible(options))
         {
-            output.Write(Format(message, options));
-            if (newline) output.Write(NewLine);
+            var formatted = Format(message, options);
+            if(output is IConsoleOutputSink sink) sink.WriteOutput(formatted, newline);
+            else { output.Write(formatted); if (newline) output.Write(NewLine); }
         }
     }
     private bool Visible(ConsoleOutputOptions options)
@@ -174,4 +176,10 @@ public sealed class OutputStyle : TextWriter
     }
     private void Track(int count) { newLinesWritten = count; newLineWritten = count > 0; }
     private int Trailing(string message) => message.Length - message.TrimEnd(NewLine.ToCharArray()).Length;
+}
+
+internal interface IConsoleOutputSink
+{
+    void WriteOutput(string message, bool newline);
+    Task WriteOutputAsync(ReadOnlyMemory<char> message, bool newline, CancellationToken cancellationToken);
 }

@@ -119,11 +119,17 @@ $inventoryPhp
     $inventoryData = Get-Content -LiteralPath $inventory -Raw | ConvertFrom-Json
     $expected = @($inventoryData.cases)
     if (@($inventoryData.methods).Count -eq 0 -or $expected.Count -eq 0) { throw 'The pinned native test contains no original public methods/cases.' }
+    $assertionFree = @($spec.assertionFreeCases ?? @())
+    if (@($assertionFree | Where-Object { $_ -isnot [string] -or $_ -cnotin $expected }).Count -or @($assertionFree | Select-Object -Unique).Count -ne $assertionFree.Count) {
+        throw 'Assertion-free native cases must name distinct original inventory cases.'
+    }
     [xml]$document = Get-Content -LiteralPath $report -Raw
     $cases = @($document.SelectNodes('//testcase'))
     if ($cases.Count -ne $expected.Count -or $document.SelectNodes('//failure|//error|//skipped').Count -gt 0 -or
-        (Compare-Object $expected @($cases | ForEach-Object name | Sort-Object) -CaseSensitive) -or @($cases | Where-Object { [int]$_.assertions -le 0 }).Count) {
-        throw 'Native verification did not execute every original method with assertions and without failures, errors or skips.'
+        (Compare-Object $expected @($cases | ForEach-Object name | Sort-Object) -CaseSensitive) -or @($cases | Where-Object { [int]$_.assertions -le 0 -and $_.name -cnotin $assertionFree }).Count) {
+        $differences = @(Compare-Object $expected @($cases | ForEach-Object name | Sort-Object) -CaseSensitive | Select-Object -First 10 | ForEach-Object { "$($_.SideIndicator) $($_.InputObject)" }) -join '; '
+        $emptyAssertions = @($cases | Where-Object { [int]$_.assertions -le 0 } | Select-Object -First 10 | ForEach-Object name) -join '; '
+        throw "Native verification did not execute every original method with assertions and without failures, errors or skips. Expected $($expected.Count), received $($cases.Count). Case differences: [$differences]. Cases without assertions: [$emptyAssertions]."
     }
     Write-Output "Verified all $(@($inventoryData.methods).Count) original $Suite methods / $($cases.Count) cases unchanged with pinned Laravel and PHPUnit."
 } finally {
