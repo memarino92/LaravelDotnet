@@ -875,3 +875,11 @@ The `before-query` fixture translates Laravel's pinned `testPreserveAddsClosureT
 SQLite executes two statements: delete the target's entry from `sqlite_sequence`, then delete its rows. Schema-qualified references target that schema's sequence. Pass a transaction to make both operations transactional; no implicit transaction is added. As in Laravel, a database without `sqlite_sequence` raises a SQLite error before row deletion. The API rejects tableless, aliased, derived and three-part sources before sending statements.
 
 The `sqlite-truncate` fixture translates the pinned truncate, prefix/schema and before-query tests into 48 native raw/model scenarios, comparing statement order, bindings, identity reset, ignored filters and rollback. Existing .NET table prefixes are supplied through explicit physical table names.
+
+### Raw SQL inspection
+
+`ToRawSql()` on raw/model builders embeds escaped binding literals for inspection without opening a connection or executing SQL. Model scopes and before-query callbacks apply as they do for compilation. Normal execution continues to use bound parameters.
+
+Named placeholders inside quoted literals, identifiers and comments remain unchanged. Strings use SQLite single-quote escaping; nulls, booleans and numeric values use invariant literals. Dates use Laravel's second-precision format. .NET decimals, date-only/time-only values and GUIDs use quoted invariant strings; enums use their underlying integers. Byte arrays use SQLite hexadecimal blob literals, validated against the native connection's explicit binary escape API. The pinned PHP query renderer cannot render resource bindings itself, so byte arrays are a .NET extension. Null-containing strings, invalid Unicode, non-finite numbers and unsupported objects are rejected.
+
+The `raw-sql` fixture expands pinned `DatabaseQueryBuilderTest::testToRawSql` into 132 native raw/model scenarios across projections, source snapshots, HAVING, unions and callbacks. Additional tests cover named tokens, comments, repeated references, closed connections, model scopes and .NET binding types.

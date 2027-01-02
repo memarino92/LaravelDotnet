@@ -1,0 +1,797 @@
+{
+    "binary": "x'0027ff'",
+    "cases": [
+        {
+            "kind": "raw",
+            "shape": "where",
+            "type": "text",
+            "sql": "select * from \"users\" where \"value\" = 'O''Reilly'"
+        },
+        {
+            "kind": "raw",
+            "shape": "where",
+            "type": "unicode",
+            "sql": "select * from \"users\" where \"value\" = 'caf\u00e9 \ud83d\udc18'"
+        },
+        {
+            "kind": "raw",
+            "shape": "where",
+            "type": "tokens",
+            "sql": "select * from \"users\" where \"value\" = '@p0 ? -- /* */'"
+        },
+        {
+            "kind": "raw",
+            "shape": "where",
+            "type": "empty",
+            "sql": "select * from \"users\" where \"value\" = ''"
+        },
+        {
+            "kind": "raw",
+            "shape": "where",
+            "type": "integer",
+            "sql": "select * from \"users\" where \"value\" = -123"
+        },
+        {
+            "kind": "raw",
+            "shape": "where",
+            "type": "large",
+            "sql": "select * from \"users\" where \"value\" = 9223372036854775807"
+        },
+        {
+            "kind": "raw",
+            "shape": "where",
+            "type": "float",
+            "sql": "select * from \"users\" where \"value\" = 1.25"
+        },
+        {
+            "kind": "raw",
+            "shape": "where",
+            "type": "true",
+            "sql": "select * from \"users\" where \"value\" = 1"
+        },
+        {
+            "kind": "raw",
+            "shape": "where",
+            "type": "false",
+            "sql": "select * from \"users\" where \"value\" = 0"
+        },
+        {
+            "kind": "raw",
+            "shape": "where",
+            "type": "null",
+            "sql": "select * from \"users\" where \"value\" is null"
+        },
+        {
+            "kind": "raw",
+            "shape": "where",
+            "type": "date",
+            "sql": "select * from \"users\" where \"value\" = '2001-02-03 04:05:06'"
+        },
+        {
+            "kind": "raw",
+            "shape": "select",
+            "type": "text",
+            "sql": "select 'O''Reilly' as supplied, '? @p0' as literal from \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "raw",
+            "shape": "select",
+            "type": "unicode",
+            "sql": "select 'caf\u00e9 \ud83d\udc18' as supplied, '? @p0' as literal from \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "raw",
+            "shape": "select",
+            "type": "tokens",
+            "sql": "select '@p0 ? -- /* */' as supplied, '? @p0' as literal from \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "raw",
+            "shape": "select",
+            "type": "empty",
+            "sql": "select '' as supplied, '? @p0' as literal from \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "raw",
+            "shape": "select",
+            "type": "integer",
+            "sql": "select -123 as supplied, '? @p0' as literal from \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "raw",
+            "shape": "select",
+            "type": "large",
+            "sql": "select 9223372036854775807 as supplied, '? @p0' as literal from \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "raw",
+            "shape": "select",
+            "type": "float",
+            "sql": "select 1.25 as supplied, '? @p0' as literal from \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "raw",
+            "shape": "select",
+            "type": "true",
+            "sql": "select 1 as supplied, '? @p0' as literal from \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "raw",
+            "shape": "select",
+            "type": "false",
+            "sql": "select 0 as supplied, '? @p0' as literal from \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "raw",
+            "shape": "select",
+            "type": "null",
+            "sql": "select null as supplied, '? @p0' as literal from \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "raw",
+            "shape": "select",
+            "type": "date",
+            "sql": "select '2001-02-03 04:05:06' as supplied, '? @p0' as literal from \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "raw",
+            "shape": "from",
+            "type": "text",
+            "sql": "select * from (select * from \"users\" where \"value\" = 'O''Reilly') as \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "raw",
+            "shape": "from",
+            "type": "unicode",
+            "sql": "select * from (select * from \"users\" where \"value\" = 'caf\u00e9 \ud83d\udc18') as \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "raw",
+            "shape": "from",
+            "type": "tokens",
+            "sql": "select * from (select * from \"users\" where \"value\" = '@p0 ? -- /* */') as \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "raw",
+            "shape": "from",
+            "type": "empty",
+            "sql": "select * from (select * from \"users\" where \"value\" = '') as \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "raw",
+            "shape": "from",
+            "type": "integer",
+            "sql": "select * from (select * from \"users\" where \"value\" = -123) as \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "raw",
+            "shape": "from",
+            "type": "large",
+            "sql": "select * from (select * from \"users\" where \"value\" = 9223372036854775807) as \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "raw",
+            "shape": "from",
+            "type": "float",
+            "sql": "select * from (select * from \"users\" where \"value\" = 1.25) as \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "raw",
+            "shape": "from",
+            "type": "true",
+            "sql": "select * from (select * from \"users\" where \"value\" = 1) as \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "raw",
+            "shape": "from",
+            "type": "false",
+            "sql": "select * from (select * from \"users\" where \"value\" = 0) as \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "raw",
+            "shape": "from",
+            "type": "null",
+            "sql": "select * from (select * from \"users\" where \"value\" is null) as \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "raw",
+            "shape": "from",
+            "type": "date",
+            "sql": "select * from (select * from \"users\" where \"value\" = '2001-02-03 04:05:06') as \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "raw",
+            "shape": "having",
+            "type": "text",
+            "sql": "select \"name\", count(*) as total from \"users\" group by \"name\" having \"name\" = 'O''Reilly' order by coalesce(7, 0)"
+        },
+        {
+            "kind": "raw",
+            "shape": "having",
+            "type": "unicode",
+            "sql": "select \"name\", count(*) as total from \"users\" group by \"name\" having \"name\" = 'caf\u00e9 \ud83d\udc18' order by coalesce(7, 0)"
+        },
+        {
+            "kind": "raw",
+            "shape": "having",
+            "type": "tokens",
+            "sql": "select \"name\", count(*) as total from \"users\" group by \"name\" having \"name\" = '@p0 ? -- /* */' order by coalesce(7, 0)"
+        },
+        {
+            "kind": "raw",
+            "shape": "having",
+            "type": "empty",
+            "sql": "select \"name\", count(*) as total from \"users\" group by \"name\" having \"name\" = '' order by coalesce(7, 0)"
+        },
+        {
+            "kind": "raw",
+            "shape": "having",
+            "type": "integer",
+            "sql": "select \"name\", count(*) as total from \"users\" group by \"name\" having \"name\" = -123 order by coalesce(7, 0)"
+        },
+        {
+            "kind": "raw",
+            "shape": "having",
+            "type": "large",
+            "sql": "select \"name\", count(*) as total from \"users\" group by \"name\" having \"name\" = 9223372036854775807 order by coalesce(7, 0)"
+        },
+        {
+            "kind": "raw",
+            "shape": "having",
+            "type": "float",
+            "sql": "select \"name\", count(*) as total from \"users\" group by \"name\" having \"name\" = 1.25 order by coalesce(7, 0)"
+        },
+        {
+            "kind": "raw",
+            "shape": "having",
+            "type": "true",
+            "sql": "select \"name\", count(*) as total from \"users\" group by \"name\" having \"name\" = 1 order by coalesce(7, 0)"
+        },
+        {
+            "kind": "raw",
+            "shape": "having",
+            "type": "false",
+            "sql": "select \"name\", count(*) as total from \"users\" group by \"name\" having \"name\" = 0 order by coalesce(7, 0)"
+        },
+        {
+            "kind": "raw",
+            "shape": "having",
+            "type": "null",
+            "sql": "select \"name\", count(*) as total from \"users\" group by \"name\" having \"name\" = null order by coalesce(7, 0)"
+        },
+        {
+            "kind": "raw",
+            "shape": "having",
+            "type": "date",
+            "sql": "select \"name\", count(*) as total from \"users\" group by \"name\" having \"name\" = '2001-02-03 04:05:06' order by coalesce(7, 0)"
+        },
+        {
+            "kind": "raw",
+            "shape": "union",
+            "type": "text",
+            "sql": "select * from (select * from \"users\" where \"id\" = 1) union all select * from (select * from \"users\" where \"value\" = 'O''Reilly') order by \"id\" asc"
+        },
+        {
+            "kind": "raw",
+            "shape": "union",
+            "type": "unicode",
+            "sql": "select * from (select * from \"users\" where \"id\" = 1) union all select * from (select * from \"users\" where \"value\" = 'caf\u00e9 \ud83d\udc18') order by \"id\" asc"
+        },
+        {
+            "kind": "raw",
+            "shape": "union",
+            "type": "tokens",
+            "sql": "select * from (select * from \"users\" where \"id\" = 1) union all select * from (select * from \"users\" where \"value\" = '@p0 ? -- /* */') order by \"id\" asc"
+        },
+        {
+            "kind": "raw",
+            "shape": "union",
+            "type": "empty",
+            "sql": "select * from (select * from \"users\" where \"id\" = 1) union all select * from (select * from \"users\" where \"value\" = '') order by \"id\" asc"
+        },
+        {
+            "kind": "raw",
+            "shape": "union",
+            "type": "integer",
+            "sql": "select * from (select * from \"users\" where \"id\" = 1) union all select * from (select * from \"users\" where \"value\" = -123) order by \"id\" asc"
+        },
+        {
+            "kind": "raw",
+            "shape": "union",
+            "type": "large",
+            "sql": "select * from (select * from \"users\" where \"id\" = 1) union all select * from (select * from \"users\" where \"value\" = 9223372036854775807) order by \"id\" asc"
+        },
+        {
+            "kind": "raw",
+            "shape": "union",
+            "type": "float",
+            "sql": "select * from (select * from \"users\" where \"id\" = 1) union all select * from (select * from \"users\" where \"value\" = 1.25) order by \"id\" asc"
+        },
+        {
+            "kind": "raw",
+            "shape": "union",
+            "type": "true",
+            "sql": "select * from (select * from \"users\" where \"id\" = 1) union all select * from (select * from \"users\" where \"value\" = 1) order by \"id\" asc"
+        },
+        {
+            "kind": "raw",
+            "shape": "union",
+            "type": "false",
+            "sql": "select * from (select * from \"users\" where \"id\" = 1) union all select * from (select * from \"users\" where \"value\" = 0) order by \"id\" asc"
+        },
+        {
+            "kind": "raw",
+            "shape": "union",
+            "type": "null",
+            "sql": "select * from (select * from \"users\" where \"id\" = 1) union all select * from (select * from \"users\" where \"value\" is null) order by \"id\" asc"
+        },
+        {
+            "kind": "raw",
+            "shape": "union",
+            "type": "date",
+            "sql": "select * from (select * from \"users\" where \"id\" = 1) union all select * from (select * from \"users\" where \"value\" = '2001-02-03 04:05:06') order by \"id\" asc"
+        },
+        {
+            "kind": "raw",
+            "shape": "callback",
+            "type": "text",
+            "sql": "select * from \"users\" where \"value\" = 'O''Reilly'"
+        },
+        {
+            "kind": "raw",
+            "shape": "callback",
+            "type": "unicode",
+            "sql": "select * from \"users\" where \"value\" = 'caf\u00e9 \ud83d\udc18'"
+        },
+        {
+            "kind": "raw",
+            "shape": "callback",
+            "type": "tokens",
+            "sql": "select * from \"users\" where \"value\" = '@p0 ? -- /* */'"
+        },
+        {
+            "kind": "raw",
+            "shape": "callback",
+            "type": "empty",
+            "sql": "select * from \"users\" where \"value\" = ''"
+        },
+        {
+            "kind": "raw",
+            "shape": "callback",
+            "type": "integer",
+            "sql": "select * from \"users\" where \"value\" = -123"
+        },
+        {
+            "kind": "raw",
+            "shape": "callback",
+            "type": "large",
+            "sql": "select * from \"users\" where \"value\" = 9223372036854775807"
+        },
+        {
+            "kind": "raw",
+            "shape": "callback",
+            "type": "float",
+            "sql": "select * from \"users\" where \"value\" = 1.25"
+        },
+        {
+            "kind": "raw",
+            "shape": "callback",
+            "type": "true",
+            "sql": "select * from \"users\" where \"value\" = 1"
+        },
+        {
+            "kind": "raw",
+            "shape": "callback",
+            "type": "false",
+            "sql": "select * from \"users\" where \"value\" = 0"
+        },
+        {
+            "kind": "raw",
+            "shape": "callback",
+            "type": "null",
+            "sql": "select * from \"users\" where \"value\" is null"
+        },
+        {
+            "kind": "raw",
+            "shape": "callback",
+            "type": "date",
+            "sql": "select * from \"users\" where \"value\" = '2001-02-03 04:05:06'"
+        },
+        {
+            "kind": "model",
+            "shape": "where",
+            "type": "text",
+            "sql": "select * from \"users\" where \"value\" = 'O''Reilly'"
+        },
+        {
+            "kind": "model",
+            "shape": "where",
+            "type": "unicode",
+            "sql": "select * from \"users\" where \"value\" = 'caf\u00e9 \ud83d\udc18'"
+        },
+        {
+            "kind": "model",
+            "shape": "where",
+            "type": "tokens",
+            "sql": "select * from \"users\" where \"value\" = '@p0 ? -- /* */'"
+        },
+        {
+            "kind": "model",
+            "shape": "where",
+            "type": "empty",
+            "sql": "select * from \"users\" where \"value\" = ''"
+        },
+        {
+            "kind": "model",
+            "shape": "where",
+            "type": "integer",
+            "sql": "select * from \"users\" where \"value\" = -123"
+        },
+        {
+            "kind": "model",
+            "shape": "where",
+            "type": "large",
+            "sql": "select * from \"users\" where \"value\" = 9223372036854775807"
+        },
+        {
+            "kind": "model",
+            "shape": "where",
+            "type": "float",
+            "sql": "select * from \"users\" where \"value\" = 1.25"
+        },
+        {
+            "kind": "model",
+            "shape": "where",
+            "type": "true",
+            "sql": "select * from \"users\" where \"value\" = 1"
+        },
+        {
+            "kind": "model",
+            "shape": "where",
+            "type": "false",
+            "sql": "select * from \"users\" where \"value\" = 0"
+        },
+        {
+            "kind": "model",
+            "shape": "where",
+            "type": "null",
+            "sql": "select * from \"users\" where \"value\" is null"
+        },
+        {
+            "kind": "model",
+            "shape": "where",
+            "type": "date",
+            "sql": "select * from \"users\" where \"value\" = '2001-02-03 04:05:06'"
+        },
+        {
+            "kind": "model",
+            "shape": "select",
+            "type": "text",
+            "sql": "select 'O''Reilly' as supplied, '? @p0' as literal from \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "model",
+            "shape": "select",
+            "type": "unicode",
+            "sql": "select 'caf\u00e9 \ud83d\udc18' as supplied, '? @p0' as literal from \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "model",
+            "shape": "select",
+            "type": "tokens",
+            "sql": "select '@p0 ? -- /* */' as supplied, '? @p0' as literal from \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "model",
+            "shape": "select",
+            "type": "empty",
+            "sql": "select '' as supplied, '? @p0' as literal from \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "model",
+            "shape": "select",
+            "type": "integer",
+            "sql": "select -123 as supplied, '? @p0' as literal from \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "model",
+            "shape": "select",
+            "type": "large",
+            "sql": "select 9223372036854775807 as supplied, '? @p0' as literal from \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "model",
+            "shape": "select",
+            "type": "float",
+            "sql": "select 1.25 as supplied, '? @p0' as literal from \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "model",
+            "shape": "select",
+            "type": "true",
+            "sql": "select 1 as supplied, '? @p0' as literal from \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "model",
+            "shape": "select",
+            "type": "false",
+            "sql": "select 0 as supplied, '? @p0' as literal from \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "model",
+            "shape": "select",
+            "type": "null",
+            "sql": "select null as supplied, '? @p0' as literal from \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "model",
+            "shape": "select",
+            "type": "date",
+            "sql": "select '2001-02-03 04:05:06' as supplied, '? @p0' as literal from \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "model",
+            "shape": "from",
+            "type": "text",
+            "sql": "select * from (select * from \"users\" where \"value\" = 'O''Reilly') as \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "model",
+            "shape": "from",
+            "type": "unicode",
+            "sql": "select * from (select * from \"users\" where \"value\" = 'caf\u00e9 \ud83d\udc18') as \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "model",
+            "shape": "from",
+            "type": "tokens",
+            "sql": "select * from (select * from \"users\" where \"value\" = '@p0 ? -- /* */') as \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "model",
+            "shape": "from",
+            "type": "empty",
+            "sql": "select * from (select * from \"users\" where \"value\" = '') as \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "model",
+            "shape": "from",
+            "type": "integer",
+            "sql": "select * from (select * from \"users\" where \"value\" = -123) as \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "model",
+            "shape": "from",
+            "type": "large",
+            "sql": "select * from (select * from \"users\" where \"value\" = 9223372036854775807) as \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "model",
+            "shape": "from",
+            "type": "float",
+            "sql": "select * from (select * from \"users\" where \"value\" = 1.25) as \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "model",
+            "shape": "from",
+            "type": "true",
+            "sql": "select * from (select * from \"users\" where \"value\" = 1) as \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "model",
+            "shape": "from",
+            "type": "false",
+            "sql": "select * from (select * from \"users\" where \"value\" = 0) as \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "model",
+            "shape": "from",
+            "type": "null",
+            "sql": "select * from (select * from \"users\" where \"value\" is null) as \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "model",
+            "shape": "from",
+            "type": "date",
+            "sql": "select * from (select * from \"users\" where \"value\" = '2001-02-03 04:05:06') as \"users\" where \"id\" = 2"
+        },
+        {
+            "kind": "model",
+            "shape": "having",
+            "type": "text",
+            "sql": "select \"name\", count(*) as total from \"users\" group by \"name\" having \"name\" = 'O''Reilly' order by coalesce(7, 0)"
+        },
+        {
+            "kind": "model",
+            "shape": "having",
+            "type": "unicode",
+            "sql": "select \"name\", count(*) as total from \"users\" group by \"name\" having \"name\" = 'caf\u00e9 \ud83d\udc18' order by coalesce(7, 0)"
+        },
+        {
+            "kind": "model",
+            "shape": "having",
+            "type": "tokens",
+            "sql": "select \"name\", count(*) as total from \"users\" group by \"name\" having \"name\" = '@p0 ? -- /* */' order by coalesce(7, 0)"
+        },
+        {
+            "kind": "model",
+            "shape": "having",
+            "type": "empty",
+            "sql": "select \"name\", count(*) as total from \"users\" group by \"name\" having \"name\" = '' order by coalesce(7, 0)"
+        },
+        {
+            "kind": "model",
+            "shape": "having",
+            "type": "integer",
+            "sql": "select \"name\", count(*) as total from \"users\" group by \"name\" having \"name\" = -123 order by coalesce(7, 0)"
+        },
+        {
+            "kind": "model",
+            "shape": "having",
+            "type": "large",
+            "sql": "select \"name\", count(*) as total from \"users\" group by \"name\" having \"name\" = 9223372036854775807 order by coalesce(7, 0)"
+        },
+        {
+            "kind": "model",
+            "shape": "having",
+            "type": "float",
+            "sql": "select \"name\", count(*) as total from \"users\" group by \"name\" having \"name\" = 1.25 order by coalesce(7, 0)"
+        },
+        {
+            "kind": "model",
+            "shape": "having",
+            "type": "true",
+            "sql": "select \"name\", count(*) as total from \"users\" group by \"name\" having \"name\" = 1 order by coalesce(7, 0)"
+        },
+        {
+            "kind": "model",
+            "shape": "having",
+            "type": "false",
+            "sql": "select \"name\", count(*) as total from \"users\" group by \"name\" having \"name\" = 0 order by coalesce(7, 0)"
+        },
+        {
+            "kind": "model",
+            "shape": "having",
+            "type": "null",
+            "sql": "select \"name\", count(*) as total from \"users\" group by \"name\" having \"name\" = null order by coalesce(7, 0)"
+        },
+        {
+            "kind": "model",
+            "shape": "having",
+            "type": "date",
+            "sql": "select \"name\", count(*) as total from \"users\" group by \"name\" having \"name\" = '2001-02-03 04:05:06' order by coalesce(7, 0)"
+        },
+        {
+            "kind": "model",
+            "shape": "union",
+            "type": "text",
+            "sql": "select * from (select * from \"users\" where \"id\" = 1) union all select * from (select * from \"users\" where \"value\" = 'O''Reilly') order by \"id\" asc"
+        },
+        {
+            "kind": "model",
+            "shape": "union",
+            "type": "unicode",
+            "sql": "select * from (select * from \"users\" where \"id\" = 1) union all select * from (select * from \"users\" where \"value\" = 'caf\u00e9 \ud83d\udc18') order by \"id\" asc"
+        },
+        {
+            "kind": "model",
+            "shape": "union",
+            "type": "tokens",
+            "sql": "select * from (select * from \"users\" where \"id\" = 1) union all select * from (select * from \"users\" where \"value\" = '@p0 ? -- /* */') order by \"id\" asc"
+        },
+        {
+            "kind": "model",
+            "shape": "union",
+            "type": "empty",
+            "sql": "select * from (select * from \"users\" where \"id\" = 1) union all select * from (select * from \"users\" where \"value\" = '') order by \"id\" asc"
+        },
+        {
+            "kind": "model",
+            "shape": "union",
+            "type": "integer",
+            "sql": "select * from (select * from \"users\" where \"id\" = 1) union all select * from (select * from \"users\" where \"value\" = -123) order by \"id\" asc"
+        },
+        {
+            "kind": "model",
+            "shape": "union",
+            "type": "large",
+            "sql": "select * from (select * from \"users\" where \"id\" = 1) union all select * from (select * from \"users\" where \"value\" = 9223372036854775807) order by \"id\" asc"
+        },
+        {
+            "kind": "model",
+            "shape": "union",
+            "type": "float",
+            "sql": "select * from (select * from \"users\" where \"id\" = 1) union all select * from (select * from \"users\" where \"value\" = 1.25) order by \"id\" asc"
+        },
+        {
+            "kind": "model",
+            "shape": "union",
+            "type": "true",
+            "sql": "select * from (select * from \"users\" where \"id\" = 1) union all select * from (select * from \"users\" where \"value\" = 1) order by \"id\" asc"
+        },
+        {
+            "kind": "model",
+            "shape": "union",
+            "type": "false",
+            "sql": "select * from (select * from \"users\" where \"id\" = 1) union all select * from (select * from \"users\" where \"value\" = 0) order by \"id\" asc"
+        },
+        {
+            "kind": "model",
+            "shape": "union",
+            "type": "null",
+            "sql": "select * from (select * from \"users\" where \"id\" = 1) union all select * from (select * from \"users\" where \"value\" is null) order by \"id\" asc"
+        },
+        {
+            "kind": "model",
+            "shape": "union",
+            "type": "date",
+            "sql": "select * from (select * from \"users\" where \"id\" = 1) union all select * from (select * from \"users\" where \"value\" = '2001-02-03 04:05:06') order by \"id\" asc"
+        },
+        {
+            "kind": "model",
+            "shape": "callback",
+            "type": "text",
+            "sql": "select * from \"users\" where \"value\" = 'O''Reilly'"
+        },
+        {
+            "kind": "model",
+            "shape": "callback",
+            "type": "unicode",
+            "sql": "select * from \"users\" where \"value\" = 'caf\u00e9 \ud83d\udc18'"
+        },
+        {
+            "kind": "model",
+            "shape": "callback",
+            "type": "tokens",
+            "sql": "select * from \"users\" where \"value\" = '@p0 ? -- /* */'"
+        },
+        {
+            "kind": "model",
+            "shape": "callback",
+            "type": "empty",
+            "sql": "select * from \"users\" where \"value\" = ''"
+        },
+        {
+            "kind": "model",
+            "shape": "callback",
+            "type": "integer",
+            "sql": "select * from \"users\" where \"value\" = -123"
+        },
+        {
+            "kind": "model",
+            "shape": "callback",
+            "type": "large",
+            "sql": "select * from \"users\" where \"value\" = 9223372036854775807"
+        },
+        {
+            "kind": "model",
+            "shape": "callback",
+            "type": "float",
+            "sql": "select * from \"users\" where \"value\" = 1.25"
+        },
+        {
+            "kind": "model",
+            "shape": "callback",
+            "type": "true",
+            "sql": "select * from \"users\" where \"value\" = 1"
+        },
+        {
+            "kind": "model",
+            "shape": "callback",
+            "type": "false",
+            "sql": "select * from \"users\" where \"value\" = 0"
+        },
+        {
+            "kind": "model",
+            "shape": "callback",
+            "type": "null",
+            "sql": "select * from \"users\" where \"value\" is null"
+        },
+        {
+            "kind": "model",
+            "shape": "callback",
+            "type": "date",
+            "sql": "select * from \"users\" where \"value\" = '2001-02-03 04:05:06'"
+        }
+    ]
+}
