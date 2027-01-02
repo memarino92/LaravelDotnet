@@ -1,0 +1,2099 @@
+{
+    "cases": [
+        {
+            "operation": "basic",
+            "or": false,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? and \"age\" >= ?",
+            "bindings": [
+                0,
+                26
+            ],
+            "ids": [
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "basic",
+            "or": false,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? and \"age\" >= ?",
+            "bindings": [
+                1,
+                26
+            ],
+            "ids": [
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "basic",
+            "or": false,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? and \"age\" >= ?",
+            "bindings": [
+                3,
+                26
+            ],
+            "ids": [
+                4
+            ]
+        },
+        {
+            "operation": "basic",
+            "or": true,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? or \"age\" >= ?",
+            "bindings": [
+                0,
+                26
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "basic",
+            "or": true,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? or \"age\" >= ?",
+            "bindings": [
+                1,
+                26
+            ],
+            "ids": [
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "basic",
+            "or": true,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? or \"age\" >= ?",
+            "bindings": [
+                3,
+                26
+            ],
+            "ids": [
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "not",
+            "or": false,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? and not \"age\" >= ?",
+            "bindings": [
+                0,
+                26
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "operation": "not",
+            "or": false,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? and not \"age\" >= ?",
+            "bindings": [
+                1,
+                26
+            ],
+            "ids": []
+        },
+        {
+            "operation": "not",
+            "or": false,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? and not \"age\" >= ?",
+            "bindings": [
+                3,
+                26
+            ],
+            "ids": []
+        },
+        {
+            "operation": "not",
+            "or": true,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? or not \"age\" >= ?",
+            "bindings": [
+                0,
+                26
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "not",
+            "or": true,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? or not \"age\" >= ?",
+            "bindings": [
+                1,
+                26
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "not",
+            "or": true,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? or not \"age\" >= ?",
+            "bindings": [
+                3,
+                26
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "operation": "null",
+            "or": false,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? and \"email\" is null",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "operation": "null",
+            "or": false,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? and \"email\" is null",
+            "bindings": [
+                1
+            ],
+            "ids": [
+                4
+            ]
+        },
+        {
+            "operation": "null",
+            "or": false,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? and \"email\" is null",
+            "bindings": [
+                3
+            ],
+            "ids": [
+                4
+            ]
+        },
+        {
+            "operation": "null",
+            "or": true,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? or \"email\" is null",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "null",
+            "or": true,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? or \"email\" is null",
+            "bindings": [
+                1
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "null",
+            "or": true,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? or \"email\" is null",
+            "bindings": [
+                3
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "operation": "notnull",
+            "or": false,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? and \"email\" is not null",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                2,
+                3
+            ]
+        },
+        {
+            "operation": "notnull",
+            "or": false,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? and \"email\" is not null",
+            "bindings": [
+                1
+            ],
+            "ids": [
+                2,
+                3
+            ]
+        },
+        {
+            "operation": "notnull",
+            "or": false,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? and \"email\" is not null",
+            "bindings": [
+                3
+            ],
+            "ids": []
+        },
+        {
+            "operation": "notnull",
+            "or": true,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? or \"email\" is not null",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "notnull",
+            "or": true,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? or \"email\" is not null",
+            "bindings": [
+                1
+            ],
+            "ids": [
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "notnull",
+            "or": true,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? or \"email\" is not null",
+            "bindings": [
+                3
+            ],
+            "ids": [
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "multi-null",
+            "or": false,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? and \"email\" is null and \"deleted_at\" is null",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "operation": "multi-null",
+            "or": false,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? and \"email\" is null and \"deleted_at\" is null",
+            "bindings": [
+                1
+            ],
+            "ids": []
+        },
+        {
+            "operation": "multi-null",
+            "or": false,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? and \"email\" is null and \"deleted_at\" is null",
+            "bindings": [
+                3
+            ],
+            "ids": []
+        },
+        {
+            "operation": "multi-null",
+            "or": true,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? or \"email\" is null or \"deleted_at\" is null",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "multi-null",
+            "or": true,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? or \"email\" is null or \"deleted_at\" is null",
+            "bindings": [
+                1
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "multi-null",
+            "or": true,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? or \"email\" is null or \"deleted_at\" is null",
+            "bindings": [
+                3
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "like",
+            "or": false,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? and \"name\" like ?",
+            "bindings": [
+                0,
+                "%o%"
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "operation": "like",
+            "or": false,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? and \"name\" like ?",
+            "bindings": [
+                1,
+                "%o%"
+            ],
+            "ids": [
+                2,
+                4
+            ]
+        },
+        {
+            "operation": "like",
+            "or": false,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? and \"name\" like ?",
+            "bindings": [
+                3,
+                "%o%"
+            ],
+            "ids": [
+                4
+            ]
+        },
+        {
+            "operation": "like",
+            "or": true,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? or \"name\" like ?",
+            "bindings": [
+                0,
+                "%o%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "like",
+            "or": true,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? or \"name\" like ?",
+            "bindings": [
+                1,
+                "%o%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "like",
+            "or": true,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? or \"name\" like ?",
+            "bindings": [
+                3,
+                "%o%"
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "operation": "notlike",
+            "or": false,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? and \"name\" not like ?",
+            "bindings": [
+                0,
+                "%o%"
+            ],
+            "ids": [
+                3
+            ]
+        },
+        {
+            "operation": "notlike",
+            "or": false,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? and \"name\" not like ?",
+            "bindings": [
+                1,
+                "%o%"
+            ],
+            "ids": [
+                3
+            ]
+        },
+        {
+            "operation": "notlike",
+            "or": false,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? and \"name\" not like ?",
+            "bindings": [
+                3,
+                "%o%"
+            ],
+            "ids": []
+        },
+        {
+            "operation": "notlike",
+            "or": true,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? or \"name\" not like ?",
+            "bindings": [
+                0,
+                "%o%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "notlike",
+            "or": true,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? or \"name\" not like ?",
+            "bindings": [
+                1,
+                "%o%"
+            ],
+            "ids": [
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "notlike",
+            "or": true,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? or \"name\" not like ?",
+            "bindings": [
+                3,
+                "%o%"
+            ],
+            "ids": [
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "column",
+            "or": false,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? and \"age\" > \"min_age\"",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "column",
+            "or": false,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? and \"age\" > \"min_age\"",
+            "bindings": [
+                1
+            ],
+            "ids": [
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "column",
+            "or": false,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? and \"age\" > \"min_age\"",
+            "bindings": [
+                3
+            ],
+            "ids": [
+                4
+            ]
+        },
+        {
+            "operation": "column",
+            "or": true,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? or \"age\" > \"min_age\"",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "column",
+            "or": true,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? or \"age\" > \"min_age\"",
+            "bindings": [
+                1
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "column",
+            "or": true,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? or \"age\" > \"min_age\"",
+            "bindings": [
+                3
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "column-set",
+            "or": false,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? and (\"age\" > \"min_age\" and \"age\" <= \"max_age\")",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "column-set",
+            "or": false,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? and (\"age\" > \"min_age\" and \"age\" <= \"max_age\")",
+            "bindings": [
+                1
+            ],
+            "ids": [
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "column-set",
+            "or": false,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? and (\"age\" > \"min_age\" and \"age\" <= \"max_age\")",
+            "bindings": [
+                3
+            ],
+            "ids": [
+                4
+            ]
+        },
+        {
+            "operation": "column-set",
+            "or": true,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? or (\"age\" > \"min_age\" or \"age\" <= \"max_age\")",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "column-set",
+            "or": true,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? or (\"age\" > \"min_age\" or \"age\" <= \"max_age\")",
+            "bindings": [
+                1
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "column-set",
+            "or": true,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? or (\"age\" > \"min_age\" or \"age\" <= \"max_age\")",
+            "bindings": [
+                3
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "between",
+            "or": false,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? and \"age\" between ? and ?",
+            "bindings": [
+                0,
+                20,
+                30
+            ],
+            "ids": [
+                1,
+                2,
+                3
+            ]
+        },
+        {
+            "operation": "between",
+            "or": false,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? and \"age\" between ? and ?",
+            "bindings": [
+                1,
+                20,
+                30
+            ],
+            "ids": [
+                2,
+                3
+            ]
+        },
+        {
+            "operation": "between",
+            "or": false,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? and \"age\" between ? and ?",
+            "bindings": [
+                3,
+                20,
+                30
+            ],
+            "ids": []
+        },
+        {
+            "operation": "between",
+            "or": true,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? or \"age\" between ? and ?",
+            "bindings": [
+                0,
+                20,
+                30
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "between",
+            "or": true,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? or \"age\" between ? and ?",
+            "bindings": [
+                1,
+                20,
+                30
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "between",
+            "or": true,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? or \"age\" between ? and ?",
+            "bindings": [
+                3,
+                20,
+                30
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "notbetween",
+            "or": false,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? and \"age\" not between ? and ?",
+            "bindings": [
+                0,
+                20,
+                30
+            ],
+            "ids": [
+                4
+            ]
+        },
+        {
+            "operation": "notbetween",
+            "or": false,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? and \"age\" not between ? and ?",
+            "bindings": [
+                1,
+                20,
+                30
+            ],
+            "ids": [
+                4
+            ]
+        },
+        {
+            "operation": "notbetween",
+            "or": false,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? and \"age\" not between ? and ?",
+            "bindings": [
+                3,
+                20,
+                30
+            ],
+            "ids": [
+                4
+            ]
+        },
+        {
+            "operation": "notbetween",
+            "or": true,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? or \"age\" not between ? and ?",
+            "bindings": [
+                0,
+                20,
+                30
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "notbetween",
+            "or": true,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? or \"age\" not between ? and ?",
+            "bindings": [
+                1,
+                20,
+                30
+            ],
+            "ids": [
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "notbetween",
+            "or": true,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? or \"age\" not between ? and ?",
+            "bindings": [
+                3,
+                20,
+                30
+            ],
+            "ids": [
+                4
+            ]
+        },
+        {
+            "operation": "between-columns",
+            "or": false,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? and \"age\" between \"min_age\" and \"max_age\"",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "between-columns",
+            "or": false,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? and \"age\" between \"min_age\" and \"max_age\"",
+            "bindings": [
+                1
+            ],
+            "ids": [
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "between-columns",
+            "or": false,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? and \"age\" between \"min_age\" and \"max_age\"",
+            "bindings": [
+                3
+            ],
+            "ids": [
+                4
+            ]
+        },
+        {
+            "operation": "between-columns",
+            "or": true,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? or \"age\" between \"min_age\" and \"max_age\"",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "between-columns",
+            "or": true,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? or \"age\" between \"min_age\" and \"max_age\"",
+            "bindings": [
+                1
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "between-columns",
+            "or": true,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? or \"age\" between \"min_age\" and \"max_age\"",
+            "bindings": [
+                3
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "notbetween-columns",
+            "or": false,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? and \"age\" not between \"min_age\" and \"max_age\"",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                2
+            ]
+        },
+        {
+            "operation": "notbetween-columns",
+            "or": false,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? and \"age\" not between \"min_age\" and \"max_age\"",
+            "bindings": [
+                1
+            ],
+            "ids": [
+                2
+            ]
+        },
+        {
+            "operation": "notbetween-columns",
+            "or": false,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? and \"age\" not between \"min_age\" and \"max_age\"",
+            "bindings": [
+                3
+            ],
+            "ids": []
+        },
+        {
+            "operation": "notbetween-columns",
+            "or": true,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? or \"age\" not between \"min_age\" and \"max_age\"",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "notbetween-columns",
+            "or": true,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? or \"age\" not between \"min_age\" and \"max_age\"",
+            "bindings": [
+                1
+            ],
+            "ids": [
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "notbetween-columns",
+            "or": true,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? or \"age\" not between \"min_age\" and \"max_age\"",
+            "bindings": [
+                3
+            ],
+            "ids": [
+                2,
+                4
+            ]
+        },
+        {
+            "operation": "row",
+            "or": false,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? and (\"id\", \"age\") > (?, ?)",
+            "bindings": [
+                0,
+                1,
+                25
+            ],
+            "ids": [
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "row",
+            "or": false,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? and (\"id\", \"age\") > (?, ?)",
+            "bindings": [
+                1,
+                1,
+                25
+            ],
+            "ids": [
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "row",
+            "or": false,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? and (\"id\", \"age\") > (?, ?)",
+            "bindings": [
+                3,
+                1,
+                25
+            ],
+            "ids": [
+                4
+            ]
+        },
+        {
+            "operation": "row",
+            "or": true,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? or (\"id\", \"age\") > (?, ?)",
+            "bindings": [
+                0,
+                1,
+                25
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "row",
+            "or": true,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? or (\"id\", \"age\") > (?, ?)",
+            "bindings": [
+                1,
+                1,
+                25
+            ],
+            "ids": [
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "row",
+            "or": true,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? or (\"id\", \"age\") > (?, ?)",
+            "bindings": [
+                3,
+                1,
+                25
+            ],
+            "ids": [
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "raw",
+            "or": false,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? and age >= ? and name != ?",
+            "bindings": [
+                0,
+                26,
+                "Other"
+            ],
+            "ids": [
+                2,
+                3
+            ]
+        },
+        {
+            "operation": "raw",
+            "or": false,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? and age >= ? and name != ?",
+            "bindings": [
+                1,
+                26,
+                "Other"
+            ],
+            "ids": [
+                2,
+                3
+            ]
+        },
+        {
+            "operation": "raw",
+            "or": false,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? and age >= ? and name != ?",
+            "bindings": [
+                3,
+                26,
+                "Other"
+            ],
+            "ids": []
+        },
+        {
+            "operation": "raw",
+            "or": true,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? or age >= ? and name != ?",
+            "bindings": [
+                0,
+                26,
+                "Other"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "raw",
+            "or": true,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? or age >= ? and name != ?",
+            "bindings": [
+                1,
+                26,
+                "Other"
+            ],
+            "ids": [
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "raw",
+            "or": true,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? or age >= ? and name != ?",
+            "bindings": [
+                3,
+                26,
+                "Other"
+            ],
+            "ids": [
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "dictionary",
+            "or": false,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? and (\"age\" = ? and \"name\" = ?)",
+            "bindings": [
+                0,
+                26,
+                "Two"
+            ],
+            "ids": [
+                2
+            ]
+        },
+        {
+            "operation": "dictionary",
+            "or": false,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? and (\"age\" = ? and \"name\" = ?)",
+            "bindings": [
+                1,
+                26,
+                "Two"
+            ],
+            "ids": [
+                2
+            ]
+        },
+        {
+            "operation": "dictionary",
+            "or": false,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? and (\"age\" = ? and \"name\" = ?)",
+            "bindings": [
+                3,
+                26,
+                "Two"
+            ],
+            "ids": []
+        },
+        {
+            "operation": "dictionary",
+            "or": true,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? or (\"age\" = ? or \"name\" = ?)",
+            "bindings": [
+                0,
+                26,
+                "Two"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "dictionary",
+            "or": true,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? or (\"age\" = ? or \"name\" = ?)",
+            "bindings": [
+                1,
+                26,
+                "Two"
+            ],
+            "ids": [
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "dictionary",
+            "or": true,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? or (\"age\" = ? or \"name\" = ?)",
+            "bindings": [
+                3,
+                26,
+                "Two"
+            ],
+            "ids": [
+                2,
+                4
+            ]
+        },
+        {
+            "operation": "values",
+            "or": false,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? and (\"age\" >= ? and \"name\" != ?)",
+            "bindings": [
+                0,
+                26,
+                "Other"
+            ],
+            "ids": [
+                2,
+                3
+            ]
+        },
+        {
+            "operation": "values",
+            "or": false,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? and (\"age\" >= ? and \"name\" != ?)",
+            "bindings": [
+                1,
+                26,
+                "Other"
+            ],
+            "ids": [
+                2,
+                3
+            ]
+        },
+        {
+            "operation": "values",
+            "or": false,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? and (\"age\" >= ? and \"name\" != ?)",
+            "bindings": [
+                3,
+                26,
+                "Other"
+            ],
+            "ids": []
+        },
+        {
+            "operation": "values",
+            "or": true,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? or (\"age\" >= ? or \"name\" != ?)",
+            "bindings": [
+                0,
+                26,
+                "Other"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "values",
+            "or": true,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? or (\"age\" >= ? or \"name\" != ?)",
+            "bindings": [
+                1,
+                26,
+                "Other"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "values",
+            "or": true,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? or (\"age\" >= ? or \"name\" != ?)",
+            "bindings": [
+                3,
+                26,
+                "Other"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "nested",
+            "or": false,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? and (\"age\" >= ? or \"name\" = ?)",
+            "bindings": [
+                0,
+                26,
+                "one"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "nested",
+            "or": false,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? and (\"age\" >= ? or \"name\" = ?)",
+            "bindings": [
+                1,
+                26,
+                "one"
+            ],
+            "ids": [
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "nested",
+            "or": false,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? and (\"age\" >= ? or \"name\" = ?)",
+            "bindings": [
+                3,
+                26,
+                "one"
+            ],
+            "ids": [
+                4
+            ]
+        },
+        {
+            "operation": "nested",
+            "or": true,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? or (\"age\" >= ? or \"name\" = ?)",
+            "bindings": [
+                0,
+                26,
+                "one"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "nested",
+            "or": true,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? or (\"age\" >= ? or \"name\" = ?)",
+            "bindings": [
+                1,
+                26,
+                "one"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "nested",
+            "or": true,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? or (\"age\" >= ? or \"name\" = ?)",
+            "bindings": [
+                3,
+                26,
+                "one"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "all",
+            "or": false,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? and (\"name\" like ? and \"email\" like ?)",
+            "bindings": [
+                0,
+                "%o%",
+                "%o%"
+            ],
+            "ids": [
+                2
+            ]
+        },
+        {
+            "operation": "all",
+            "or": false,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? and (\"name\" like ? and \"email\" like ?)",
+            "bindings": [
+                1,
+                "%o%",
+                "%o%"
+            ],
+            "ids": [
+                2
+            ]
+        },
+        {
+            "operation": "all",
+            "or": false,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? and (\"name\" like ? and \"email\" like ?)",
+            "bindings": [
+                3,
+                "%o%",
+                "%o%"
+            ],
+            "ids": []
+        },
+        {
+            "operation": "all",
+            "or": true,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? or (\"name\" like ? and \"email\" like ?)",
+            "bindings": [
+                0,
+                "%o%",
+                "%o%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "all",
+            "or": true,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? or (\"name\" like ? and \"email\" like ?)",
+            "bindings": [
+                1,
+                "%o%",
+                "%o%"
+            ],
+            "ids": [
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "all",
+            "or": true,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? or (\"name\" like ? and \"email\" like ?)",
+            "bindings": [
+                3,
+                "%o%",
+                "%o%"
+            ],
+            "ids": [
+                2,
+                4
+            ]
+        },
+        {
+            "operation": "any",
+            "or": false,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? and (\"name\" like ? or \"email\" like ?)",
+            "bindings": [
+                0,
+                "%o%",
+                "%o%"
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "operation": "any",
+            "or": false,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? and (\"name\" like ? or \"email\" like ?)",
+            "bindings": [
+                1,
+                "%o%",
+                "%o%"
+            ],
+            "ids": [
+                2,
+                4
+            ]
+        },
+        {
+            "operation": "any",
+            "or": false,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? and (\"name\" like ? or \"email\" like ?)",
+            "bindings": [
+                3,
+                "%o%",
+                "%o%"
+            ],
+            "ids": [
+                4
+            ]
+        },
+        {
+            "operation": "any",
+            "or": true,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? or (\"name\" like ? or \"email\" like ?)",
+            "bindings": [
+                0,
+                "%o%",
+                "%o%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "any",
+            "or": true,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? or (\"name\" like ? or \"email\" like ?)",
+            "bindings": [
+                1,
+                "%o%",
+                "%o%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "any",
+            "or": true,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? or (\"name\" like ? or \"email\" like ?)",
+            "bindings": [
+                3,
+                "%o%",
+                "%o%"
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "operation": "none",
+            "or": false,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? and not (\"name\" like ? or \"email\" like ?)",
+            "bindings": [
+                0,
+                "%o%",
+                "%o%"
+            ],
+            "ids": [
+                3
+            ]
+        },
+        {
+            "operation": "none",
+            "or": false,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? and not (\"name\" like ? or \"email\" like ?)",
+            "bindings": [
+                1,
+                "%o%",
+                "%o%"
+            ],
+            "ids": [
+                3
+            ]
+        },
+        {
+            "operation": "none",
+            "or": false,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? and not (\"name\" like ? or \"email\" like ?)",
+            "bindings": [
+                3,
+                "%o%",
+                "%o%"
+            ],
+            "ids": []
+        },
+        {
+            "operation": "none",
+            "or": true,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? or not (\"name\" like ? or \"email\" like ?)",
+            "bindings": [
+                0,
+                "%o%",
+                "%o%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "none",
+            "or": true,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? or not (\"name\" like ? or \"email\" like ?)",
+            "bindings": [
+                1,
+                "%o%",
+                "%o%"
+            ],
+            "ids": [
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "none",
+            "or": true,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? or not (\"name\" like ? or \"email\" like ?)",
+            "bindings": [
+                3,
+                "%o%",
+                "%o%"
+            ],
+            "ids": [
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "callback-all",
+            "or": false,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? and ((\"age\" >= ?) and (\"name\" like ?))",
+            "bindings": [
+                0,
+                26,
+                "%o%"
+            ],
+            "ids": [
+                2,
+                4
+            ]
+        },
+        {
+            "operation": "callback-all",
+            "or": false,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? and ((\"age\" >= ?) and (\"name\" like ?))",
+            "bindings": [
+                1,
+                26,
+                "%o%"
+            ],
+            "ids": [
+                2,
+                4
+            ]
+        },
+        {
+            "operation": "callback-all",
+            "or": false,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? and ((\"age\" >= ?) and (\"name\" like ?))",
+            "bindings": [
+                3,
+                26,
+                "%o%"
+            ],
+            "ids": [
+                4
+            ]
+        },
+        {
+            "operation": "callback-all",
+            "or": true,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? or ((\"age\" >= ?) and (\"name\" like ?))",
+            "bindings": [
+                0,
+                26,
+                "%o%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "callback-all",
+            "or": true,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? or ((\"age\" >= ?) and (\"name\" like ?))",
+            "bindings": [
+                1,
+                26,
+                "%o%"
+            ],
+            "ids": [
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "callback-all",
+            "or": true,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? or ((\"age\" >= ?) and (\"name\" like ?))",
+            "bindings": [
+                3,
+                26,
+                "%o%"
+            ],
+            "ids": [
+                2,
+                4
+            ]
+        },
+        {
+            "operation": "callback-any",
+            "or": false,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? and ((\"age\" >= ?) or (\"name\" like ?))",
+            "bindings": [
+                0,
+                26,
+                "%o%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "callback-any",
+            "or": false,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? and ((\"age\" >= ?) or (\"name\" like ?))",
+            "bindings": [
+                1,
+                26,
+                "%o%"
+            ],
+            "ids": [
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "callback-any",
+            "or": false,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? and ((\"age\" >= ?) or (\"name\" like ?))",
+            "bindings": [
+                3,
+                26,
+                "%o%"
+            ],
+            "ids": [
+                4
+            ]
+        },
+        {
+            "operation": "callback-any",
+            "or": true,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? or ((\"age\" >= ?) or (\"name\" like ?))",
+            "bindings": [
+                0,
+                26,
+                "%o%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "callback-any",
+            "or": true,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? or ((\"age\" >= ?) or (\"name\" like ?))",
+            "bindings": [
+                1,
+                26,
+                "%o%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "callback-any",
+            "or": true,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? or ((\"age\" >= ?) or (\"name\" like ?))",
+            "bindings": [
+                3,
+                26,
+                "%o%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "callback-none",
+            "or": false,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? and not ((\"age\" >= ?) or (\"name\" like ?))",
+            "bindings": [
+                0,
+                26,
+                "%o%"
+            ],
+            "ids": []
+        },
+        {
+            "operation": "callback-none",
+            "or": false,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? and not ((\"age\" >= ?) or (\"name\" like ?))",
+            "bindings": [
+                1,
+                26,
+                "%o%"
+            ],
+            "ids": []
+        },
+        {
+            "operation": "callback-none",
+            "or": false,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? and not ((\"age\" >= ?) or (\"name\" like ?))",
+            "bindings": [
+                3,
+                26,
+                "%o%"
+            ],
+            "ids": []
+        },
+        {
+            "operation": "callback-none",
+            "or": true,
+            "minimum": 0,
+            "sql": "select * from \"users\" where \"id\" > ? or not ((\"age\" >= ?) or (\"name\" like ?))",
+            "bindings": [
+                0,
+                26,
+                "%o%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "callback-none",
+            "or": true,
+            "minimum": 1,
+            "sql": "select * from \"users\" where \"id\" > ? or not ((\"age\" >= ?) or (\"name\" like ?))",
+            "bindings": [
+                1,
+                26,
+                "%o%"
+            ],
+            "ids": [
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "operation": "callback-none",
+            "or": true,
+            "minimum": 3,
+            "sql": "select * from \"users\" where \"id\" > ? or not ((\"age\" >= ?) or (\"name\" like ?))",
+            "bindings": [
+                3,
+                26,
+                "%o%"
+            ],
+            "ids": [
+                4
+            ]
+        }
+    ]
+}

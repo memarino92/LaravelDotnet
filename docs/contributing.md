@@ -343,3 +343,6 @@ Native suites with PHPUnit data providers set `inventoryDataProviders: true` in 
 Native component suites can specify a pinned upstream dependency and Composer package. The native verifier checks the installed component source commit and downloads its original tests from that dependency repository, while retaining the pinned Laravel runtime and exact-case/assertion checks.
 
 The relative-date predicate family uses `tools/relative-date-predicates.json` and `tools/generate-relative-date-predicates.py`. Run the generator after changing the metadata, then `--check` and the `relative-date-predicates` native fixture check. The shared release runner checks generated raw/model wrappers before restoring/building.
+
+
+Model predicate forwarding is generated from `tools/model-predicate-forwarders.json` with `python tools/generate-model-predicate-forwarders.py`. Review method signatures and forwarded arguments together. Generation validates the corresponding raw query signatures; `tools/test-port.ps1` runs `--check` so missing source methods or generated-file drift fail locally. Native `model-predicates` fixture regeneration checks fluent SQL, bindings and results independently through Eloquent.

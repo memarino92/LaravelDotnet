@@ -1,0 +1,322 @@
+[
+  {
+    "name": "WhereColumn",
+    "parameters": "string first, string second",
+    "arguments": "first, second"
+  },
+  {
+    "name": "OrWhere",
+    "parameters": "string column, object? value",
+    "arguments": "column, value"
+  },
+  {
+    "name": "OrWhere",
+    "parameters": "string column, string comparison, object? value",
+    "arguments": "column, comparison, value"
+  },
+  {
+    "name": "WhereNot",
+    "parameters": "string column, object? value",
+    "arguments": "column, value"
+  },
+  {
+    "name": "WhereNot",
+    "parameters": "string column, string comparison, object? value",
+    "arguments": "column, comparison, value"
+  },
+  {
+    "name": "OrWhereNot",
+    "parameters": "string column, object? value",
+    "arguments": "column, value"
+  },
+  {
+    "name": "OrWhereNot",
+    "parameters": "string column, string comparison, object? value",
+    "arguments": "column, comparison, value"
+  },
+  {
+    "name": "WhereNullSafeEquals",
+    "parameters": "string column, object? value",
+    "arguments": "column, value"
+  },
+  {
+    "name": "OrWhereNullSafeEquals",
+    "parameters": "string column, object? value",
+    "arguments": "column, value"
+  },
+  {
+    "name": "WhereAll",
+    "parameters": "IEnumerable<string> columns, object? value",
+    "arguments": "columns, value"
+  },
+  {
+    "name": "WhereAll",
+    "parameters": "IEnumerable<string> columns, string comparison, object? value",
+    "arguments": "columns, comparison, value"
+  },
+  {
+    "name": "WhereAny",
+    "parameters": "IEnumerable<string> columns, object? value",
+    "arguments": "columns, value"
+  },
+  {
+    "name": "WhereAny",
+    "parameters": "IEnumerable<string> columns, string comparison, object? value",
+    "arguments": "columns, comparison, value"
+  },
+  {
+    "name": "WhereNone",
+    "parameters": "IEnumerable<string> columns, object? value",
+    "arguments": "columns, value"
+  },
+  {
+    "name": "WhereNone",
+    "parameters": "IEnumerable<string> columns, string comparison, object? value",
+    "arguments": "columns, comparison, value"
+  },
+  {
+    "name": "OrWhereAll",
+    "parameters": "IEnumerable<string> columns, object? value",
+    "arguments": "columns, value"
+  },
+  {
+    "name": "OrWhereAll",
+    "parameters": "IEnumerable<string> columns, string comparison, object? value",
+    "arguments": "columns, comparison, value"
+  },
+  {
+    "name": "OrWhereAny",
+    "parameters": "IEnumerable<string> columns, object? value",
+    "arguments": "columns, value"
+  },
+  {
+    "name": "OrWhereAny",
+    "parameters": "IEnumerable<string> columns, string comparison, object? value",
+    "arguments": "columns, comparison, value"
+  },
+  {
+    "name": "OrWhereNone",
+    "parameters": "IEnumerable<string> columns, object? value",
+    "arguments": "columns, value"
+  },
+  {
+    "name": "OrWhereNone",
+    "parameters": "IEnumerable<string> columns, string comparison, object? value",
+    "arguments": "columns, comparison, value"
+  },
+  {
+    "name": "WhereAll",
+    "parameters": "IEnumerable<Action<SqliteQueryBuilder>> conditions",
+    "arguments": "conditions"
+  },
+  {
+    "name": "WhereAny",
+    "parameters": "IEnumerable<Action<SqliteQueryBuilder>> conditions",
+    "arguments": "conditions"
+  },
+  {
+    "name": "WhereNone",
+    "parameters": "IEnumerable<Action<SqliteQueryBuilder>> conditions",
+    "arguments": "conditions"
+  },
+  {
+    "name": "OrWhereAll",
+    "parameters": "IEnumerable<Action<SqliteQueryBuilder>> conditions",
+    "arguments": "conditions"
+  },
+  {
+    "name": "OrWhereAny",
+    "parameters": "IEnumerable<Action<SqliteQueryBuilder>> conditions",
+    "arguments": "conditions"
+  },
+  {
+    "name": "OrWhereNone",
+    "parameters": "IEnumerable<Action<SqliteQueryBuilder>> conditions",
+    "arguments": "conditions"
+  },
+  {
+    "name": "Where",
+    "parameters": "IEnumerable<ValueComparison> conditions",
+    "arguments": "conditions"
+  },
+  {
+    "name": "OrWhere",
+    "parameters": "IEnumerable<ValueComparison> conditions",
+    "arguments": "conditions"
+  },
+  {
+    "name": "WhereNot",
+    "parameters": "IEnumerable<ValueComparison> conditions",
+    "arguments": "conditions"
+  },
+  {
+    "name": "OrWhereNot",
+    "parameters": "IEnumerable<ValueComparison> conditions",
+    "arguments": "conditions"
+  },
+  {
+    "name": "Where",
+    "parameters": "IReadOnlyDictionary<string, object?> conditions",
+    "arguments": "conditions"
+  },
+  {
+    "name": "OrWhere",
+    "parameters": "IReadOnlyDictionary<string, object?> conditions",
+    "arguments": "conditions"
+  },
+  {
+    "name": "WhereNot",
+    "parameters": "IReadOnlyDictionary<string, object?> conditions",
+    "arguments": "conditions"
+  },
+  {
+    "name": "OrWhereNot",
+    "parameters": "IReadOnlyDictionary<string, object?> conditions",
+    "arguments": "conditions"
+  },
+  {
+    "name": "Where",
+    "parameters": "Action<SqliteQueryBuilder> configure",
+    "arguments": "configure"
+  },
+  {
+    "name": "OrWhere",
+    "parameters": "Action<SqliteQueryBuilder> configure",
+    "arguments": "configure"
+  },
+  {
+    "name": "WhereNot",
+    "parameters": "Action<SqliteQueryBuilder> configure",
+    "arguments": "configure"
+  },
+  {
+    "name": "OrWhereNot",
+    "parameters": "Action<SqliteQueryBuilder> configure",
+    "arguments": "configure"
+  },
+  {
+    "name": "WhereRowValues",
+    "parameters": "IEnumerable<string> columns, string comparison, IEnumerable<object?> values",
+    "arguments": "columns, comparison, values"
+  },
+  {
+    "name": "OrWhereRowValues",
+    "parameters": "IEnumerable<string> columns, string comparison, IEnumerable<object?> values",
+    "arguments": "columns, comparison, values"
+  },
+  {
+    "name": "WhereRaw",
+    "parameters": "string sql, params object?[] values",
+    "arguments": "sql, values"
+  },
+  {
+    "name": "OrWhereRaw",
+    "parameters": "string sql, params object?[] values",
+    "arguments": "sql, values"
+  },
+  {
+    "name": "WhereLike",
+    "parameters": "string column, string pattern, bool caseSensitive = false",
+    "arguments": "column, pattern, caseSensitive"
+  },
+  {
+    "name": "OrWhereLike",
+    "parameters": "string column, string pattern, bool caseSensitive = false",
+    "arguments": "column, pattern, caseSensitive"
+  },
+  {
+    "name": "WhereNotLike",
+    "parameters": "string column, string pattern, bool caseSensitive = false",
+    "arguments": "column, pattern, caseSensitive"
+  },
+  {
+    "name": "OrWhereNotLike",
+    "parameters": "string column, string pattern, bool caseSensitive = false",
+    "arguments": "column, pattern, caseSensitive"
+  },
+  {
+    "name": "WhereBetween",
+    "parameters": "string column, object? lower, object? upper",
+    "arguments": "column, lower, upper"
+  },
+  {
+    "name": "WhereNotBetween",
+    "parameters": "string column, object? lower, object? upper",
+    "arguments": "column, lower, upper"
+  },
+  {
+    "name": "OrWhereBetween",
+    "parameters": "string column, object? lower, object? upper",
+    "arguments": "column, lower, upper"
+  },
+  {
+    "name": "OrWhereNotBetween",
+    "parameters": "string column, object? lower, object? upper",
+    "arguments": "column, lower, upper"
+  },
+  {
+    "name": "WhereBetweenColumns",
+    "parameters": "string column, string lower, string upper",
+    "arguments": "column, lower, upper"
+  },
+  {
+    "name": "WhereNotBetweenColumns",
+    "parameters": "string column, string lower, string upper",
+    "arguments": "column, lower, upper"
+  },
+  {
+    "name": "OrWhereBetweenColumns",
+    "parameters": "string column, string lower, string upper",
+    "arguments": "column, lower, upper"
+  },
+  {
+    "name": "OrWhereNotBetweenColumns",
+    "parameters": "string column, string lower, string upper",
+    "arguments": "column, lower, upper"
+  },
+  {
+    "name": "WhereColumn",
+    "parameters": "string first, string comparison, string second",
+    "arguments": "first, comparison, second"
+  },
+  {
+    "name": "OrWhereColumn",
+    "parameters": "string first, string second",
+    "arguments": "first, second"
+  },
+  {
+    "name": "OrWhereColumn",
+    "parameters": "string first, string comparison, string second",
+    "arguments": "first, comparison, second"
+  },
+  {
+    "name": "WhereColumn",
+    "parameters": "IEnumerable<ColumnComparison> comparisons",
+    "arguments": "comparisons"
+  },
+  {
+    "name": "OrWhereColumn",
+    "parameters": "IEnumerable<ColumnComparison> comparisons",
+    "arguments": "comparisons"
+  },
+  {
+    "name": "WhereNull",
+    "parameters": "params string[] columns",
+    "arguments": "columns"
+  },
+  {
+    "name": "WhereNotNull",
+    "parameters": "params string[] columns",
+    "arguments": "columns"
+  },
+  {
+    "name": "OrWhereNull",
+    "parameters": "params string[] columns",
+    "arguments": "columns"
+  },
+  {
+    "name": "OrWhereNotNull",
+    "parameters": "params string[] columns",
+    "arguments": "columns"
+  }
+]
