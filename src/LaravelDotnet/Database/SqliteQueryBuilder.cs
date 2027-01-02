@@ -457,7 +457,7 @@ public sealed partial class SqliteQueryBuilder
     internal static string CompileValueComparison(string column, string comparison, object? value, Func<object?, string> bind)
         => CompileSqlComparison(Wrap(column), comparison, value, bind, column.Contains("->", StringComparison.Ordinal));
 
-    private static string CompileSqlComparison(string identifier, string comparison, object? value, Func<object?, string> bind, bool jsonSelector = false)
+    internal static string CompileSqlComparison(string identifier, string comparison, object? value, Func<object?, string> bind, bool jsonSelector = false)
     {
         if (comparison != "<=>") ValidateComparisonOperand(comparison, value);
         if (value is null or DBNull)
@@ -834,7 +834,7 @@ public sealed partial class SqliteQueryBuilder
     internal static string CompileMembership<T>(string column, IEnumerable<T> values, bool negate, Func<object?, string> bind) =>
         CompileMembershipSql(Wrap(column), values, negate, bind);
 
-    private static string CompileMembershipSql<T>(string identifier, IEnumerable<T> values, bool negate, Func<object?, string> bind)
+    internal static string CompileMembershipSql<T>(string identifier, IEnumerable<T> values, bool negate, Func<object?, string> bind)
     {
         var items = values.Select(item => item is ISqlExpression expression ? new SqlExpression(SqlExpressionText.Capture(expression)) : (object?)item).ToArray();
         if (items.Any(item => item is System.Collections.IEnumerable and not string and not byte[]))

@@ -929,3 +929,9 @@ The `expression-patterns` fixture expands pinned `testWhereLikeClauseSqlite` int
 Date, time, day, month and year predicates accept `ISqlExpression` columns, with explicit comparisons or equality shorthand and matching `Or` variants on raw/model builders. They reuse existing normalization for scalar values, dates, times, offsets and expression values. Column expressions are captured when configured; invalid expressions do not add bindings.
 
 The `expression-calendar` fixture expands the pinned SQLite calendar tests into 360 native raw/model scenarios across coalesced and shifted timestamps, date/time/calendar parts, null source values, value kinds and conjunctions, comparing rendered SQL, bindings and selected IDs. The model forwarding generator checks all twenty overloads.
+
+### Join expression contracts
+
+`SqliteJoinClause.On`/`OrOn` accept mixed string and expression operands. Join `Where`/`OrWhere`, null checks and list membership accept `ISqlExpression` columns; boolean conditions can be supplied directly. String-column comparisons and membership also inline expression values correctly instead of binding expression objects. Nested joins retain independent parameter scopes.
+
+Join expressions are captured during configuration and share the main builder's comparison/membership validation. The `join-expressions` fixture expands pinned nested join, null and membership tests into 176 raw/model scenarios comparing native rendered SQL, bindings and joined rows for inner/left joins, mixed operands, expression values, conjunctions and nested groups.

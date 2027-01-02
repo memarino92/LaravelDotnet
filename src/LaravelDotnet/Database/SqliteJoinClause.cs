@@ -1,6 +1,6 @@
 namespace LaravelDotnet.Database;
 
-public sealed class SqliteJoinClause
+public sealed partial class SqliteJoinClause
 {
     private readonly List<string> conditions = [];
 
@@ -36,6 +36,7 @@ public sealed class SqliteJoinClause
 
     private string Bind(object? value)
     {
+        if (value is ISqlExpression expression) return SqlExpressionText.Capture(expression);
         var name = FormattableString.Invariant($"@j{scope}_{Bindings.Count}");
         Bindings.Add((name, value ?? DBNull.Value));
         return name;

@@ -45,9 +45,14 @@ public sealed partial class SqliteQueryBuilder
 
     private SqliteQueryBuilder AddExpressionColumnComparison(string conjunction, object first, string comparison, object second)
     {
-        ValidateComparison(comparison);
-        AddPredicate(conjunction, WrapRangeOperand(first) + " " + comparison + " " + WrapRangeOperand(second));
+        AddPredicate(conjunction, CompileColumnComparison(first, comparison, second));
         return this;
+    }
+
+    internal static string CompileColumnComparison(object first, string comparison, object second)
+    {
+        ValidateComparison(comparison);
+        return WrapRangeOperand(first) + " " + comparison + " " + WrapRangeOperand(second);
     }
 
     private SqliteQueryBuilder AddExpressionNulls(string conjunction, string comparison, IEnumerable<ISqlExpression> columns)
