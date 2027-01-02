@@ -251,6 +251,10 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         var packagedStreaming = new LaravelDotnet.Database.SqliteQueryBuilder("items").OrderBy("id").Cursor(packagedSimpleDb).Take(1).ToArray();
         var packagedStreamModels = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb).OrderBy("id").Cursor().Take(2).ToArray();
         if (!Equals(packagedStreaming.Single()["id"], 1L) || packagedStreamModels.Length != 2 || !packagedStreamModels.All(item => item.Exists)) throw new Exception("Packaged streaming cursors lost row delivery or model hydration.");
+        var packagedCallbackQuery = new LaravelDotnet.Database.SqliteQueryBuilder("items").Tap(query => query.Where("id", ">", 1));
+        if (!Equals(packagedCallbackQuery.Pipe(query => query.Count(packagedSimpleDb)), 2L) || !ReferenceEquals(packagedCallbackQuery, packagedCallbackQuery.Pipe(_ => (object?)null))) throw new Exception("Packaged query callbacks lost return values or null fallback.");
+        var packagedCallbackModels = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb).Pipe(query => { query.Where("id", 1); });
+        if (!Equals(packagedCallbackModels.First()!["id"], 1L)) throw new Exception("Packaged void query pipelines lost the typed builder.");
     }
     var packagedCursorPage = new LaravelDotnet.Pagination.CursorPaginator<int>(new[] { 1, 2, 3 }, 2, id => new Dictionary<string, object?> { ["id"] = id }, null, new Dictionary<string, object?> { ["path"] = "/items/", ["cursorName"] = "after" });
     if (packagedCursorPage.NextPageUrl != "/items?after=" + packagedCursorPage.NextCursor!.Encode() || packagedCursorPage.ToDictionary()["prev_cursor"] is not null) throw new Exception("Packaged cursor paginator lost URL metadata.");

@@ -590,3 +590,17 @@ Keep the caller's connection and transaction available throughout enumeration. `
 foreach (var user in Model.Query<User>(connection).OrderBy("id").Cursor())
     ProcessUser(user);
 ```
+
+Raw/model query `Tap(callback)` invokes a callback immediately and returns the same query, ignoring its result. `Pipe(callback)` returns a non-null result, or the original query when the callback returns null/void. Builder-returning and void overloads preserve the fluent query type; callbacks returning arbitrary values expose an `object` result for pattern matching or casting. False, zero, empty strings and empty arrays are retained. Exceptions propagate with their original identity. These helpers only execute SQL when the callback requests a database operation.
+
+With `using LaravelDotnet.Support`, queries also use the existing generic `When`/`Unless` extensions: PHP truthiness, optional default callbacks and deferred condition callbacks apply to raw/model queries. A null callback result retains the query. Use `WhenResult`/`UnlessResult` when a callback may return a scalar or another result type.
+
+```csharp
+using LaravelDotnet.Support;
+
+var query = Model.Query<User>(connection)
+    .Tap(q => q.OrderBy("id"))
+    .When(minimumId, (q, value) => q.Where("id", ">=", value));
+if (query.Pipe(q => q.Count()) is long count)
+    ProcessCount(count);
+```
