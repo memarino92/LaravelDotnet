@@ -502,6 +502,8 @@ public abstract partial class Model : LaravelDotnet.Routing.IUrlRoutable, IReadO
         return Snapshot(attributes);
     }
     public IReadOnlyDictionary<string, object?> GetOriginal() => Snapshot(original);
+    public object? GetRawOriginal(string key, object? defaultValue = null) => original.GetValueOrDefault(key, defaultValue);
+    public IReadOnlyDictionary<string, object?> GetRawOriginal() => Snapshot(original);
     public IReadOnlyDictionary<string, object?> GetChanges() => Snapshot(changes);
 
     public Model SetAttribute(string key, object? value)

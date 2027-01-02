@@ -1064,14 +1064,14 @@ public sealed partial class SqliteQueryBuilder(string table)
         Offset(((long)page - 1) * perPage).Limit(perPage);
 
     public SqliteQueryBuilder ForPageBeforeId(int perPage = 15, long? lastId = 0, string column = "id") =>
-        PageById(perPage, lastId, column, before: true);
+        PageByKey(perPage, lastId, column, before: true);
 
     public SqliteQueryBuilder ForPageAfterId(int perPage = 15, long? lastId = 0, string column = "id") =>
-        PageById(perPage, lastId, column, before: false);
+        PageByKey(perPage, lastId, column, before: false);
 
-    private SqliteQueryBuilder PageById(int perPage, long? lastId, string column, bool before)
+    internal SqliteQueryBuilder PageByKey(long perPage, object? lastId, string column, bool before)
     {
-        if (lastId.HasValue) Where(column, before ? "<" : ">", lastId.Value);
+        if (lastId is not null) Where(column, before ? "<" : ">", lastId);
         else WhereNotNull(column);
         orders.RemoveAll(order => order.Column == column);
         return OrderBy(column, before ? "desc" : "asc").Limit(perPage);

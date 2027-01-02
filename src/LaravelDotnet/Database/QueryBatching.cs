@@ -29,8 +29,8 @@ internal static class QueryBatching
             if (size == 0) yield break;
             var items = read(checked((page - 1) * count + skip), size);
             var returned = items.Count;
-            for (var index = 0; index < returned; index++) yield return items[index];
-            items = Array.Empty<T>();
+            try { for (var index = 0; index < returned; index++) yield return items[index]; }
+            finally { items = Array.Empty<T>(); }
             if (remaining.HasValue) remaining = Math.Max(remaining.Value - returned, 0);
             if (returned < count) yield break;
             page = checked(page + 1);
