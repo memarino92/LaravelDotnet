@@ -336,6 +336,10 @@ static async Task VerifyPackagedConsoleCommandsAsync()
             .SelectRaw("substr(created_at, 1, 4) as year").SelectRaw("count(*) as total").GroupBy(new PackagedSqlValue("substr(created_at, 1, 4)"))
             .Having(new PackagedSqlValue("count(*)"), ">", 3).Get();
         if (packagedExpressionColumns.Count != 1 || !Equals(packagedExpressionColumns[0]["id"], 2L) || packagedExpressionGroups.Count != 1) throw new Exception("Packaged expression columns lost null, column, range, grouping or HAVING handling.");
+        var packagedBitwise = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb).Where("id", "&", 1).Get();
+        var packagedBitwiseGroup = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb)
+            .SelectRaw("max(id) as flags").GroupByRaw("substr(created_at, 1, 4)").Having("flags", "&", 4).Get();
+        if (packagedBitwise.Count != 2 || packagedBitwiseGroup.Count != 1) throw new Exception("Packaged bitwise predicates lost WHERE or grouped HAVING behavior.");
     }
     var packagedCursorPage = new LaravelDotnet.Pagination.CursorPaginator<int>(new[] { 1, 2, 3 }, 2, id => new Dictionary<string, object?> { ["id"] = id }, null, new Dictionary<string, object?> { ["path"] = "/items/", ["cursorName"] = "after" });
     if (packagedCursorPage.NextPageUrl != "/items?after=" + packagedCursorPage.NextCursor!.Encode() || packagedCursorPage.ToDictionary()["prev_cursor"] is not null) throw new Exception("Packaged cursor paginator lost URL metadata.");

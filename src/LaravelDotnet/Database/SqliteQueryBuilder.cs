@@ -452,7 +452,7 @@ public sealed partial class SqliteQueryBuilder
 
     private static string CompileSqlComparison(string identifier, string comparison, object? value, Func<object?, string> bind, bool jsonSelector = false)
     {
-        if (comparison != "<=>") ValidateComparison(comparison);
+        if (comparison != "<=>") ValidateComparisonOperand(comparison, value);
         if (value is null or DBNull)
         {
             var condition = comparison switch
@@ -963,8 +963,15 @@ public sealed partial class SqliteQueryBuilder
 
     private static void ValidateComparison(string comparison)
     {
-        if (comparison is not ("=" or "==" or "!=" or "<>" or "<" or "<=" or ">" or ">=" or "like" or "not like"))
+        if (comparison is not ("=" or "==" or "!=" or "<>" or "<" or "<=" or ">" or ">=" or "like" or "not like" or "&" or "|" or "<<" or ">>"))
             throw new ArgumentException("Expected a comparison operator.", nameof(comparison));
+    }
+
+    private static void ValidateComparisonOperand(string comparison, object? value)
+    {
+        ValidateComparison(comparison);
+        if ((value is null or DBNull) && (comparison is "&" or "|" or "<<" or ">>"))
+            throw new ArgumentException("Illegal operator and value combination.", nameof(value));
     }
 
     public SqliteQueryBuilder WhereNull(params string[] columns) => AddNullChecks("and", "is null", columns);
@@ -1010,7 +1017,7 @@ public sealed partial class SqliteQueryBuilder
 
     private SqliteQueryBuilder AddHaving(string conjunction, string column, string comparison, object? value)
     {
-        ValidateComparison(comparison);
+        ValidateComparisonOperand(comparison, value);
         return AddHavingCondition(conjunction, $"{Wrap(column)} {comparison} {BindHaving(value)}");
     }
 

@@ -844,3 +844,16 @@ var items = Model.Query<Item>(connection).WhereNull(new SqlExpression("nullif(sc
 Expression columns and groups add no bindings of their own; comparison values and range bounds keep their normal WHERE/HAVING parameter namespaces. A condition-marker expression in the first ordinary HAVING argument retains native condition dispatch. Use parentheses within an expression when its SQL precedence requires them.
 
 The metadata generator validates signatures across every `SqliteQueryBuilder` partial file and generates the matching model APIs. The `expression-columns` fixture expands pinned column/null/range/grouping/HAVING tests into 240 native raw/model cases across built-in, custom and condition expressions, comparing SQL, bindings and rows. Additional checks cover invalid-list isolation, snapshots and parameterless compatibility.
+
+
+### SQLite bitwise predicates
+
+The comparison APIs accept SQLite's `&`, `|`, `<<` and `>>` operators in raw/model WHERE, negated WHERE, column comparisons and HAVING clauses. SQLite evaluates the integer result as the clause's truth value; zero/null results do not satisfy a clause. Values use ordinary bindings or explicit SQL expressions.
+
+```csharp
+var writable = Model.Query<User>(connection).Where("permissions", "&", 2).Get();
+```
+
+Masks and shifts retain SQLite's signed 64-bit behavior, including negative shift counts and counts at/above the word width. Literal null operands are rejected for ordinary WHERE/HAVING operator/value calls before mutation, matching Laravel's argument validation. SQL-expression nulls and nullable columns retain the database's null behavior. Operators unsupported by SQLite, such as `^`, remain rejected.
+
+The `sqlite-bitwise` fixture expands the pinned `DatabaseQueryBuilderTest::testBitwiseOperators` into 512 raw/model cases across conjunctions, negation, column comparisons, grouped HAVING, bound/expression operands, signed boundaries and shifts. It compares native SQL, bindings and rows, and records 16 native null-operand rejection cases with unchanged query SQL.
