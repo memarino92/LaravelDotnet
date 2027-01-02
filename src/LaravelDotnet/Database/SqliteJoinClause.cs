@@ -6,7 +6,9 @@ public sealed partial class SqliteJoinClause
 
     private readonly string scope;
     private int nextGroup;
-    internal List<(string Name, object Value)> Bindings { get; } = [];
+    private readonly List<(string Name, object Value)> ownBindings = [];
+    private readonly List<(string Name, object Value)> nestedBindings = [];
+    internal IEnumerable<(string Name, object Value)> Bindings => nestedBindings.Concat(ownBindings);
 
     internal SqliteJoinClause(int scope) : this(scope.ToString(System.Globalization.CultureInfo.InvariantCulture)) { }
 
@@ -22,7 +24,7 @@ public sealed partial class SqliteJoinClause
         var nested = new SqliteJoinClause(FormattableString.Invariant($"{scope}_g{nextGroup++}"));
         configure(nested);
         if (nested.conditions.Count == 0) return this;
-        Bindings.AddRange(nested.Bindings);
+        ownBindings.AddRange(nested.Bindings);
         return Append(conjunction, $"({string.Join(" ", nested.conditions)})");
     }
 
@@ -37,8 +39,8 @@ public sealed partial class SqliteJoinClause
     private string Bind(object? value)
     {
         if (value is ISqlExpression expression) return SqlExpressionText.Capture(expression);
-        var name = FormattableString.Invariant($"@j{scope}_{Bindings.Count}");
-        Bindings.Add((name, value ?? DBNull.Value));
+        var name = FormattableString.Invariant($"@j{scope}_{ownBindings.Count}");
+        ownBindings.Add((name, value ?? DBNull.Value));
         return name;
     }
 

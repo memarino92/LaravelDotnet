@@ -947,3 +947,9 @@ The shared importer assigns join-local parameter names while preserving quoted t
 Join `WhereExists`, `WhereNotExists`, `OrWhereExists` and `OrWhereNotExists` accept raw builders, callbacks and scoped model sources. Correlated predicates and nested membership sources use independent join-local bindings. Source callbacks run when compiled; SQL and model scopes are captured during join configuration.
 
 The `join-existence` fixture expands pinned basic/advanced join subquery conditions into 80 native raw/model scenarios, comparing SQL, bindings and joined rows across correlated sources, inner/left joins, negation, conjunctions, model scopes and nested membership. Scoped model SQL comparisons normalize the existing .NET scope grouping/qualification. Additional checks cover callback timing, comments, snapshots and nested binding isolation.
+
+### Nested joined tables
+
+Join callbacks can add inner, left, right and cross joins to their table, using column shorthand, explicit comparisons or child callbacks. `JoinWhere`, `LeftJoinWhere` and `RightJoinWhere` add value conditions. The compiler groups joined tables in parentheses, recursively, and supports ordinary or derived parent sources. Nested join expressions and existence subqueries retain the same APIs.
+
+Bindings from nested tables precede parent ON-condition bindings regardless of registration order, matching Laravel. Child and condition groups have separate parameter namespaces. The `nested-joins` fixture expands pinned single/multiple nested joins and advanced correlated conditions into 192 native raw/model cases, comparing rendered SQL, ordered bindings and rows across join kinds, derived parents, multiple nesting levels and registration order. Additional checks cover shorthand/value/cross APIs and rejected child isolation.

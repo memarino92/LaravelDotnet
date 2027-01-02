@@ -332,7 +332,8 @@ public sealed partial class SqliteQueryBuilder
             bindings.Add((name, value ?? DBNull.Value));
             return name;
         });
-        joins.Add($"{kind} join ({sql}) as {Wrap(alias)}{clause.Compile()}");
+        var source = $"({sql}) as {Wrap(alias)}";
+        joins.Add($"{kind} join {clause.CompileTable(source)}{clause.Compile()}");
         bindings.AddRange(clause.Bindings);
         return this;
     }
@@ -357,7 +358,7 @@ public sealed partial class SqliteQueryBuilder
     {
         var clause = new SqliteJoinClause(nextJoinScope++);
         configure(clause);
-        joins.Add($"{kind} join {Wrap(table)}{clause.Compile()}");
+        joins.Add($"{kind} join {clause.CompileTable(Wrap(table))}{clause.Compile()}");
         bindings.AddRange(clause.Bindings);
         return this;
     }
