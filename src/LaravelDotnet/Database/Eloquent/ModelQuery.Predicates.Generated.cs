@@ -605,4 +605,84 @@ public partial class ModelQuery<T> where T : Model, new()
     {
         QueryBuilder.OrWhereNotLike(column, pattern, caseSensitive); return this;
     }
+    public ModelQuery<T> WhereDate(ISqlExpression column, object value)
+    {
+        QueryBuilder.WhereDate(column, value); return this;
+    }
+    public ModelQuery<T> WhereDate(ISqlExpression column, string comparison, object value)
+    {
+        QueryBuilder.WhereDate(column, comparison, value); return this;
+    }
+    public ModelQuery<T> OrWhereDate(ISqlExpression column, object value)
+    {
+        QueryBuilder.OrWhereDate(column, value); return this;
+    }
+    public ModelQuery<T> OrWhereDate(ISqlExpression column, string comparison, object value)
+    {
+        QueryBuilder.OrWhereDate(column, comparison, value); return this;
+    }
+    public ModelQuery<T> WhereTime(ISqlExpression column, object value)
+    {
+        QueryBuilder.WhereTime(column, value); return this;
+    }
+    public ModelQuery<T> WhereTime(ISqlExpression column, string comparison, object value)
+    {
+        QueryBuilder.WhereTime(column, comparison, value); return this;
+    }
+    public ModelQuery<T> OrWhereTime(ISqlExpression column, object value)
+    {
+        QueryBuilder.OrWhereTime(column, value); return this;
+    }
+    public ModelQuery<T> OrWhereTime(ISqlExpression column, string comparison, object value)
+    {
+        QueryBuilder.OrWhereTime(column, comparison, value); return this;
+    }
+    public ModelQuery<T> WhereDay(ISqlExpression column, object value)
+    {
+        QueryBuilder.WhereDay(column, value); return this;
+    }
+    public ModelQuery<T> WhereDay(ISqlExpression column, string comparison, object value)
+    {
+        QueryBuilder.WhereDay(column, comparison, value); return this;
+    }
+    public ModelQuery<T> OrWhereDay(ISqlExpression column, object value)
+    {
+        QueryBuilder.OrWhereDay(column, value); return this;
+    }
+    public ModelQuery<T> OrWhereDay(ISqlExpression column, string comparison, object value)
+    {
+        QueryBuilder.OrWhereDay(column, comparison, value); return this;
+    }
+    public ModelQuery<T> WhereMonth(ISqlExpression column, object value)
+    {
+        QueryBuilder.WhereMonth(column, value); return this;
+    }
+    public ModelQuery<T> WhereMonth(ISqlExpression column, string comparison, object value)
+    {
+        QueryBuilder.WhereMonth(column, comparison, value); return this;
+    }
+    public ModelQuery<T> OrWhereMonth(ISqlExpression column, object value)
+    {
+        QueryBuilder.OrWhereMonth(column, value); return this;
+    }
+    public ModelQuery<T> OrWhereMonth(ISqlExpression column, string comparison, object value)
+    {
+        QueryBuilder.OrWhereMonth(column, comparison, value); return this;
+    }
+    public ModelQuery<T> WhereYear(ISqlExpression column, object value)
+    {
+        QueryBuilder.WhereYear(column, value); return this;
+    }
+    public ModelQuery<T> WhereYear(ISqlExpression column, string comparison, object value)
+    {
+        QueryBuilder.WhereYear(column, comparison, value); return this;
+    }
+    public ModelQuery<T> OrWhereYear(ISqlExpression column, object value)
+    {
+        QueryBuilder.OrWhereYear(column, value); return this;
+    }
+    public ModelQuery<T> OrWhereYear(ISqlExpression column, string comparison, object value)
+    {
+        QueryBuilder.OrWhereYear(column, comparison, value); return this;
+    }
 }

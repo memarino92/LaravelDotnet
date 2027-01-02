@@ -748,5 +748,105 @@
     "name": "OrWhereNotLike",
     "parameters": "ISqlExpression column, string pattern, bool caseSensitive = false",
     "arguments": "column, pattern, caseSensitive"
+  },
+  {
+    "name": "WhereDate",
+    "parameters": "ISqlExpression column, object value",
+    "arguments": "column, value"
+  },
+  {
+    "name": "WhereDate",
+    "parameters": "ISqlExpression column, string comparison, object value",
+    "arguments": "column, comparison, value"
+  },
+  {
+    "name": "OrWhereDate",
+    "parameters": "ISqlExpression column, object value",
+    "arguments": "column, value"
+  },
+  {
+    "name": "OrWhereDate",
+    "parameters": "ISqlExpression column, string comparison, object value",
+    "arguments": "column, comparison, value"
+  },
+  {
+    "name": "WhereTime",
+    "parameters": "ISqlExpression column, object value",
+    "arguments": "column, value"
+  },
+  {
+    "name": "WhereTime",
+    "parameters": "ISqlExpression column, string comparison, object value",
+    "arguments": "column, comparison, value"
+  },
+  {
+    "name": "OrWhereTime",
+    "parameters": "ISqlExpression column, object value",
+    "arguments": "column, value"
+  },
+  {
+    "name": "OrWhereTime",
+    "parameters": "ISqlExpression column, string comparison, object value",
+    "arguments": "column, comparison, value"
+  },
+  {
+    "name": "WhereDay",
+    "parameters": "ISqlExpression column, object value",
+    "arguments": "column, value"
+  },
+  {
+    "name": "WhereDay",
+    "parameters": "ISqlExpression column, string comparison, object value",
+    "arguments": "column, comparison, value"
+  },
+  {
+    "name": "OrWhereDay",
+    "parameters": "ISqlExpression column, object value",
+    "arguments": "column, value"
+  },
+  {
+    "name": "OrWhereDay",
+    "parameters": "ISqlExpression column, string comparison, object value",
+    "arguments": "column, comparison, value"
+  },
+  {
+    "name": "WhereMonth",
+    "parameters": "ISqlExpression column, object value",
+    "arguments": "column, value"
+  },
+  {
+    "name": "WhereMonth",
+    "parameters": "ISqlExpression column, string comparison, object value",
+    "arguments": "column, comparison, value"
+  },
+  {
+    "name": "OrWhereMonth",
+    "parameters": "ISqlExpression column, object value",
+    "arguments": "column, value"
+  },
+  {
+    "name": "OrWhereMonth",
+    "parameters": "ISqlExpression column, string comparison, object value",
+    "arguments": "column, comparison, value"
+  },
+  {
+    "name": "WhereYear",
+    "parameters": "ISqlExpression column, object value",
+    "arguments": "column, value"
+  },
+  {
+    "name": "WhereYear",
+    "parameters": "ISqlExpression column, string comparison, object value",
+    "arguments": "column, comparison, value"
+  },
+  {
+    "name": "OrWhereYear",
+    "parameters": "ISqlExpression column, object value",
+    "arguments": "column, value"
+  },
+  {
+    "name": "OrWhereYear",
+    "parameters": "ISqlExpression column, string comparison, object value",
+    "arguments": "column, comparison, value"
   }
 ]

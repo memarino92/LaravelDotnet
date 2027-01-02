@@ -923,3 +923,9 @@ The existing string, array and nested predicate callback overloads retain their 
 `WhereLike`, `WhereNotLike`, `OrWhereLike` and `OrWhereNotLike` accept `ISqlExpression` columns on raw and model builders. Expression text is captured when configured. Case-insensitive matching uses SQLite LIKE; case-sensitive matching uses the existing Laravel GLOB conversion, escaping literal `*`/`?` and converting `%`/`_` wildcards. Boolean condition contracts remain ordinary operands for these methods.
 
 The `expression-patterns` fixture expands pinned `testWhereLikeClauseSqlite` into 384 raw/model cases, comparing native rendered SQL, bindings and IDs across expression columns, nulls, Unicode, wildcard literals, conjunctions, negation and both case modes. Generated forwarding metadata checks the model APIs.
+
+### Calendar predicates with expression columns
+
+Date, time, day, month and year predicates accept `ISqlExpression` columns, with explicit comparisons or equality shorthand and matching `Or` variants on raw/model builders. They reuse existing normalization for scalar values, dates, times, offsets and expression values. Column expressions are captured when configured; invalid expressions do not add bindings.
+
+The `expression-calendar` fixture expands the pinned SQLite calendar tests into 360 native raw/model scenarios across coalesced and shifted timestamps, date/time/calendar parts, null source values, value kinds and conjunctions, comparing rendered SQL, bindings and selected IDs. The model forwarding generator checks all twenty overloads.
