@@ -7,8 +7,7 @@ public partial class OutputStyle
 {
     public ConsoleTable CreateTable()
     {
-        var channel = output as ConsoleOutput ?? this as ConsoleOutput;
-        TextWriter writer = channel is not null ? channel.Section() : output is OutputStyle style ? style : new TableOutput(this);
+        var writer = GetStyledHelperOutput();
         var tableStyle = ConsoleTable.GetStyleDefinition("symfony-style-guide").Clone();
         tableStyle.CellHeaderFormat = "<info>%s</info>";
         return new ConsoleTable(writer).SetStyle(tableStyle);
@@ -48,7 +47,12 @@ public partial class OutputStyle
 
     // A TextWriter has no formatter/verbosity of its own. This adapter supplies the
     // live underlying-output contract while keeping table writes outside style history.
-    private sealed class TableOutput(OutputStyle owner) : OutputStyle(owner.output)
+    private TextWriter GetStyledHelperOutput()
+    {
+        var channel = output as ConsoleOutput ?? this as ConsoleOutput;
+        return channel is not null ? channel.Section() : output is OutputStyle style ? style : new StyleHelperOutput(this);
+    }
+    private sealed class StyleHelperOutput(OutputStyle owner) : OutputStyle(owner.output)
     {
         public override ConsoleFormatter Formatter { get => owner.Formatter; set => owner.Formatter = value; }
         public override ConsoleVerbosity Verbosity { get => owner.Verbosity; set => owner.Verbosity = value; }

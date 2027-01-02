@@ -49,8 +49,9 @@ public partial class OutputStyle : TextWriter
     public bool IsVerbose => Verbosity >= ConsoleVerbosity.Verbose;
     public bool IsVeryVerbose => Verbosity >= ConsoleVerbosity.VeryVerbose;
     public bool IsDebug => Verbosity >= ConsoleVerbosity.Debug;
-    public int NewLinesWritten => output is OutputStyle style ? style.NewLinesWritten : newLinesWritten;
-    public bool NewLineWritten => newLineWritten || output is OutputStyle { NewLineWritten: true };
+    private OutputStyle? NestedNewLineSource => output is OutputStyle style and not (ConsoleOutput or BufferedOutput or ConsoleSectionOutput) ? style : null;
+    public int NewLinesWritten => NestedNewLineSource?.NewLinesWritten ?? newLinesWritten;
+    public bool NewLineWritten => newLineWritten || NestedNewLineSource is { NewLineWritten: true };
 
     public void WriteMessage(string message, bool newline = false, ConsoleVerbosity minimum = ConsoleVerbosity.Normal)
     {

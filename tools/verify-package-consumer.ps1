@@ -206,6 +206,16 @@ static async Task VerifyPackagedConsoleCommandsAsync()
     }
     if (ConsoleOutputWrapper.Wrap("one two", 3, "$1") != "one$1two" || ConsoleOutputWrapper.Wrap("日本語", 4) != "日本\n語") throw new Exception("Packaged output wrapping lost custom breaks or wide columns.");
     if (ConsoleOutputWrapper.Wrap("https://example.com/", 3) != "https://example.com/" || ConsoleOutputWrapper.Wrap(new byte[] { 0x61, 0xff, 0x62 }, 2) != "a�\nb") throw new Exception("Packaged output wrapping lost URL preservation or malformed UTF-8 replacement.");
+    using (var packagedTreeBuffer = new StringWriter { NewLine = "\n" })
+    {
+        var packagedTreeRoot = new ConsoleTreeNode("Root").AddChild("Child");
+        using var packagedConsoleTree = ConsoleTree.CreateTree(packagedTreeBuffer, packagedTreeRoot, style: ConsoleTreeStyle.BoxDouble());
+        packagedConsoleTree.Render();
+        if (packagedTreeBuffer.ToString() != "Root\n╚═ Child\n" || packagedTreeRoot.Count != 1) throw new Exception("Packaged tree models or branch styles changed.");
+        using var packagedTreeStyle = new OutputStyle(packagedTreeBuffer);
+        packagedTreeStyle.Tree(new Dictionary<string, object?> { ["Branch"] = new[] { "Leaf" } }, "Application");
+        if (!packagedTreeBuffer.ToString().Contains("Application\n└── Branch\n    └── Leaf\n")) throw new Exception("Packaged style-guide trees lost nested values.");
+    }
     using (var styleTableBuffer = new StringWriter { NewLine = "\n" })
     {
         using var styleTables = new OutputStyle(styleTableBuffer);
