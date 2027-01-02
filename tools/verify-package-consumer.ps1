@@ -222,6 +222,8 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         var packagedQueryPage = new LaravelDotnet.Database.SqliteQueryBuilder("items").OrderBy("id").SimplePaginate(packagedSimpleDb, 2);
         if (packagedQueryPage.Count != 2 || !packagedQueryPage.HasMorePages) throw new Exception("Packaged simple query pagination lost look-ahead delivery.");
     }
+    var packagedCountLinks = new LaravelDotnet.Pagination.LengthAwarePaginator<int>(new[] { 2 }, 3, 1, 2).LinkCollection();
+    if (!Equals(packagedCountLinks[0]["page"], 1L) || !Equals(packagedCountLinks[^1]["page"], 3L)) throw new Exception("Packaged count-aware links lost page metadata.");
     var packagedSimplePage = new LaravelDotnet.Pagination.Paginator<int>(new[] { 3, 4, 5 }, 2, 2);
     if (!packagedSimplePage.HasMorePages || packagedSimplePage.Count != 2 || packagedSimplePage.NextPageUrl != "/?page=3" || packagedSimplePage.FirstItem != 3) throw new Exception("Packaged simple paginator lost look-ahead metadata.");
     var packagedProcessResult = await new ConsoleProcessHelper().MustRunAsync(TextWriter.Null, new ConsoleProcess("dotnet", new[] { "--version" }, timeout: TimeSpan.FromSeconds(20)));

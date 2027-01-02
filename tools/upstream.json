@@ -3906,6 +3906,27 @@
         "laravel/framework/src/Illuminate/Pagination/AbstractPaginator.php": "116a8a701ed0e6b3dc37227180086de97a5df74b8ad679832c90de38cbb286a1",
         "laravel/framework/src/Illuminate/Database/Eloquent/Model.php": "6cc643f12225f160a2005735cb33a33ac248d6834cd396ae99cfd4d1e2b2d4b2"
       }
+    },
+    "model-pagination-counts": {
+      "exporter": "export-model-pagination-counts.php",
+      "reference": true,
+      "referenceFramework": true,
+      "files": {
+        "tests/Database/DatabaseEloquentSoftDeletesIntegrationTest.php": "e441eac9030601bd15a2191cb15ac1633f6fd601499fe393ee19ac1f68a16aff",
+        "tests/Pagination/LengthAwarePaginatorTest.php": "3807372c57422203734e2b9cdd57d5217b5cf93abc01a188c891aa2fd977c920"
+      },
+      "runtimeFiles": {
+        "laravel/framework/src/Illuminate/Database/Query/Builder.php": "8e3418e3944fdb86165d85a97ec5e611a7c1473add47705124ae4132d96411a3",
+        "laravel/framework/src/Illuminate/Database/Eloquent/Builder.php": "fd227cbfe507575d339e3ddd93f2fe51c6dd9d1b7e0ca73e9a19caffe2287faa",
+        "laravel/framework/src/Illuminate/Database/Eloquent/SoftDeletingScope.php": "50e277d4e57713bcb8a73dfdab6cf3371a85296857b5d47c7d6f609dba9bd414",
+        "laravel/framework/src/Illuminate/Database/Eloquent/SoftDeletes.php": "8b2e86482b44cad900e57bf26b0eb8153a3c32d42b3f7600c06976de305d113c",
+        "laravel/framework/src/Illuminate/Pagination/Paginator.php": "71c282222fc5e90a13fffc7d66ea3dfaa26549eda5f21861c8d52aa4a9d9fcda",
+        "laravel/framework/src/Illuminate/Pagination/AbstractPaginator.php": "116a8a701ed0e6b3dc37227180086de97a5df74b8ad679832c90de38cbb286a1",
+        "laravel/framework/src/Illuminate/Database/Eloquent/Model.php": "6cc643f12225f160a2005735cb33a33ac248d6834cd396ae99cfd4d1e2b2d4b2",
+        "laravel/framework/src/Illuminate/Pagination/LengthAwarePaginator.php": "283fd82d4b59a69bdbad6ba44f5a6655a8dd2c46935c79c1acd994fb7ee5ff66",
+        "laravel/framework/src/Illuminate/Pagination/UrlWindow.php": "90300aee65503bcdeb73b5a11ef4ad602c0080e1ab952b53481a2f4dc55753d6",
+        "laravel/framework/src/Illuminate/Translation/lang/en/pagination.php": "5c9bed6d2c965666d0c8b9f17f93f87cbfc7a240ead19b3b061764e8238e219f"
+      }
     }
   }
 }
