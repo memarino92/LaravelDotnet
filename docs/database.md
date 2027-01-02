@@ -749,4 +749,19 @@ var departments = Model.Query<Sale>(connection).Select("department")
 
 Raw grouping, HAVING and ordering each maintain their own binding namespace. `Reorder()` clears ordinary and compound order bindings; `Reorder(column, direction)` replaces them. Grouped pagination counts retain grouping/HAVING bindings and omit ordering with its bindings.
 
-The 26 forwarding overloads are reviewed in `tools/model-clause-forwarders.json`. The existing generator handles both metadata sets by default; use `python tools/generate-model-predicate-forwarders.py --group clauses` to regenerate only these clauses. Its `--check` mode validates source signatures and generated output for both groups. The `model-clauses` reference fixture expands Laravel's pinned grouping, ordering, reordering, ordinary/nested/raw HAVING tests into 168 native Eloquent scenarios, comparing SQL, bindings, hydrated attributes and pagination counts.
+The 26 forwarding overloads are reviewed in `tools/model-clause-forwarders.json`. The existing generator handles all metadata sets by default; use `python tools/generate-model-predicate-forwarders.py --group clauses` to regenerate only these clauses. Its `--check` mode validates source signatures and generated output for all groups. The `model-clauses` reference fixture expands Laravel's pinned grouping, ordering, reordering, ordinary/nested/raw HAVING tests into 168 native Eloquent scenarios, comparing SQL, bindings, hydrated attributes and pagination counts.
+
+
+### Model joins
+
+Typed model queries expose inner, left, right and cross table joins, ON callbacks, literal-value join predicates and subquery joins. `JoinSub`, `LeftJoinSub`, `RightJoinSub` and `CrossJoinSub` accept raw query builders or typed model sources. Model sources apply read preparation/scopes through `ToBase` before capturing independent SQL and bindings. Joined rows hydrate the outer model type.
+
+```csharp
+var activeOrders = Model.Query<Order>(connection).Where("active", 1);
+var users = Model.Query<User>(connection).Select("users.*")
+    .JoinSub(activeOrders, "orders", "users.id", "orders.user_id").Get();
+```
+
+Choose explicit projections when joined tables expose overlapping column names. Repeated joined rows remain repeated models unless the query requests `Distinct`. ON callbacks receive `SqliteJoinClause`; its column comparisons and bound value predicates remain separate from outer WHERE bindings. Right joins require SQLite support for that join type.
+
+The 35 overloads are generated from `tools/model-join-forwarders.json`. Entries marked `modelSource` also generate a constrained model-source overload through the common snapshot helper. Regenerate all groups with `python tools/generate-model-predicate-forwarders.py`, or select `--group joins`. The `model-joins` fixture expands pinned Laravel basic/cross/subquery join tests into 69 native Eloquent scenarios, comparing SQL, bindings, hydrated attributes and counts for table, callback and scoped subquery sources, including unmatched rows.

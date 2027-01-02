@@ -1,0 +1,137 @@
+[
+  {
+    "name": "JoinSub",
+    "parameters": "SqliteQueryBuilder query, string alias, string first, string second",
+    "arguments": "query, alias, first, second",
+    "modelSource": true
+  },
+  {
+    "name": "JoinSub",
+    "parameters": "SqliteQueryBuilder query, string alias, string first, string comparison, string second",
+    "arguments": "query, alias, first, comparison, second",
+    "modelSource": true
+  },
+  {
+    "name": "JoinSub",
+    "parameters": "SqliteQueryBuilder query, string alias, Action<SqliteJoinClause> configure",
+    "arguments": "query, alias, configure",
+    "modelSource": true
+  },
+  {
+    "name": "LeftJoinSub",
+    "parameters": "SqliteQueryBuilder query, string alias, string first, string second",
+    "arguments": "query, alias, first, second",
+    "modelSource": true
+  },
+  {
+    "name": "LeftJoinSub",
+    "parameters": "SqliteQueryBuilder query, string alias, string first, string comparison, string second",
+    "arguments": "query, alias, first, comparison, second",
+    "modelSource": true
+  },
+  {
+    "name": "LeftJoinSub",
+    "parameters": "SqliteQueryBuilder query, string alias, Action<SqliteJoinClause> configure",
+    "arguments": "query, alias, configure",
+    "modelSource": true
+  },
+  {
+    "name": "RightJoinSub",
+    "parameters": "SqliteQueryBuilder query, string alias, string first, string second",
+    "arguments": "query, alias, first, second",
+    "modelSource": true
+  },
+  {
+    "name": "RightJoinSub",
+    "parameters": "SqliteQueryBuilder query, string alias, string first, string comparison, string second",
+    "arguments": "query, alias, first, comparison, second",
+    "modelSource": true
+  },
+  {
+    "name": "RightJoinSub",
+    "parameters": "SqliteQueryBuilder query, string alias, Action<SqliteJoinClause> configure",
+    "arguments": "query, alias, configure",
+    "modelSource": true
+  },
+  {
+    "name": "CrossJoinSub",
+    "parameters": "SqliteQueryBuilder query, string alias",
+    "arguments": "query, alias",
+    "modelSource": true
+  },
+  {
+    "name": "Join",
+    "parameters": "string table, string first, string second",
+    "arguments": "table, first, second"
+  },
+  {
+    "name": "Join",
+    "parameters": "string table, string first, string comparison, string second",
+    "arguments": "table, first, comparison, second"
+  },
+  {
+    "name": "LeftJoin",
+    "parameters": "string table, string first, string second",
+    "arguments": "table, first, second"
+  },
+  {
+    "name": "LeftJoin",
+    "parameters": "string table, string first, string comparison, string second",
+    "arguments": "table, first, comparison, second"
+  },
+  {
+    "name": "Join",
+    "parameters": "string table, Action<SqliteJoinClause> configure",
+    "arguments": "table, configure"
+  },
+  {
+    "name": "LeftJoin",
+    "parameters": "string table, Action<SqliteJoinClause> configure",
+    "arguments": "table, configure"
+  },
+  {
+    "name": "JoinWhere",
+    "parameters": "string table, string column, string comparison, object? value",
+    "arguments": "table, column, comparison, value"
+  },
+  {
+    "name": "LeftJoinWhere",
+    "parameters": "string table, string column, string comparison, object? value",
+    "arguments": "table, column, comparison, value"
+  },
+  {
+    "name": "RightJoinWhere",
+    "parameters": "string table, string column, string comparison, object? value",
+    "arguments": "table, column, comparison, value"
+  },
+  {
+    "name": "CrossJoin",
+    "parameters": "string table",
+    "arguments": "table"
+  },
+  {
+    "name": "CrossJoin",
+    "parameters": "string table, string first, string comparison, string second",
+    "arguments": "table, first, comparison, second"
+  },
+  {
+    "name": "CrossJoin",
+    "parameters": "string table, Action<SqliteJoinClause> configure",
+    "arguments": "table, configure"
+  },
+  {
+    "name": "RightJoin",
+    "parameters": "string table, string first, string second",
+    "arguments": "table, first, second"
+  },
+  {
+    "name": "RightJoin",
+    "parameters": "string table, string first, string comparison, string second",
+    "arguments": "table, first, comparison, second"
+  },
+  {
+    "name": "RightJoin",
+    "parameters": "string table, Action<SqliteJoinClause> configure",
+    "arguments": "table, configure"
+  }
+]

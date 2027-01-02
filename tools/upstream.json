@@ -4464,6 +4464,31 @@
         "laravel/framework/src/Illuminate/Database/Query/Grammars/SQLiteGrammar.php": "578b43790fef1197c09e5f400a985c9805a6bc064f7490c7d6d7d406dd54543d",
         "laravel/framework/src/Illuminate/Database/Concerns/CompilesJsonPaths.php": "03125f90497db03a88e569f6620a4fbeefa19fdcfc3848bf663abdf961b75216"
       }
+    },
+    "model-joins": {
+      "exporter": "export-model-joins.php",
+      "reference": true,
+      "referenceFramework": true,
+      "files": {
+        "tests/Database/DatabaseQueryBuilderTest.php": "756391d628bd42f3cfb5d2a5d0545157fdb666ccb9826e88865c7450bea9a680"
+      },
+      "runtimeFiles": {
+        "laravel/framework/src/Illuminate/Database/Query/Builder.php": "8e3418e3944fdb86165d85a97ec5e611a7c1473add47705124ae4132d96411a3",
+        "laravel/framework/src/Illuminate/Database/Eloquent/Builder.php": "fd227cbfe507575d339e3ddd93f2fe51c6dd9d1b7e0ca73e9a19caffe2287faa",
+        "laravel/framework/src/Illuminate/Database/Eloquent/SoftDeletingScope.php": "50e277d4e57713bcb8a73dfdab6cf3371a85296857b5d47c7d6f609dba9bd414",
+        "laravel/framework/src/Illuminate/Database/Eloquent/SoftDeletes.php": "8b2e86482b44cad900e57bf26b0eb8153a3c32d42b3f7600c06976de305d113c",
+        "laravel/framework/src/Illuminate/Pagination/Paginator.php": "71c282222fc5e90a13fffc7d66ea3dfaa26549eda5f21861c8d52aa4a9d9fcda",
+        "laravel/framework/src/Illuminate/Pagination/AbstractPaginator.php": "116a8a701ed0e6b3dc37227180086de97a5df74b8ad679832c90de38cbb286a1",
+        "laravel/framework/src/Illuminate/Database/Eloquent/Model.php": "6cc643f12225f160a2005735cb33a33ac248d6834cd396ae99cfd4d1e2b2d4b2",
+        "laravel/framework/src/Illuminate/Database/Eloquent/Concerns/HasAttributes.php": "eb90bf3cde32e5ccea0755f469b02e8a1ccf871f229a92a1cc58038f02b0c971",
+        "laravel/framework/src/Illuminate/Database/Concerns/BuildsQueries.php": "ef9bee26ee9f239ffe174d56c769a4cdc8e4eb243a14d9759339d7aadb71105c",
+        "laravel/framework/src/Illuminate/Pagination/CursorPaginator.php": "06b67c4661ba37c762f325143f5ee57d8e2f040939f0d633ad8402e796a47321",
+        "laravel/framework/src/Illuminate/Pagination/AbstractCursorPaginator.php": "24357cd0ae530e765c028c872a7ae8b47d83c66b6fffc09568ab32cfe6705929",
+        "laravel/framework/src/Illuminate/Pagination/Cursor.php": "29b8ae08874fef361935814f11cf5cb4735bff3584788b1f9eae1bad5cf95ac5",
+        "laravel/framework/src/Illuminate/Database/Query/Grammars/Grammar.php": "f5b0f64f8cfdd047692115a457ab81c4629787fe6c9eb3f61eefb615ca89e245",
+        "laravel/framework/src/Illuminate/Database/Query/Grammars/SQLiteGrammar.php": "578b43790fef1197c09e5f400a985c9805a6bc064f7490c7d6d7d406dd54543d",
+        "laravel/framework/src/Illuminate/Database/Concerns/CompilesJsonPaths.php": "03125f90497db03a88e569f6620a4fbeefa19fdcfc3848bf663abdf961b75216"
+      }
     }
   }
 }

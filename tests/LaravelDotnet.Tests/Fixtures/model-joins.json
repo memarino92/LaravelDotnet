@@ -1,0 +1,2749 @@
+{
+    "cases": [
+        {
+            "shape": "inner",
+            "sourceKind": "builder",
+            "minimum": 0,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" inner join \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                0,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                }
+            ],
+            "count": 3
+        },
+        {
+            "shape": "inner",
+            "sourceKind": "builder",
+            "minimum": 20,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" inner join \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                20,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                }
+            ],
+            "count": 3
+        },
+        {
+            "shape": "inner",
+            "sourceKind": "builder",
+            "minimum": 50,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" inner join \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                50,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                }
+            ],
+            "count": 3
+        },
+        {
+            "shape": "left",
+            "sourceKind": "builder",
+            "minimum": 0,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" left join \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                0,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": null,
+                    "total": null
+                }
+            ],
+            "count": 4
+        },
+        {
+            "shape": "left",
+            "sourceKind": "builder",
+            "minimum": 20,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" left join \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                20,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": null,
+                    "total": null
+                }
+            ],
+            "count": 4
+        },
+        {
+            "shape": "left",
+            "sourceKind": "builder",
+            "minimum": 50,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" left join \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                50,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": null,
+                    "total": null
+                }
+            ],
+            "count": 4
+        },
+        {
+            "shape": "right",
+            "sourceKind": "builder",
+            "minimum": 0,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" right join \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                0,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": null,
+                    "name": null,
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                }
+            ],
+            "count": 4
+        },
+        {
+            "shape": "right",
+            "sourceKind": "builder",
+            "minimum": 20,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" right join \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                20,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": null,
+                    "name": null,
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                }
+            ],
+            "count": 4
+        },
+        {
+            "shape": "right",
+            "sourceKind": "builder",
+            "minimum": 50,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" right join \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                50,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": null,
+                    "name": null,
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                }
+            ],
+            "count": 4
+        },
+        {
+            "shape": "cross",
+            "sourceKind": "builder",
+            "minimum": 0,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" cross join \"orders\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                0,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 4,
+                    "total": 70
+                }
+            ],
+            "count": 12
+        },
+        {
+            "shape": "cross",
+            "sourceKind": "builder",
+            "minimum": 20,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" cross join \"orders\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                20,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 4,
+                    "total": 70
+                }
+            ],
+            "count": 12
+        },
+        {
+            "shape": "cross",
+            "sourceKind": "builder",
+            "minimum": 50,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" cross join \"orders\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                50,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 4,
+                    "total": 70
+                }
+            ],
+            "count": 12
+        },
+        {
+            "shape": "inner-on",
+            "sourceKind": "builder",
+            "minimum": 0,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" inner join \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" and \"orders\".\"active\" = ? where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                1,
+                0,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                }
+            ],
+            "count": 2
+        },
+        {
+            "shape": "inner-on",
+            "sourceKind": "builder",
+            "minimum": 20,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" inner join \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" and \"orders\".\"active\" = ? where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                1,
+                20,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                }
+            ],
+            "count": 2
+        },
+        {
+            "shape": "inner-on",
+            "sourceKind": "builder",
+            "minimum": 50,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" inner join \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" and \"orders\".\"active\" = ? where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                1,
+                50,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                }
+            ],
+            "count": 2
+        },
+        {
+            "shape": "left-on",
+            "sourceKind": "builder",
+            "minimum": 0,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" left join \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" and \"orders\".\"active\" = ? where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                1,
+                0,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": null,
+                    "total": null
+                }
+            ],
+            "count": 3
+        },
+        {
+            "shape": "left-on",
+            "sourceKind": "builder",
+            "minimum": 20,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" left join \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" and \"orders\".\"active\" = ? where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                1,
+                20,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": null,
+                    "total": null
+                }
+            ],
+            "count": 3
+        },
+        {
+            "shape": "left-on",
+            "sourceKind": "builder",
+            "minimum": 50,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" left join \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" and \"orders\".\"active\" = ? where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                1,
+                50,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": null,
+                    "total": null
+                }
+            ],
+            "count": 3
+        },
+        {
+            "shape": "right-on",
+            "sourceKind": "builder",
+            "minimum": 0,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" right join \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" and \"orders\".\"active\" = ? where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                1,
+                0,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": null,
+                    "name": null,
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": null,
+                    "name": null,
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                }
+            ],
+            "count": 4
+        },
+        {
+            "shape": "right-on",
+            "sourceKind": "builder",
+            "minimum": 20,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" right join \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" and \"orders\".\"active\" = ? where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                1,
+                20,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": null,
+                    "name": null,
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": null,
+                    "name": null,
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                }
+            ],
+            "count": 4
+        },
+        {
+            "shape": "right-on",
+            "sourceKind": "builder",
+            "minimum": 50,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" right join \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" and \"orders\".\"active\" = ? where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                1,
+                50,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": null,
+                    "name": null,
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": null,
+                    "name": null,
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                }
+            ],
+            "count": 4
+        },
+        {
+            "shape": "cross-on",
+            "sourceKind": "builder",
+            "minimum": 0,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" cross join \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" and \"orders\".\"active\" = ? where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                1,
+                0,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                }
+            ],
+            "count": 2
+        },
+        {
+            "shape": "cross-on",
+            "sourceKind": "builder",
+            "minimum": 20,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" cross join \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" and \"orders\".\"active\" = ? where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                1,
+                20,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                }
+            ],
+            "count": 2
+        },
+        {
+            "shape": "cross-on",
+            "sourceKind": "builder",
+            "minimum": 50,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" cross join \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" and \"orders\".\"active\" = ? where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                1,
+                50,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                }
+            ],
+            "count": 2
+        },
+        {
+            "shape": "join-where",
+            "sourceKind": "builder",
+            "minimum": 0,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" inner join \"orders\" on \"orders\".\"active\" = ? where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                1,
+                0,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 4,
+                    "total": 70
+                }
+            ],
+            "count": 9
+        },
+        {
+            "shape": "join-where",
+            "sourceKind": "builder",
+            "minimum": 20,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" inner join \"orders\" on \"orders\".\"active\" = ? where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                0,
+                20,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 2,
+                    "total": 30
+                }
+            ],
+            "count": 3
+        },
+        {
+            "shape": "join-where",
+            "sourceKind": "builder",
+            "minimum": 50,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" inner join \"orders\" on \"orders\".\"active\" = ? where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                0,
+                50,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 2,
+                    "total": 30
+                }
+            ],
+            "count": 3
+        },
+        {
+            "shape": "left-where",
+            "sourceKind": "builder",
+            "minimum": 0,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" left join \"orders\" on \"orders\".\"active\" = ? where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                1,
+                0,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 4,
+                    "total": 70
+                }
+            ],
+            "count": 9
+        },
+        {
+            "shape": "left-where",
+            "sourceKind": "builder",
+            "minimum": 20,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" left join \"orders\" on \"orders\".\"active\" = ? where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                0,
+                20,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 2,
+                    "total": 30
+                }
+            ],
+            "count": 3
+        },
+        {
+            "shape": "left-where",
+            "sourceKind": "builder",
+            "minimum": 50,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" left join \"orders\" on \"orders\".\"active\" = ? where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                0,
+                50,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 2,
+                    "total": 30
+                }
+            ],
+            "count": 3
+        },
+        {
+            "shape": "right-where",
+            "sourceKind": "builder",
+            "minimum": 0,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" right join \"orders\" on \"orders\".\"active\" = ? where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                1,
+                0,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": null,
+                    "name": null,
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 4,
+                    "total": 70
+                }
+            ],
+            "count": 10
+        },
+        {
+            "shape": "right-where",
+            "sourceKind": "builder",
+            "minimum": 20,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" right join \"orders\" on \"orders\".\"active\" = ? where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                0,
+                20,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": null,
+                    "name": null,
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": null,
+                    "name": null,
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": null,
+                    "name": null,
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 2,
+                    "total": 30
+                }
+            ],
+            "count": 6
+        },
+        {
+            "shape": "right-where",
+            "sourceKind": "builder",
+            "minimum": 50,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" right join \"orders\" on \"orders\".\"active\" = ? where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                0,
+                50,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": null,
+                    "name": null,
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": null,
+                    "name": null,
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": null,
+                    "name": null,
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 2,
+                    "total": 30
+                }
+            ],
+            "count": 6
+        },
+        {
+            "shape": "inner-sub",
+            "sourceKind": "builder",
+            "minimum": 0,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" inner join (select * from \"orders\" where \"total\" >= ?) as \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" and \"orders\".\"active\" = ? where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                0,
+                1,
+                0,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                }
+            ],
+            "count": 2
+        },
+        {
+            "shape": "inner-sub",
+            "sourceKind": "builder",
+            "minimum": 20,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" inner join (select * from \"orders\" where \"total\" >= ?) as \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                20,
+                20,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                }
+            ],
+            "count": 2
+        },
+        {
+            "shape": "inner-sub",
+            "sourceKind": "builder",
+            "minimum": 50,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" inner join (select * from \"orders\" where \"total\" >= ?) as \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                50,
+                50,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                }
+            ],
+            "count": 1
+        },
+        {
+            "shape": "inner-sub",
+            "sourceKind": "model",
+            "minimum": 0,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" inner join (select * from \"orders\" where \"total\" >= ?) as \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" and \"orders\".\"active\" = ? where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                0,
+                1,
+                0,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                }
+            ],
+            "count": 2
+        },
+        {
+            "shape": "inner-sub",
+            "sourceKind": "model",
+            "minimum": 20,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" inner join (select * from \"orders\" where \"total\" >= ?) as \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                20,
+                20,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                }
+            ],
+            "count": 2
+        },
+        {
+            "shape": "inner-sub",
+            "sourceKind": "model",
+            "minimum": 50,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" inner join (select * from \"orders\" where \"total\" >= ?) as \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                50,
+                50,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                }
+            ],
+            "count": 1
+        },
+        {
+            "shape": "inner-sub",
+            "sourceKind": "scoped",
+            "minimum": 0,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" inner join (select * from \"orders\" where \"total\" >= ? and \"active\" = ?) as \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" and \"orders\".\"active\" = ? where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                0,
+                1,
+                1,
+                0,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                }
+            ],
+            "count": 2
+        },
+        {
+            "shape": "inner-sub",
+            "sourceKind": "scoped",
+            "minimum": 20,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" inner join (select * from \"orders\" where \"total\" >= ? and \"active\" = ?) as \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                20,
+                1,
+                20,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                }
+            ],
+            "count": 1
+        },
+        {
+            "shape": "inner-sub",
+            "sourceKind": "scoped",
+            "minimum": 50,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" inner join (select * from \"orders\" where \"total\" >= ? and \"active\" = ?) as \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                50,
+                1,
+                50,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                }
+            ],
+            "count": 1
+        },
+        {
+            "shape": "left-sub",
+            "sourceKind": "builder",
+            "minimum": 0,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" left join (select * from \"orders\" where \"total\" >= ?) as \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" and \"orders\".\"active\" = ? where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                0,
+                1,
+                0,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": null,
+                    "total": null
+                }
+            ],
+            "count": 3
+        },
+        {
+            "shape": "left-sub",
+            "sourceKind": "builder",
+            "minimum": 20,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" left join (select * from \"orders\" where \"total\" >= ?) as \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                20,
+                20,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": null,
+                    "total": null
+                }
+            ],
+            "count": 3
+        },
+        {
+            "shape": "left-sub",
+            "sourceKind": "builder",
+            "minimum": 50,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" left join (select * from \"orders\" where \"total\" >= ?) as \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                50,
+                50,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": null,
+                    "total": null
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": null,
+                    "total": null
+                }
+            ],
+            "count": 3
+        },
+        {
+            "shape": "left-sub",
+            "sourceKind": "model",
+            "minimum": 0,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" left join (select * from \"orders\" where \"total\" >= ?) as \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" and \"orders\".\"active\" = ? where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                0,
+                1,
+                0,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": null,
+                    "total": null
+                }
+            ],
+            "count": 3
+        },
+        {
+            "shape": "left-sub",
+            "sourceKind": "model",
+            "minimum": 20,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" left join (select * from \"orders\" where \"total\" >= ?) as \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                20,
+                20,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": null,
+                    "total": null
+                }
+            ],
+            "count": 3
+        },
+        {
+            "shape": "left-sub",
+            "sourceKind": "model",
+            "minimum": 50,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" left join (select * from \"orders\" where \"total\" >= ?) as \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                50,
+                50,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": null,
+                    "total": null
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": null,
+                    "total": null
+                }
+            ],
+            "count": 3
+        },
+        {
+            "shape": "left-sub",
+            "sourceKind": "scoped",
+            "minimum": 0,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" left join (select * from \"orders\" where \"total\" >= ? and \"active\" = ?) as \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" and \"orders\".\"active\" = ? where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                0,
+                1,
+                1,
+                0,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": null,
+                    "total": null
+                }
+            ],
+            "count": 3
+        },
+        {
+            "shape": "left-sub",
+            "sourceKind": "scoped",
+            "minimum": 20,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" left join (select * from \"orders\" where \"total\" >= ? and \"active\" = ?) as \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                20,
+                1,
+                20,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": null,
+                    "total": null
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": null,
+                    "total": null
+                }
+            ],
+            "count": 3
+        },
+        {
+            "shape": "left-sub",
+            "sourceKind": "scoped",
+            "minimum": 50,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" left join (select * from \"orders\" where \"total\" >= ? and \"active\" = ?) as \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                50,
+                1,
+                50,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": null,
+                    "total": null
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": null,
+                    "total": null
+                }
+            ],
+            "count": 3
+        },
+        {
+            "shape": "right-sub",
+            "sourceKind": "builder",
+            "minimum": 0,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" right join (select * from \"orders\" where \"total\" >= ?) as \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" and \"orders\".\"active\" = ? where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                0,
+                1,
+                0,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": null,
+                    "name": null,
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": null,
+                    "name": null,
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                }
+            ],
+            "count": 4
+        },
+        {
+            "shape": "right-sub",
+            "sourceKind": "builder",
+            "minimum": 20,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" right join (select * from \"orders\" where \"total\" >= ?) as \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                20,
+                20,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": null,
+                    "name": null,
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                }
+            ],
+            "count": 3
+        },
+        {
+            "shape": "right-sub",
+            "sourceKind": "builder",
+            "minimum": 50,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" right join (select * from \"orders\" where \"total\" >= ?) as \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                50,
+                50,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": null,
+                    "name": null,
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                }
+            ],
+            "count": 2
+        },
+        {
+            "shape": "right-sub",
+            "sourceKind": "model",
+            "minimum": 0,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" right join (select * from \"orders\" where \"total\" >= ?) as \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" and \"orders\".\"active\" = ? where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                0,
+                1,
+                0,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": null,
+                    "name": null,
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": null,
+                    "name": null,
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                }
+            ],
+            "count": 4
+        },
+        {
+            "shape": "right-sub",
+            "sourceKind": "model",
+            "minimum": 20,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" right join (select * from \"orders\" where \"total\" >= ?) as \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                20,
+                20,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": null,
+                    "name": null,
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                }
+            ],
+            "count": 3
+        },
+        {
+            "shape": "right-sub",
+            "sourceKind": "model",
+            "minimum": 50,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" right join (select * from \"orders\" where \"total\" >= ?) as \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                50,
+                50,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": null,
+                    "name": null,
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                }
+            ],
+            "count": 2
+        },
+        {
+            "shape": "right-sub",
+            "sourceKind": "scoped",
+            "minimum": 0,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" right join (select * from \"orders\" where \"total\" >= ? and \"active\" = ?) as \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" and \"orders\".\"active\" = ? where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                0,
+                1,
+                1,
+                0,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": null,
+                    "name": null,
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                }
+            ],
+            "count": 3
+        },
+        {
+            "shape": "right-sub",
+            "sourceKind": "scoped",
+            "minimum": 20,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" right join (select * from \"orders\" where \"total\" >= ? and \"active\" = ?) as \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                20,
+                1,
+                20,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": null,
+                    "name": null,
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                }
+            ],
+            "count": 2
+        },
+        {
+            "shape": "right-sub",
+            "sourceKind": "scoped",
+            "minimum": 50,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" right join (select * from \"orders\" where \"total\" >= ? and \"active\" = ?) as \"orders\" on \"users\".\"id\" = \"orders\".\"user_id\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                50,
+                1,
+                50,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": null,
+                    "name": null,
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                }
+            ],
+            "count": 2
+        },
+        {
+            "shape": "cross-sub",
+            "sourceKind": "builder",
+            "minimum": 0,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" cross join (select * from \"orders\" where \"total\" >= ?) as \"orders\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                0,
+                0,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 4,
+                    "total": 70
+                }
+            ],
+            "count": 12
+        },
+        {
+            "shape": "cross-sub",
+            "sourceKind": "builder",
+            "minimum": 20,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" cross join (select * from \"orders\" where \"total\" >= ?) as \"orders\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                20,
+                20,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 4,
+                    "total": 70
+                }
+            ],
+            "count": 9
+        },
+        {
+            "shape": "cross-sub",
+            "sourceKind": "builder",
+            "minimum": 50,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" cross join (select * from \"orders\" where \"total\" >= ?) as \"orders\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                50,
+                50,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 4,
+                    "total": 70
+                }
+            ],
+            "count": 6
+        },
+        {
+            "shape": "cross-sub",
+            "sourceKind": "model",
+            "minimum": 0,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" cross join (select * from \"orders\" where \"total\" >= ?) as \"orders\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                0,
+                0,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 4,
+                    "total": 70
+                }
+            ],
+            "count": 12
+        },
+        {
+            "shape": "cross-sub",
+            "sourceKind": "model",
+            "minimum": 20,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" cross join (select * from \"orders\" where \"total\" >= ?) as \"orders\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                20,
+                20,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 2,
+                    "total": 30
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 4,
+                    "total": 70
+                }
+            ],
+            "count": 9
+        },
+        {
+            "shape": "cross-sub",
+            "sourceKind": "model",
+            "minimum": 50,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" cross join (select * from \"orders\" where \"total\" >= ?) as \"orders\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                50,
+                50,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 4,
+                    "total": 70
+                }
+            ],
+            "count": 6
+        },
+        {
+            "shape": "cross-sub",
+            "sourceKind": "scoped",
+            "minimum": 0,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" cross join (select * from \"orders\" where \"total\" >= ? and \"active\" = ?) as \"orders\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                0,
+                1,
+                0,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 1,
+                    "total": 10
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 4,
+                    "total": 70
+                }
+            ],
+            "count": 9
+        },
+        {
+            "shape": "cross-sub",
+            "sourceKind": "scoped",
+            "minimum": 20,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" cross join (select * from \"orders\" where \"total\" >= ? and \"active\" = ?) as \"orders\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                20,
+                1,
+                20,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 4,
+                    "total": 70
+                }
+            ],
+            "count": 6
+        },
+        {
+            "shape": "cross-sub",
+            "sourceKind": "scoped",
+            "minimum": 50,
+            "sql": "select \"users\".\"id\" as \"user_id\", \"users\".\"name\", \"orders\".\"id\" as \"order_id\", \"orders\".\"total\" from \"users\" cross join (select * from \"orders\" where \"total\" >= ? and \"active\" = ?) as \"orders\" where ? >= ? order by \"users\".\"id\" asc, \"orders\".\"id\" asc",
+            "bindings": [
+                50,
+                1,
+                50,
+                0
+            ],
+            "items": [
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 1,
+                    "name": "Alice",
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 2,
+                    "name": "Bob",
+                    "order_id": 4,
+                    "total": 70
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 3,
+                    "total": 50
+                },
+                {
+                    "user_id": 3,
+                    "name": "Carol",
+                    "order_id": 4,
+                    "total": 70
+                }
+            ],
+            "count": 6
+        }
+    ]
+}

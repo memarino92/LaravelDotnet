@@ -7,7 +7,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = {"predicates": ("model-predicate-forwarders.json", "ModelQuery.Predicates.Generated.cs", "predicate"),
-          "clauses": ("model-clause-forwarders.json", "ModelQuery.Clauses.Generated.cs", "clause")}
+          "clauses": ("model-clause-forwarders.json", "ModelQuery.Clauses.Generated.cs", "clause"),
+          "joins": ("model-join-forwarders.json", "ModelQuery.Joins.Generated.cs", "join")}
 
 
 def normalize(value: str) -> str:
@@ -36,13 +37,21 @@ def main() -> int:
             seen.add(key)
             lines += [f"    public ModelQuery<T> {signature}", "    {",
                       f'        QueryBuilder.{method["name"]}({method["arguments"]}); return this;', "    }"]
+            if method.get("modelSource"):
+                if not method["parameters"].startswith("SqliteQueryBuilder query,") or not method["arguments"].startswith("query,"):
+                    parser.error(f"Model source must be the first query parameter: {signature}")
+                parameters = method["parameters"].replace("SqliteQueryBuilder query", "ModelQuery<TOther> query", 1)
+                arguments = method["arguments"].replace("query,", "ScalarModelSource(query),", 1)
+                lines += [f'    public ModelQuery<T> {method["name"]}<TOther>({parameters}) where TOther : Model, new()',
+                          "    {", f'        QueryBuilder.{method["name"]}({arguments}); return this;', "    }"]
         expected = "\n".join(lines + ["}", ""])
         if args.check:
             if not target.exists() or target.read_text(encoding="utf-8") != expected:
                 parser.exit(1, f"Stale model {label} forwarders; run tools/generate-model-predicate-forwarders.py.\n")
         else:
             target.write_text(expected, encoding="utf-8", newline="\n")
-        print(f'{"Checked" if args.check else "Generated"} {len(methods)} model {label} forwarders.')
+        count = sum(1 + bool(method.get("modelSource")) for method in methods)
+        print(f'{"Checked" if args.check else "Generated"} {count} model {label} forwarders.')
     return 0
 
 

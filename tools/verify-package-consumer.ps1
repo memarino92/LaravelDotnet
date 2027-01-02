@@ -303,6 +303,12 @@ static async Task VerifyPackagedConsoleCommandsAsync()
             .SelectRaw("substr(created_at, 1, 4) as year").SelectRaw("count(*) as total").GroupByRaw("substr(created_at, 1, ?)", 4)
             .Having("total", ">", 2).OrderByRaw("year || ? desc", "discard").Reorder("year").Get();
         if (packagedGrouped.Count != 1 || !Equals(packagedGrouped[0]["total"], 3L)) throw new Exception("Packaged model clauses lost grouped bindings, HAVING or reordering.");
+        var packagedJoin = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb).Select("items.*")
+            .Join("items as other", "items.id", "other.id").Where("other.id", 2).Get();
+        var packagedJoinSource = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb).Where("id", 1);
+        var packagedJoinSub = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb).Select("items.*")
+            .JoinSub(packagedJoinSource, "other", j => j.On("items.id", "other.id")).Get();
+        if (packagedJoin.Count != 1 || !Equals(packagedJoin[0]["id"], 2L) || packagedJoinSub.Count != 1 || !Equals(packagedJoinSub[0]["id"], 1L)) throw new Exception("Packaged model joins lost table conditions, scoped sources or ON callbacks.");
     }
     var packagedCursorPage = new LaravelDotnet.Pagination.CursorPaginator<int>(new[] { 1, 2, 3 }, 2, id => new Dictionary<string, object?> { ["id"] = id }, null, new Dictionary<string, object?> { ["path"] = "/items/", ["cursorName"] = "after" });
     if (packagedCursorPage.NextPageUrl != "/items?after=" + packagedCursorPage.NextCursor!.Encode() || packagedCursorPage.ToDictionary()["prev_cursor"] is not null) throw new Exception("Packaged cursor paginator lost URL metadata.");
