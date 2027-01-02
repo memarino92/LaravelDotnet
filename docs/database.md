@@ -765,3 +765,19 @@ var users = Model.Query<User>(connection).Select("users.*")
 Choose explicit projections when joined tables expose overlapping column names. Repeated joined rows remain repeated models unless the query requests `Distinct`. ON callbacks receive `SqliteJoinClause`; its column comparisons and bound value predicates remain separate from outer WHERE bindings. Right joins require SQLite support for that join type.
 
 The 35 overloads are generated from `tools/model-join-forwarders.json`. Entries marked `modelSource` also generate a constrained model-source overload through the common snapshot helper. Regenerate all groups with `python tools/generate-model-predicate-forwarders.py`, or select `--group joins`. The `model-joins` fixture expands pinned Laravel basic/cross/subquery join tests into 69 native Eloquent scenarios, comparing SQL, bindings, hydrated attributes and counts for table, callback and scoped subquery sources, including unmatched rows.
+
+
+### Integer-only membership
+
+Raw and model queries expose `WhereIntegerInRaw`, `WhereIntegerNotInRaw` and their OR variants. They recursively flatten collections/dictionaries and capture integer literals instead of adding one parameter per value, matching Laravel's integer membership methods. Large ID sets can therefore avoid SQLite's bound-variable limit.
+
+```csharp
+var users = Model.Query<User>(connection).WhereIntegerInRaw("id", new object?[]
+{
+    "1a", 2, new Dictionary<string, object?> { ["id"] = 5 }
+}).Get();
+```
+
+Values use the pinned 64-bit PHP integer coercion rules: numeric string prefixes, truncation, booleans/nulls and numeric enum values normalize to integer literals. Duplicates retain their input order. Empty inclusion/exclusion sets become `0 = 1`/`1 = 1`. Sources enumerate once during configuration; later source changes, reads and clones retain the captured literals. Nested cycles and unsupported object values fail before a predicate is added. Use ordinary `WhereIn` for bound values requiring their original types.
+
+The `integer-membership` fixture expands the pinned Laravel integer inclusion/exclusion tests into 256 raw/model and array/collection scenarios, checking SQL, bindings and selected IDs for nested dictionaries, enums, scalar coercion, string prefixes, 64-bit boundaries, floating-point conversion and non-finite values. A local 50,000-ID case verifies execution without value parameters, plus source enumeration, snapshot and validation checks.
