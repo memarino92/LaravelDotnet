@@ -8,7 +8,8 @@
     "orchestra/testbench-core": "11.6.0",
     "jasonmccreary/double": "1.2.1",
     "mockery/mockery": "1.6.12",
-    "phpunit/phpunit": "12.5.8"
+    "phpunit/phpunit": "12.5.8",
+    "symfony/validator": "8.2.3"
   },
   "config": {
     "allow-plugins": false,

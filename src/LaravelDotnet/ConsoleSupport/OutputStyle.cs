@@ -9,7 +9,7 @@ public enum ConsoleVerbosity { Silent = 8, Quiet = 16, Normal = 32, Verbose = 64
 public enum ConsoleOutputOptions { Normal = 1, Raw = 2, Plain = 4, Quiet = 16, NormalVerbosity = 32, Verbose = 64, VeryVerbose = 128, Debug = 256 }
 
 /// <summary>A non-owning text writer with Laravel newline tracking and verbosity filtering.</summary>
-public class OutputStyle : TextWriter
+public partial class OutputStyle : TextWriter
 {
     private readonly TextWriter output;
     private ConsoleVerbosity verbosity = ConsoleVerbosity.Normal;
@@ -19,10 +19,13 @@ public class OutputStyle : TextWriter
     private readonly ConsoleFormatter historyFormatter;
     private byte[] questionHistory = [];
 
-    public OutputStyle(TextWriter output)
+    public OutputStyle(TextWriter output) : this(output, null) { }
+    public OutputStyle(TextWriter output, Func<int>? terminalWidth, bool? windowsPlatform = null)
     {
         this.output = output ?? throw new ArgumentNullException(nameof(output));
         historyFormatter = (output is OutputStyle style ? style.Formatter : formatter).Clone(); historyFormatter.Decorated = false;
+        var width = (terminalWidth ?? ConsoleTerminalWidth.Read)();
+        styledLineLength = Math.Min((width == 0 ? MaximumLineLength : width) - ((windowsPlatform ?? OperatingSystem.IsWindows()) ? 1 : 0), MaximumLineLength);
     }
     public TextWriter GetOutput() => output;
     public virtual ConsoleFormatter Formatter

@@ -110,7 +110,7 @@ public partial class ConsoleComponents
     }
     private void PrependBlock()
     {
-        var chars = output.FetchQuestionHistory(); output.NewLines(chars.Length == 0 ? 1 : 2 - chars.Count(character => character == '\n'));
+        output.PrependStyledBlock();
     }
     private void WriteQuestion(string question, object? fallback, bool multiline, KeyValuePair<string, object?>[]? choices, bool confirmation)
     {
@@ -152,18 +152,8 @@ public partial class ConsoleComponents
     }
     private void WriteQuestionBlock(string message, string type, string style)
     {
-        PrependBlock();
-        var label = "[" + type + "] ";
-        var width = Math.Min((terminalWidth() == 0 ? 120 : terminalWidth()) - (WindowsQuestionPlatform ? 1 : 0), 120);
-        var wrapped = ConsoleOutputWrapper.Wrap(ConsoleFormatter.Escape(message).Replace("\r\n", "\n", StringComparison.Ordinal), width - 1 - label.Length).Split('\n').ToList();
-        var first = 0; if (output.Decorated) { wrapped.Insert(0, ""); wrapped.Add(""); first = 1; }
-        for (var index = 0; index < wrapped.Count; index++)
-        {
-            var line = " " + (index == first ? label : new string(' ', label.Length)) + wrapped[index]; var padding = Math.Max(width - ConsoleHelper.Width(ConsoleHelper.RemoveDecoration(output.Formatter, line)), 0);
-            line += output.Decorated && padding > 0 ? $"\u001b[{padding}X\u001b[{padding}C" : new string(' ', padding);
-            output.WriteLine("<" + style + ">" + ConsoleFormatter.EscapeTrailingBackslash(line) + "</>");
-        }
-        output.NewLines();
+        var width = Math.Min((terminalWidth() == 0 ? OutputStyle.MaximumLineLength : terminalWidth()) - (WindowsQuestionPlatform ? 1 : 0), OutputStyle.MaximumLineLength);
+        output.RenderStyledBlock([message], type, style, " ", true, true, width);
     }
     private ValueTask<string?> ReadQuestionAsync(ConsoleQuestionReadOptions options, CancellationToken token) =>
         QuestionInput is not null ? QuestionInput.ReadAsync(options, token) : ReferenceEquals(Input, Console.In) && !Console.IsInputRedirected

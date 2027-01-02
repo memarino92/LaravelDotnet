@@ -49,6 +49,7 @@ Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post sl
 | [View messages](docs/console-view-messages.md) | Labeled messages, alerts, lists, two-column details and command component access |
 | [Component questions](docs/console-component-questions.md) | Styled stream prompts, defaults, retries, choices, secrets and host input integration |
 | [Terminal questions](docs/console-terminal-questions.md) | Completion editing, key replay, Unicode cursor movement, multiselect context and hidden input |
+| [Styled messages](docs/console-styled-messages.md) | Background and outlined blocks, headings, lists, prefixes and shared output spacing |
 | [Output wrapping](docs/console-output-wrapping.md) | Tagged column widths, Unicode clusters, URL policies, custom breaks and UTF-8 input |
 | [Table cells and styles](docs/console-table-styles.md) | Cell values, span metadata, separators, alignment and table style configuration |
 | [Database](docs/database.md) | SQLite select queries, migration history, and batch ordering |
