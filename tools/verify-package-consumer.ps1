@@ -243,6 +243,11 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         if (!packagedChunkQuery.Chunk(packagedSimpleDb, 2, (rows, _) => { packagedChunks.AddRange(rows.Select(row => (long)row["id"]!)); return true; }) || !packagedChunks.SequenceEqual(new long[] { 1, 2, 3 })) throw new Exception("Packaged query chunking lost batch traversal.");
         var packagedLazy = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb).Offset(1).Limit(2).Lazy(1).Select(item => (long)item["id"]!).ToArray();
         if (!packagedLazy.SequenceEqual(new long[] { 2, 3 })) throw new Exception("Packaged model lazy reads lost bounded enumeration.");
+        var packagedKeyIds = new List<long>();
+        var packagedKeyQuery = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb);
+        packagedKeyQuery.ChunkById(2, (items, _) => { packagedKeyIds.AddRange(items.Select(item => (long)item.GetRawOriginal("id")!)); return true; });
+        var packagedDescendingKeys = new LaravelDotnet.Database.SqliteQueryBuilder("items").LazyByIdDesc(packagedSimpleDb, 2).Select(item => (long)item["id"]!).ToArray();
+        if (!packagedKeyIds.SequenceEqual(new long[] { 1, 2, 3 }) || !packagedDescendingKeys.SequenceEqual(new long[] { 3, 2, 1 })) throw new Exception("Packaged key batches lost raw original keys or descending traversal.");
     }
     var packagedCursorPage = new LaravelDotnet.Pagination.CursorPaginator<int>(new[] { 1, 2, 3 }, 2, id => new Dictionary<string, object?> { ["id"] = id }, null, new Dictionary<string, object?> { ["path"] = "/items/", ["cursorName"] = "after" });
     if (packagedCursorPage.NextPageUrl != "/items?after=" + packagedCursorPage.NextCursor!.Encode() || packagedCursorPage.ToDictionary()["prev_cursor"] is not null) throw new Exception("Packaged cursor paginator lost URL metadata.");

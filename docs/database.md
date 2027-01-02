@@ -575,3 +575,9 @@ var completed = Model.Query<User>(connection).Chunk(200, (users, page) =>
 foreach (var user in Model.Query<User>(connection).Lazy(200))
     ProcessUser(user);
 ```
+
+`ChunkById(count, callback)` and `ChunkByIdDesc` traverse ascending/descending keys; `OrderedChunkById` accepts an explicit direction. `EachById(callback, count: 1000)` supplies a global zero-based index. `LazyById(chunkSize: 1000)` and `LazyByIdDesc` defer reads and stop fetching when enumeration ends. These methods clone the query per batch, preserve its original state, apply an initial offset only to the first batch and respect the total limit. Model clone callbacks execute for each clone, including the zero-count guard clone.
+
+The default key column is `id` for raw queries or the model's `KeyName`. Supply `column` and `alias` when ordering by a qualified or renamed selected field, for example `ChunkById(200, callback, "users.id", "user_id")` with `id as user_id` selected. Missing continuation fields raise the native operation-specific error; an early callback stop does not require a continuation key. Model traversal uses `GetRawOriginal(alias)`, preserving text keys and avoiding cast/accessor or callback changes to the current attribute. `GetRawOriginal()` returns the raw original snapshot, while its keyed overload accepts a default for missing attributes.
+
+Direct unions are rejected for key-based batching. Wrap union results with `FromSub` to constrain the complete compound result before traversal. Offset-based `Chunk` and `Lazy` continue to support direct unions. Use a unique monotonic key and avoid conflicting earlier ordering when processing rows that may be updated or deleted. Lazy enumerator disposal releases the retained batch even when traversal ends early.
