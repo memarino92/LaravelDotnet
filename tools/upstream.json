@@ -322,6 +322,14 @@
       },
       "repository": "ajalt/colormath",
       "commit": "e464e0da1b014976736cf97250063248fc77b8e7"
+    },
+    "wcwidth": {
+      "repository": "jquast/wcwidth",
+      "commit": "768ee2457e25b9f0a8cfc677dddafbac946ac64d",
+      "license": {
+        "sha256": "70b98a95a2144eb70af8017fa8c6d95ce247e40867436e8bc649e137fe13d21a",
+        "spdx": "MIT"
+      }
     }
   },
   "fixtures": {
@@ -3269,6 +3277,27 @@
         "Tests/Formatter/OutputFormatterStyleTest.php": "024553da6c77a7ff00ce0dd130a06ed8a1a7abc10e6c98583d7656240a423943"
       },
       "dependency": "symfony-console"
+    },
+    "console-width-data": {
+      "destination": "../src/LaravelDotnet/ConsoleSupport/console-width-data.json",
+      "dependency": "symfony-string",
+      "reference": true,
+      "referenceFramework": true,
+      "exporter": "export-console-width-data.php",
+      "files": {
+        "Resources/data/wcswidth_table_zero.php": "880844b8c86aacc2bdadf740d3d873a6d0325bce25dbb8e75d237354d63f3b38",
+        "AbstractUnicodeString.php": "78541a0c8797e4b674e28dabf465438d12d82408795bed9f866058b882b75245",
+        "Resources/data/wcswidth_table_wide.php": "786b4ad348031d623d120129135c4c72378fed0c49a30411a3051cf9243698cb"
+      }
+    },
+    "console-formatter": {
+      "files": {
+        "Tests/Formatter/OutputFormatterTest.php": "968e4740b4c344643d99517aa54d5427d59d0bd712f7ba3bf821aef8c9209437"
+      },
+      "dependency": "symfony-console",
+      "referenceFramework": true,
+      "exporter": "export-console-formatter.php",
+      "reference": true
     }
   }
 }

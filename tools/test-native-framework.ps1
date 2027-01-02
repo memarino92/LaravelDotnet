@@ -100,6 +100,12 @@ $inventoryPhp
     $start.UseShellExecute = $false; $start.CreateNoWindow = $true
     $start.RedirectStandardOutput = $true; $start.RedirectStandardError = $true
     $start.WorkingDirectory = $reference
+    if ($spec.environment) {
+        foreach ($entry in $spec.environment.GetEnumerator()) {
+            if ($entry.Value -isnot [string]) { throw 'Native suite environment overrides must be strings.' }
+            $start.Environment[$entry.Key] = $entry.Value
+        }
+    }
     foreach ($argument in @('-d', 'memory_limit=512M', '-d', 'date.timezone=UTC', (Join-Path $reference 'vendor/phpunit/phpunit/phpunit'),
         '--configuration', (Join-Path $scratch.FullName 'phpunit.xml'), '--no-progress', '--colors=never', '--do-not-cache-result',
         '--fail-on-warning', '--fail-on-risky', '--fail-on-deprecation', '--fail-on-phpunit-deprecation', '--log-junit', $report)) { $start.ArgumentList.Add($argument) }

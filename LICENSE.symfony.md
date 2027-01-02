@@ -10,7 +10,7 @@ Symfony HttpFoundation v8.2.3, commit 05abdb74eecea2528f001bcd8fb710f6de8483b5.
 Includes command input definitions/binding, command-line tokenization, help/list descriptors, shell completion scripts, choice validation, ANSI colors and formatter style conventions from
 Symfony Console v8.2.3, commit e118ac57813062a47ec6aa20e9a11c08f0aa850c.
 
-Includes Unicode ASCII conversion tables and conventions from Symfony String v8.2.3,
+Includes Unicode ASCII conversion, terminal-column wrapping and Unicode 18 width tables and conventions from Symfony String v8.2.3,
 commit 693fc199ccb4549df25d488665e397a68913b5ce.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy

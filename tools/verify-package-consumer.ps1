@@ -171,6 +171,14 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         if (styleBuffer.ToString() != "visible" + Environment.NewLine + "still open") throw new Exception("Output style ownership changed.");
     }
     var formatStyle = new ConsoleFormatStyle("#f57255", "#8993c0", new[] { "bold", "underscore" }, ConsoleColorMode.Ansi8, supportsHyperlinks: false);
+    var formatter = new ConsoleFormatter(colorMode: ConsoleColorMode.Ansi4, supportsHyperlinks: false);
+    if (formatter.Format("<info>green</info> \\<literal\\>") != "green <literal>" || formatter.FormatAndWrap("日本語", 4) != "日本\n語") throw new Exception("Packaged markup or embedded Unicode width tables changed.");
+    formatter.Decorated = true;
+    if (formatter.Format("<info>green</info>") != "\u001b[32mgreen\u001b[39m") throw new Exception("Packaged formatter decoration changed.");
+    formatter.SetStyle("custom", new ConsoleFormatStyle("red", colorMode: ConsoleColorMode.Ansi4));
+    var formatterCopy = formatter.Clone();
+    ((ConsoleFormatStyle)formatter.GetStyle("custom")).SetForeground("blue");
+    if (formatterCopy.Format("<custom>x</custom>") == formatter.Format("<custom>x</custom>")) throw new Exception("Packaged formatter clone shared named styles.");
     if (formatStyle.Apply("text") != "\u001b[38;5;210;48;5;146;1;4mtext\u001b[39;49;22;24m") throw new Exception("Packaged RGB quantization or ordered style codes changed.");
     var copyStyle = formatStyle.Clone(); copyStyle.SetForeground("red");
     try { formatStyle.SetOption("bad"); throw new Exception("Packaged invalid style option was accepted."); }
