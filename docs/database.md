@@ -941,3 +941,9 @@ Join expressions are captured during configuration and share the main builder's 
 Join `WhereIn`/`WhereNotIn` and their `Or` variants accept raw builders, tableless query callbacks and scoped `ModelQuery<T>` sources with string or expression columns. Query SQL and bindings are imported when the join is configured. Model sources use independent scoped base snapshots; raw source before-query callbacks run during compilation. Source SQL changes afterward do not alter the join.
 
 The shared importer assigns join-local parameter names while preserving quoted tokens and comments, including nested/derived source bindings. The `join-subquery-membership` fixture expands pinned join membership tests into 160 native raw/model cases across inner/left joins, negation, conjunctions, nullable source values, expression columns, model scopes and derived sources. SQL comparison normalizes the existing .NET scope parentheses and unqualified soft-delete column in unjoined model subqueries; bindings and joined rows are compared directly.
+
+### Existence conditions in joins
+
+Join `WhereExists`, `WhereNotExists`, `OrWhereExists` and `OrWhereNotExists` accept raw builders, callbacks and scoped model sources. Correlated predicates and nested membership sources use independent join-local bindings. Source callbacks run when compiled; SQL and model scopes are captured during join configuration.
+
+The `join-existence` fixture expands pinned basic/advanced join subquery conditions into 80 native raw/model scenarios, comparing SQL, bindings and joined rows across correlated sources, inner/left joins, negation, conjunctions, model scopes and nested membership. Scoped model SQL comparisons normalize the existing .NET scope grouping/qualification. Additional checks cover callback timing, comments, snapshots and nested binding isolation.
