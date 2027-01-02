@@ -953,3 +953,9 @@ The `join-existence` fixture expands pinned basic/advanced join subquery conditi
 Join callbacks can add inner, left, right and cross joins to their table, using column shorthand, explicit comparisons or child callbacks. `JoinWhere`, `LeftJoinWhere` and `RightJoinWhere` add value conditions. The compiler groups joined tables in parentheses, recursively, and supports ordinary or derived parent sources. Nested join expressions and existence subqueries retain the same APIs.
 
 Bindings from nested tables precede parent ON-condition bindings regardless of registration order, matching Laravel. Child and condition groups have separate parameter namespaces. The `nested-joins` fixture expands pinned single/multiple nested joins and advanced correlated conditions into 192 native raw/model cases, comparing rendered SQL, ordered bindings and rows across join kinds, derived parents, multiple nesting levels and registration order. Additional checks cover shorthand/value/cross APIs and rejected child isolation.
+
+### Derived tables inside nested joins
+
+Nested `JoinSub`, `LeftJoinSub` and `RightJoinSub` support raw builders, callbacks and model sources with equality shorthand, explicit comparisons or child condition callbacks. `CrossJoinSub` supports the same source forms. Derived tables can contain unions/derived queries and their own nested joined tables.
+
+Source bindings precede child-table and parent-condition bindings. Sources compile before condition callbacks, matching Laravel at root and nested levels. Failed condition callbacks leave imported source bindings out of the parent query. The `nested-derived-joins` fixture expands pinned derived/nested join tests into 280 native raw/model cases comparing SQL, ordered bindings and rows, and records native callback ordering at both levels. Additional checks cover all thirty overloads and rejected-source isolation.

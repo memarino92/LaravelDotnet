@@ -324,16 +324,18 @@ public sealed partial class SqliteQueryBuilder
         if (kind != "cross") ArgumentNullException.ThrowIfNull(configure);
         var scope = nextJoinScope++;
         var clause = new SqliteJoinClause(scope);
-        configure?.Invoke(clause);
         var imported = 0;
+        var sourceBindings = new List<(string Name, object Value)>();
         var sql = ImportSubquery(query, query.ToSql(), value =>
         {
             var name = FormattableString.Invariant($"@j{scope}_sub{imported++}");
-            bindings.Add((name, value ?? DBNull.Value));
+            sourceBindings.Add((name, value ?? DBNull.Value));
             return name;
         });
+        configure?.Invoke(clause);
         var source = $"({sql}) as {Wrap(alias)}";
         joins.Add($"{kind} join {clause.CompileTable(source)}{clause.Compile()}");
+        bindings.AddRange(sourceBindings);
         bindings.AddRange(clause.Bindings);
         return this;
     }
