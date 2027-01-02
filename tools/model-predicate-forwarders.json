@@ -658,5 +658,75 @@
     "name": "OrWhereRowValues",
     "parameters": "IEnumerable<object> columns, string comparison, IEnumerable<object?> values",
     "arguments": "columns, comparison, values"
+  },
+  {
+    "name": "WhereNot",
+    "parameters": "ISqlExpression column, object? value",
+    "arguments": "column, value"
+  },
+  {
+    "name": "WhereNot",
+    "parameters": "ISqlExpression column, string comparison, object? value",
+    "arguments": "column, comparison, value"
+  },
+  {
+    "name": "WhereNot",
+    "parameters": "SqliteQueryBuilder query, object? value",
+    "arguments": "query, value"
+  },
+  {
+    "name": "WhereNot",
+    "parameters": "SqliteQueryBuilder query, string comparison, object? value",
+    "arguments": "query, comparison, value"
+  },
+  {
+    "name": "WhereNot",
+    "parameters": "Action<SqliteQueryBuilder> configure, object? value",
+    "arguments": "configure, value"
+  },
+  {
+    "name": "WhereNot",
+    "parameters": "Action<SqliteQueryBuilder> configure, string comparison, object? value",
+    "arguments": "configure, comparison, value"
+  },
+  {
+    "name": "WhereNot",
+    "parameters": "ISqlConditionExpression condition",
+    "arguments": "condition"
+  },
+  {
+    "name": "OrWhereNot",
+    "parameters": "ISqlExpression column, object? value",
+    "arguments": "column, value"
+  },
+  {
+    "name": "OrWhereNot",
+    "parameters": "ISqlExpression column, string comparison, object? value",
+    "arguments": "column, comparison, value"
+  },
+  {
+    "name": "OrWhereNot",
+    "parameters": "SqliteQueryBuilder query, object? value",
+    "arguments": "query, value"
+  },
+  {
+    "name": "OrWhereNot",
+    "parameters": "SqliteQueryBuilder query, string comparison, object? value",
+    "arguments": "query, comparison, value"
+  },
+  {
+    "name": "OrWhereNot",
+    "parameters": "Action<SqliteQueryBuilder> configure, object? value",
+    "arguments": "configure, value"
+  },
+  {
+    "name": "OrWhereNot",
+    "parameters": "Action<SqliteQueryBuilder> configure, string comparison, object? value",
+    "arguments": "configure, comparison, value"
+  },
+  {
+    "name": "OrWhereNot",
+    "parameters": "ISqlConditionExpression condition",
+    "arguments": "condition"
   }
 ]

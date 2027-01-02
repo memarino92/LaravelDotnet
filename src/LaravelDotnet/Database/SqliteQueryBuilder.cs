@@ -412,9 +412,10 @@ public sealed partial class SqliteQueryBuilder
 
     public SqliteQueryBuilder OrWhere(ISqlConditionExpression condition) => AddConditionExpression("or", condition);
 
-    private SqliteQueryBuilder AddConditionExpression(string conjunction, ISqlConditionExpression condition)
+    private SqliteQueryBuilder AddConditionExpression(string conjunction, ISqlConditionExpression condition, bool negate = false)
     {
-        AddPredicate(conjunction, CaptureConditionExpression(condition));
+        var sql = CaptureConditionExpression(condition);
+        AddPredicate(conjunction, negate ? "not " + sql : sql);
         return this;
     }
 

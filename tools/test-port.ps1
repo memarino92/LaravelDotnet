@@ -104,6 +104,7 @@ try {
         ./tools/fixtures.ps1 -Suite row-value-expressions -Php $Php -Check
         ./tools/fixtures.ps1 -Suite expression-membership -Php $Php -Check
         ./tools/fixtures.ps1 -Suite direct-aggregates -Php $Php -Check
+        ./tools/fixtures.ps1 -Suite negated-expressions -Php $Php -Check
         ./tools/fixtures.ps1 -Suite simple-paginator -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-process-helper -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-debug-formatter -Php $Php -Check

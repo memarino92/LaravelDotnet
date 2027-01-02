@@ -533,4 +533,60 @@ public partial class ModelQuery<T> where T : Model, new()
     {
         QueryBuilder.OrWhereRowValues(columns, comparison, values); return this;
     }
+    public ModelQuery<T> WhereNot(ISqlExpression column, object? value)
+    {
+        QueryBuilder.WhereNot(column, value); return this;
+    }
+    public ModelQuery<T> WhereNot(ISqlExpression column, string comparison, object? value)
+    {
+        QueryBuilder.WhereNot(column, comparison, value); return this;
+    }
+    public ModelQuery<T> WhereNot(SqliteQueryBuilder query, object? value)
+    {
+        QueryBuilder.WhereNot(query, value); return this;
+    }
+    public ModelQuery<T> WhereNot(SqliteQueryBuilder query, string comparison, object? value)
+    {
+        QueryBuilder.WhereNot(query, comparison, value); return this;
+    }
+    public ModelQuery<T> WhereNot(Action<SqliteQueryBuilder> configure, object? value)
+    {
+        QueryBuilder.WhereNot(configure, value); return this;
+    }
+    public ModelQuery<T> WhereNot(Action<SqliteQueryBuilder> configure, string comparison, object? value)
+    {
+        QueryBuilder.WhereNot(configure, comparison, value); return this;
+    }
+    public ModelQuery<T> WhereNot(ISqlConditionExpression condition)
+    {
+        QueryBuilder.WhereNot(condition); return this;
+    }
+    public ModelQuery<T> OrWhereNot(ISqlExpression column, object? value)
+    {
+        QueryBuilder.OrWhereNot(column, value); return this;
+    }
+    public ModelQuery<T> OrWhereNot(ISqlExpression column, string comparison, object? value)
+    {
+        QueryBuilder.OrWhereNot(column, comparison, value); return this;
+    }
+    public ModelQuery<T> OrWhereNot(SqliteQueryBuilder query, object? value)
+    {
+        QueryBuilder.OrWhereNot(query, value); return this;
+    }
+    public ModelQuery<T> OrWhereNot(SqliteQueryBuilder query, string comparison, object? value)
+    {
+        QueryBuilder.OrWhereNot(query, comparison, value); return this;
+    }
+    public ModelQuery<T> OrWhereNot(Action<SqliteQueryBuilder> configure, object? value)
+    {
+        QueryBuilder.OrWhereNot(configure, value); return this;
+    }
+    public ModelQuery<T> OrWhereNot(Action<SqliteQueryBuilder> configure, string comparison, object? value)
+    {
+        QueryBuilder.OrWhereNot(configure, comparison, value); return this;
+    }
+    public ModelQuery<T> OrWhereNot(ISqlConditionExpression condition)
+    {
+        QueryBuilder.OrWhereNot(condition); return this;
+    }
 }

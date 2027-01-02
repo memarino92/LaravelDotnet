@@ -911,3 +911,9 @@ The `expression-membership` fixture expands pinned ordinary, raw, empty, integer
 Model queries expose `Count(column)`, `Sum`, `Average`/`Avg`, `Min` and `Max` with string or `ISqlExpression` operands. Raw builders gain matching expression overloads and the `Avg` alias. Model scopes and transactions apply. Counts return `long`, sums return the provider value or zero, averages return nullable `double`, and min/max return nullable provider values.
 
 Aggregate execution preserves query projections and applies pending before-query callbacks to independent clones. Expression operands also work with distinct queries, grouped HAVING and unions. The `direct-aggregates` fixture expands pinned aggregate, reset, HAVING and union tests into 252 native raw/model cases, comparing executed SQL, bindings, numeric/null results and callback lifecycle. Additional tests verify model scopes and projection preservation.
+
+### Negated expression and scalar comparisons
+
+`WhereNot` and `OrWhereNot` now accept expression operands, raw scalar query builders and scalar query callbacks, with equality shorthand or an explicit comparison. Model queries also accept scoped model sources. `ISqlConditionExpression` can be supplied alone; it ignores comparison/value arguments when present, matching ordinary condition dispatch.
+
+The existing string, array and nested predicate callback overloads retain their behavior. A callback without a comparison/value creates a nested predicate group; a callback with a comparison/value creates a scalar subquery. The `negated-expressions` fixture expands the pinned basic/nested WhereNot and expression tests into 160 raw/model cases, comparing native rendered SQL and row IDs across conditions, scalar sources, expression values, nulls and conjunctions.
