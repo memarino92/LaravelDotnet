@@ -1,6 +1,8 @@
 Carbon date and interval conventions, 3.17.0
 Commit 05dde16e4a413e72ac500454b4890fb5e4c27057
 
+Includes interval cascade factors and English short-unit conventions used by console task runtime formatting.
+
 Copyright (C) Brian Nesbitt
 
 Permission is hereby granted, free of charge, to any person obtaining a copy

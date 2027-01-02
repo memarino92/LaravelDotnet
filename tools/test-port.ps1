@@ -60,6 +60,7 @@ try {
         ./tools/fixtures.ps1 -Suite console-tables -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-output-channels -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-command-mutex -Php $Php -Check
+        ./tools/fixtures.ps1 -Suite console-task-components -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-ascii-data -Php $Php -Check
     }
     python ./tools/generate-conditional-rule-builders.py --check
