@@ -1,0 +1,5580 @@
+{
+    "cases": [
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": false,
+            "comparison": "=",
+            "shape": "on-left",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(users.score, 0) + 1 = \"profiles\".\"score\" where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": false,
+            "comparison": "=",
+            "shape": "on-right",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and \"users\".\"score\" = coalesce(profiles.score, 0) - 1 where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": false,
+            "comparison": "=",
+            "shape": "on-both",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(users.score, 0) + 1 = coalesce(profiles.score, 0) where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": false,
+            "comparison": "=",
+            "shape": "where",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(profiles.score, 0) = 2 where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": false,
+            "comparison": "=",
+            "shape": "rhs-expression",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and \"profiles\".\"score\" = users.score + 1 where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": false,
+            "comparison": "=",
+            "shape": "condition",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and profiles.score is not null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": false,
+            "comparison": "=",
+            "shape": "null",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and nullif(profiles.score, 2) is null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": false,
+            "comparison": "=",
+            "shape": "not-null",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and nullif(profiles.score, 2) is not null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": false,
+            "comparison": "=",
+            "shape": "membership",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(profiles.score, 0) in (0, 3) where \"users\".\"id\" > 0",
+            "bindings": [
+                0,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": false,
+            "comparison": "=",
+            "shape": "not-membership",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(profiles.score, 0) not in (0, 3) where \"users\".\"id\" > 0",
+            "bindings": [
+                0,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": false,
+            "comparison": "=",
+            "shape": "nested",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and (coalesce(users.score, 0) + 1 = \"profiles\".\"score\" or coalesce(profiles.score, 0) = 2) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": false,
+            "comparison": ">=",
+            "shape": "on-left",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(users.score, 0) + 1 >= \"profiles\".\"score\" where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": false,
+            "comparison": ">=",
+            "shape": "on-right",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and \"users\".\"score\" >= coalesce(profiles.score, 0) - 1 where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": false,
+            "comparison": ">=",
+            "shape": "on-both",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(users.score, 0) + 1 >= coalesce(profiles.score, 0) where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": false,
+            "comparison": ">=",
+            "shape": "where",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(profiles.score, 0) >= 2 where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": false,
+            "comparison": ">=",
+            "shape": "rhs-expression",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and \"profiles\".\"score\" >= users.score + 1 where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": false,
+            "comparison": ">=",
+            "shape": "condition",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and profiles.score is not null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": false,
+            "comparison": ">=",
+            "shape": "null",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and nullif(profiles.score, 2) is null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": false,
+            "comparison": ">=",
+            "shape": "not-null",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and nullif(profiles.score, 2) is not null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": false,
+            "comparison": ">=",
+            "shape": "membership",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(profiles.score, 0) in (0, 3) where \"users\".\"id\" > 0",
+            "bindings": [
+                0,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": false,
+            "comparison": ">=",
+            "shape": "not-membership",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(profiles.score, 0) not in (0, 3) where \"users\".\"id\" > 0",
+            "bindings": [
+                0,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": false,
+            "comparison": ">=",
+            "shape": "nested",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and (coalesce(users.score, 0) + 1 >= \"profiles\".\"score\" or coalesce(profiles.score, 0) = 2) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": true,
+            "comparison": "=",
+            "shape": "on-left",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(users.score, 0) + 1 = \"profiles\".\"score\" where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": true,
+            "comparison": "=",
+            "shape": "on-right",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or \"users\".\"score\" = coalesce(profiles.score, 0) - 1 where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": true,
+            "comparison": "=",
+            "shape": "on-both",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(users.score, 0) + 1 = coalesce(profiles.score, 0) where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": true,
+            "comparison": "=",
+            "shape": "where",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(profiles.score, 0) = 2 where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": true,
+            "comparison": "=",
+            "shape": "rhs-expression",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or \"profiles\".\"score\" = users.score + 1 where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": true,
+            "comparison": "=",
+            "shape": "condition",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or profiles.score is not null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": true,
+            "comparison": "=",
+            "shape": "null",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or nullif(profiles.score, 2) is null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": true,
+            "comparison": "=",
+            "shape": "not-null",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or nullif(profiles.score, 2) is not null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": true,
+            "comparison": "=",
+            "shape": "membership",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(profiles.score, 0) in (0, 3) where \"users\".\"id\" > 0",
+            "bindings": [
+                0,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": true,
+            "comparison": "=",
+            "shape": "not-membership",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(profiles.score, 0) not in (0, 3) where \"users\".\"id\" > 0",
+            "bindings": [
+                0,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": true,
+            "comparison": "=",
+            "shape": "nested",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or (coalesce(users.score, 0) + 1 = \"profiles\".\"score\" or coalesce(profiles.score, 0) = 2) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": true,
+            "comparison": ">=",
+            "shape": "on-left",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(users.score, 0) + 1 >= \"profiles\".\"score\" where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": true,
+            "comparison": ">=",
+            "shape": "on-right",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or \"users\".\"score\" >= coalesce(profiles.score, 0) - 1 where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": true,
+            "comparison": ">=",
+            "shape": "on-both",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(users.score, 0) + 1 >= coalesce(profiles.score, 0) where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": true,
+            "comparison": ">=",
+            "shape": "where",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(profiles.score, 0) >= 2 where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": true,
+            "comparison": ">=",
+            "shape": "rhs-expression",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or \"profiles\".\"score\" >= users.score + 1 where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": true,
+            "comparison": ">=",
+            "shape": "condition",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or profiles.score is not null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": true,
+            "comparison": ">=",
+            "shape": "null",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or nullif(profiles.score, 2) is null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": true,
+            "comparison": ">=",
+            "shape": "not-null",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or nullif(profiles.score, 2) is not null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": true,
+            "comparison": ">=",
+            "shape": "membership",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(profiles.score, 0) in (0, 3) where \"users\".\"id\" > 0",
+            "bindings": [
+                0,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": true,
+            "comparison": ">=",
+            "shape": "not-membership",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(profiles.score, 0) not in (0, 3) where \"users\".\"id\" > 0",
+            "bindings": [
+                0,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "or": true,
+            "comparison": ">=",
+            "shape": "nested",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or (coalesce(users.score, 0) + 1 >= \"profiles\".\"score\" or coalesce(profiles.score, 0) = 2) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": false,
+            "comparison": "=",
+            "shape": "on-left",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(users.score, 0) + 1 = \"profiles\".\"score\" where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": false,
+            "comparison": "=",
+            "shape": "on-right",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and \"users\".\"score\" = coalesce(profiles.score, 0) - 1 where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": false,
+            "comparison": "=",
+            "shape": "on-both",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(users.score, 0) + 1 = coalesce(profiles.score, 0) where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": false,
+            "comparison": "=",
+            "shape": "where",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(profiles.score, 0) = 2 where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": false,
+            "comparison": "=",
+            "shape": "rhs-expression",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and \"profiles\".\"score\" = users.score + 1 where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": false,
+            "comparison": "=",
+            "shape": "condition",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and profiles.score is not null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": false,
+            "comparison": "=",
+            "shape": "null",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and nullif(profiles.score, 2) is null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": false,
+            "comparison": "=",
+            "shape": "not-null",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and nullif(profiles.score, 2) is not null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": false,
+            "comparison": "=",
+            "shape": "membership",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(profiles.score, 0) in (0, 3) where \"users\".\"id\" > 0",
+            "bindings": [
+                0,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": false,
+            "comparison": "=",
+            "shape": "not-membership",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(profiles.score, 0) not in (0, 3) where \"users\".\"id\" > 0",
+            "bindings": [
+                0,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": false,
+            "comparison": "=",
+            "shape": "nested",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and (coalesce(users.score, 0) + 1 = \"profiles\".\"score\" or coalesce(profiles.score, 0) = 2) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": false,
+            "comparison": ">=",
+            "shape": "on-left",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(users.score, 0) + 1 >= \"profiles\".\"score\" where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": false,
+            "comparison": ">=",
+            "shape": "on-right",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and \"users\".\"score\" >= coalesce(profiles.score, 0) - 1 where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": false,
+            "comparison": ">=",
+            "shape": "on-both",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(users.score, 0) + 1 >= coalesce(profiles.score, 0) where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": false,
+            "comparison": ">=",
+            "shape": "where",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(profiles.score, 0) >= 2 where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": false,
+            "comparison": ">=",
+            "shape": "rhs-expression",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and \"profiles\".\"score\" >= users.score + 1 where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": false,
+            "comparison": ">=",
+            "shape": "condition",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and profiles.score is not null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": false,
+            "comparison": ">=",
+            "shape": "null",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and nullif(profiles.score, 2) is null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": false,
+            "comparison": ">=",
+            "shape": "not-null",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and nullif(profiles.score, 2) is not null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": false,
+            "comparison": ">=",
+            "shape": "membership",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(profiles.score, 0) in (0, 3) where \"users\".\"id\" > 0",
+            "bindings": [
+                0,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": false,
+            "comparison": ">=",
+            "shape": "not-membership",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(profiles.score, 0) not in (0, 3) where \"users\".\"id\" > 0",
+            "bindings": [
+                0,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": false,
+            "comparison": ">=",
+            "shape": "nested",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and (coalesce(users.score, 0) + 1 >= \"profiles\".\"score\" or coalesce(profiles.score, 0) = 2) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": true,
+            "comparison": "=",
+            "shape": "on-left",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(users.score, 0) + 1 = \"profiles\".\"score\" where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": true,
+            "comparison": "=",
+            "shape": "on-right",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or \"users\".\"score\" = coalesce(profiles.score, 0) - 1 where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": true,
+            "comparison": "=",
+            "shape": "on-both",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(users.score, 0) + 1 = coalesce(profiles.score, 0) where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": true,
+            "comparison": "=",
+            "shape": "where",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(profiles.score, 0) = 2 where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": true,
+            "comparison": "=",
+            "shape": "rhs-expression",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or \"profiles\".\"score\" = users.score + 1 where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": true,
+            "comparison": "=",
+            "shape": "condition",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or profiles.score is not null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": true,
+            "comparison": "=",
+            "shape": "null",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or nullif(profiles.score, 2) is null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": true,
+            "comparison": "=",
+            "shape": "not-null",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or nullif(profiles.score, 2) is not null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": true,
+            "comparison": "=",
+            "shape": "membership",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(profiles.score, 0) in (0, 3) where \"users\".\"id\" > 0",
+            "bindings": [
+                0,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": true,
+            "comparison": "=",
+            "shape": "not-membership",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(profiles.score, 0) not in (0, 3) where \"users\".\"id\" > 0",
+            "bindings": [
+                0,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": true,
+            "comparison": "=",
+            "shape": "nested",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or (coalesce(users.score, 0) + 1 = \"profiles\".\"score\" or coalesce(profiles.score, 0) = 2) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": true,
+            "comparison": ">=",
+            "shape": "on-left",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(users.score, 0) + 1 >= \"profiles\".\"score\" where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": true,
+            "comparison": ">=",
+            "shape": "on-right",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or \"users\".\"score\" >= coalesce(profiles.score, 0) - 1 where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": true,
+            "comparison": ">=",
+            "shape": "on-both",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(users.score, 0) + 1 >= coalesce(profiles.score, 0) where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": true,
+            "comparison": ">=",
+            "shape": "where",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(profiles.score, 0) >= 2 where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": true,
+            "comparison": ">=",
+            "shape": "rhs-expression",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or \"profiles\".\"score\" >= users.score + 1 where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": true,
+            "comparison": ">=",
+            "shape": "condition",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or profiles.score is not null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": true,
+            "comparison": ">=",
+            "shape": "null",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or nullif(profiles.score, 2) is null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": true,
+            "comparison": ">=",
+            "shape": "not-null",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or nullif(profiles.score, 2) is not null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": true,
+            "comparison": ">=",
+            "shape": "membership",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(profiles.score, 0) in (0, 3) where \"users\".\"id\" > 0",
+            "bindings": [
+                0,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": true,
+            "comparison": ">=",
+            "shape": "not-membership",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(profiles.score, 0) not in (0, 3) where \"users\".\"id\" > 0",
+            "bindings": [
+                0,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "or": true,
+            "comparison": ">=",
+            "shape": "nested",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or (coalesce(users.score, 0) + 1 >= \"profiles\".\"score\" or coalesce(profiles.score, 0) = 2) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": false,
+            "comparison": "=",
+            "shape": "on-left",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(users.score, 0) + 1 = \"profiles\".\"score\" where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": false,
+            "comparison": "=",
+            "shape": "on-right",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and \"users\".\"score\" = coalesce(profiles.score, 0) - 1 where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": false,
+            "comparison": "=",
+            "shape": "on-both",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(users.score, 0) + 1 = coalesce(profiles.score, 0) where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": false,
+            "comparison": "=",
+            "shape": "where",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(profiles.score, 0) = 2 where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": false,
+            "comparison": "=",
+            "shape": "rhs-expression",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and \"profiles\".\"score\" = users.score + 1 where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": false,
+            "comparison": "=",
+            "shape": "condition",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and profiles.score is not null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": false,
+            "comparison": "=",
+            "shape": "null",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and nullif(profiles.score, 2) is null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": false,
+            "comparison": "=",
+            "shape": "not-null",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and nullif(profiles.score, 2) is not null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": false,
+            "comparison": "=",
+            "shape": "membership",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(profiles.score, 0) in (0, 3) where \"users\".\"id\" > 0",
+            "bindings": [
+                0,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": false,
+            "comparison": "=",
+            "shape": "not-membership",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(profiles.score, 0) not in (0, 3) where \"users\".\"id\" > 0",
+            "bindings": [
+                0,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": false,
+            "comparison": "=",
+            "shape": "nested",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and (coalesce(users.score, 0) + 1 = \"profiles\".\"score\" or coalesce(profiles.score, 0) = 2) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": false,
+            "comparison": ">=",
+            "shape": "on-left",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(users.score, 0) + 1 >= \"profiles\".\"score\" where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": false,
+            "comparison": ">=",
+            "shape": "on-right",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and \"users\".\"score\" >= coalesce(profiles.score, 0) - 1 where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": false,
+            "comparison": ">=",
+            "shape": "on-both",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(users.score, 0) + 1 >= coalesce(profiles.score, 0) where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": false,
+            "comparison": ">=",
+            "shape": "where",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(profiles.score, 0) >= 2 where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": false,
+            "comparison": ">=",
+            "shape": "rhs-expression",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and \"profiles\".\"score\" >= users.score + 1 where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": false,
+            "comparison": ">=",
+            "shape": "condition",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and profiles.score is not null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": false,
+            "comparison": ">=",
+            "shape": "null",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and nullif(profiles.score, 2) is null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": false,
+            "comparison": ">=",
+            "shape": "not-null",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and nullif(profiles.score, 2) is not null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": false,
+            "comparison": ">=",
+            "shape": "membership",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(profiles.score, 0) in (0, 3) where \"users\".\"id\" > 0",
+            "bindings": [
+                0,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": false,
+            "comparison": ">=",
+            "shape": "not-membership",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(profiles.score, 0) not in (0, 3) where \"users\".\"id\" > 0",
+            "bindings": [
+                0,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": false,
+            "comparison": ">=",
+            "shape": "nested",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and (coalesce(users.score, 0) + 1 >= \"profiles\".\"score\" or coalesce(profiles.score, 0) = 2) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": true,
+            "comparison": "=",
+            "shape": "on-left",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(users.score, 0) + 1 = \"profiles\".\"score\" where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": true,
+            "comparison": "=",
+            "shape": "on-right",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or \"users\".\"score\" = coalesce(profiles.score, 0) - 1 where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": true,
+            "comparison": "=",
+            "shape": "on-both",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(users.score, 0) + 1 = coalesce(profiles.score, 0) where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": true,
+            "comparison": "=",
+            "shape": "where",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(profiles.score, 0) = 2 where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": true,
+            "comparison": "=",
+            "shape": "rhs-expression",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or \"profiles\".\"score\" = users.score + 1 where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": true,
+            "comparison": "=",
+            "shape": "condition",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or profiles.score is not null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": true,
+            "comparison": "=",
+            "shape": "null",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or nullif(profiles.score, 2) is null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": true,
+            "comparison": "=",
+            "shape": "not-null",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or nullif(profiles.score, 2) is not null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": true,
+            "comparison": "=",
+            "shape": "membership",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(profiles.score, 0) in (0, 3) where \"users\".\"id\" > 0",
+            "bindings": [
+                0,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": true,
+            "comparison": "=",
+            "shape": "not-membership",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(profiles.score, 0) not in (0, 3) where \"users\".\"id\" > 0",
+            "bindings": [
+                0,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": true,
+            "comparison": "=",
+            "shape": "nested",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or (coalesce(users.score, 0) + 1 = \"profiles\".\"score\" or coalesce(profiles.score, 0) = 2) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": true,
+            "comparison": ">=",
+            "shape": "on-left",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(users.score, 0) + 1 >= \"profiles\".\"score\" where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": true,
+            "comparison": ">=",
+            "shape": "on-right",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or \"users\".\"score\" >= coalesce(profiles.score, 0) - 1 where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": true,
+            "comparison": ">=",
+            "shape": "on-both",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(users.score, 0) + 1 >= coalesce(profiles.score, 0) where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": true,
+            "comparison": ">=",
+            "shape": "where",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(profiles.score, 0) >= 2 where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": true,
+            "comparison": ">=",
+            "shape": "rhs-expression",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or \"profiles\".\"score\" >= users.score + 1 where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": true,
+            "comparison": ">=",
+            "shape": "condition",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or profiles.score is not null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": true,
+            "comparison": ">=",
+            "shape": "null",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or nullif(profiles.score, 2) is null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": true,
+            "comparison": ">=",
+            "shape": "not-null",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or nullif(profiles.score, 2) is not null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": true,
+            "comparison": ">=",
+            "shape": "membership",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(profiles.score, 0) in (0, 3) where \"users\".\"id\" > 0",
+            "bindings": [
+                0,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": true,
+            "comparison": ">=",
+            "shape": "not-membership",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(profiles.score, 0) not in (0, 3) where \"users\".\"id\" > 0",
+            "bindings": [
+                0,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "or": true,
+            "comparison": ">=",
+            "shape": "nested",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or (coalesce(users.score, 0) + 1 >= \"profiles\".\"score\" or coalesce(profiles.score, 0) = 2) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": false,
+            "comparison": "=",
+            "shape": "on-left",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(users.score, 0) + 1 = \"profiles\".\"score\" where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": false,
+            "comparison": "=",
+            "shape": "on-right",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and \"users\".\"score\" = coalesce(profiles.score, 0) - 1 where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": false,
+            "comparison": "=",
+            "shape": "on-both",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(users.score, 0) + 1 = coalesce(profiles.score, 0) where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": false,
+            "comparison": "=",
+            "shape": "where",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(profiles.score, 0) = 2 where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": false,
+            "comparison": "=",
+            "shape": "rhs-expression",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and \"profiles\".\"score\" = users.score + 1 where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": false,
+            "comparison": "=",
+            "shape": "condition",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and profiles.score is not null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": false,
+            "comparison": "=",
+            "shape": "null",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and nullif(profiles.score, 2) is null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": false,
+            "comparison": "=",
+            "shape": "not-null",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and nullif(profiles.score, 2) is not null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": false,
+            "comparison": "=",
+            "shape": "membership",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(profiles.score, 0) in (0, 3) where \"users\".\"id\" > 0",
+            "bindings": [
+                0,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": false,
+            "comparison": "=",
+            "shape": "not-membership",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(profiles.score, 0) not in (0, 3) where \"users\".\"id\" > 0",
+            "bindings": [
+                0,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": false,
+            "comparison": "=",
+            "shape": "nested",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and (coalesce(users.score, 0) + 1 = \"profiles\".\"score\" or coalesce(profiles.score, 0) = 2) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": false,
+            "comparison": ">=",
+            "shape": "on-left",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(users.score, 0) + 1 >= \"profiles\".\"score\" where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": false,
+            "comparison": ">=",
+            "shape": "on-right",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and \"users\".\"score\" >= coalesce(profiles.score, 0) - 1 where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": false,
+            "comparison": ">=",
+            "shape": "on-both",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(users.score, 0) + 1 >= coalesce(profiles.score, 0) where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": false,
+            "comparison": ">=",
+            "shape": "where",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(profiles.score, 0) >= 2 where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": false,
+            "comparison": ">=",
+            "shape": "rhs-expression",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and \"profiles\".\"score\" >= users.score + 1 where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": false,
+            "comparison": ">=",
+            "shape": "condition",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and profiles.score is not null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": false,
+            "comparison": ">=",
+            "shape": "null",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and nullif(profiles.score, 2) is null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": false,
+            "comparison": ">=",
+            "shape": "not-null",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and nullif(profiles.score, 2) is not null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": false,
+            "comparison": ">=",
+            "shape": "membership",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(profiles.score, 0) in (0, 3) where \"users\".\"id\" > 0",
+            "bindings": [
+                0,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": false,
+            "comparison": ">=",
+            "shape": "not-membership",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and coalesce(profiles.score, 0) not in (0, 3) where \"users\".\"id\" > 0",
+            "bindings": [
+                0,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": false,
+            "comparison": ">=",
+            "shape": "nested",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and (coalesce(users.score, 0) + 1 >= \"profiles\".\"score\" or coalesce(profiles.score, 0) = 2) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": true,
+            "comparison": "=",
+            "shape": "on-left",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(users.score, 0) + 1 = \"profiles\".\"score\" where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": true,
+            "comparison": "=",
+            "shape": "on-right",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or \"users\".\"score\" = coalesce(profiles.score, 0) - 1 where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": true,
+            "comparison": "=",
+            "shape": "on-both",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(users.score, 0) + 1 = coalesce(profiles.score, 0) where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": true,
+            "comparison": "=",
+            "shape": "where",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(profiles.score, 0) = 2 where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": true,
+            "comparison": "=",
+            "shape": "rhs-expression",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or \"profiles\".\"score\" = users.score + 1 where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": true,
+            "comparison": "=",
+            "shape": "condition",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or profiles.score is not null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": true,
+            "comparison": "=",
+            "shape": "null",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or nullif(profiles.score, 2) is null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": true,
+            "comparison": "=",
+            "shape": "not-null",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or nullif(profiles.score, 2) is not null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": true,
+            "comparison": "=",
+            "shape": "membership",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(profiles.score, 0) in (0, 3) where \"users\".\"id\" > 0",
+            "bindings": [
+                0,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": true,
+            "comparison": "=",
+            "shape": "not-membership",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(profiles.score, 0) not in (0, 3) where \"users\".\"id\" > 0",
+            "bindings": [
+                0,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": true,
+            "comparison": "=",
+            "shape": "nested",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or (coalesce(users.score, 0) + 1 = \"profiles\".\"score\" or coalesce(profiles.score, 0) = 2) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": true,
+            "comparison": ">=",
+            "shape": "on-left",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(users.score, 0) + 1 >= \"profiles\".\"score\" where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": true,
+            "comparison": ">=",
+            "shape": "on-right",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or \"users\".\"score\" >= coalesce(profiles.score, 0) - 1 where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": true,
+            "comparison": ">=",
+            "shape": "on-both",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(users.score, 0) + 1 >= coalesce(profiles.score, 0) where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": true,
+            "comparison": ">=",
+            "shape": "where",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(profiles.score, 0) >= 2 where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": true,
+            "comparison": ">=",
+            "shape": "rhs-expression",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or \"profiles\".\"score\" >= users.score + 1 where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": true,
+            "comparison": ">=",
+            "shape": "condition",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or profiles.score is not null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": true,
+            "comparison": ">=",
+            "shape": "null",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or nullif(profiles.score, 2) is null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": true,
+            "comparison": ">=",
+            "shape": "not-null",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or nullif(profiles.score, 2) is not null where \"users\".\"id\" > 0",
+            "bindings": [
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": true,
+            "comparison": ">=",
+            "shape": "membership",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(profiles.score, 0) in (0, 3) where \"users\".\"id\" > 0",
+            "bindings": [
+                0,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": true,
+            "comparison": ">=",
+            "shape": "not-membership",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or coalesce(profiles.score, 0) not in (0, 3) where \"users\".\"id\" > 0",
+            "bindings": [
+                0,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "or": true,
+            "comparison": ">=",
+            "shape": "nested",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or (coalesce(users.score, 0) + 1 >= \"profiles\".\"score\" or coalesce(profiles.score, 0) = 2) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                }
+            ]
+        }
+    ]
+}
