@@ -60,7 +60,7 @@ public partial class Command : IConsoleCommand
     public void Line(string message) => Line(message, ConsoleVerbosity.Normal);
     public void Line(string message, ConsoleVerbosity minimum) => output.WriteLine(message, minimum);
     public void Info(string message) => Info(message, ConsoleVerbosity.Normal);
-    public void Info(string message, ConsoleVerbosity minimum) => Line(message, minimum);
+    public void Info(string message, ConsoleVerbosity minimum) => Line("<info>" + message + "</info>", minimum);
     public virtual void Complete(CompletionInput input, CompletionSuggestions suggestions) => CommandCompletion.Complete(input.Input.BoundDefinition ?? Definition, input, suggestions);
 
     protected virtual ValueTask<int> HandleAsync(CancellationToken cancellationToken) => throw new InvalidOperationException("The command does not define a handler.");

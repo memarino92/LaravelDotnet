@@ -123,11 +123,11 @@ public sealed partial class ConsoleApplication
         };
         protected override ValueTask<int> HandleAsync(CancellationToken cancellationToken)
         {
-            if (key == "completion") return application.DumpCompletionAsync(Argument("shell") as string, Arr.Truthy(Option("debug")), Output, cancellationToken);
-            if (key == "_complete") return ValueTask.FromResult(application.RunCompletion(Input(), Output, cancellationToken));
+            if (key == "completion") return application.DumpCompletionAsync(Argument("shell") as string, Arr.Truthy(Option("debug")), OutputStyle.Raw(Output), cancellationToken);
+            if (key == "_complete") return ValueTask.FromResult(application.RunCompletion(Input(), OutputStyle.Raw(Output), cancellationToken));
             if (key == "list")
             {
-                Output.Write(application.DescribeList(Input().String("format").ToString(), Argument("namespace") as string, Arr.Truthy(Option("raw")), Arr.Truthy(Option("short"))));
+                OutputStyle.Raw(Output).Write(application.DescribeList(Input().String("format").ToString(), Argument("namespace") as string, Arr.Truthy(Option("raw")), Arr.Truthy(Option("short"))));
                 return ValueTask.FromResult(0);
             }
             if (key == "help")
@@ -135,7 +135,7 @@ public sealed partial class ConsoleApplication
                 var target = helpTarget ??= application.HelpTarget(Input().String("command_name").ToString(), Input().UnparsedTokens);
                 var format = Input().String("format").ToString();
                 var hidden = Arr.Truthy(Option("show-hidden-options"));
-                Output.Write(format switch { "txt" => application.DescribeText(target, Arr.Truthy(Option("raw")), hidden), "json" => application.DescribeJson(target, hidden), "md" => application.DescribeMarkdown(target, hidden), "xml" => application.DescribeXml(target, hidden), "rst" => application.DescribeRst(target, hidden), _ => throw new ArgumentException($"Unsupported format \"{format}\".") });
+                OutputStyle.Raw(Output).Write(format switch { "txt" => application.DescribeText(target, Arr.Truthy(Option("raw")), hidden), "json" => application.DescribeJson(target, hidden), "md" => application.DescribeMarkdown(target, hidden), "xml" => application.DescribeXml(target, hidden), "rst" => application.DescribeRst(target, hidden), _ => throw new ArgumentException($"Unsupported format \"{format}\".") });
                 helpTarget = null;
                 return ValueTask.FromResult(0);
             }

@@ -171,6 +171,14 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         if (styleBuffer.ToString() != "visible" + Environment.NewLine + "still open") throw new Exception("Output style ownership changed.");
     }
     var formatStyle = new ConsoleFormatStyle("#f57255", "#8993c0", new[] { "bold", "underscore" }, ConsoleColorMode.Ansi8, supportsHyperlinks: false);
+    using (var markupBuffer = new StringWriter { NewLine = "\n" })
+    {
+        using var inner = new OutputStyle(markupBuffer); using var outer = new OutputStyle(inner);
+        outer.Formatter = new ConsoleFormatter(true, colorMode: ConsoleColorMode.Ansi4, supportsHyperlinks: false);
+        outer.WriteLine("<info>x</info>"); await outer.AsRawWriter().WriteAsync("<info>raw</info>");
+        outer.WriteMessage("<unknown>plain</unknown>", false, ConsoleOutputOptions.Plain);
+        if (markupBuffer.ToString() != "\u001b[32mx\u001b[39m\n<info>raw</info>plain" || !ReferenceEquals(inner.Formatter, outer.Formatter)) throw new Exception("Packaged nested normal/raw/plain formatting changed.");
+    }
     var formatter = new ConsoleFormatter(colorMode: ConsoleColorMode.Ansi4, supportsHyperlinks: false);
     if (formatter.Format("<info>green</info> \\<literal\\>") != "green <literal>" || formatter.FormatAndWrap("日本語", 4) != "日本\n語") throw new Exception("Packaged markup or embedded Unicode width tables changed.");
     formatter.Decorated = true;

@@ -64,6 +64,6 @@ public sealed partial class ConsoleApplication
     {
         public CommandSignatureDefinition Definition { get; } = new(name, [], []);
         public ValueTask<int> ExecuteAsync(CommandInput input, CommandRunner runner, TextWriter output, TextReader reader, CancellationToken cancellationToken)
-        { output.Write(application.DescribeList("txt", name, false, false)); return ValueTask.FromResult(1); }
+        { OutputStyle.Raw(output).Write(application.DescribeList("txt", name, false, false)); return ValueTask.FromResult(1); }
     }
 }
