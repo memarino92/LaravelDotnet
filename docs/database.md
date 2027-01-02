@@ -866,4 +866,12 @@ Successful application clears the queue, including callbacks registered during a
 
 As a .NET safeguard, recursively compiling or executing the same builder from its callback throws `InvalidOperationException`. A callback may execute a different builder. Callbacks and builders are not thread-safe.
 
-The `before-query` fixture translates Laravel's pinned `testPreserveAddsClosureToArray`, `testApplyPreserveCleansArray` and `testPreservedAreAppliedBy*` lifecycle cases into native SQLite scenarios for compilation, reads, deferred cursors, cloning, aggregates and writes. Truncate remains outside the current SQLite builder API.
+The `before-query` fixture translates Laravel's pinned `testPreserveAddsClosureToArray`, `testApplyPreserveCleansArray` and `testPreservedAreAppliedBy*` lifecycle cases into native SQLite scenarios for compilation, reads, deferred cursors, cloning, aggregates and writes. SQLite truncate is covered by its own native fixture.
+
+### SQLite truncate
+
+`SqliteQueryBuilder.Truncate(connection, transaction)` and `ModelQuery<T>.Truncate()` delete every row and reset the table's identity sequence. They ignore filters, ordering and limits. Model truncate bypasses scopes, soft deletes and deletion events. Before-query callbacks run first and may replace the source.
+
+SQLite executes two statements: delete the target's entry from `sqlite_sequence`, then delete its rows. Schema-qualified references target that schema's sequence. Pass a transaction to make both operations transactional; no implicit transaction is added. As in Laravel, a database without `sqlite_sequence` raises a SQLite error before row deletion. The API rejects tableless, aliased, derived and three-part sources before sending statements.
+
+The `sqlite-truncate` fixture translates the pinned truncate, prefix/schema and before-query tests into 48 native raw/model scenarios, comparing statement order, bindings, identity reset, ignored filters and rollback. Existing .NET table prefixes are supplied through explicit physical table names.

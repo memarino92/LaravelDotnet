@@ -344,6 +344,13 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         var packagedBefore = new LaravelDotnet.Database.SqliteQueryBuilder().BeforeQuery(q => { packagedBeforeCalls++; q.From("items").Where("id", 2); });
         if (packagedBefore.Count(packagedSimpleDb) != 1 || packagedBeforeCalls != 1 || packagedBefore.BeforeQueryCallbacks.Count != 1 || packagedBefore.Get(packagedSimpleDb).Count != 1 || packagedBeforeCalls != 2 || packagedBefore.BeforeQueryCallbacks.Count != 0) throw new Exception("Packaged before-query callbacks lost clone or clearing behavior.");
         if (LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb).BeforeQuery(q => q.Where("id", 2)).Get().Count != 1) throw new Exception("Packaged model before-query forwarding failed.");
+        using (var packagedTruncateCommand = packagedSimpleDb.CreateCommand())
+        {
+            packagedTruncateCommand.CommandText = "create table truncate_items (id integer primary key autoincrement, name text); insert into truncate_items values (10, 'old')";
+            packagedTruncateCommand.ExecuteNonQuery();
+        }
+        new LaravelDotnet.Database.SqliteQueryBuilder().BeforeQuery(q => q.From("truncate_items")).Where("id", 999).Truncate(packagedSimpleDb);
+        if (new LaravelDotnet.Database.SqliteQueryBuilder("truncate_items").InsertGetId(packagedSimpleDb, new Dictionary<string, object?> { ["name"] = "new" }) != 1) throw new Exception("Packaged truncate failed to reset identity.");
     }
     var packagedCursorPage = new LaravelDotnet.Pagination.CursorPaginator<int>(new[] { 1, 2, 3 }, 2, id => new Dictionary<string, object?> { ["id"] = id }, null, new Dictionary<string, object?> { ["path"] = "/items/", ["cursorName"] = "after" });
     if (packagedCursorPage.NextPageUrl != "/items?after=" + packagedCursorPage.NextCursor!.Encode() || packagedCursorPage.ToDictionary()["prev_cursor"] is not null) throw new Exception("Packaged cursor paginator lost URL metadata.");

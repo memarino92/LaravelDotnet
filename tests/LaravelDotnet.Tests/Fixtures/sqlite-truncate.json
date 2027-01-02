@@ -1,0 +1,1300 @@
+{
+    "cases": [
+        {
+            "kind": "raw",
+            "table": "users",
+            "callback": false,
+            "rollback": false,
+            "calls": 0,
+            "sql": [
+                "delete from sqlite_sequence where name = ?",
+                "delete from \"users\""
+            ],
+            "bindings": [
+                [
+                    "users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "after"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "table": "users",
+            "callback": false,
+            "rollback": true,
+            "calls": 0,
+            "sql": [
+                "delete from sqlite_sequence where name = ?",
+                "delete from \"users\""
+            ],
+            "bindings": [
+                [
+                    "users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 10,
+                    "name": "one"
+                },
+                {
+                    "id": 20,
+                    "name": "two"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "table": "users",
+            "callback": true,
+            "rollback": false,
+            "calls": 1,
+            "sql": [
+                "delete from sqlite_sequence where name = ?",
+                "delete from \"users\""
+            ],
+            "bindings": [
+                [
+                    "users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "after"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "table": "users",
+            "callback": true,
+            "rollback": true,
+            "calls": 1,
+            "sql": [
+                "delete from sqlite_sequence where name = ?",
+                "delete from \"users\""
+            ],
+            "bindings": [
+                [
+                    "users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 10,
+                    "name": "one"
+                },
+                {
+                    "id": 20,
+                    "name": "two"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "table": "prefix_users",
+            "callback": false,
+            "rollback": false,
+            "calls": 0,
+            "sql": [
+                "delete from sqlite_sequence where name = ?",
+                "delete from \"prefix_users\""
+            ],
+            "bindings": [
+                [
+                    "prefix_users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "after"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "table": "prefix_users",
+            "callback": false,
+            "rollback": true,
+            "calls": 0,
+            "sql": [
+                "delete from sqlite_sequence where name = ?",
+                "delete from \"prefix_users\""
+            ],
+            "bindings": [
+                [
+                    "prefix_users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 10,
+                    "name": "one"
+                },
+                {
+                    "id": 20,
+                    "name": "two"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "table": "prefix_users",
+            "callback": true,
+            "rollback": false,
+            "calls": 1,
+            "sql": [
+                "delete from sqlite_sequence where name = ?",
+                "delete from \"prefix_users\""
+            ],
+            "bindings": [
+                [
+                    "prefix_users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "after"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "table": "prefix_users",
+            "callback": true,
+            "rollback": true,
+            "calls": 1,
+            "sql": [
+                "delete from sqlite_sequence where name = ?",
+                "delete from \"prefix_users\""
+            ],
+            "bindings": [
+                [
+                    "prefix_users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 10,
+                    "name": "one"
+                },
+                {
+                    "id": 20,
+                    "name": "two"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "table": "main.users",
+            "callback": false,
+            "rollback": false,
+            "calls": 0,
+            "sql": [
+                "delete from \"main\".sqlite_sequence where name = ?",
+                "delete from \"main\".\"users\""
+            ],
+            "bindings": [
+                [
+                    "users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "after"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "table": "main.users",
+            "callback": false,
+            "rollback": true,
+            "calls": 0,
+            "sql": [
+                "delete from \"main\".sqlite_sequence where name = ?",
+                "delete from \"main\".\"users\""
+            ],
+            "bindings": [
+                [
+                    "users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 10,
+                    "name": "one"
+                },
+                {
+                    "id": 20,
+                    "name": "two"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "table": "main.users",
+            "callback": true,
+            "rollback": false,
+            "calls": 1,
+            "sql": [
+                "delete from \"main\".sqlite_sequence where name = ?",
+                "delete from \"main\".\"users\""
+            ],
+            "bindings": [
+                [
+                    "users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "after"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "table": "main.users",
+            "callback": true,
+            "rollback": true,
+            "calls": 1,
+            "sql": [
+                "delete from \"main\".sqlite_sequence where name = ?",
+                "delete from \"main\".\"users\""
+            ],
+            "bindings": [
+                [
+                    "users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 10,
+                    "name": "one"
+                },
+                {
+                    "id": 20,
+                    "name": "two"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "table": "archive.users",
+            "callback": false,
+            "rollback": false,
+            "calls": 0,
+            "sql": [
+                "delete from \"archive\".sqlite_sequence where name = ?",
+                "delete from \"archive\".\"users\""
+            ],
+            "bindings": [
+                [
+                    "users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "after"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "table": "archive.users",
+            "callback": false,
+            "rollback": true,
+            "calls": 0,
+            "sql": [
+                "delete from \"archive\".sqlite_sequence where name = ?",
+                "delete from \"archive\".\"users\""
+            ],
+            "bindings": [
+                [
+                    "users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 10,
+                    "name": "one"
+                },
+                {
+                    "id": 20,
+                    "name": "two"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "table": "archive.users",
+            "callback": true,
+            "rollback": false,
+            "calls": 1,
+            "sql": [
+                "delete from \"archive\".sqlite_sequence where name = ?",
+                "delete from \"archive\".\"users\""
+            ],
+            "bindings": [
+                [
+                    "users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "after"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "table": "archive.users",
+            "callback": true,
+            "rollback": true,
+            "calls": 1,
+            "sql": [
+                "delete from \"archive\".sqlite_sequence where name = ?",
+                "delete from \"archive\".\"users\""
+            ],
+            "bindings": [
+                [
+                    "users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 10,
+                    "name": "one"
+                },
+                {
+                    "id": 20,
+                    "name": "two"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "table": "archive.prefix_users",
+            "callback": false,
+            "rollback": false,
+            "calls": 0,
+            "sql": [
+                "delete from \"archive\".sqlite_sequence where name = ?",
+                "delete from \"archive\".\"prefix_users\""
+            ],
+            "bindings": [
+                [
+                    "prefix_users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "after"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "table": "archive.prefix_users",
+            "callback": false,
+            "rollback": true,
+            "calls": 0,
+            "sql": [
+                "delete from \"archive\".sqlite_sequence where name = ?",
+                "delete from \"archive\".\"prefix_users\""
+            ],
+            "bindings": [
+                [
+                    "prefix_users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 10,
+                    "name": "one"
+                },
+                {
+                    "id": 20,
+                    "name": "two"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "table": "archive.prefix_users",
+            "callback": true,
+            "rollback": false,
+            "calls": 1,
+            "sql": [
+                "delete from \"archive\".sqlite_sequence where name = ?",
+                "delete from \"archive\".\"prefix_users\""
+            ],
+            "bindings": [
+                [
+                    "prefix_users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "after"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "table": "archive.prefix_users",
+            "callback": true,
+            "rollback": true,
+            "calls": 1,
+            "sql": [
+                "delete from \"archive\".sqlite_sequence where name = ?",
+                "delete from \"archive\".\"prefix_users\""
+            ],
+            "bindings": [
+                [
+                    "prefix_users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 10,
+                    "name": "one"
+                },
+                {
+                    "id": 20,
+                    "name": "two"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "table": "odd\"users",
+            "callback": false,
+            "rollback": false,
+            "calls": 0,
+            "sql": [
+                "delete from sqlite_sequence where name = ?",
+                "delete from \"odd\"\"users\""
+            ],
+            "bindings": [
+                [
+                    "odd\"users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "after"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "table": "odd\"users",
+            "callback": false,
+            "rollback": true,
+            "calls": 0,
+            "sql": [
+                "delete from sqlite_sequence where name = ?",
+                "delete from \"odd\"\"users\""
+            ],
+            "bindings": [
+                [
+                    "odd\"users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 10,
+                    "name": "one"
+                },
+                {
+                    "id": 20,
+                    "name": "two"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "table": "odd\"users",
+            "callback": true,
+            "rollback": false,
+            "calls": 1,
+            "sql": [
+                "delete from sqlite_sequence where name = ?",
+                "delete from \"odd\"\"users\""
+            ],
+            "bindings": [
+                [
+                    "odd\"users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "after"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "table": "odd\"users",
+            "callback": true,
+            "rollback": true,
+            "calls": 1,
+            "sql": [
+                "delete from sqlite_sequence where name = ?",
+                "delete from \"odd\"\"users\""
+            ],
+            "bindings": [
+                [
+                    "odd\"users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 10,
+                    "name": "one"
+                },
+                {
+                    "id": 20,
+                    "name": "two"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "table": "users",
+            "callback": false,
+            "rollback": false,
+            "calls": 0,
+            "sql": [
+                "delete from sqlite_sequence where name = ?",
+                "delete from \"users\""
+            ],
+            "bindings": [
+                [
+                    "users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "after"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "table": "users",
+            "callback": false,
+            "rollback": true,
+            "calls": 0,
+            "sql": [
+                "delete from sqlite_sequence where name = ?",
+                "delete from \"users\""
+            ],
+            "bindings": [
+                [
+                    "users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 10,
+                    "name": "one"
+                },
+                {
+                    "id": 20,
+                    "name": "two"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "table": "users",
+            "callback": true,
+            "rollback": false,
+            "calls": 1,
+            "sql": [
+                "delete from sqlite_sequence where name = ?",
+                "delete from \"users\""
+            ],
+            "bindings": [
+                [
+                    "users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "after"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "table": "users",
+            "callback": true,
+            "rollback": true,
+            "calls": 1,
+            "sql": [
+                "delete from sqlite_sequence where name = ?",
+                "delete from \"users\""
+            ],
+            "bindings": [
+                [
+                    "users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 10,
+                    "name": "one"
+                },
+                {
+                    "id": 20,
+                    "name": "two"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "table": "prefix_users",
+            "callback": false,
+            "rollback": false,
+            "calls": 0,
+            "sql": [
+                "delete from sqlite_sequence where name = ?",
+                "delete from \"prefix_users\""
+            ],
+            "bindings": [
+                [
+                    "prefix_users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "after"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "table": "prefix_users",
+            "callback": false,
+            "rollback": true,
+            "calls": 0,
+            "sql": [
+                "delete from sqlite_sequence where name = ?",
+                "delete from \"prefix_users\""
+            ],
+            "bindings": [
+                [
+                    "prefix_users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 10,
+                    "name": "one"
+                },
+                {
+                    "id": 20,
+                    "name": "two"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "table": "prefix_users",
+            "callback": true,
+            "rollback": false,
+            "calls": 1,
+            "sql": [
+                "delete from sqlite_sequence where name = ?",
+                "delete from \"prefix_users\""
+            ],
+            "bindings": [
+                [
+                    "prefix_users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "after"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "table": "prefix_users",
+            "callback": true,
+            "rollback": true,
+            "calls": 1,
+            "sql": [
+                "delete from sqlite_sequence where name = ?",
+                "delete from \"prefix_users\""
+            ],
+            "bindings": [
+                [
+                    "prefix_users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 10,
+                    "name": "one"
+                },
+                {
+                    "id": 20,
+                    "name": "two"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "table": "main.users",
+            "callback": false,
+            "rollback": false,
+            "calls": 0,
+            "sql": [
+                "delete from \"main\".sqlite_sequence where name = ?",
+                "delete from \"main\".\"users\""
+            ],
+            "bindings": [
+                [
+                    "users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "after"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "table": "main.users",
+            "callback": false,
+            "rollback": true,
+            "calls": 0,
+            "sql": [
+                "delete from \"main\".sqlite_sequence where name = ?",
+                "delete from \"main\".\"users\""
+            ],
+            "bindings": [
+                [
+                    "users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 10,
+                    "name": "one"
+                },
+                {
+                    "id": 20,
+                    "name": "two"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "table": "main.users",
+            "callback": true,
+            "rollback": false,
+            "calls": 1,
+            "sql": [
+                "delete from \"main\".sqlite_sequence where name = ?",
+                "delete from \"main\".\"users\""
+            ],
+            "bindings": [
+                [
+                    "users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "after"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "table": "main.users",
+            "callback": true,
+            "rollback": true,
+            "calls": 1,
+            "sql": [
+                "delete from \"main\".sqlite_sequence where name = ?",
+                "delete from \"main\".\"users\""
+            ],
+            "bindings": [
+                [
+                    "users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 10,
+                    "name": "one"
+                },
+                {
+                    "id": 20,
+                    "name": "two"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "table": "archive.users",
+            "callback": false,
+            "rollback": false,
+            "calls": 0,
+            "sql": [
+                "delete from \"archive\".sqlite_sequence where name = ?",
+                "delete from \"archive\".\"users\""
+            ],
+            "bindings": [
+                [
+                    "users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "after"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "table": "archive.users",
+            "callback": false,
+            "rollback": true,
+            "calls": 0,
+            "sql": [
+                "delete from \"archive\".sqlite_sequence where name = ?",
+                "delete from \"archive\".\"users\""
+            ],
+            "bindings": [
+                [
+                    "users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 10,
+                    "name": "one"
+                },
+                {
+                    "id": 20,
+                    "name": "two"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "table": "archive.users",
+            "callback": true,
+            "rollback": false,
+            "calls": 1,
+            "sql": [
+                "delete from \"archive\".sqlite_sequence where name = ?",
+                "delete from \"archive\".\"users\""
+            ],
+            "bindings": [
+                [
+                    "users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "after"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "table": "archive.users",
+            "callback": true,
+            "rollback": true,
+            "calls": 1,
+            "sql": [
+                "delete from \"archive\".sqlite_sequence where name = ?",
+                "delete from \"archive\".\"users\""
+            ],
+            "bindings": [
+                [
+                    "users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 10,
+                    "name": "one"
+                },
+                {
+                    "id": 20,
+                    "name": "two"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "table": "archive.prefix_users",
+            "callback": false,
+            "rollback": false,
+            "calls": 0,
+            "sql": [
+                "delete from \"archive\".sqlite_sequence where name = ?",
+                "delete from \"archive\".\"prefix_users\""
+            ],
+            "bindings": [
+                [
+                    "prefix_users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "after"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "table": "archive.prefix_users",
+            "callback": false,
+            "rollback": true,
+            "calls": 0,
+            "sql": [
+                "delete from \"archive\".sqlite_sequence where name = ?",
+                "delete from \"archive\".\"prefix_users\""
+            ],
+            "bindings": [
+                [
+                    "prefix_users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 10,
+                    "name": "one"
+                },
+                {
+                    "id": 20,
+                    "name": "two"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "table": "archive.prefix_users",
+            "callback": true,
+            "rollback": false,
+            "calls": 1,
+            "sql": [
+                "delete from \"archive\".sqlite_sequence where name = ?",
+                "delete from \"archive\".\"prefix_users\""
+            ],
+            "bindings": [
+                [
+                    "prefix_users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "after"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "table": "archive.prefix_users",
+            "callback": true,
+            "rollback": true,
+            "calls": 1,
+            "sql": [
+                "delete from \"archive\".sqlite_sequence where name = ?",
+                "delete from \"archive\".\"prefix_users\""
+            ],
+            "bindings": [
+                [
+                    "prefix_users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 10,
+                    "name": "one"
+                },
+                {
+                    "id": 20,
+                    "name": "two"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "table": "odd\"users",
+            "callback": false,
+            "rollback": false,
+            "calls": 0,
+            "sql": [
+                "delete from sqlite_sequence where name = ?",
+                "delete from \"odd\"\"users\""
+            ],
+            "bindings": [
+                [
+                    "odd\"users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "after"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "table": "odd\"users",
+            "callback": false,
+            "rollback": true,
+            "calls": 0,
+            "sql": [
+                "delete from sqlite_sequence where name = ?",
+                "delete from \"odd\"\"users\""
+            ],
+            "bindings": [
+                [
+                    "odd\"users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 10,
+                    "name": "one"
+                },
+                {
+                    "id": 20,
+                    "name": "two"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "table": "odd\"users",
+            "callback": true,
+            "rollback": false,
+            "calls": 1,
+            "sql": [
+                "delete from sqlite_sequence where name = ?",
+                "delete from \"odd\"\"users\""
+            ],
+            "bindings": [
+                [
+                    "odd\"users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "after"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "table": "odd\"users",
+            "callback": true,
+            "rollback": true,
+            "calls": 1,
+            "sql": [
+                "delete from sqlite_sequence where name = ?",
+                "delete from \"odd\"\"users\""
+            ],
+            "bindings": [
+                [
+                    "odd\"users"
+                ],
+                []
+            ],
+            "empty": 0,
+            "next": 1,
+            "rows": [
+                {
+                    "id": 10,
+                    "name": "one"
+                },
+                {
+                    "id": 20,
+                    "name": "two"
+                }
+            ]
+        }
+    ]
+}
