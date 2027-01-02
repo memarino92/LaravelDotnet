@@ -3874,6 +3874,21 @@
         "symfony/process/Pipes/WindowsPipes.php": "ae6322eb3ab58b704dc5df11c6d3b65f1146998dd0f768ae58f4cb337b3bea72",
         "symfony/process/Resources/config/process.php": "c90cd3c3c998866ce6a4454a468941c37e67a815a0dca782218ce6e6f1379256"
       }
+    },
+    "simple-paginator": {
+      "exporter": "export-simple-paginator.php",
+      "reference": true,
+      "referenceFramework": true,
+      "files": {
+        "tests/Pagination/PaginatorTest.php": "33e4a48bb935733ee099cff9ca839df9bbf9bb46f0524946ee16cd0329fc7311"
+      },
+      "runtimeFiles": {
+        "laravel/framework/src/Illuminate/Pagination/Paginator.php": "71c282222fc5e90a13fffc7d66ea3dfaa26549eda5f21861c8d52aa4a9d9fcda",
+        "laravel/framework/src/Illuminate/Pagination/AbstractPaginator.php": "116a8a701ed0e6b3dc37227180086de97a5df74b8ad679832c90de38cbb286a1",
+        "laravel/framework/src/Illuminate/Collections/Collection.php": "508332f2b85e553f4b1599a3fa3818b0a5a88e95d8faf070487675f72e08b199",
+        "laravel/framework/src/Illuminate/Collections/Arr.php": "aeb21c168b22366e0e5204930f141b11b3a0582162f4a299698ec8cbd0bc058a",
+        "laravel/framework/src/Illuminate/Collections/Traits/EnumeratesValues.php": "7a678daf4b3ffa9c33801a7311ff2ccad1ac3b6bcb1e052acba12b0247e19a58"
+      }
     }
   }
 }
