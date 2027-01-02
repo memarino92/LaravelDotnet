@@ -299,6 +299,10 @@ static async Task VerifyPackagedConsoleCommandsAsync()
             .WhereYear("created_at", new LaravelDotnet.Database.SqlExpression("2000")).WhereTime("created_at", new TimeOnly(0, 2)).Get();
         var packagedDateExpression = new LaravelDotnet.Database.SqliteQueryBuilder("items").WhereDate("created_at", new LaravelDotnet.Database.SqlExpression("'2000-01-01'")).Get(packagedSimpleDb);
         if (packagedCalendar.Count != 1 || !Equals(packagedCalendar[0]["id"], 2L) || packagedDateExpression.Count != 3) throw new Exception("Packaged calendar predicates lost typed dates, times or trusted SQL expressions.");
+        var packagedGrouped = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb)
+            .SelectRaw("substr(created_at, 1, 4) as year").SelectRaw("count(*) as total").GroupByRaw("substr(created_at, 1, ?)", 4)
+            .Having("total", ">", 2).OrderByRaw("year || ? desc", "discard").Reorder("year").Get();
+        if (packagedGrouped.Count != 1 || !Equals(packagedGrouped[0]["total"], 3L)) throw new Exception("Packaged model clauses lost grouped bindings, HAVING or reordering.");
     }
     var packagedCursorPage = new LaravelDotnet.Pagination.CursorPaginator<int>(new[] { 1, 2, 3 }, 2, id => new Dictionary<string, object?> { ["id"] = id }, null, new Dictionary<string, object?> { ["path"] = "/items/", ["cursorName"] = "after" });
     if (packagedCursorPage.NextPageUrl != "/items?after=" + packagedCursorPage.NextCursor!.Encode() || packagedCursorPage.ToDictionary()["prev_cursor"] is not null) throw new Exception("Packaged cursor paginator lost URL metadata.");

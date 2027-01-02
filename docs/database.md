@@ -735,3 +735,18 @@ var events = Model.Query<Event>(connection).WhereDate("created_at", new DateOnly
 These predicates also accept trusted `SqlExpression` values, including date, time and numeric expressions. Expressions remain inline inside SQLite's cast and add no value binding. Ordinary values bind their normalized date/time/calendar representation. The 20 model overloads are included in the predicate generator metadata.
 
 The `calendar-predicates` fixture expands Laravel's pinned SQLite date, day, month, year and time query-builder tests into 400 raw/model scenarios covering explicit/shorthand comparisons, conjunctions, scalar values, date/time values, offsets, .NET date/time-only equivalents and SQL expressions.
+
+
+### Model grouping, HAVING and ordering
+
+Typed model queries expose `GroupBy`/`GroupByRaw`, ordinary/OR/nested/raw/null/range HAVING predicates, `OrderByDesc` for columns, `OrderByRaw`, `Reorder`, `InRandomOrder` and `Distinct`. Every method retains the model query's fluent type. Nested HAVING callbacks receive a `SqliteQueryBuilder`.
+
+```csharp
+var departments = Model.Query<Sale>(connection).Select("department")
+    .SelectRaw("count(*) as total").GroupBy("department")
+    .Having("total", ">=", 2).OrderByDesc("department").Get();
+```
+
+Raw grouping, HAVING and ordering each maintain their own binding namespace. `Reorder()` clears ordinary and compound order bindings; `Reorder(column, direction)` replaces them. Grouped pagination counts retain grouping/HAVING bindings and omit ordering with its bindings.
+
+The 26 forwarding overloads are reviewed in `tools/model-clause-forwarders.json`. The existing generator handles both metadata sets by default; use `python tools/generate-model-predicate-forwarders.py --group clauses` to regenerate only these clauses. Its `--check` mode validates source signatures and generated output for both groups. The `model-clauses` reference fixture expands Laravel's pinned grouping, ordering, reordering, ordinary/nested/raw HAVING tests into 168 native Eloquent scenarios, comparing SQL, bindings, hydrated attributes and pagination counts.

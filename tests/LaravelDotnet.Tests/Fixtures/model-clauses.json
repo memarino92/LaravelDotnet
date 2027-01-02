@@ -1,0 +1,4182 @@
+{
+    "cases": [
+        {
+            "having": "value",
+            "group": "group",
+            "order": "desc",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" >= ? order by \"department\" desc",
+            "bindings": [
+                0,
+                1
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "value",
+            "group": "group",
+            "order": "desc",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" >= ? order by \"department\" desc",
+            "bindings": [
+                0,
+                2
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "value",
+            "group": "group",
+            "order": "raw",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" >= ? order by department || ? desc",
+            "bindings": [
+                0,
+                1,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "value",
+            "group": "group",
+            "order": "raw",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" >= ? order by department || ? desc",
+            "bindings": [
+                0,
+                2,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "value",
+            "group": "group",
+            "order": "reorder",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" >= ? order by \"department\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "value",
+            "group": "group",
+            "order": "reorder",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" >= ? order by \"department\" asc",
+            "bindings": [
+                0,
+                2
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "value",
+            "group": "group-raw",
+            "order": "desc",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" >= ? order by \"department\" desc",
+            "bindings": [
+                0,
+                "",
+                1
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "value",
+            "group": "group-raw",
+            "order": "desc",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" >= ? order by \"department\" desc",
+            "bindings": [
+                0,
+                "",
+                2
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "value",
+            "group": "group-raw",
+            "order": "raw",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" >= ? order by department || ? desc",
+            "bindings": [
+                0,
+                "",
+                1,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "value",
+            "group": "group-raw",
+            "order": "raw",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" >= ? order by department || ? desc",
+            "bindings": [
+                0,
+                "",
+                2,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "value",
+            "group": "group-raw",
+            "order": "reorder",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" >= ? order by \"department\" asc",
+            "bindings": [
+                0,
+                "",
+                1
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "value",
+            "group": "group-raw",
+            "order": "reorder",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" >= ? order by \"department\" asc",
+            "bindings": [
+                0,
+                "",
+                2
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or",
+            "group": "group",
+            "order": "desc",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" > ? or \"total\" >= ? order by \"department\" desc",
+            "bindings": [
+                0,
+                5,
+                1
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "or",
+            "group": "group",
+            "order": "desc",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" > ? or \"total\" >= ? order by \"department\" desc",
+            "bindings": [
+                0,
+                5,
+                2
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or",
+            "group": "group",
+            "order": "raw",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" > ? or \"total\" >= ? order by department || ? desc",
+            "bindings": [
+                0,
+                5,
+                1,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "or",
+            "group": "group",
+            "order": "raw",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" > ? or \"total\" >= ? order by department || ? desc",
+            "bindings": [
+                0,
+                5,
+                2,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or",
+            "group": "group",
+            "order": "reorder",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" > ? or \"total\" >= ? order by \"department\" asc",
+            "bindings": [
+                0,
+                5,
+                1
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "or",
+            "group": "group",
+            "order": "reorder",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" > ? or \"total\" >= ? order by \"department\" asc",
+            "bindings": [
+                0,
+                5,
+                2
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or",
+            "group": "group-raw",
+            "order": "desc",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" > ? or \"total\" >= ? order by \"department\" desc",
+            "bindings": [
+                0,
+                "",
+                5,
+                1
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "or",
+            "group": "group-raw",
+            "order": "desc",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" > ? or \"total\" >= ? order by \"department\" desc",
+            "bindings": [
+                0,
+                "",
+                5,
+                2
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or",
+            "group": "group-raw",
+            "order": "raw",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" > ? or \"total\" >= ? order by department || ? desc",
+            "bindings": [
+                0,
+                "",
+                5,
+                1,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "or",
+            "group": "group-raw",
+            "order": "raw",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" > ? or \"total\" >= ? order by department || ? desc",
+            "bindings": [
+                0,
+                "",
+                5,
+                2,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or",
+            "group": "group-raw",
+            "order": "reorder",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" > ? or \"total\" >= ? order by \"department\" asc",
+            "bindings": [
+                0,
+                "",
+                5,
+                1
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "or",
+            "group": "group-raw",
+            "order": "reorder",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" > ? or \"total\" >= ? order by \"department\" asc",
+            "bindings": [
+                0,
+                "",
+                5,
+                2
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "raw",
+            "group": "group",
+            "order": "desc",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having total >= ? order by \"department\" desc",
+            "bindings": [
+                0,
+                1
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "raw",
+            "group": "group",
+            "order": "desc",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having total >= ? order by \"department\" desc",
+            "bindings": [
+                0,
+                2
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "raw",
+            "group": "group",
+            "order": "raw",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having total >= ? order by department || ? desc",
+            "bindings": [
+                0,
+                1,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "raw",
+            "group": "group",
+            "order": "raw",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having total >= ? order by department || ? desc",
+            "bindings": [
+                0,
+                2,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "raw",
+            "group": "group",
+            "order": "reorder",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having total >= ? order by \"department\" asc",
+            "bindings": [
+                0,
+                1
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "raw",
+            "group": "group",
+            "order": "reorder",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having total >= ? order by \"department\" asc",
+            "bindings": [
+                0,
+                2
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "raw",
+            "group": "group-raw",
+            "order": "desc",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having total >= ? order by \"department\" desc",
+            "bindings": [
+                0,
+                "",
+                1
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "raw",
+            "group": "group-raw",
+            "order": "desc",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having total >= ? order by \"department\" desc",
+            "bindings": [
+                0,
+                "",
+                2
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "raw",
+            "group": "group-raw",
+            "order": "raw",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having total >= ? order by department || ? desc",
+            "bindings": [
+                0,
+                "",
+                1,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "raw",
+            "group": "group-raw",
+            "order": "raw",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having total >= ? order by department || ? desc",
+            "bindings": [
+                0,
+                "",
+                2,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "raw",
+            "group": "group-raw",
+            "order": "reorder",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having total >= ? order by \"department\" asc",
+            "bindings": [
+                0,
+                "",
+                1
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "raw",
+            "group": "group-raw",
+            "order": "reorder",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having total >= ? order by \"department\" asc",
+            "bindings": [
+                0,
+                "",
+                2
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or-raw",
+            "group": "group",
+            "order": "desc",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having total > ? or total >= ? order by \"department\" desc",
+            "bindings": [
+                0,
+                5,
+                1
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "or-raw",
+            "group": "group",
+            "order": "desc",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having total > ? or total >= ? order by \"department\" desc",
+            "bindings": [
+                0,
+                5,
+                2
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or-raw",
+            "group": "group",
+            "order": "raw",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having total > ? or total >= ? order by department || ? desc",
+            "bindings": [
+                0,
+                5,
+                1,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "or-raw",
+            "group": "group",
+            "order": "raw",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having total > ? or total >= ? order by department || ? desc",
+            "bindings": [
+                0,
+                5,
+                2,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or-raw",
+            "group": "group",
+            "order": "reorder",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having total > ? or total >= ? order by \"department\" asc",
+            "bindings": [
+                0,
+                5,
+                1
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "or-raw",
+            "group": "group",
+            "order": "reorder",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having total > ? or total >= ? order by \"department\" asc",
+            "bindings": [
+                0,
+                5,
+                2
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or-raw",
+            "group": "group-raw",
+            "order": "desc",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having total > ? or total >= ? order by \"department\" desc",
+            "bindings": [
+                0,
+                "",
+                5,
+                1
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "or-raw",
+            "group": "group-raw",
+            "order": "desc",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having total > ? or total >= ? order by \"department\" desc",
+            "bindings": [
+                0,
+                "",
+                5,
+                2
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or-raw",
+            "group": "group-raw",
+            "order": "raw",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having total > ? or total >= ? order by department || ? desc",
+            "bindings": [
+                0,
+                "",
+                5,
+                1,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "or-raw",
+            "group": "group-raw",
+            "order": "raw",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having total > ? or total >= ? order by department || ? desc",
+            "bindings": [
+                0,
+                "",
+                5,
+                2,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or-raw",
+            "group": "group-raw",
+            "order": "reorder",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having total > ? or total >= ? order by \"department\" asc",
+            "bindings": [
+                0,
+                "",
+                5,
+                1
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "or-raw",
+            "group": "group-raw",
+            "order": "reorder",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having total > ? or total >= ? order by \"department\" asc",
+            "bindings": [
+                0,
+                "",
+                5,
+                2
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "nested",
+            "group": "group",
+            "order": "desc",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having (\"total\" >= ? or \"peak\" > ?) order by \"department\" desc",
+            "bindings": [
+                0,
+                1,
+                35
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "nested",
+            "group": "group",
+            "order": "desc",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having (\"total\" >= ? or \"peak\" > ?) order by \"department\" desc",
+            "bindings": [
+                0,
+                2,
+                35
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "nested",
+            "group": "group",
+            "order": "raw",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having (\"total\" >= ? or \"peak\" > ?) order by department || ? desc",
+            "bindings": [
+                0,
+                1,
+                35,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "nested",
+            "group": "group",
+            "order": "raw",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having (\"total\" >= ? or \"peak\" > ?) order by department || ? desc",
+            "bindings": [
+                0,
+                2,
+                35,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "nested",
+            "group": "group",
+            "order": "reorder",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having (\"total\" >= ? or \"peak\" > ?) order by \"department\" asc",
+            "bindings": [
+                0,
+                1,
+                35
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "nested",
+            "group": "group",
+            "order": "reorder",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having (\"total\" >= ? or \"peak\" > ?) order by \"department\" asc",
+            "bindings": [
+                0,
+                2,
+                35
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "nested",
+            "group": "group-raw",
+            "order": "desc",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having (\"total\" >= ? or \"peak\" > ?) order by \"department\" desc",
+            "bindings": [
+                0,
+                "",
+                1,
+                35
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "nested",
+            "group": "group-raw",
+            "order": "desc",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having (\"total\" >= ? or \"peak\" > ?) order by \"department\" desc",
+            "bindings": [
+                0,
+                "",
+                2,
+                35
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "nested",
+            "group": "group-raw",
+            "order": "raw",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having (\"total\" >= ? or \"peak\" > ?) order by department || ? desc",
+            "bindings": [
+                0,
+                "",
+                1,
+                35,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "nested",
+            "group": "group-raw",
+            "order": "raw",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having (\"total\" >= ? or \"peak\" > ?) order by department || ? desc",
+            "bindings": [
+                0,
+                "",
+                2,
+                35,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "nested",
+            "group": "group-raw",
+            "order": "reorder",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having (\"total\" >= ? or \"peak\" > ?) order by \"department\" asc",
+            "bindings": [
+                0,
+                "",
+                1,
+                35
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "nested",
+            "group": "group-raw",
+            "order": "reorder",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having (\"total\" >= ? or \"peak\" > ?) order by \"department\" asc",
+            "bindings": [
+                0,
+                "",
+                2,
+                35
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or-nested",
+            "group": "group",
+            "order": "desc",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" > ? or (\"total\" >= ? and \"peak\" > ?) order by \"department\" desc",
+            "bindings": [
+                0,
+                5,
+                1,
+                15
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or-nested",
+            "group": "group",
+            "order": "desc",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" > ? or (\"total\" >= ? and \"peak\" > ?) order by \"department\" desc",
+            "bindings": [
+                0,
+                5,
+                2,
+                15
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or-nested",
+            "group": "group",
+            "order": "raw",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" > ? or (\"total\" >= ? and \"peak\" > ?) order by department || ? desc",
+            "bindings": [
+                0,
+                5,
+                1,
+                15,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or-nested",
+            "group": "group",
+            "order": "raw",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" > ? or (\"total\" >= ? and \"peak\" > ?) order by department || ? desc",
+            "bindings": [
+                0,
+                5,
+                2,
+                15,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or-nested",
+            "group": "group",
+            "order": "reorder",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" > ? or (\"total\" >= ? and \"peak\" > ?) order by \"department\" asc",
+            "bindings": [
+                0,
+                5,
+                1,
+                15
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or-nested",
+            "group": "group",
+            "order": "reorder",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" > ? or (\"total\" >= ? and \"peak\" > ?) order by \"department\" asc",
+            "bindings": [
+                0,
+                5,
+                2,
+                15
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or-nested",
+            "group": "group-raw",
+            "order": "desc",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" > ? or (\"total\" >= ? and \"peak\" > ?) order by \"department\" desc",
+            "bindings": [
+                0,
+                "",
+                5,
+                1,
+                15
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or-nested",
+            "group": "group-raw",
+            "order": "desc",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" > ? or (\"total\" >= ? and \"peak\" > ?) order by \"department\" desc",
+            "bindings": [
+                0,
+                "",
+                5,
+                2,
+                15
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or-nested",
+            "group": "group-raw",
+            "order": "raw",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" > ? or (\"total\" >= ? and \"peak\" > ?) order by department || ? desc",
+            "bindings": [
+                0,
+                "",
+                5,
+                1,
+                15,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or-nested",
+            "group": "group-raw",
+            "order": "raw",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" > ? or (\"total\" >= ? and \"peak\" > ?) order by department || ? desc",
+            "bindings": [
+                0,
+                "",
+                5,
+                2,
+                15,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or-nested",
+            "group": "group-raw",
+            "order": "reorder",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" > ? or (\"total\" >= ? and \"peak\" > ?) order by \"department\" asc",
+            "bindings": [
+                0,
+                "",
+                5,
+                1,
+                15
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or-nested",
+            "group": "group-raw",
+            "order": "reorder",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" > ? or (\"total\" >= ? and \"peak\" > ?) order by \"department\" asc",
+            "bindings": [
+                0,
+                "",
+                5,
+                2,
+                15
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "null",
+            "group": "group",
+            "order": "desc",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"peak\" is null order by \"department\" desc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 1
+        },
+        {
+            "having": "null",
+            "group": "group",
+            "order": "desc",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"peak\" is null order by \"department\" desc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 1
+        },
+        {
+            "having": "null",
+            "group": "group",
+            "order": "raw",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"peak\" is null order by department || ? desc",
+            "bindings": [
+                0,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 1
+        },
+        {
+            "having": "null",
+            "group": "group",
+            "order": "raw",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"peak\" is null order by department || ? desc",
+            "bindings": [
+                0,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 1
+        },
+        {
+            "having": "null",
+            "group": "group",
+            "order": "reorder",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"peak\" is null order by \"department\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 1
+        },
+        {
+            "having": "null",
+            "group": "group",
+            "order": "reorder",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"peak\" is null order by \"department\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 1
+        },
+        {
+            "having": "null",
+            "group": "group-raw",
+            "order": "desc",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"peak\" is null order by \"department\" desc",
+            "bindings": [
+                0,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 1
+        },
+        {
+            "having": "null",
+            "group": "group-raw",
+            "order": "desc",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"peak\" is null order by \"department\" desc",
+            "bindings": [
+                0,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 1
+        },
+        {
+            "having": "null",
+            "group": "group-raw",
+            "order": "raw",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"peak\" is null order by department || ? desc",
+            "bindings": [
+                0,
+                "",
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 1
+        },
+        {
+            "having": "null",
+            "group": "group-raw",
+            "order": "raw",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"peak\" is null order by department || ? desc",
+            "bindings": [
+                0,
+                "",
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 1
+        },
+        {
+            "having": "null",
+            "group": "group-raw",
+            "order": "reorder",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"peak\" is null order by \"department\" asc",
+            "bindings": [
+                0,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 1
+        },
+        {
+            "having": "null",
+            "group": "group-raw",
+            "order": "reorder",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"peak\" is null order by \"department\" asc",
+            "bindings": [
+                0,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 1
+        },
+        {
+            "having": "notnull",
+            "group": "group",
+            "order": "desc",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"peak\" is not null order by \"department\" desc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "notnull",
+            "group": "group",
+            "order": "desc",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"peak\" is not null order by \"department\" desc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "notnull",
+            "group": "group",
+            "order": "raw",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"peak\" is not null order by department || ? desc",
+            "bindings": [
+                0,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "notnull",
+            "group": "group",
+            "order": "raw",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"peak\" is not null order by department || ? desc",
+            "bindings": [
+                0,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "notnull",
+            "group": "group",
+            "order": "reorder",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"peak\" is not null order by \"department\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "notnull",
+            "group": "group",
+            "order": "reorder",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"peak\" is not null order by \"department\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "notnull",
+            "group": "group-raw",
+            "order": "desc",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"peak\" is not null order by \"department\" desc",
+            "bindings": [
+                0,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "notnull",
+            "group": "group-raw",
+            "order": "desc",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"peak\" is not null order by \"department\" desc",
+            "bindings": [
+                0,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "notnull",
+            "group": "group-raw",
+            "order": "raw",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"peak\" is not null order by department || ? desc",
+            "bindings": [
+                0,
+                "",
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "notnull",
+            "group": "group-raw",
+            "order": "raw",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"peak\" is not null order by department || ? desc",
+            "bindings": [
+                0,
+                "",
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "notnull",
+            "group": "group-raw",
+            "order": "reorder",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"peak\" is not null order by \"department\" asc",
+            "bindings": [
+                0,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "notnull",
+            "group": "group-raw",
+            "order": "reorder",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"peak\" is not null order by \"department\" asc",
+            "bindings": [
+                0,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or-null",
+            "group": "group",
+            "order": "desc",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" > ? or \"peak\" is null order by \"department\" desc",
+            "bindings": [
+                0,
+                5
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 1
+        },
+        {
+            "having": "or-null",
+            "group": "group",
+            "order": "desc",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" > ? or \"peak\" is null order by \"department\" desc",
+            "bindings": [
+                0,
+                5
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 1
+        },
+        {
+            "having": "or-null",
+            "group": "group",
+            "order": "raw",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" > ? or \"peak\" is null order by department || ? desc",
+            "bindings": [
+                0,
+                5,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 1
+        },
+        {
+            "having": "or-null",
+            "group": "group",
+            "order": "raw",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" > ? or \"peak\" is null order by department || ? desc",
+            "bindings": [
+                0,
+                5,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 1
+        },
+        {
+            "having": "or-null",
+            "group": "group",
+            "order": "reorder",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" > ? or \"peak\" is null order by \"department\" asc",
+            "bindings": [
+                0,
+                5
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 1
+        },
+        {
+            "having": "or-null",
+            "group": "group",
+            "order": "reorder",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" > ? or \"peak\" is null order by \"department\" asc",
+            "bindings": [
+                0,
+                5
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 1
+        },
+        {
+            "having": "or-null",
+            "group": "group-raw",
+            "order": "desc",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" > ? or \"peak\" is null order by \"department\" desc",
+            "bindings": [
+                0,
+                "",
+                5
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 1
+        },
+        {
+            "having": "or-null",
+            "group": "group-raw",
+            "order": "desc",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" > ? or \"peak\" is null order by \"department\" desc",
+            "bindings": [
+                0,
+                "",
+                5
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 1
+        },
+        {
+            "having": "or-null",
+            "group": "group-raw",
+            "order": "raw",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" > ? or \"peak\" is null order by department || ? desc",
+            "bindings": [
+                0,
+                "",
+                5,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 1
+        },
+        {
+            "having": "or-null",
+            "group": "group-raw",
+            "order": "raw",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" > ? or \"peak\" is null order by department || ? desc",
+            "bindings": [
+                0,
+                "",
+                5,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 1
+        },
+        {
+            "having": "or-null",
+            "group": "group-raw",
+            "order": "reorder",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" > ? or \"peak\" is null order by \"department\" asc",
+            "bindings": [
+                0,
+                "",
+                5
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 1
+        },
+        {
+            "having": "or-null",
+            "group": "group-raw",
+            "order": "reorder",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" > ? or \"peak\" is null order by \"department\" asc",
+            "bindings": [
+                0,
+                "",
+                5
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 1
+        },
+        {
+            "having": "or-notnull",
+            "group": "group",
+            "order": "desc",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" > ? or \"peak\" is not null order by \"department\" desc",
+            "bindings": [
+                0,
+                5
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or-notnull",
+            "group": "group",
+            "order": "desc",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" > ? or \"peak\" is not null order by \"department\" desc",
+            "bindings": [
+                0,
+                5
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or-notnull",
+            "group": "group",
+            "order": "raw",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" > ? or \"peak\" is not null order by department || ? desc",
+            "bindings": [
+                0,
+                5,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or-notnull",
+            "group": "group",
+            "order": "raw",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" > ? or \"peak\" is not null order by department || ? desc",
+            "bindings": [
+                0,
+                5,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or-notnull",
+            "group": "group",
+            "order": "reorder",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" > ? or \"peak\" is not null order by \"department\" asc",
+            "bindings": [
+                0,
+                5
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or-notnull",
+            "group": "group",
+            "order": "reorder",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" > ? or \"peak\" is not null order by \"department\" asc",
+            "bindings": [
+                0,
+                5
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or-notnull",
+            "group": "group-raw",
+            "order": "desc",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" > ? or \"peak\" is not null order by \"department\" desc",
+            "bindings": [
+                0,
+                "",
+                5
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or-notnull",
+            "group": "group-raw",
+            "order": "desc",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" > ? or \"peak\" is not null order by \"department\" desc",
+            "bindings": [
+                0,
+                "",
+                5
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or-notnull",
+            "group": "group-raw",
+            "order": "raw",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" > ? or \"peak\" is not null order by department || ? desc",
+            "bindings": [
+                0,
+                "",
+                5,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or-notnull",
+            "group": "group-raw",
+            "order": "raw",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" > ? or \"peak\" is not null order by department || ? desc",
+            "bindings": [
+                0,
+                "",
+                5,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or-notnull",
+            "group": "group-raw",
+            "order": "reorder",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" > ? or \"peak\" is not null order by \"department\" asc",
+            "bindings": [
+                0,
+                "",
+                5
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or-notnull",
+            "group": "group-raw",
+            "order": "reorder",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" > ? or \"peak\" is not null order by \"department\" asc",
+            "bindings": [
+                0,
+                "",
+                5
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "between",
+            "group": "group",
+            "order": "desc",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" between ? and ? order by \"department\" desc",
+            "bindings": [
+                0,
+                1,
+                2
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "between",
+            "group": "group",
+            "order": "desc",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" between ? and ? order by \"department\" desc",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "between",
+            "group": "group",
+            "order": "raw",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" between ? and ? order by department || ? desc",
+            "bindings": [
+                0,
+                1,
+                2,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "between",
+            "group": "group",
+            "order": "raw",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" between ? and ? order by department || ? desc",
+            "bindings": [
+                0,
+                2,
+                2,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "between",
+            "group": "group",
+            "order": "reorder",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" between ? and ? order by \"department\" asc",
+            "bindings": [
+                0,
+                1,
+                2
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "between",
+            "group": "group",
+            "order": "reorder",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" between ? and ? order by \"department\" asc",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "between",
+            "group": "group-raw",
+            "order": "desc",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" between ? and ? order by \"department\" desc",
+            "bindings": [
+                0,
+                "",
+                1,
+                2
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "between",
+            "group": "group-raw",
+            "order": "desc",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" between ? and ? order by \"department\" desc",
+            "bindings": [
+                0,
+                "",
+                2,
+                2
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "between",
+            "group": "group-raw",
+            "order": "raw",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" between ? and ? order by department || ? desc",
+            "bindings": [
+                0,
+                "",
+                1,
+                2,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "between",
+            "group": "group-raw",
+            "order": "raw",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" between ? and ? order by department || ? desc",
+            "bindings": [
+                0,
+                "",
+                2,
+                2,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "between",
+            "group": "group-raw",
+            "order": "reorder",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" between ? and ? order by \"department\" asc",
+            "bindings": [
+                0,
+                "",
+                1,
+                2
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "between",
+            "group": "group-raw",
+            "order": "reorder",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" between ? and ? order by \"department\" asc",
+            "bindings": [
+                0,
+                "",
+                2,
+                2
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "notbetween",
+            "group": "group",
+            "order": "desc",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" not between ? and ? order by \"department\" desc",
+            "bindings": [
+                0,
+                1,
+                2
+            ],
+            "items": [],
+            "count": 0
+        },
+        {
+            "having": "notbetween",
+            "group": "group",
+            "order": "desc",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" not between ? and ? order by \"department\" desc",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 1
+        },
+        {
+            "having": "notbetween",
+            "group": "group",
+            "order": "raw",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" not between ? and ? order by department || ? desc",
+            "bindings": [
+                0,
+                1,
+                2,
+                ""
+            ],
+            "items": [],
+            "count": 0
+        },
+        {
+            "having": "notbetween",
+            "group": "group",
+            "order": "raw",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" not between ? and ? order by department || ? desc",
+            "bindings": [
+                0,
+                2,
+                2,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 1
+        },
+        {
+            "having": "notbetween",
+            "group": "group",
+            "order": "reorder",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" not between ? and ? order by \"department\" asc",
+            "bindings": [
+                0,
+                1,
+                2
+            ],
+            "items": [],
+            "count": 0
+        },
+        {
+            "having": "notbetween",
+            "group": "group",
+            "order": "reorder",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" not between ? and ? order by \"department\" asc",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 1
+        },
+        {
+            "having": "notbetween",
+            "group": "group-raw",
+            "order": "desc",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" not between ? and ? order by \"department\" desc",
+            "bindings": [
+                0,
+                "",
+                1,
+                2
+            ],
+            "items": [],
+            "count": 0
+        },
+        {
+            "having": "notbetween",
+            "group": "group-raw",
+            "order": "desc",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" not between ? and ? order by \"department\" desc",
+            "bindings": [
+                0,
+                "",
+                2,
+                2
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 1
+        },
+        {
+            "having": "notbetween",
+            "group": "group-raw",
+            "order": "raw",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" not between ? and ? order by department || ? desc",
+            "bindings": [
+                0,
+                "",
+                1,
+                2,
+                ""
+            ],
+            "items": [],
+            "count": 0
+        },
+        {
+            "having": "notbetween",
+            "group": "group-raw",
+            "order": "raw",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" not between ? and ? order by department || ? desc",
+            "bindings": [
+                0,
+                "",
+                2,
+                2,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 1
+        },
+        {
+            "having": "notbetween",
+            "group": "group-raw",
+            "order": "reorder",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" not between ? and ? order by \"department\" asc",
+            "bindings": [
+                0,
+                "",
+                1,
+                2
+            ],
+            "items": [],
+            "count": 0
+        },
+        {
+            "having": "notbetween",
+            "group": "group-raw",
+            "order": "reorder",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" not between ? and ? order by \"department\" asc",
+            "bindings": [
+                0,
+                "",
+                2,
+                2
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 1
+        },
+        {
+            "having": "or-between",
+            "group": "group",
+            "order": "desc",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" > ? or \"total\" between ? and ? order by \"department\" desc",
+            "bindings": [
+                0,
+                5,
+                1,
+                2
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "or-between",
+            "group": "group",
+            "order": "desc",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" > ? or \"total\" between ? and ? order by \"department\" desc",
+            "bindings": [
+                0,
+                5,
+                2,
+                2
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or-between",
+            "group": "group",
+            "order": "raw",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" > ? or \"total\" between ? and ? order by department || ? desc",
+            "bindings": [
+                0,
+                5,
+                1,
+                2,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "or-between",
+            "group": "group",
+            "order": "raw",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" > ? or \"total\" between ? and ? order by department || ? desc",
+            "bindings": [
+                0,
+                5,
+                2,
+                2,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or-between",
+            "group": "group",
+            "order": "reorder",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" > ? or \"total\" between ? and ? order by \"department\" asc",
+            "bindings": [
+                0,
+                5,
+                1,
+                2
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "or-between",
+            "group": "group",
+            "order": "reorder",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" > ? or \"total\" between ? and ? order by \"department\" asc",
+            "bindings": [
+                0,
+                5,
+                2,
+                2
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or-between",
+            "group": "group-raw",
+            "order": "desc",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" > ? or \"total\" between ? and ? order by \"department\" desc",
+            "bindings": [
+                0,
+                "",
+                5,
+                1,
+                2
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "or-between",
+            "group": "group-raw",
+            "order": "desc",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" > ? or \"total\" between ? and ? order by \"department\" desc",
+            "bindings": [
+                0,
+                "",
+                5,
+                2,
+                2
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or-between",
+            "group": "group-raw",
+            "order": "raw",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" > ? or \"total\" between ? and ? order by department || ? desc",
+            "bindings": [
+                0,
+                "",
+                5,
+                1,
+                2,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "or-between",
+            "group": "group-raw",
+            "order": "raw",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" > ? or \"total\" between ? and ? order by department || ? desc",
+            "bindings": [
+                0,
+                "",
+                5,
+                2,
+                2,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or-between",
+            "group": "group-raw",
+            "order": "reorder",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" > ? or \"total\" between ? and ? order by \"department\" asc",
+            "bindings": [
+                0,
+                "",
+                5,
+                1,
+                2
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                },
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 3
+        },
+        {
+            "having": "or-between",
+            "group": "group-raw",
+            "order": "reorder",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" > ? or \"total\" between ? and ? order by \"department\" asc",
+            "bindings": [
+                0,
+                "",
+                5,
+                2,
+                2
+            ],
+            "items": [
+                {
+                    "department": "Books",
+                    "total": 2,
+                    "peak": 20
+                },
+                {
+                    "department": "Games",
+                    "total": 2,
+                    "peak": 40
+                }
+            ],
+            "count": 2
+        },
+        {
+            "having": "or-notbetween",
+            "group": "group",
+            "order": "desc",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" > ? or \"total\" not between ? and ? order by \"department\" desc",
+            "bindings": [
+                0,
+                5,
+                1,
+                2
+            ],
+            "items": [],
+            "count": 0
+        },
+        {
+            "having": "or-notbetween",
+            "group": "group",
+            "order": "desc",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" > ? or \"total\" not between ? and ? order by \"department\" desc",
+            "bindings": [
+                0,
+                5,
+                2,
+                2
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 1
+        },
+        {
+            "having": "or-notbetween",
+            "group": "group",
+            "order": "raw",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" > ? or \"total\" not between ? and ? order by department || ? desc",
+            "bindings": [
+                0,
+                5,
+                1,
+                2,
+                ""
+            ],
+            "items": [],
+            "count": 0
+        },
+        {
+            "having": "or-notbetween",
+            "group": "group",
+            "order": "raw",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" > ? or \"total\" not between ? and ? order by department || ? desc",
+            "bindings": [
+                0,
+                5,
+                2,
+                2,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 1
+        },
+        {
+            "having": "or-notbetween",
+            "group": "group",
+            "order": "reorder",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" > ? or \"total\" not between ? and ? order by \"department\" asc",
+            "bindings": [
+                0,
+                5,
+                1,
+                2
+            ],
+            "items": [],
+            "count": 0
+        },
+        {
+            "having": "or-notbetween",
+            "group": "group",
+            "order": "reorder",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by \"department\" having \"total\" > ? or \"total\" not between ? and ? order by \"department\" asc",
+            "bindings": [
+                0,
+                5,
+                2,
+                2
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 1
+        },
+        {
+            "having": "or-notbetween",
+            "group": "group-raw",
+            "order": "desc",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" > ? or \"total\" not between ? and ? order by \"department\" desc",
+            "bindings": [
+                0,
+                "",
+                5,
+                1,
+                2
+            ],
+            "items": [],
+            "count": 0
+        },
+        {
+            "having": "or-notbetween",
+            "group": "group-raw",
+            "order": "desc",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" > ? or \"total\" not between ? and ? order by \"department\" desc",
+            "bindings": [
+                0,
+                "",
+                5,
+                2,
+                2
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 1
+        },
+        {
+            "having": "or-notbetween",
+            "group": "group-raw",
+            "order": "raw",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" > ? or \"total\" not between ? and ? order by department || ? desc",
+            "bindings": [
+                0,
+                "",
+                5,
+                1,
+                2,
+                ""
+            ],
+            "items": [],
+            "count": 0
+        },
+        {
+            "having": "or-notbetween",
+            "group": "group-raw",
+            "order": "raw",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" > ? or \"total\" not between ? and ? order by department || ? desc",
+            "bindings": [
+                0,
+                "",
+                5,
+                2,
+                2,
+                ""
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 1
+        },
+        {
+            "having": "or-notbetween",
+            "group": "group-raw",
+            "order": "reorder",
+            "minimum": 1,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" > ? or \"total\" not between ? and ? order by \"department\" asc",
+            "bindings": [
+                0,
+                "",
+                5,
+                1,
+                2
+            ],
+            "items": [],
+            "count": 0
+        },
+        {
+            "having": "or-notbetween",
+            "group": "group-raw",
+            "order": "reorder",
+            "minimum": 2,
+            "sql": "select \"department\", count(*) as total, max(price) as peak from \"sales\" where \"id\" > ? group by department || ? having \"total\" > ? or \"total\" not between ? and ? order by \"department\" asc",
+            "bindings": [
+                0,
+                "",
+                5,
+                2,
+                2
+            ],
+            "items": [
+                {
+                    "department": "Music",
+                    "total": 1,
+                    "peak": null
+                }
+            ],
+            "count": 1
+        }
+    ]
+}

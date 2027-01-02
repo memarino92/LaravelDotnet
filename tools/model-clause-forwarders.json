@@ -1,0 +1,132 @@
+[
+  {
+    "name": "Distinct",
+    "parameters": "",
+    "arguments": ""
+  },
+  {
+    "name": "GroupBy",
+    "parameters": "params string[] columns",
+    "arguments": "columns"
+  },
+  {
+    "name": "Having",
+    "parameters": "string column, object? value",
+    "arguments": "column, value"
+  },
+  {
+    "name": "Having",
+    "parameters": "string column, string comparison, object? value",
+    "arguments": "column, comparison, value"
+  },
+  {
+    "name": "OrHaving",
+    "parameters": "string column, object? value",
+    "arguments": "column, value"
+  },
+  {
+    "name": "OrHaving",
+    "parameters": "string column, string comparison, object? value",
+    "arguments": "column, comparison, value"
+  },
+  {
+    "name": "Having",
+    "parameters": "Action<SqliteQueryBuilder> configure",
+    "arguments": "configure"
+  },
+  {
+    "name": "OrHaving",
+    "parameters": "Action<SqliteQueryBuilder> configure",
+    "arguments": "configure"
+  },
+  {
+    "name": "HavingRaw",
+    "parameters": "string sql",
+    "arguments": "sql"
+  },
+  {
+    "name": "OrHavingRaw",
+    "parameters": "string sql",
+    "arguments": "sql"
+  },
+  {
+    "name": "HavingRaw",
+    "parameters": "string sql, params object?[] values",
+    "arguments": "sql, values"
+  },
+  {
+    "name": "OrHavingRaw",
+    "parameters": "string sql, params object?[] values",
+    "arguments": "sql, values"
+  },
+  {
+    "name": "GroupByRaw",
+    "parameters": "string sql, params object?[] values",
+    "arguments": "sql, values"
+  },
+  {
+    "name": "HavingNull",
+    "parameters": "string column",
+    "arguments": "column"
+  },
+  {
+    "name": "OrHavingNull",
+    "parameters": "string column",
+    "arguments": "column"
+  },
+  {
+    "name": "HavingNotNull",
+    "parameters": "string column",
+    "arguments": "column"
+  },
+  {
+    "name": "OrHavingNotNull",
+    "parameters": "string column",
+    "arguments": "column"
+  },
+  {
+    "name": "HavingBetween",
+    "parameters": "string column, params object?[] bounds",
+    "arguments": "column, bounds"
+  },
+  {
+    "name": "OrHavingBetween",
+    "parameters": "string column, params object?[] bounds",
+    "arguments": "column, bounds"
+  },
+  {
+    "name": "HavingNotBetween",
+    "parameters": "string column, params object?[] bounds",
+    "arguments": "column, bounds"
+  },
+  {
+    "name": "OrHavingNotBetween",
+    "parameters": "string column, params object?[] bounds",
+    "arguments": "column, bounds"
+  },
+  {
+    "name": "OrderByRaw",
+    "parameters": "string sql, params object?[] values",
+    "arguments": "sql, values"
+  },
+  {
+    "name": "InRandomOrder",
+    "parameters": "",
+    "arguments": ""
+  },
+  {
+    "name": "OrderByDesc",
+    "parameters": "string column",
+    "arguments": "column"
+  },
+  {
+    "name": "Reorder",
+    "parameters": "",
+    "arguments": ""
+  },
+  {
+    "name": "Reorder",
+    "parameters": "string column, string direction = \"asc\"",
+    "arguments": "column, direction"
+  }
+]

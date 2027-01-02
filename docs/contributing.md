@@ -346,3 +346,6 @@ The relative-date predicate family uses `tools/relative-date-predicates.json` an
 
 
 Model predicate forwarding is generated from `tools/model-predicate-forwarders.json` with `python tools/generate-model-predicate-forwarders.py`. Review method signatures and forwarded arguments together. Generation validates the corresponding raw query signatures; `tools/test-port.ps1` runs `--check` so missing source methods or generated-file drift fail locally. Native `model-predicates` fixture regeneration checks fluent SQL, bindings and results independently through Eloquent.
+
+
+Model grouping/HAVING/ordering forwarders use a second metadata set, `tools/model-clause-forwarders.json`. The same generator checks both sets by default; `--group predicates` or `--group clauses` selects one set. Native `model-clauses` scenarios verify aggregate SQL, parameter namespaces, hydrated projections and grouped pagination counts.
