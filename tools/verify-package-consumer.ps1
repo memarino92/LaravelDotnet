@@ -180,6 +180,12 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         if (markupBuffer.ToString() != "\u001b[32mx\u001b[39m\n<info>raw</info>plain" || !ReferenceEquals(inner.Formatter, outer.Formatter)) throw new Exception("Packaged nested normal/raw/plain formatting changed.");
     }
     var formatter = new ConsoleFormatter(colorMode: ConsoleColorMode.Ansi4, supportsHyperlinks: false);
+    using (var thresholdBuffer = new StringWriter { NewLine = "\n" })
+    {
+        var messages = new PackagedMessageVerbosityCommand(); messages.SetOutput(thresholdBuffer);
+        messages.Info("hidden"); messages.Info("visible", "quiet"); messages.Restore("normal"); messages.Line("restored", "info");
+        if (thresholdBuffer.ToString() != "visible\nrestored\n" || messages.GetOutput().Verbosity != ConsoleVerbosity.Normal) throw new Exception("Packaged command message defaults changed writer verbosity or ignored aliases.");
+    }
     using (var helperBuffer = new StringWriter { NewLine = "\n" })
     {
         var messages = new Command(); messages.SetOutput(helperBuffer);
@@ -1406,6 +1412,11 @@ try { if (FileValidationRule.Default().Passes(file)) throw new Exception("Packag
 finally { FileValidationRule.ResetDefaults(); }
 if (reader.ReadToEnd() != "Hello World!") throw new Exception("Packaged validation consumed the file.");
 Console.WriteLine("Verified file policies, image dimensions, encoding tables, native/database assets and stream ownership through the NuGet package.");
+sealed class PackagedMessageVerbosityCommand : Command
+{
+    public PackagedMessageVerbosityCommand() => SetVerbosity("v");
+    public void Restore(string level) => SetVerbosity(level);
+}
 sealed class PackagedConsoleMarker { }
 sealed class PackagedConsoleTrace
 {
