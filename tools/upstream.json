@@ -3388,6 +3388,14 @@
       "files": {
         "Tests/Output/ConsoleOutputTest.php": "fa396d22256c89de04b829d22121a88539faa95bd3679f1c5ce2570f3b0d5e17"
       }
+    },
+    "console-command-mutex": {
+      "exporter": "export-console-command-mutex.php",
+      "reference": true,
+      "referenceFramework": true,
+      "files": {
+        "tests/Console/CacheCommandMutexTest.php": "d30240c855aaefc758c9ce22d4032d3fad55d16847ad211aa51b0816506e696e"
+      }
     }
   }
 }

@@ -150,6 +150,11 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         trace.Markers.Count != 3 || trace.Markers.Any(marker => !ReferenceEquals(marker, scope.ServiceProvider.GetRequiredService<PackagedConsoleMarker>())) ||
         output.ToString().Split("hello Taylor", StringSplitOptions.None).Length - 1 != 1)
         throw new Exception("Packaged commands lost scoped injection, typed input, silent calls, status or interactive choices.");
+    var isolatedPackageCommand = new PackagedIsolatedCommand();
+    var isolatedPackageMutex = scope.ServiceProvider.GetRequiredService<ICommandMutex>();
+    if (!isolatedPackageMutex.Create(isolatedPackageCommand) || await runner.RunAsync(isolatedPackageCommand, new[] { "--isolated=12" }) != 12 || isolatedPackageCommand.Ran != 0) throw new Exception("Packaged command isolation did not prevent contention.");
+    isolatedPackageMutex.Forget(isolatedPackageCommand);
+    if (await runner.RunAsync(isolatedPackageCommand, new[] { "--isolated" }) != 7 || await runner.RunAsync(isolatedPackageCommand, new[] { "--isolated" }) != 7 || isolatedPackageCommand.Ran != 2) throw new Exception("Packaged command isolation did not release the completed lease.");
     var metadata = new PackagedConsoleParent(trace, scope.ServiceProvider.GetRequiredService<PackagedConsoleMarker>());
     if (metadata.Name != "greet" || !metadata.Aliases.SequenceEqual(new[] { "hello" })) throw new Exception("Packaged command metadata lost signature aliases.");
     var definition = new CommandSignatureDefinition("manual", new[] { new CommandArgumentDefinition("user", required: true) }, new[] { new CommandOptionDefinition("token", valueRequired: true) });
@@ -1490,6 +1495,12 @@ sealed class PackagedConsoleTrace
     public List<PackagedConsoleMarker> Markers { get; } = new();
 }
 [LaravelDotnet.ConsoleSupport.Attributes.Signature("greet {user} {--times=1}", Aliases = new[] { "hello" })]
+sealed class PackagedIsolatedCommand : Command, IIsolatable
+{
+    protected override string Signature => "package:isolated";
+    public int Ran { get; private set; }
+    protected override ValueTask<int> HandleAsync(CancellationToken cancellationToken) { Ran++; return ValueTask.FromResult(7); }
+}
 sealed class PackagedConsoleParent(PackagedConsoleTrace trace, PackagedConsoleMarker marker) : Command
 {
     protected override async ValueTask<int> HandleAsync(CancellationToken cancellationToken)

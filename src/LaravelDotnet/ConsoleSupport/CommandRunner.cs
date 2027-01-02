@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using LaravelDotnet.Cache;
 
 namespace LaravelDotnet.ConsoleSupport;
 
@@ -55,6 +56,8 @@ public static class ConsoleServiceCollectionExtensions
         services.TryAddScoped<CommandRunner>();
         services.TryAddScoped<LaravelDotnet.Events.EventDispatcher>();
         services.TryAddScoped<ConsoleApplication>();
+        services.AddLaravelCache();
+        services.TryAddScoped<ICommandMutex>(provider=>new CacheCommandMutex(provider.GetRequiredService<LaravelDotnet.Cache.CacheStoreRegistry>(),provider.GetService<TimeProvider>()));
         return services;
     }
     public static IServiceCollection AddLaravelCommand<T>(this IServiceCollection services) where T : Command
