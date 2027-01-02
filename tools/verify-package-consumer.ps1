@@ -255,6 +255,11 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         if (!Equals(packagedCallbackQuery.Pipe(query => query.Count(packagedSimpleDb)), 2L) || !ReferenceEquals(packagedCallbackQuery, packagedCallbackQuery.Pipe(_ => (object?)null))) throw new Exception("Packaged query callbacks lost return values or null fallback.");
         var packagedCallbackModels = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb).Pipe(query => { query.Where("id", 1); });
         if (!Equals(packagedCallbackModels.First()!["id"], 1L)) throw new Exception("Packaged void query pipelines lost the typed builder.");
+        var packagedRelativeClock = new PackagedRetryClock { Now = new DateTimeOffset(2000, 1, 1, 0, 2, 0, TimeSpan.Zero) };
+        var packagedPast = new LaravelDotnet.Database.SqliteQueryBuilder("items").WherePast("created_at", packagedRelativeClock).Count(packagedSimpleDb);
+        var packagedThroughNow = new LaravelDotnet.Database.SqliteQueryBuilder("items").WhereNowOrPast(new[] { "created_at" }, packagedRelativeClock).Count(packagedSimpleDb);
+        var packagedToday = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb).WhereToday("created_at", packagedRelativeClock).Count();
+        if (packagedPast != 1 || packagedThroughNow != 2 || packagedToday != 3) throw new Exception("Packaged relative-date predicates lost fixed clock boundaries or generated model wrappers.");
     }
     var packagedCursorPage = new LaravelDotnet.Pagination.CursorPaginator<int>(new[] { 1, 2, 3 }, 2, id => new Dictionary<string, object?> { ["id"] = id }, null, new Dictionary<string, object?> { ["path"] = "/items/", ["cursorName"] = "after" });
     if (packagedCursorPage.NextPageUrl != "/items?after=" + packagedCursorPage.NextCursor!.Encode() || packagedCursorPage.ToDictionary()["prev_cursor"] is not null) throw new Exception("Packaged cursor paginator lost URL metadata.");
