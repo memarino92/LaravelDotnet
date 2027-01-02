@@ -318,5 +318,105 @@
     "name": "OrWhereNotNull",
     "parameters": "params string[] columns",
     "arguments": "columns"
+  },
+  {
+    "name": "WhereDate",
+    "parameters": "string column, object value",
+    "arguments": "column, value"
+  },
+  {
+    "name": "WhereDate",
+    "parameters": "string column, string comparison, object value",
+    "arguments": "column, comparison, value"
+  },
+  {
+    "name": "OrWhereDate",
+    "parameters": "string column, object value",
+    "arguments": "column, value"
+  },
+  {
+    "name": "OrWhereDate",
+    "parameters": "string column, string comparison, object value",
+    "arguments": "column, comparison, value"
+  },
+  {
+    "name": "WhereTime",
+    "parameters": "string column, object value",
+    "arguments": "column, value"
+  },
+  {
+    "name": "WhereTime",
+    "parameters": "string column, string comparison, object value",
+    "arguments": "column, comparison, value"
+  },
+  {
+    "name": "OrWhereTime",
+    "parameters": "string column, object value",
+    "arguments": "column, value"
+  },
+  {
+    "name": "OrWhereTime",
+    "parameters": "string column, string comparison, object value",
+    "arguments": "column, comparison, value"
+  },
+  {
+    "name": "WhereDay",
+    "parameters": "string column, object value",
+    "arguments": "column, value"
+  },
+  {
+    "name": "WhereDay",
+    "parameters": "string column, string comparison, object value",
+    "arguments": "column, comparison, value"
+  },
+  {
+    "name": "OrWhereDay",
+    "parameters": "string column, object value",
+    "arguments": "column, value"
+  },
+  {
+    "name": "OrWhereDay",
+    "parameters": "string column, string comparison, object value",
+    "arguments": "column, comparison, value"
+  },
+  {
+    "name": "WhereMonth",
+    "parameters": "string column, object value",
+    "arguments": "column, value"
+  },
+  {
+    "name": "WhereMonth",
+    "parameters": "string column, string comparison, object value",
+    "arguments": "column, comparison, value"
+  },
+  {
+    "name": "OrWhereMonth",
+    "parameters": "string column, object value",
+    "arguments": "column, value"
+  },
+  {
+    "name": "OrWhereMonth",
+    "parameters": "string column, string comparison, object value",
+    "arguments": "column, comparison, value"
+  },
+  {
+    "name": "WhereYear",
+    "parameters": "string column, object value",
+    "arguments": "column, value"
+  },
+  {
+    "name": "WhereYear",
+    "parameters": "string column, string comparison, object value",
+    "arguments": "column, comparison, value"
+  },
+  {
+    "name": "OrWhereYear",
+    "parameters": "string column, object value",
+    "arguments": "column, value"
+  },
+  {
+    "name": "OrWhereYear",
+    "parameters": "string column, string comparison, object value",
+    "arguments": "column, comparison, value"
   }
 ]

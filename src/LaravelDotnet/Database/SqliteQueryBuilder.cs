@@ -666,8 +666,9 @@ public sealed partial class SqliteQueryBuilder
 
     private SqliteQueryBuilder AddDateComparison(string conjunction, string column, string comparison, object value)
     {
-        var date = value switch
+        object date = value switch
         {
+            SqlExpression expression => expression,
             DateOnly day => day.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture),
             DateTime time => time.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture),
             DateTimeOffset instant => instant.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture),
@@ -690,8 +691,9 @@ public sealed partial class SqliteQueryBuilder
     private SqliteQueryBuilder AddTimeComparison(string conjunction, string column, string comparison, object value)
     {
         var culture = System.Globalization.CultureInfo.InvariantCulture;
-        var time = value switch
+        object time = value switch
         {
+            SqlExpression expression => expression,
             TimeOnly clock => clock.ToString("HH:mm:ss", culture),
             DateTime timestamp => timestamp.ToString("HH:mm:ss", culture),
             DateTimeOffset instant => instant.ToString("HH:mm:ss", culture),
@@ -736,6 +738,7 @@ public sealed partial class SqliteQueryBuilder
         var culture = System.Globalization.CultureInfo.InvariantCulture;
         object part = value switch
         {
+            SqlExpression expression => expression,
             DateOnly date => date.ToString(dateFormat, culture),
             DateTime time => time.ToString(dateFormat, culture),
             DateTimeOffset instant => instant.ToString(dateFormat, culture),

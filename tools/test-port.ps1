@@ -88,6 +88,7 @@ try {
         ./tools/fixtures.ps1 -Suite subquery-projections -Php $Php -Check
         ./tools/fixtures.ps1 -Suite existence-subqueries -Php $Php -Check
         ./tools/fixtures.ps1 -Suite model-predicates -Php $Php -Check
+        ./tools/fixtures.ps1 -Suite calendar-predicates -Php $Php -Check
         ./tools/fixtures.ps1 -Suite simple-paginator -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-process-helper -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-debug-formatter -Php $Php -Check

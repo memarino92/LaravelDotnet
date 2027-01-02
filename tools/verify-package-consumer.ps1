@@ -294,6 +294,11 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         var packagedPredicates = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb)
             .WhereBetween("id", 1, 3).Where(q => q.Where("id", 1).OrWhere("id", 2)).WhereColumn("id", "id").WhereNot("id", 2).Get();
         if (packagedPredicates.Count != 1 || !Equals(packagedPredicates[0]["id"], 1L)) throw new Exception("Packaged model predicates lost fluent ranges, nesting, columns or negation.");
+        var packagedCalendar = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb)
+            .WhereDate("created_at", new DateOnly(2000, 1, 1)).WhereDay("created_at", 1).WhereMonth("created_at", 1)
+            .WhereYear("created_at", new LaravelDotnet.Database.SqlExpression("2000")).WhereTime("created_at", new TimeOnly(0, 2)).Get();
+        var packagedDateExpression = new LaravelDotnet.Database.SqliteQueryBuilder("items").WhereDate("created_at", new LaravelDotnet.Database.SqlExpression("'2000-01-01'")).Get(packagedSimpleDb);
+        if (packagedCalendar.Count != 1 || !Equals(packagedCalendar[0]["id"], 2L) || packagedDateExpression.Count != 3) throw new Exception("Packaged calendar predicates lost typed dates, times or trusted SQL expressions.");
     }
     var packagedCursorPage = new LaravelDotnet.Pagination.CursorPaginator<int>(new[] { 1, 2, 3 }, 2, id => new Dictionary<string, object?> { ["id"] = id }, null, new Dictionary<string, object?> { ["path"] = "/items/", ["cursorName"] = "after" });
     if (packagedCursorPage.NextPageUrl != "/items?after=" + packagedCursorPage.NextCursor!.Encode() || packagedCursorPage.ToDictionary()["prev_cursor"] is not null) throw new Exception("Packaged cursor paginator lost URL metadata.");
