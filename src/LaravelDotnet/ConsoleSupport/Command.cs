@@ -54,9 +54,9 @@ public partial class Command : IConsoleCommand
     public object? Argument(string key) => input.TryArgument(key, out var value) ? value : throw new ArgumentException($"The \"{key}\" argument does not exist.");
     public object? Option(string key) => input.TryOption(key, out var value) ? value : throw new ArgumentException($"The \"{key}\" option does not exist.");
     public void SetInput(CommandInput value) { ArgumentNullException.ThrowIfNull(value); input = value; }
-    public void SetOutput(TextWriter value) { ArgumentNullException.ThrowIfNull(value); output = value as OutputStyle ?? new OutputStyle(value); }
+    public void SetOutput(TextWriter value) { ArgumentNullException.ThrowIfNull(value); output = value as OutputStyle ?? new OutputStyle(value); viewComponents = null; }
     public OutputStyle GetOutput() => output;
-    public void SetReader(TextReader value) { ArgumentNullException.ThrowIfNull(value); reader = value; }
+    public void SetReader(TextReader value) { ArgumentNullException.ThrowIfNull(value); reader = value; viewComponents = null; }
     public void Line(string message) => Line(message, ParseVerbosity());
     public void Line(string message, ConsoleVerbosity minimum) => output.WriteLine(message, minimum);
     public void Info(string message) => Info(message, ParseVerbosity());
