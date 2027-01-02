@@ -76,5 +76,23 @@ try {
         fclose($stream); $program=compact('sectionMode','decorated','style','frames')+['newline'=>PHP_EOL];
         fwrite($file,($firstProgram?'':",\n").json_encode($program,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)); $firstProgram=false;
     }
+    fwrite($file,"\n],\"helperCases\":[\n"); $firstHelper=true;
+    foreach(['array','arrayable','collection','nestedCollection'] as $kind) foreach(['default','box-double','markdown'] as $style) foreach([false,true] as $decorated) foreach([false,true] as $objectStyle) {
+        $rows=['first'=>['left'=>'<info>日本</info>','right'=>'one'],'second'=>['left'=>'😀','right'=>'two']];
+        $input=match($kind) {
+            'array'=>$rows,
+            'arrayable'=>new class($rows) implements Illuminate\Contracts\Support\Arrayable,IteratorAggregate {
+                public function __construct(private array $rows) {} public function toArray() {return $this->rows;}
+                public function getIterator(): Traversable {throw new LogicException('Array conversion must precede iteration.');}
+            },
+            'collection'=>new Illuminate\Support\Collection($rows),
+            'nestedCollection'=>new Illuminate\Support\Collection(array_map(static fn($row)=>new Illuminate\Support\Collection($row),$rows)),
+        };
+        $buffer=new Symfony\Component\Console\Output\BufferedOutput(32,$decorated); $command=new Illuminate\Console\Command();
+        $command->setOutput(new Illuminate\Console\OutputStyle(new Symfony\Component\Console\Input\ArrayInput([]),$buffer));
+        $command->table(['Name','Value'],$input,$objectStyle?clone Table::getStyleDefinition($style):$style,[0=>'compact']);
+        $case=compact('kind','style','decorated','objectStyle')+['output'=>$buffer->fetch(),'newline'=>PHP_EOL];
+        fwrite($file,($firstHelper?'':",\n").json_encode($case,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)); $firstHelper=false;
+    }
     fwrite($file,"\n]}\n");
 } finally {fclose($file);}

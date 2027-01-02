@@ -1,5 +1,6 @@
 using System.Text.Json;
 using LaravelDotnet.ConsoleSupport;
+using LaravelDotnet.Support;
 using Xunit;
 
 namespace LaravelDotnet.Tests.ConsoleSupport;
@@ -114,6 +115,44 @@ public sealed class ConsoleTableTests
         Assert.Equal("Style \"absent\" is not defined.",Assert.Throws<ArgumentException>(()=>table.SetStyle("absent")).Message);
         Assert.Throws<InvalidOperationException>(()=>table.AppendRow(new[]{"row"}));
         table.SetHeaders(new[]{"A"}).SetRows(new[]{new[]{"value"}}).Render(); table.Render(); buffer.Write("open"); Assert.EndsWith("open",buffer.ToString());
+    }
+    public static IEnumerable<object[]> HelperCases()
+    {
+        using var document=JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"Fixtures","console-tables.json")));
+        foreach(var row in document.RootElement.GetProperty("helperCases").EnumerateArray()) yield return [row.GetRawText()];
+    }
+    private sealed class ArrayableRows(object rows):IArrayable,System.Collections.IEnumerable
+    {
+        public int Conversions {get;private set;}
+        public object ToArrayValue() {Conversions++; return rows;}
+        public System.Collections.IEnumerator GetEnumerator()=>throw new InvalidOperationException("Array conversion must precede iteration.");
+    }
+    [Theory,MemberData(nameof(HelperCases))]
+    public void CommandConvertsArrayableRowsBeforeIteration(string reference)
+    {
+        using var document=JsonDocument.Parse(reference); var row=document.RootElement;
+        var values=new Dictionary<string,object?> {
+            ["first"]=new Dictionary<string,object?> {["left"]="<info>日本</info>",["right"]="one"},
+            ["second"]=new Dictionary<string,object?> {["left"]="😀",["right"]="two"}
+        };
+        object rows=row.GetProperty("kind").GetString() switch {
+            "arrayable"=>new ArrayableRows(values),
+            "collection"=>new Collection(values),
+            "nestedCollection"=>new Collection(values.ToDictionary(pair=>pair.Key,pair=>(object?)new Collection(pair.Value))),
+            _=>values
+        };
+        using var buffer=new StringWriter {NewLine=row.GetProperty("newline").GetString()!};
+        using var output=new OutputStyle(buffer) {Formatter=new ConsoleFormatter(row.GetProperty("decorated").GetBoolean(),colorMode:ConsoleColorMode.Ansi4,supportsHyperlinks:true)};
+        var command=new Command(); command.SetOutput(output); var columns=new Dictionary<int,string> {[0]="compact"}; var style=row.GetProperty("style").GetString()!;
+        if(rows is Collection collection)
+        {
+            command.Table(new[]{"Name","Value"},collection,row.GetProperty("objectStyle").GetBoolean()?ConsoleTable.GetStyleDefinition(style).Clone():ConsoleTable.GetStyleDefinition(style),new Dictionary<int,ConsoleTableStyle> {[0]=ConsoleTable.GetStyleDefinition("compact")});
+            Assert.Equal(row.GetProperty("output").GetString(),buffer.ToString()); buffer.GetStringBuilder().Clear();
+        }
+        if(row.GetProperty("objectStyle").GetBoolean()) command.Table(new[]{"Name","Value"},rows,ConsoleTable.GetStyleDefinition(style).Clone(),columns);
+        else command.Table(new[]{"Name","Value"},rows,style,columns);
+        Assert.Equal(row.GetProperty("output").GetString(),buffer.ToString());
+        if(rows is ArrayableRows converted) Assert.Equal(1,converted.Conversions);
     }
 }
 [CollectionDefinition("Console tables",DisableParallelization=true)]

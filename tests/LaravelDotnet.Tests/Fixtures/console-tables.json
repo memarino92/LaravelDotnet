@@ -26963,4 +26963,389 @@
     ],
     "newline": "\r\n"
 }
+],"helperCases":[
+{
+    "kind": "array",
+    "style": "default",
+    "decorated": false,
+    "objectStyle": false,
+    "output": "+-----+-------+\r\n|Name | Value |\r\n+-----+-------+\r\n|\u65e5\u672c | one   |\r\n|\ud83d\ude00   | two   |\r\n+-----+-------+\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "array",
+    "style": "default",
+    "decorated": false,
+    "objectStyle": true,
+    "output": "+-----+-------+\r\n|Name | Value |\r\n+-----+-------+\r\n|\u65e5\u672c | one   |\r\n|\ud83d\ude00   | two   |\r\n+-----+-------+\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "array",
+    "style": "default",
+    "decorated": true,
+    "objectStyle": false,
+    "output": "+-----+-------+\r\n|\u001b[32mName \u001b[39m|\u001b[32m Value \u001b[39m|\r\n+-----+-------+\r\n|\u001b[32m\u65e5\u672c\u001b[39m | one   |\r\n|\ud83d\ude00   | two   |\r\n+-----+-------+\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "array",
+    "style": "default",
+    "decorated": true,
+    "objectStyle": true,
+    "output": "+-----+-------+\r\n|\u001b[32mName \u001b[39m|\u001b[32m Value \u001b[39m|\r\n+-----+-------+\r\n|\u001b[32m\u65e5\u672c\u001b[39m | one   |\r\n|\ud83d\ude00   | two   |\r\n+-----+-------+\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "array",
+    "style": "box-double",
+    "decorated": false,
+    "objectStyle": false,
+    "output": "\u2554\u2550\u2550\u2550\u2550\u2550\u2564\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\r\n\u2551Name \u2502 Value \u2551\r\n\u2560\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2563\r\n\u2551\u65e5\u672c \u2502 one   \u2551\r\n\u2551\ud83d\ude00   \u2502 two   \u2551\r\n\u255a\u2550\u2550\u2550\u2550\u2550\u2567\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "array",
+    "style": "box-double",
+    "decorated": false,
+    "objectStyle": true,
+    "output": "\u2554\u2550\u2550\u2550\u2550\u2550\u2564\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\r\n\u2551Name \u2502 Value \u2551\r\n\u2560\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2563\r\n\u2551\u65e5\u672c \u2502 one   \u2551\r\n\u2551\ud83d\ude00   \u2502 two   \u2551\r\n\u255a\u2550\u2550\u2550\u2550\u2550\u2567\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "array",
+    "style": "box-double",
+    "decorated": true,
+    "objectStyle": false,
+    "output": "\u2554\u2550\u2550\u2550\u2550\u2550\u2564\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\r\n\u2551\u001b[32mName \u001b[39m\u2502\u001b[32m Value \u001b[39m\u2551\r\n\u2560\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2563\r\n\u2551\u001b[32m\u65e5\u672c\u001b[39m \u2502 one   \u2551\r\n\u2551\ud83d\ude00   \u2502 two   \u2551\r\n\u255a\u2550\u2550\u2550\u2550\u2550\u2567\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "array",
+    "style": "box-double",
+    "decorated": true,
+    "objectStyle": true,
+    "output": "\u2554\u2550\u2550\u2550\u2550\u2550\u2564\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\r\n\u2551\u001b[32mName \u001b[39m\u2502\u001b[32m Value \u001b[39m\u2551\r\n\u2560\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2563\r\n\u2551\u001b[32m\u65e5\u672c\u001b[39m \u2502 one   \u2551\r\n\u2551\ud83d\ude00   \u2502 two   \u2551\r\n\u255a\u2550\u2550\u2550\u2550\u2550\u2567\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "array",
+    "style": "markdown",
+    "decorated": false,
+    "objectStyle": false,
+    "output": "|Name | Value |\r\n|-----|-------|\r\n|\u65e5\u672c | one   |\r\n|\ud83d\ude00   | two   |\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "array",
+    "style": "markdown",
+    "decorated": false,
+    "objectStyle": true,
+    "output": "|Name | Value |\r\n|-----|-------|\r\n|\u65e5\u672c | one   |\r\n|\ud83d\ude00   | two   |\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "array",
+    "style": "markdown",
+    "decorated": true,
+    "objectStyle": false,
+    "output": "|\u001b[32mName \u001b[39m|\u001b[32m Value \u001b[39m|\r\n|-----|-------|\r\n|\u001b[32m\u65e5\u672c\u001b[39m | one   |\r\n|\ud83d\ude00   | two   |\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "array",
+    "style": "markdown",
+    "decorated": true,
+    "objectStyle": true,
+    "output": "|\u001b[32mName \u001b[39m|\u001b[32m Value \u001b[39m|\r\n|-----|-------|\r\n|\u001b[32m\u65e5\u672c\u001b[39m | one   |\r\n|\ud83d\ude00   | two   |\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "arrayable",
+    "style": "default",
+    "decorated": false,
+    "objectStyle": false,
+    "output": "+-----+-------+\r\n|Name | Value |\r\n+-----+-------+\r\n|\u65e5\u672c | one   |\r\n|\ud83d\ude00   | two   |\r\n+-----+-------+\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "arrayable",
+    "style": "default",
+    "decorated": false,
+    "objectStyle": true,
+    "output": "+-----+-------+\r\n|Name | Value |\r\n+-----+-------+\r\n|\u65e5\u672c | one   |\r\n|\ud83d\ude00   | two   |\r\n+-----+-------+\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "arrayable",
+    "style": "default",
+    "decorated": true,
+    "objectStyle": false,
+    "output": "+-----+-------+\r\n|\u001b[32mName \u001b[39m|\u001b[32m Value \u001b[39m|\r\n+-----+-------+\r\n|\u001b[32m\u65e5\u672c\u001b[39m | one   |\r\n|\ud83d\ude00   | two   |\r\n+-----+-------+\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "arrayable",
+    "style": "default",
+    "decorated": true,
+    "objectStyle": true,
+    "output": "+-----+-------+\r\n|\u001b[32mName \u001b[39m|\u001b[32m Value \u001b[39m|\r\n+-----+-------+\r\n|\u001b[32m\u65e5\u672c\u001b[39m | one   |\r\n|\ud83d\ude00   | two   |\r\n+-----+-------+\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "arrayable",
+    "style": "box-double",
+    "decorated": false,
+    "objectStyle": false,
+    "output": "\u2554\u2550\u2550\u2550\u2550\u2550\u2564\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\r\n\u2551Name \u2502 Value \u2551\r\n\u2560\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2563\r\n\u2551\u65e5\u672c \u2502 one   \u2551\r\n\u2551\ud83d\ude00   \u2502 two   \u2551\r\n\u255a\u2550\u2550\u2550\u2550\u2550\u2567\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "arrayable",
+    "style": "box-double",
+    "decorated": false,
+    "objectStyle": true,
+    "output": "\u2554\u2550\u2550\u2550\u2550\u2550\u2564\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\r\n\u2551Name \u2502 Value \u2551\r\n\u2560\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2563\r\n\u2551\u65e5\u672c \u2502 one   \u2551\r\n\u2551\ud83d\ude00   \u2502 two   \u2551\r\n\u255a\u2550\u2550\u2550\u2550\u2550\u2567\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "arrayable",
+    "style": "box-double",
+    "decorated": true,
+    "objectStyle": false,
+    "output": "\u2554\u2550\u2550\u2550\u2550\u2550\u2564\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\r\n\u2551\u001b[32mName \u001b[39m\u2502\u001b[32m Value \u001b[39m\u2551\r\n\u2560\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2563\r\n\u2551\u001b[32m\u65e5\u672c\u001b[39m \u2502 one   \u2551\r\n\u2551\ud83d\ude00   \u2502 two   \u2551\r\n\u255a\u2550\u2550\u2550\u2550\u2550\u2567\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "arrayable",
+    "style": "box-double",
+    "decorated": true,
+    "objectStyle": true,
+    "output": "\u2554\u2550\u2550\u2550\u2550\u2550\u2564\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\r\n\u2551\u001b[32mName \u001b[39m\u2502\u001b[32m Value \u001b[39m\u2551\r\n\u2560\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2563\r\n\u2551\u001b[32m\u65e5\u672c\u001b[39m \u2502 one   \u2551\r\n\u2551\ud83d\ude00   \u2502 two   \u2551\r\n\u255a\u2550\u2550\u2550\u2550\u2550\u2567\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "arrayable",
+    "style": "markdown",
+    "decorated": false,
+    "objectStyle": false,
+    "output": "|Name | Value |\r\n|-----|-------|\r\n|\u65e5\u672c | one   |\r\n|\ud83d\ude00   | two   |\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "arrayable",
+    "style": "markdown",
+    "decorated": false,
+    "objectStyle": true,
+    "output": "|Name | Value |\r\n|-----|-------|\r\n|\u65e5\u672c | one   |\r\n|\ud83d\ude00   | two   |\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "arrayable",
+    "style": "markdown",
+    "decorated": true,
+    "objectStyle": false,
+    "output": "|\u001b[32mName \u001b[39m|\u001b[32m Value \u001b[39m|\r\n|-----|-------|\r\n|\u001b[32m\u65e5\u672c\u001b[39m | one   |\r\n|\ud83d\ude00   | two   |\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "arrayable",
+    "style": "markdown",
+    "decorated": true,
+    "objectStyle": true,
+    "output": "|\u001b[32mName \u001b[39m|\u001b[32m Value \u001b[39m|\r\n|-----|-------|\r\n|\u001b[32m\u65e5\u672c\u001b[39m | one   |\r\n|\ud83d\ude00   | two   |\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "collection",
+    "style": "default",
+    "decorated": false,
+    "objectStyle": false,
+    "output": "+-----+-------+\r\n|Name | Value |\r\n+-----+-------+\r\n|\u65e5\u672c | one   |\r\n|\ud83d\ude00   | two   |\r\n+-----+-------+\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "collection",
+    "style": "default",
+    "decorated": false,
+    "objectStyle": true,
+    "output": "+-----+-------+\r\n|Name | Value |\r\n+-----+-------+\r\n|\u65e5\u672c | one   |\r\n|\ud83d\ude00   | two   |\r\n+-----+-------+\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "collection",
+    "style": "default",
+    "decorated": true,
+    "objectStyle": false,
+    "output": "+-----+-------+\r\n|\u001b[32mName \u001b[39m|\u001b[32m Value \u001b[39m|\r\n+-----+-------+\r\n|\u001b[32m\u65e5\u672c\u001b[39m | one   |\r\n|\ud83d\ude00   | two   |\r\n+-----+-------+\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "collection",
+    "style": "default",
+    "decorated": true,
+    "objectStyle": true,
+    "output": "+-----+-------+\r\n|\u001b[32mName \u001b[39m|\u001b[32m Value \u001b[39m|\r\n+-----+-------+\r\n|\u001b[32m\u65e5\u672c\u001b[39m | one   |\r\n|\ud83d\ude00   | two   |\r\n+-----+-------+\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "collection",
+    "style": "box-double",
+    "decorated": false,
+    "objectStyle": false,
+    "output": "\u2554\u2550\u2550\u2550\u2550\u2550\u2564\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\r\n\u2551Name \u2502 Value \u2551\r\n\u2560\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2563\r\n\u2551\u65e5\u672c \u2502 one   \u2551\r\n\u2551\ud83d\ude00   \u2502 two   \u2551\r\n\u255a\u2550\u2550\u2550\u2550\u2550\u2567\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "collection",
+    "style": "box-double",
+    "decorated": false,
+    "objectStyle": true,
+    "output": "\u2554\u2550\u2550\u2550\u2550\u2550\u2564\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\r\n\u2551Name \u2502 Value \u2551\r\n\u2560\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2563\r\n\u2551\u65e5\u672c \u2502 one   \u2551\r\n\u2551\ud83d\ude00   \u2502 two   \u2551\r\n\u255a\u2550\u2550\u2550\u2550\u2550\u2567\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "collection",
+    "style": "box-double",
+    "decorated": true,
+    "objectStyle": false,
+    "output": "\u2554\u2550\u2550\u2550\u2550\u2550\u2564\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\r\n\u2551\u001b[32mName \u001b[39m\u2502\u001b[32m Value \u001b[39m\u2551\r\n\u2560\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2563\r\n\u2551\u001b[32m\u65e5\u672c\u001b[39m \u2502 one   \u2551\r\n\u2551\ud83d\ude00   \u2502 two   \u2551\r\n\u255a\u2550\u2550\u2550\u2550\u2550\u2567\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "collection",
+    "style": "box-double",
+    "decorated": true,
+    "objectStyle": true,
+    "output": "\u2554\u2550\u2550\u2550\u2550\u2550\u2564\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\r\n\u2551\u001b[32mName \u001b[39m\u2502\u001b[32m Value \u001b[39m\u2551\r\n\u2560\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2563\r\n\u2551\u001b[32m\u65e5\u672c\u001b[39m \u2502 one   \u2551\r\n\u2551\ud83d\ude00   \u2502 two   \u2551\r\n\u255a\u2550\u2550\u2550\u2550\u2550\u2567\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "collection",
+    "style": "markdown",
+    "decorated": false,
+    "objectStyle": false,
+    "output": "|Name | Value |\r\n|-----|-------|\r\n|\u65e5\u672c | one   |\r\n|\ud83d\ude00   | two   |\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "collection",
+    "style": "markdown",
+    "decorated": false,
+    "objectStyle": true,
+    "output": "|Name | Value |\r\n|-----|-------|\r\n|\u65e5\u672c | one   |\r\n|\ud83d\ude00   | two   |\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "collection",
+    "style": "markdown",
+    "decorated": true,
+    "objectStyle": false,
+    "output": "|\u001b[32mName \u001b[39m|\u001b[32m Value \u001b[39m|\r\n|-----|-------|\r\n|\u001b[32m\u65e5\u672c\u001b[39m | one   |\r\n|\ud83d\ude00   | two   |\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "collection",
+    "style": "markdown",
+    "decorated": true,
+    "objectStyle": true,
+    "output": "|\u001b[32mName \u001b[39m|\u001b[32m Value \u001b[39m|\r\n|-----|-------|\r\n|\u001b[32m\u65e5\u672c\u001b[39m | one   |\r\n|\ud83d\ude00   | two   |\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "nestedCollection",
+    "style": "default",
+    "decorated": false,
+    "objectStyle": false,
+    "output": "+-----+-------+\r\n|Name | Value |\r\n+-----+-------+\r\n|\u65e5\u672c | one   |\r\n|\ud83d\ude00   | two   |\r\n+-----+-------+\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "nestedCollection",
+    "style": "default",
+    "decorated": false,
+    "objectStyle": true,
+    "output": "+-----+-------+\r\n|Name | Value |\r\n+-----+-------+\r\n|\u65e5\u672c | one   |\r\n|\ud83d\ude00   | two   |\r\n+-----+-------+\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "nestedCollection",
+    "style": "default",
+    "decorated": true,
+    "objectStyle": false,
+    "output": "+-----+-------+\r\n|\u001b[32mName \u001b[39m|\u001b[32m Value \u001b[39m|\r\n+-----+-------+\r\n|\u001b[32m\u65e5\u672c\u001b[39m | one   |\r\n|\ud83d\ude00   | two   |\r\n+-----+-------+\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "nestedCollection",
+    "style": "default",
+    "decorated": true,
+    "objectStyle": true,
+    "output": "+-----+-------+\r\n|\u001b[32mName \u001b[39m|\u001b[32m Value \u001b[39m|\r\n+-----+-------+\r\n|\u001b[32m\u65e5\u672c\u001b[39m | one   |\r\n|\ud83d\ude00   | two   |\r\n+-----+-------+\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "nestedCollection",
+    "style": "box-double",
+    "decorated": false,
+    "objectStyle": false,
+    "output": "\u2554\u2550\u2550\u2550\u2550\u2550\u2564\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\r\n\u2551Name \u2502 Value \u2551\r\n\u2560\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2563\r\n\u2551\u65e5\u672c \u2502 one   \u2551\r\n\u2551\ud83d\ude00   \u2502 two   \u2551\r\n\u255a\u2550\u2550\u2550\u2550\u2550\u2567\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "nestedCollection",
+    "style": "box-double",
+    "decorated": false,
+    "objectStyle": true,
+    "output": "\u2554\u2550\u2550\u2550\u2550\u2550\u2564\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\r\n\u2551Name \u2502 Value \u2551\r\n\u2560\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2563\r\n\u2551\u65e5\u672c \u2502 one   \u2551\r\n\u2551\ud83d\ude00   \u2502 two   \u2551\r\n\u255a\u2550\u2550\u2550\u2550\u2550\u2567\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "nestedCollection",
+    "style": "box-double",
+    "decorated": true,
+    "objectStyle": false,
+    "output": "\u2554\u2550\u2550\u2550\u2550\u2550\u2564\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\r\n\u2551\u001b[32mName \u001b[39m\u2502\u001b[32m Value \u001b[39m\u2551\r\n\u2560\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2563\r\n\u2551\u001b[32m\u65e5\u672c\u001b[39m \u2502 one   \u2551\r\n\u2551\ud83d\ude00   \u2502 two   \u2551\r\n\u255a\u2550\u2550\u2550\u2550\u2550\u2567\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "nestedCollection",
+    "style": "box-double",
+    "decorated": true,
+    "objectStyle": true,
+    "output": "\u2554\u2550\u2550\u2550\u2550\u2550\u2564\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\r\n\u2551\u001b[32mName \u001b[39m\u2502\u001b[32m Value \u001b[39m\u2551\r\n\u2560\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2563\r\n\u2551\u001b[32m\u65e5\u672c\u001b[39m \u2502 one   \u2551\r\n\u2551\ud83d\ude00   \u2502 two   \u2551\r\n\u255a\u2550\u2550\u2550\u2550\u2550\u2567\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "nestedCollection",
+    "style": "markdown",
+    "decorated": false,
+    "objectStyle": false,
+    "output": "|Name | Value |\r\n|-----|-------|\r\n|\u65e5\u672c | one   |\r\n|\ud83d\ude00   | two   |\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "nestedCollection",
+    "style": "markdown",
+    "decorated": false,
+    "objectStyle": true,
+    "output": "|Name | Value |\r\n|-----|-------|\r\n|\u65e5\u672c | one   |\r\n|\ud83d\ude00   | two   |\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "nestedCollection",
+    "style": "markdown",
+    "decorated": true,
+    "objectStyle": false,
+    "output": "|\u001b[32mName \u001b[39m|\u001b[32m Value \u001b[39m|\r\n|-----|-------|\r\n|\u001b[32m\u65e5\u672c\u001b[39m | one   |\r\n|\ud83d\ude00   | two   |\r\n",
+    "newline": "\r\n"
+},
+{
+    "kind": "nestedCollection",
+    "style": "markdown",
+    "decorated": true,
+    "objectStyle": true,
+    "output": "|\u001b[32mName \u001b[39m|\u001b[32m Value \u001b[39m|\r\n|-----|-------|\r\n|\u001b[32m\u65e5\u672c\u001b[39m | one   |\r\n|\ud83d\ude00   | two   |\r\n",
+    "newline": "\r\n"
+}
 ]}
