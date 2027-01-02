@@ -19,3 +19,5 @@ Consecutive chunks on one stream continue without repeating a prefix. Embedded L
 Message and chunk contents remain markup. Call `ConsoleFormatter.Escape` for literal text, as the upstream process helper does before passing external process output to its formatter. Returned event separators use literal LF.
 
 Fixtures replay the pinned debug formatter and compare raw markup plus decorated/plain rendering for stream transitions, continuation, empty/multiline chunks, custom labels, restart, stop-state differences, interleaved sessions and color wraparound. Symfony's original `ProcessHelperTest` also runs unchanged against the pinned PHP process runtime. This feature covers formatting; process execution remains a separate API concern.
+
+Use the [console process helper](console-process-helper.md) to connect these diagnostics to an owned child process.

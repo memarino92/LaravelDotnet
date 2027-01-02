@@ -12,6 +12,7 @@ public sealed class QueueListenerProcess : IQueueListenerProcess
     public string WorkingDirectory { get; }
     public TimeSpan? Timeout { get; }
     public Encoding OutputEncoding { get; }
+    internal string TimeoutMessage { get; init; } = "The queue listener worker exceeded its process timeout.";
     public QueueListenerProcess(string fileName, IEnumerable<string> arguments, string workingDirectory, TimeSpan? timeout = null, Encoding? outputEncoding = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(fileName); ArgumentNullException.ThrowIfNull(arguments); ArgumentException.ThrowIfNullOrWhiteSpace(workingDirectory);
@@ -50,7 +51,7 @@ public sealed class QueueListenerProcess : IQueueListenerProcess
         catch (OperationCanceledException) when (outputFailure is not null)
         { ExceptionDispatchInfo.Capture(outputFailure).Throw(); throw; }
         catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested && deadline.IsCancellationRequested)
-        { throw new TimeoutException("The queue listener worker exceeded its process timeout."); }
+        { throw new TimeoutException(TimeoutMessage); }
         finally
         {
             operation.Cancel();
