@@ -57,7 +57,7 @@ public sealed partial class SqliteQueryBuilder
     {
         ArgumentNullException.ThrowIfNull(column);
         if (column is ISqlConditionExpression condition) return AddHavingCondition(conjunction, CaptureConditionExpression(condition));
-        ValidateComparison(comparison);
+        ValidateComparisonOperand(comparison, value);
         return AddHavingCondition(conjunction, SqlExpressionText.Capture(column) + " " + comparison + " " + BindHaving(value));
     }
 }
