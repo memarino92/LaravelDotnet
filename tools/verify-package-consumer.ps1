@@ -260,6 +260,12 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         var packagedThroughNow = new LaravelDotnet.Database.SqliteQueryBuilder("items").WhereNowOrPast(new[] { "created_at" }, packagedRelativeClock).Count(packagedSimpleDb);
         var packagedToday = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb).WhereToday("created_at", packagedRelativeClock).Count();
         if (packagedPast != 1 || packagedThroughNow != 2 || packagedToday != 3) throw new Exception("Packaged relative-date predicates lost fixed clock boundaries or generated model wrappers.");
+        packagedSimpleSetup.CommandText = """alter table items add column options text; update items set options = '{"languages":["en","fr"]}' where id = 1; update items set options = '{"languages":["fr"]}' where id = 2; update items set options = '{"languages":null}' where id = 3"""; packagedSimpleSetup.ExecuteNonQuery();
+        var packagedJsonContains = new LaravelDotnet.Database.SqliteQueryBuilder("items").WhereJsonContains("options->languages", "en").Count(packagedSimpleDb);
+        var packagedJsonLength = new LaravelDotnet.Database.SqliteQueryBuilder("items").WhereJsonLength("options->languages", ">", 1).Count(packagedSimpleDb);
+        var packagedJsonKeys = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb).WhereJsonContainsKey("options->languages").Count();
+        var packagedJsonSelected = new LaravelDotnet.Database.SqliteQueryBuilder("items").Select("options->languages[0] as language").Where("id", 1).First(packagedSimpleDb);
+        if (packagedJsonContains != 1 || packagedJsonLength != 1 || packagedJsonKeys != 3 || !Equals(packagedJsonSelected!["language"], "en")) throw new Exception("Packaged JSON predicates lost scalar containment, null key presence or arrow projections.");
     }
     var packagedCursorPage = new LaravelDotnet.Pagination.CursorPaginator<int>(new[] { 1, 2, 3 }, 2, id => new Dictionary<string, object?> { ["id"] = id }, null, new Dictionary<string, object?> { ["path"] = "/items/", ["cursorName"] = "after" });
     if (packagedCursorPage.NextPageUrl != "/items?after=" + packagedCursorPage.NextCursor!.Encode() || packagedCursorPage.ToDictionary()["prev_cursor"] is not null) throw new Exception("Packaged cursor paginator lost URL metadata.");
