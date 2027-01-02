@@ -157,7 +157,7 @@ static async Task VerifyPackagedConsoleCommandsAsync()
 }
 static async Task VerifyPackagedConsoleApplicationAsync()
 {
-    using var services = new ServiceCollection().AddScoped<PackagedConsoleMarker>().AddLaravelCommand<PackagedApplicationCommand>().AddLaravelCommand<PackagedNamedCaller>().BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
+    using var services = new ServiceCollection().AddScoped<PackagedConsoleMarker>().AddLaravelCommand<PackagedApplicationCommand>().AddLaravelCommand<PackagedNamedCaller>().AddLaravelCommand<PackagedTreeRoot>().AddLaravelCommand<PackagedTreeLeaf>().BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
     await using var scope = services.CreateAsyncScope(); var application = scope.ServiceProvider.GetRequiredService<ConsoleApplication>();
     application.Invocation = "packaged-app"; application.Shell = ""; application.Resolve<PackagedApplicationCommand>(); application.Resolve<PackagedNamedCaller>();
     if (!ReferenceEquals(application.Get("package:echo"), application.Get("pkg:echo"))) throw new Exception("Packaged aliases resolved different commands.");
@@ -185,6 +185,9 @@ static async Task VerifyPackagedConsoleApplicationAsync()
     parameters["--shell"] = "zsh"; parameters["--input"] = new[] { "packaged-app", "package:echo", "--mode=" };
     if (await application.CallValuesAsync("_complete", parameters) != 0 || application.Output() != "fast\nsafe\n") throw new Exception("Packaged option completion failed.");
     if (await application.CallAsync("completion bash") != 0 || !application.Output().Contains("_sf_packaged-app()", StringComparison.Ordinal)) throw new Exception("Packaged completion script is missing.");
+    application.Resolve<PackagedTreeRoot>(); application.Resolve<PackagedTreeLeaf>();
+    if (await application.CallAsync("package:tree --scope=parent leaf child") != 23 || application.Output() != "child" + Environment.NewLine || application.CommandChain is not null) throw new Exception("Packaged runtime tree dispatch or chain cleanup failed.");
+    if (await application.CallValuesAsync("package:tree", new Dictionary<string, object?> { ["--scope"] = "parent", ["0"] = "leaf", ["1"] = "structured" }) != 23 || application.Output() != "structured" + Environment.NewLine || application.CommandChain is not null) throw new Exception("Packaged structured tree dispatch failed.");
     Console.WriteLine("Verified packaged application aliases, typed/string/named calls, five descriptors, Unicode ASCII assets, namespaces and real completion protocols.");
 }
 static void VerifyPackagedDatabaseUnitContracts()
@@ -1344,6 +1347,23 @@ sealed class PackagedApplicationCommand(PackagedConsoleMarker marker) : Command
 sealed class PackagedNamedCaller : Command
 {
     protected override ValueTask<int> HandleAsync(CancellationToken cancellationToken) => CallAsync("pkg:echo", new Dictionary<string, object?> { ["word"] = "nested" }, cancellationToken: cancellationToken);
+}
+[LaravelDotnet.ConsoleSupport.Attributes.Signature("package:tree {--scope=}")]
+sealed class PackagedTreeRoot : Command
+{
+    protected override ValueTask<int> HandleAsync(CancellationToken cancellationToken) => throw new Exception("Packaged ancestor handler must not run.");
+}
+[LaravelDotnet.ConsoleSupport.Attributes.Signature("package:tree:leaf {value}")]
+sealed class PackagedTreeLeaf : Command
+{
+    protected override ValueTask<int> HandleAsync(CancellationToken cancellationToken)
+    {
+        var chain = Application?.CommandChain ?? throw new Exception("Packaged leaf has no live command chain.");
+        if (!chain.Commands.Select(command => command.Definition.Name).SequenceEqual(new[] { "package:tree", "package:tree:leaf" }) ||
+            chain.GetInput<PackagedTreeRoot>()?.String("scope").ToString() != "parent" || !ReferenceEquals(chain.GetInput<PackagedTreeLeaf>(), Input()) || !ReferenceEquals(chain.GetCommand<PackagedTreeLeaf>(), this))
+            throw new Exception("Packaged ancestor input or class-based chain lookup failed.");
+        Info((string)Argument("value")!); return ValueTask.FromResult(23);
+    }
 }
 sealed class PackagedSignalCommand : IInterruptible
 {

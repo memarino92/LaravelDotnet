@@ -58,11 +58,12 @@ public sealed partial class ConsoleApplication
             if (!Has(child) && !Namespace(child)) break;
             name = child;
         }
-        return !Has(name) && Namespace(name) ? new NamespaceCommand(name) : Find(name);
+        return !Has(name) && Namespace(name) ? new NamespaceCommand(this, name) : Find(name);
     }
-    private sealed class NamespaceCommand(string name) : IConsoleCommand
+    private sealed class NamespaceCommand(ConsoleApplication application, string name) : IConsoleCommand
     {
         public CommandSignatureDefinition Definition { get; } = new(name, [], []);
-        public ValueTask<int> ExecuteAsync(CommandInput input, CommandRunner runner, TextWriter output, TextReader reader, CancellationToken cancellationToken) => ValueTask.FromException<int>(new InvalidOperationException("Namespace nodes cannot be executed."));
+        public ValueTask<int> ExecuteAsync(CommandInput input, CommandRunner runner, TextWriter output, TextReader reader, CancellationToken cancellationToken)
+        { output.Write(application.DescribeList("txt", name, false, false)); return ValueTask.FromResult(1); }
     }
 }

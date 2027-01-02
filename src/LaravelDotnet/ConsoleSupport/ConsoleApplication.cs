@@ -151,7 +151,7 @@ public sealed partial class ConsoleApplication : IAsyncDisposable, IDisposable
             if (Volatile.Read(ref invoking) != 0) throw new InvalidOperationException("Cannot dispose a console application while a command is running. Cancel and await the invocation first.");
             disposed = true;
             var values = owned.AsEnumerable().Reverse().ToArray(); owned.Clear(); registrations.Clear(); typeNames.Clear();
-            ReleaseOwnedOutput(); lastOutput = null;
+            ReleaseOwnedOutput(); lastOutput = null; commandChain = null;
             return values;
         }
     }
@@ -164,6 +164,7 @@ public sealed partial class ConsoleApplication : IAsyncDisposable, IDisposable
     {
         private readonly Lock gate = new();
         private IConsoleCommand? value;
+        public IConsoleCommand? Existing { get { lock (gate) return value; } }
         public IConsoleCommand Get() { lock (gate) return value ??= factory(); }
     }
 }
