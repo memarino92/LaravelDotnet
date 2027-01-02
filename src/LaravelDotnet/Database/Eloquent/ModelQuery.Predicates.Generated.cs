@@ -525,4 +525,12 @@ public partial class ModelQuery<T> where T : Model, new()
     {
         QueryBuilder.OrWhereNone(columns, comparison, value); return this;
     }
+    public ModelQuery<T> WhereRowValues(IEnumerable<object> columns, string comparison, IEnumerable<object?> values)
+    {
+        QueryBuilder.WhereRowValues(columns, comparison, values); return this;
+    }
+    public ModelQuery<T> OrWhereRowValues(IEnumerable<object> columns, string comparison, IEnumerable<object?> values)
+    {
+        QueryBuilder.OrWhereRowValues(columns, comparison, values); return this;
+    }
 }

@@ -891,3 +891,9 @@ The `raw-sql` fixture expands pinned `DatabaseQueryBuilderTest::testToRawSql` in
 All combines comparisons with AND, Any with OR, and None negates the OR group. Empty lists add no predicate. Condition expressions ignore the comparison and value. With a comparison, callback operands build scalar subqueries; the existing callback-only overloads continue to build nested condition groups. Expressions are captured and the complete list validated before callbacks run or query bindings change.
 
 The `mixed-column-predicates` fixture expands the pinned Laravel All/Any/None and Or tests into 240 raw/model cases comparing native rendered SQL and selected IDs for expressions, mixed names, scalar callbacks, boolean conditions, nulls and empty lists.
+
+### Expression columns in row tuples
+
+`WhereRowValues` and `OrWhereRowValues` accept `IEnumerable<object>` with string columns and `ISqlExpression` operands, alongside the existing string-list overloads. For example, `WhereRowValues(new object[] { "score", new SqlExpression("coalesce(bonus, 0)") }, "<", new object?[] { 2, 2 })` compares the two-field tuple. Raw and model builders support the same overloads.
+
+Values may also contain trusted expression contracts. Both lists are enumerated once, expressions captured, and arity/operator validation completed before binding values. The `row-value-expressions` fixture expands pinned row-value and validation tests into 216 raw/model scenarios with mixed operands, expression values, nulls, conjunctions and six comparison operators, checking native rendered SQL, bindings and row IDs.

@@ -648,5 +648,15 @@
     "name": "OrWhereNone",
     "parameters": "IEnumerable<object> columns, string comparison, object? value",
     "arguments": "columns, comparison, value"
+  },
+  {
+    "name": "WhereRowValues",
+    "parameters": "IEnumerable<object> columns, string comparison, IEnumerable<object?> values",
+    "arguments": "columns, comparison, values"
+  },
+  {
+    "name": "OrWhereRowValues",
+    "parameters": "IEnumerable<object> columns, string comparison, IEnumerable<object?> values",
+    "arguments": "columns, comparison, values"
   }
 ]

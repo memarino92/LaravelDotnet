@@ -1,0 +1,3570 @@
+{
+    "cases": [
+        {
+            "kind": "raw",
+            "comparison": "=",
+            "or": false,
+            "shape": "mixed",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and (\"score\", coalesce(bonus, 0)) = (2, 2)",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "ids": [
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "=",
+            "or": false,
+            "shape": "mixed",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and (\"score\", coalesce(bonus, 0)) = (2, 1 + 1)",
+            "bindings": [
+                0,
+                2
+            ],
+            "ids": [
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "=",
+            "or": false,
+            "shape": "mixed",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and (\"score\", coalesce(bonus, 0)) = (null, 2)",
+            "bindings": [
+                0,
+                null,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "comparison": "=",
+            "or": false,
+            "shape": "expressions",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and (coalesce(score, 0), coalesce(bonus, 0)) = (2, 2)",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "ids": [
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "=",
+            "or": false,
+            "shape": "expressions",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and (coalesce(score, 0), coalesce(bonus, 0)) = (2, 1 + 1)",
+            "bindings": [
+                0,
+                2
+            ],
+            "ids": [
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "=",
+            "or": false,
+            "shape": "expressions",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and (coalesce(score, 0), coalesce(bonus, 0)) = (null, 2)",
+            "bindings": [
+                0,
+                null,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "comparison": "=",
+            "or": false,
+            "shape": "condition",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and (score is not null, \"bonus\") = (2, 2)",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "comparison": "=",
+            "or": false,
+            "shape": "condition",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and (score is not null, \"bonus\") = (2, 1 + 1)",
+            "bindings": [
+                0,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "comparison": "=",
+            "or": false,
+            "shape": "condition",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and (score is not null, \"bonus\") = (null, 2)",
+            "bindings": [
+                0,
+                null,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "comparison": "=",
+            "or": true,
+            "shape": "mixed",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or (\"score\", coalesce(bonus, 0)) = (2, 2)",
+            "bindings": [
+                1,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "=",
+            "or": true,
+            "shape": "mixed",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or (\"score\", coalesce(bonus, 0)) = (2, 1 + 1)",
+            "bindings": [
+                1,
+                2
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "=",
+            "or": true,
+            "shape": "mixed",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or (\"score\", coalesce(bonus, 0)) = (null, 2)",
+            "bindings": [
+                1,
+                null,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "=",
+            "or": true,
+            "shape": "expressions",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or (coalesce(score, 0), coalesce(bonus, 0)) = (2, 2)",
+            "bindings": [
+                1,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "=",
+            "or": true,
+            "shape": "expressions",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or (coalesce(score, 0), coalesce(bonus, 0)) = (2, 1 + 1)",
+            "bindings": [
+                1,
+                2
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "=",
+            "or": true,
+            "shape": "expressions",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or (coalesce(score, 0), coalesce(bonus, 0)) = (null, 2)",
+            "bindings": [
+                1,
+                null,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "=",
+            "or": true,
+            "shape": "condition",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or (score is not null, \"bonus\") = (2, 2)",
+            "bindings": [
+                1,
+                2,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "=",
+            "or": true,
+            "shape": "condition",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or (score is not null, \"bonus\") = (2, 1 + 1)",
+            "bindings": [
+                1,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "=",
+            "or": true,
+            "shape": "condition",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or (score is not null, \"bonus\") = (null, 2)",
+            "bindings": [
+                1,
+                null,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "!=",
+            "or": false,
+            "shape": "mixed",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and (\"score\", coalesce(bonus, 0)) != (2, 2)",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "!=",
+            "or": false,
+            "shape": "mixed",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and (\"score\", coalesce(bonus, 0)) != (2, 1 + 1)",
+            "bindings": [
+                0,
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "!=",
+            "or": false,
+            "shape": "mixed",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and (\"score\", coalesce(bonus, 0)) != (null, 2)",
+            "bindings": [
+                0,
+                null,
+                2
+            ],
+            "ids": [
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "!=",
+            "or": false,
+            "shape": "expressions",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and (coalesce(score, 0), coalesce(bonus, 0)) != (2, 2)",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "!=",
+            "or": false,
+            "shape": "expressions",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and (coalesce(score, 0), coalesce(bonus, 0)) != (2, 1 + 1)",
+            "bindings": [
+                0,
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "!=",
+            "or": false,
+            "shape": "expressions",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and (coalesce(score, 0), coalesce(bonus, 0)) != (null, 2)",
+            "bindings": [
+                0,
+                null,
+                2
+            ],
+            "ids": [
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "!=",
+            "or": false,
+            "shape": "condition",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and (score is not null, \"bonus\") != (2, 2)",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "!=",
+            "or": false,
+            "shape": "condition",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and (score is not null, \"bonus\") != (2, 1 + 1)",
+            "bindings": [
+                0,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "!=",
+            "or": false,
+            "shape": "condition",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and (score is not null, \"bonus\") != (null, 2)",
+            "bindings": [
+                0,
+                null,
+                2
+            ],
+            "ids": [
+                3
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "!=",
+            "or": true,
+            "shape": "mixed",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or (\"score\", coalesce(bonus, 0)) != (2, 2)",
+            "bindings": [
+                1,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "!=",
+            "or": true,
+            "shape": "mixed",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or (\"score\", coalesce(bonus, 0)) != (2, 1 + 1)",
+            "bindings": [
+                1,
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "!=",
+            "or": true,
+            "shape": "mixed",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or (\"score\", coalesce(bonus, 0)) != (null, 2)",
+            "bindings": [
+                1,
+                null,
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "!=",
+            "or": true,
+            "shape": "expressions",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or (coalesce(score, 0), coalesce(bonus, 0)) != (2, 2)",
+            "bindings": [
+                1,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "!=",
+            "or": true,
+            "shape": "expressions",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or (coalesce(score, 0), coalesce(bonus, 0)) != (2, 1 + 1)",
+            "bindings": [
+                1,
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "!=",
+            "or": true,
+            "shape": "expressions",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or (coalesce(score, 0), coalesce(bonus, 0)) != (null, 2)",
+            "bindings": [
+                1,
+                null,
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "!=",
+            "or": true,
+            "shape": "condition",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or (score is not null, \"bonus\") != (2, 2)",
+            "bindings": [
+                1,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "!=",
+            "or": true,
+            "shape": "condition",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or (score is not null, \"bonus\") != (2, 1 + 1)",
+            "bindings": [
+                1,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "!=",
+            "or": true,
+            "shape": "condition",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or (score is not null, \"bonus\") != (null, 2)",
+            "bindings": [
+                1,
+                null,
+                2
+            ],
+            "ids": [
+                1,
+                3
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "<",
+            "or": false,
+            "shape": "mixed",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and (\"score\", coalesce(bonus, 0)) < (2, 2)",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "<",
+            "or": false,
+            "shape": "mixed",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and (\"score\", coalesce(bonus, 0)) < (2, 1 + 1)",
+            "bindings": [
+                0,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "<",
+            "or": false,
+            "shape": "mixed",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and (\"score\", coalesce(bonus, 0)) < (null, 2)",
+            "bindings": [
+                0,
+                null,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "comparison": "<",
+            "or": false,
+            "shape": "expressions",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and (coalesce(score, 0), coalesce(bonus, 0)) < (2, 2)",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "<",
+            "or": false,
+            "shape": "expressions",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and (coalesce(score, 0), coalesce(bonus, 0)) < (2, 1 + 1)",
+            "bindings": [
+                0,
+                2
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "<",
+            "or": false,
+            "shape": "expressions",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and (coalesce(score, 0), coalesce(bonus, 0)) < (null, 2)",
+            "bindings": [
+                0,
+                null,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "comparison": "<",
+            "or": false,
+            "shape": "condition",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and (score is not null, \"bonus\") < (2, 2)",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "<",
+            "or": false,
+            "shape": "condition",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and (score is not null, \"bonus\") < (2, 1 + 1)",
+            "bindings": [
+                0,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "<",
+            "or": false,
+            "shape": "condition",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and (score is not null, \"bonus\") < (null, 2)",
+            "bindings": [
+                0,
+                null,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "comparison": "<",
+            "or": true,
+            "shape": "mixed",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or (\"score\", coalesce(bonus, 0)) < (2, 2)",
+            "bindings": [
+                1,
+                2,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "<",
+            "or": true,
+            "shape": "mixed",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or (\"score\", coalesce(bonus, 0)) < (2, 1 + 1)",
+            "bindings": [
+                1,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "<",
+            "or": true,
+            "shape": "mixed",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or (\"score\", coalesce(bonus, 0)) < (null, 2)",
+            "bindings": [
+                1,
+                null,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "<",
+            "or": true,
+            "shape": "expressions",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or (coalesce(score, 0), coalesce(bonus, 0)) < (2, 2)",
+            "bindings": [
+                1,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "<",
+            "or": true,
+            "shape": "expressions",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or (coalesce(score, 0), coalesce(bonus, 0)) < (2, 1 + 1)",
+            "bindings": [
+                1,
+                2
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "<",
+            "or": true,
+            "shape": "expressions",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or (coalesce(score, 0), coalesce(bonus, 0)) < (null, 2)",
+            "bindings": [
+                1,
+                null,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "<",
+            "or": true,
+            "shape": "condition",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or (score is not null, \"bonus\") < (2, 2)",
+            "bindings": [
+                1,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "<",
+            "or": true,
+            "shape": "condition",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or (score is not null, \"bonus\") < (2, 1 + 1)",
+            "bindings": [
+                1,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "<",
+            "or": true,
+            "shape": "condition",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or (score is not null, \"bonus\") < (null, 2)",
+            "bindings": [
+                1,
+                null,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "<=",
+            "or": false,
+            "shape": "mixed",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and (\"score\", coalesce(bonus, 0)) <= (2, 2)",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "<=",
+            "or": false,
+            "shape": "mixed",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and (\"score\", coalesce(bonus, 0)) <= (2, 1 + 1)",
+            "bindings": [
+                0,
+                2
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "<=",
+            "or": false,
+            "shape": "mixed",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and (\"score\", coalesce(bonus, 0)) <= (null, 2)",
+            "bindings": [
+                0,
+                null,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "comparison": "<=",
+            "or": false,
+            "shape": "expressions",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and (coalesce(score, 0), coalesce(bonus, 0)) <= (2, 2)",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "<=",
+            "or": false,
+            "shape": "expressions",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and (coalesce(score, 0), coalesce(bonus, 0)) <= (2, 1 + 1)",
+            "bindings": [
+                0,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "<=",
+            "or": false,
+            "shape": "expressions",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and (coalesce(score, 0), coalesce(bonus, 0)) <= (null, 2)",
+            "bindings": [
+                0,
+                null,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "comparison": "<=",
+            "or": false,
+            "shape": "condition",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and (score is not null, \"bonus\") <= (2, 2)",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "<=",
+            "or": false,
+            "shape": "condition",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and (score is not null, \"bonus\") <= (2, 1 + 1)",
+            "bindings": [
+                0,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "<=",
+            "or": false,
+            "shape": "condition",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and (score is not null, \"bonus\") <= (null, 2)",
+            "bindings": [
+                0,
+                null,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "comparison": "<=",
+            "or": true,
+            "shape": "mixed",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or (\"score\", coalesce(bonus, 0)) <= (2, 2)",
+            "bindings": [
+                1,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "<=",
+            "or": true,
+            "shape": "mixed",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or (\"score\", coalesce(bonus, 0)) <= (2, 1 + 1)",
+            "bindings": [
+                1,
+                2
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "<=",
+            "or": true,
+            "shape": "mixed",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or (\"score\", coalesce(bonus, 0)) <= (null, 2)",
+            "bindings": [
+                1,
+                null,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "<=",
+            "or": true,
+            "shape": "expressions",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or (coalesce(score, 0), coalesce(bonus, 0)) <= (2, 2)",
+            "bindings": [
+                1,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "<=",
+            "or": true,
+            "shape": "expressions",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or (coalesce(score, 0), coalesce(bonus, 0)) <= (2, 1 + 1)",
+            "bindings": [
+                1,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "<=",
+            "or": true,
+            "shape": "expressions",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or (coalesce(score, 0), coalesce(bonus, 0)) <= (null, 2)",
+            "bindings": [
+                1,
+                null,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "<=",
+            "or": true,
+            "shape": "condition",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or (score is not null, \"bonus\") <= (2, 2)",
+            "bindings": [
+                1,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "<=",
+            "or": true,
+            "shape": "condition",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or (score is not null, \"bonus\") <= (2, 1 + 1)",
+            "bindings": [
+                1,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": "<=",
+            "or": true,
+            "shape": "condition",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or (score is not null, \"bonus\") <= (null, 2)",
+            "bindings": [
+                1,
+                null,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": ">",
+            "or": false,
+            "shape": "mixed",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and (\"score\", coalesce(bonus, 0)) > (2, 2)",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "ids": [
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": ">",
+            "or": false,
+            "shape": "mixed",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and (\"score\", coalesce(bonus, 0)) > (2, 1 + 1)",
+            "bindings": [
+                0,
+                2
+            ],
+            "ids": [
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": ">",
+            "or": false,
+            "shape": "mixed",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and (\"score\", coalesce(bonus, 0)) > (null, 2)",
+            "bindings": [
+                0,
+                null,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "comparison": ">",
+            "or": false,
+            "shape": "expressions",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and (coalesce(score, 0), coalesce(bonus, 0)) > (2, 2)",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "ids": [
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": ">",
+            "or": false,
+            "shape": "expressions",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and (coalesce(score, 0), coalesce(bonus, 0)) > (2, 1 + 1)",
+            "bindings": [
+                0,
+                2
+            ],
+            "ids": [
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": ">",
+            "or": false,
+            "shape": "expressions",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and (coalesce(score, 0), coalesce(bonus, 0)) > (null, 2)",
+            "bindings": [
+                0,
+                null,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "comparison": ">",
+            "or": false,
+            "shape": "condition",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and (score is not null, \"bonus\") > (2, 2)",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "comparison": ">",
+            "or": false,
+            "shape": "condition",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and (score is not null, \"bonus\") > (2, 1 + 1)",
+            "bindings": [
+                0,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "comparison": ">",
+            "or": false,
+            "shape": "condition",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and (score is not null, \"bonus\") > (null, 2)",
+            "bindings": [
+                0,
+                null,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "comparison": ">",
+            "or": true,
+            "shape": "mixed",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or (\"score\", coalesce(bonus, 0)) > (2, 2)",
+            "bindings": [
+                1,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": ">",
+            "or": true,
+            "shape": "mixed",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or (\"score\", coalesce(bonus, 0)) > (2, 1 + 1)",
+            "bindings": [
+                1,
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": ">",
+            "or": true,
+            "shape": "mixed",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or (\"score\", coalesce(bonus, 0)) > (null, 2)",
+            "bindings": [
+                1,
+                null,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": ">",
+            "or": true,
+            "shape": "expressions",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or (coalesce(score, 0), coalesce(bonus, 0)) > (2, 2)",
+            "bindings": [
+                1,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": ">",
+            "or": true,
+            "shape": "expressions",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or (coalesce(score, 0), coalesce(bonus, 0)) > (2, 1 + 1)",
+            "bindings": [
+                1,
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": ">",
+            "or": true,
+            "shape": "expressions",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or (coalesce(score, 0), coalesce(bonus, 0)) > (null, 2)",
+            "bindings": [
+                1,
+                null,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": ">",
+            "or": true,
+            "shape": "condition",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or (score is not null, \"bonus\") > (2, 2)",
+            "bindings": [
+                1,
+                2,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": ">",
+            "or": true,
+            "shape": "condition",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or (score is not null, \"bonus\") > (2, 1 + 1)",
+            "bindings": [
+                1,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": ">",
+            "or": true,
+            "shape": "condition",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or (score is not null, \"bonus\") > (null, 2)",
+            "bindings": [
+                1,
+                null,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": ">=",
+            "or": false,
+            "shape": "mixed",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and (\"score\", coalesce(bonus, 0)) >= (2, 2)",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "ids": [
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": ">=",
+            "or": false,
+            "shape": "mixed",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and (\"score\", coalesce(bonus, 0)) >= (2, 1 + 1)",
+            "bindings": [
+                0,
+                2
+            ],
+            "ids": [
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": ">=",
+            "or": false,
+            "shape": "mixed",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and (\"score\", coalesce(bonus, 0)) >= (null, 2)",
+            "bindings": [
+                0,
+                null,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "comparison": ">=",
+            "or": false,
+            "shape": "expressions",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and (coalesce(score, 0), coalesce(bonus, 0)) >= (2, 2)",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "ids": [
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": ">=",
+            "or": false,
+            "shape": "expressions",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and (coalesce(score, 0), coalesce(bonus, 0)) >= (2, 1 + 1)",
+            "bindings": [
+                0,
+                2
+            ],
+            "ids": [
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": ">=",
+            "or": false,
+            "shape": "expressions",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and (coalesce(score, 0), coalesce(bonus, 0)) >= (null, 2)",
+            "bindings": [
+                0,
+                null,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "comparison": ">=",
+            "or": false,
+            "shape": "condition",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and (score is not null, \"bonus\") >= (2, 2)",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "comparison": ">=",
+            "or": false,
+            "shape": "condition",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and (score is not null, \"bonus\") >= (2, 1 + 1)",
+            "bindings": [
+                0,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "comparison": ">=",
+            "or": false,
+            "shape": "condition",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and (score is not null, \"bonus\") >= (null, 2)",
+            "bindings": [
+                0,
+                null,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "comparison": ">=",
+            "or": true,
+            "shape": "mixed",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or (\"score\", coalesce(bonus, 0)) >= (2, 2)",
+            "bindings": [
+                1,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": ">=",
+            "or": true,
+            "shape": "mixed",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or (\"score\", coalesce(bonus, 0)) >= (2, 1 + 1)",
+            "bindings": [
+                1,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": ">=",
+            "or": true,
+            "shape": "mixed",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or (\"score\", coalesce(bonus, 0)) >= (null, 2)",
+            "bindings": [
+                1,
+                null,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": ">=",
+            "or": true,
+            "shape": "expressions",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or (coalesce(score, 0), coalesce(bonus, 0)) >= (2, 2)",
+            "bindings": [
+                1,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": ">=",
+            "or": true,
+            "shape": "expressions",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or (coalesce(score, 0), coalesce(bonus, 0)) >= (2, 1 + 1)",
+            "bindings": [
+                1,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": ">=",
+            "or": true,
+            "shape": "expressions",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or (coalesce(score, 0), coalesce(bonus, 0)) >= (null, 2)",
+            "bindings": [
+                1,
+                null,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": ">=",
+            "or": true,
+            "shape": "condition",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or (score is not null, \"bonus\") >= (2, 2)",
+            "bindings": [
+                1,
+                2,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": ">=",
+            "or": true,
+            "shape": "condition",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or (score is not null, \"bonus\") >= (2, 1 + 1)",
+            "bindings": [
+                1,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "comparison": ">=",
+            "or": true,
+            "shape": "condition",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or (score is not null, \"bonus\") >= (null, 2)",
+            "bindings": [
+                1,
+                null,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "=",
+            "or": false,
+            "shape": "mixed",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and (\"score\", coalesce(bonus, 0)) = (2, 2)",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "ids": [
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "=",
+            "or": false,
+            "shape": "mixed",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and (\"score\", coalesce(bonus, 0)) = (2, 1 + 1)",
+            "bindings": [
+                0,
+                2
+            ],
+            "ids": [
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "=",
+            "or": false,
+            "shape": "mixed",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and (\"score\", coalesce(bonus, 0)) = (null, 2)",
+            "bindings": [
+                0,
+                null,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "comparison": "=",
+            "or": false,
+            "shape": "expressions",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and (coalesce(score, 0), coalesce(bonus, 0)) = (2, 2)",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "ids": [
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "=",
+            "or": false,
+            "shape": "expressions",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and (coalesce(score, 0), coalesce(bonus, 0)) = (2, 1 + 1)",
+            "bindings": [
+                0,
+                2
+            ],
+            "ids": [
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "=",
+            "or": false,
+            "shape": "expressions",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and (coalesce(score, 0), coalesce(bonus, 0)) = (null, 2)",
+            "bindings": [
+                0,
+                null,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "comparison": "=",
+            "or": false,
+            "shape": "condition",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and (score is not null, \"bonus\") = (2, 2)",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "comparison": "=",
+            "or": false,
+            "shape": "condition",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and (score is not null, \"bonus\") = (2, 1 + 1)",
+            "bindings": [
+                0,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "comparison": "=",
+            "or": false,
+            "shape": "condition",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and (score is not null, \"bonus\") = (null, 2)",
+            "bindings": [
+                0,
+                null,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "comparison": "=",
+            "or": true,
+            "shape": "mixed",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or (\"score\", coalesce(bonus, 0)) = (2, 2)",
+            "bindings": [
+                1,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "=",
+            "or": true,
+            "shape": "mixed",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or (\"score\", coalesce(bonus, 0)) = (2, 1 + 1)",
+            "bindings": [
+                1,
+                2
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "=",
+            "or": true,
+            "shape": "mixed",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or (\"score\", coalesce(bonus, 0)) = (null, 2)",
+            "bindings": [
+                1,
+                null,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "=",
+            "or": true,
+            "shape": "expressions",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or (coalesce(score, 0), coalesce(bonus, 0)) = (2, 2)",
+            "bindings": [
+                1,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "=",
+            "or": true,
+            "shape": "expressions",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or (coalesce(score, 0), coalesce(bonus, 0)) = (2, 1 + 1)",
+            "bindings": [
+                1,
+                2
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "=",
+            "or": true,
+            "shape": "expressions",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or (coalesce(score, 0), coalesce(bonus, 0)) = (null, 2)",
+            "bindings": [
+                1,
+                null,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "=",
+            "or": true,
+            "shape": "condition",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or (score is not null, \"bonus\") = (2, 2)",
+            "bindings": [
+                1,
+                2,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "=",
+            "or": true,
+            "shape": "condition",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or (score is not null, \"bonus\") = (2, 1 + 1)",
+            "bindings": [
+                1,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "=",
+            "or": true,
+            "shape": "condition",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or (score is not null, \"bonus\") = (null, 2)",
+            "bindings": [
+                1,
+                null,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "!=",
+            "or": false,
+            "shape": "mixed",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and (\"score\", coalesce(bonus, 0)) != (2, 2)",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "!=",
+            "or": false,
+            "shape": "mixed",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and (\"score\", coalesce(bonus, 0)) != (2, 1 + 1)",
+            "bindings": [
+                0,
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "!=",
+            "or": false,
+            "shape": "mixed",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and (\"score\", coalesce(bonus, 0)) != (null, 2)",
+            "bindings": [
+                0,
+                null,
+                2
+            ],
+            "ids": [
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "!=",
+            "or": false,
+            "shape": "expressions",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and (coalesce(score, 0), coalesce(bonus, 0)) != (2, 2)",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "!=",
+            "or": false,
+            "shape": "expressions",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and (coalesce(score, 0), coalesce(bonus, 0)) != (2, 1 + 1)",
+            "bindings": [
+                0,
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "!=",
+            "or": false,
+            "shape": "expressions",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and (coalesce(score, 0), coalesce(bonus, 0)) != (null, 2)",
+            "bindings": [
+                0,
+                null,
+                2
+            ],
+            "ids": [
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "!=",
+            "or": false,
+            "shape": "condition",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and (score is not null, \"bonus\") != (2, 2)",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "!=",
+            "or": false,
+            "shape": "condition",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and (score is not null, \"bonus\") != (2, 1 + 1)",
+            "bindings": [
+                0,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "!=",
+            "or": false,
+            "shape": "condition",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and (score is not null, \"bonus\") != (null, 2)",
+            "bindings": [
+                0,
+                null,
+                2
+            ],
+            "ids": [
+                3
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "!=",
+            "or": true,
+            "shape": "mixed",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or (\"score\", coalesce(bonus, 0)) != (2, 2)",
+            "bindings": [
+                1,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "!=",
+            "or": true,
+            "shape": "mixed",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or (\"score\", coalesce(bonus, 0)) != (2, 1 + 1)",
+            "bindings": [
+                1,
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "!=",
+            "or": true,
+            "shape": "mixed",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or (\"score\", coalesce(bonus, 0)) != (null, 2)",
+            "bindings": [
+                1,
+                null,
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "!=",
+            "or": true,
+            "shape": "expressions",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or (coalesce(score, 0), coalesce(bonus, 0)) != (2, 2)",
+            "bindings": [
+                1,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "!=",
+            "or": true,
+            "shape": "expressions",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or (coalesce(score, 0), coalesce(bonus, 0)) != (2, 1 + 1)",
+            "bindings": [
+                1,
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "!=",
+            "or": true,
+            "shape": "expressions",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or (coalesce(score, 0), coalesce(bonus, 0)) != (null, 2)",
+            "bindings": [
+                1,
+                null,
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "!=",
+            "or": true,
+            "shape": "condition",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or (score is not null, \"bonus\") != (2, 2)",
+            "bindings": [
+                1,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "!=",
+            "or": true,
+            "shape": "condition",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or (score is not null, \"bonus\") != (2, 1 + 1)",
+            "bindings": [
+                1,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "!=",
+            "or": true,
+            "shape": "condition",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or (score is not null, \"bonus\") != (null, 2)",
+            "bindings": [
+                1,
+                null,
+                2
+            ],
+            "ids": [
+                1,
+                3
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "<",
+            "or": false,
+            "shape": "mixed",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and (\"score\", coalesce(bonus, 0)) < (2, 2)",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "<",
+            "or": false,
+            "shape": "mixed",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and (\"score\", coalesce(bonus, 0)) < (2, 1 + 1)",
+            "bindings": [
+                0,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "<",
+            "or": false,
+            "shape": "mixed",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and (\"score\", coalesce(bonus, 0)) < (null, 2)",
+            "bindings": [
+                0,
+                null,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "comparison": "<",
+            "or": false,
+            "shape": "expressions",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and (coalesce(score, 0), coalesce(bonus, 0)) < (2, 2)",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "<",
+            "or": false,
+            "shape": "expressions",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and (coalesce(score, 0), coalesce(bonus, 0)) < (2, 1 + 1)",
+            "bindings": [
+                0,
+                2
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "<",
+            "or": false,
+            "shape": "expressions",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and (coalesce(score, 0), coalesce(bonus, 0)) < (null, 2)",
+            "bindings": [
+                0,
+                null,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "comparison": "<",
+            "or": false,
+            "shape": "condition",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and (score is not null, \"bonus\") < (2, 2)",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "<",
+            "or": false,
+            "shape": "condition",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and (score is not null, \"bonus\") < (2, 1 + 1)",
+            "bindings": [
+                0,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "<",
+            "or": false,
+            "shape": "condition",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and (score is not null, \"bonus\") < (null, 2)",
+            "bindings": [
+                0,
+                null,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "comparison": "<",
+            "or": true,
+            "shape": "mixed",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or (\"score\", coalesce(bonus, 0)) < (2, 2)",
+            "bindings": [
+                1,
+                2,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "<",
+            "or": true,
+            "shape": "mixed",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or (\"score\", coalesce(bonus, 0)) < (2, 1 + 1)",
+            "bindings": [
+                1,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "<",
+            "or": true,
+            "shape": "mixed",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or (\"score\", coalesce(bonus, 0)) < (null, 2)",
+            "bindings": [
+                1,
+                null,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "<",
+            "or": true,
+            "shape": "expressions",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or (coalesce(score, 0), coalesce(bonus, 0)) < (2, 2)",
+            "bindings": [
+                1,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "<",
+            "or": true,
+            "shape": "expressions",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or (coalesce(score, 0), coalesce(bonus, 0)) < (2, 1 + 1)",
+            "bindings": [
+                1,
+                2
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "<",
+            "or": true,
+            "shape": "expressions",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or (coalesce(score, 0), coalesce(bonus, 0)) < (null, 2)",
+            "bindings": [
+                1,
+                null,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "<",
+            "or": true,
+            "shape": "condition",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or (score is not null, \"bonus\") < (2, 2)",
+            "bindings": [
+                1,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "<",
+            "or": true,
+            "shape": "condition",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or (score is not null, \"bonus\") < (2, 1 + 1)",
+            "bindings": [
+                1,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "<",
+            "or": true,
+            "shape": "condition",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or (score is not null, \"bonus\") < (null, 2)",
+            "bindings": [
+                1,
+                null,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "<=",
+            "or": false,
+            "shape": "mixed",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and (\"score\", coalesce(bonus, 0)) <= (2, 2)",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "<=",
+            "or": false,
+            "shape": "mixed",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and (\"score\", coalesce(bonus, 0)) <= (2, 1 + 1)",
+            "bindings": [
+                0,
+                2
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "<=",
+            "or": false,
+            "shape": "mixed",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and (\"score\", coalesce(bonus, 0)) <= (null, 2)",
+            "bindings": [
+                0,
+                null,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "comparison": "<=",
+            "or": false,
+            "shape": "expressions",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and (coalesce(score, 0), coalesce(bonus, 0)) <= (2, 2)",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "<=",
+            "or": false,
+            "shape": "expressions",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and (coalesce(score, 0), coalesce(bonus, 0)) <= (2, 1 + 1)",
+            "bindings": [
+                0,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "<=",
+            "or": false,
+            "shape": "expressions",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and (coalesce(score, 0), coalesce(bonus, 0)) <= (null, 2)",
+            "bindings": [
+                0,
+                null,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "comparison": "<=",
+            "or": false,
+            "shape": "condition",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and (score is not null, \"bonus\") <= (2, 2)",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "<=",
+            "or": false,
+            "shape": "condition",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and (score is not null, \"bonus\") <= (2, 1 + 1)",
+            "bindings": [
+                0,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "<=",
+            "or": false,
+            "shape": "condition",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and (score is not null, \"bonus\") <= (null, 2)",
+            "bindings": [
+                0,
+                null,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "comparison": "<=",
+            "or": true,
+            "shape": "mixed",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or (\"score\", coalesce(bonus, 0)) <= (2, 2)",
+            "bindings": [
+                1,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "<=",
+            "or": true,
+            "shape": "mixed",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or (\"score\", coalesce(bonus, 0)) <= (2, 1 + 1)",
+            "bindings": [
+                1,
+                2
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "<=",
+            "or": true,
+            "shape": "mixed",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or (\"score\", coalesce(bonus, 0)) <= (null, 2)",
+            "bindings": [
+                1,
+                null,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "<=",
+            "or": true,
+            "shape": "expressions",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or (coalesce(score, 0), coalesce(bonus, 0)) <= (2, 2)",
+            "bindings": [
+                1,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "<=",
+            "or": true,
+            "shape": "expressions",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or (coalesce(score, 0), coalesce(bonus, 0)) <= (2, 1 + 1)",
+            "bindings": [
+                1,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "<=",
+            "or": true,
+            "shape": "expressions",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or (coalesce(score, 0), coalesce(bonus, 0)) <= (null, 2)",
+            "bindings": [
+                1,
+                null,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "<=",
+            "or": true,
+            "shape": "condition",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or (score is not null, \"bonus\") <= (2, 2)",
+            "bindings": [
+                1,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "<=",
+            "or": true,
+            "shape": "condition",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or (score is not null, \"bonus\") <= (2, 1 + 1)",
+            "bindings": [
+                1,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": "<=",
+            "or": true,
+            "shape": "condition",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or (score is not null, \"bonus\") <= (null, 2)",
+            "bindings": [
+                1,
+                null,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": ">",
+            "or": false,
+            "shape": "mixed",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and (\"score\", coalesce(bonus, 0)) > (2, 2)",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "ids": [
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": ">",
+            "or": false,
+            "shape": "mixed",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and (\"score\", coalesce(bonus, 0)) > (2, 1 + 1)",
+            "bindings": [
+                0,
+                2
+            ],
+            "ids": [
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": ">",
+            "or": false,
+            "shape": "mixed",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and (\"score\", coalesce(bonus, 0)) > (null, 2)",
+            "bindings": [
+                0,
+                null,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "comparison": ">",
+            "or": false,
+            "shape": "expressions",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and (coalesce(score, 0), coalesce(bonus, 0)) > (2, 2)",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "ids": [
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": ">",
+            "or": false,
+            "shape": "expressions",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and (coalesce(score, 0), coalesce(bonus, 0)) > (2, 1 + 1)",
+            "bindings": [
+                0,
+                2
+            ],
+            "ids": [
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": ">",
+            "or": false,
+            "shape": "expressions",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and (coalesce(score, 0), coalesce(bonus, 0)) > (null, 2)",
+            "bindings": [
+                0,
+                null,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "comparison": ">",
+            "or": false,
+            "shape": "condition",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and (score is not null, \"bonus\") > (2, 2)",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "comparison": ">",
+            "or": false,
+            "shape": "condition",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and (score is not null, \"bonus\") > (2, 1 + 1)",
+            "bindings": [
+                0,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "comparison": ">",
+            "or": false,
+            "shape": "condition",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and (score is not null, \"bonus\") > (null, 2)",
+            "bindings": [
+                0,
+                null,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "comparison": ">",
+            "or": true,
+            "shape": "mixed",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or (\"score\", coalesce(bonus, 0)) > (2, 2)",
+            "bindings": [
+                1,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": ">",
+            "or": true,
+            "shape": "mixed",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or (\"score\", coalesce(bonus, 0)) > (2, 1 + 1)",
+            "bindings": [
+                1,
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": ">",
+            "or": true,
+            "shape": "mixed",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or (\"score\", coalesce(bonus, 0)) > (null, 2)",
+            "bindings": [
+                1,
+                null,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": ">",
+            "or": true,
+            "shape": "expressions",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or (coalesce(score, 0), coalesce(bonus, 0)) > (2, 2)",
+            "bindings": [
+                1,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": ">",
+            "or": true,
+            "shape": "expressions",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or (coalesce(score, 0), coalesce(bonus, 0)) > (2, 1 + 1)",
+            "bindings": [
+                1,
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": ">",
+            "or": true,
+            "shape": "expressions",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or (coalesce(score, 0), coalesce(bonus, 0)) > (null, 2)",
+            "bindings": [
+                1,
+                null,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": ">",
+            "or": true,
+            "shape": "condition",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or (score is not null, \"bonus\") > (2, 2)",
+            "bindings": [
+                1,
+                2,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": ">",
+            "or": true,
+            "shape": "condition",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or (score is not null, \"bonus\") > (2, 1 + 1)",
+            "bindings": [
+                1,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": ">",
+            "or": true,
+            "shape": "condition",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or (score is not null, \"bonus\") > (null, 2)",
+            "bindings": [
+                1,
+                null,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": ">=",
+            "or": false,
+            "shape": "mixed",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and (\"score\", coalesce(bonus, 0)) >= (2, 2)",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "ids": [
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": ">=",
+            "or": false,
+            "shape": "mixed",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and (\"score\", coalesce(bonus, 0)) >= (2, 1 + 1)",
+            "bindings": [
+                0,
+                2
+            ],
+            "ids": [
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": ">=",
+            "or": false,
+            "shape": "mixed",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and (\"score\", coalesce(bonus, 0)) >= (null, 2)",
+            "bindings": [
+                0,
+                null,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "comparison": ">=",
+            "or": false,
+            "shape": "expressions",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and (coalesce(score, 0), coalesce(bonus, 0)) >= (2, 2)",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "ids": [
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": ">=",
+            "or": false,
+            "shape": "expressions",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and (coalesce(score, 0), coalesce(bonus, 0)) >= (2, 1 + 1)",
+            "bindings": [
+                0,
+                2
+            ],
+            "ids": [
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": ">=",
+            "or": false,
+            "shape": "expressions",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and (coalesce(score, 0), coalesce(bonus, 0)) >= (null, 2)",
+            "bindings": [
+                0,
+                null,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "comparison": ">=",
+            "or": false,
+            "shape": "condition",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and (score is not null, \"bonus\") >= (2, 2)",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "comparison": ">=",
+            "or": false,
+            "shape": "condition",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and (score is not null, \"bonus\") >= (2, 1 + 1)",
+            "bindings": [
+                0,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "comparison": ">=",
+            "or": false,
+            "shape": "condition",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and (score is not null, \"bonus\") >= (null, 2)",
+            "bindings": [
+                0,
+                null,
+                2
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "comparison": ">=",
+            "or": true,
+            "shape": "mixed",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or (\"score\", coalesce(bonus, 0)) >= (2, 2)",
+            "bindings": [
+                1,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": ">=",
+            "or": true,
+            "shape": "mixed",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or (\"score\", coalesce(bonus, 0)) >= (2, 1 + 1)",
+            "bindings": [
+                1,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": ">=",
+            "or": true,
+            "shape": "mixed",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or (\"score\", coalesce(bonus, 0)) >= (null, 2)",
+            "bindings": [
+                1,
+                null,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": ">=",
+            "or": true,
+            "shape": "expressions",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or (coalesce(score, 0), coalesce(bonus, 0)) >= (2, 2)",
+            "bindings": [
+                1,
+                2,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": ">=",
+            "or": true,
+            "shape": "expressions",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or (coalesce(score, 0), coalesce(bonus, 0)) >= (2, 1 + 1)",
+            "bindings": [
+                1,
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": ">=",
+            "or": true,
+            "shape": "expressions",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or (coalesce(score, 0), coalesce(bonus, 0)) >= (null, 2)",
+            "bindings": [
+                1,
+                null,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": ">=",
+            "or": true,
+            "shape": "condition",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or (score is not null, \"bonus\") >= (2, 2)",
+            "bindings": [
+                1,
+                2,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": ">=",
+            "or": true,
+            "shape": "condition",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or (score is not null, \"bonus\") >= (2, 1 + 1)",
+            "bindings": [
+                1,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "comparison": ">=",
+            "or": true,
+            "shape": "condition",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or (score is not null, \"bonus\") >= (null, 2)",
+            "bindings": [
+                1,
+                null,
+                2
+            ],
+            "ids": [
+                1
+            ]
+        }
+    ],
+    "errors": [
+        {
+            "type": "arity",
+            "sql": "select * from \"users\" where \"id\" = 1",
+            "message": "The number of columns must match the number of values"
+        },
+        {
+            "type": "operator",
+            "sql": "select * from \"users\" where \"id\" = 1",
+            "message": "Invalid operator passed to whereRowValues method."
+        }
+    ]
+}

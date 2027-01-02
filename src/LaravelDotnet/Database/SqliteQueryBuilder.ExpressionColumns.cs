@@ -2,6 +2,11 @@ namespace LaravelDotnet.Database;
 
 public sealed partial class SqliteQueryBuilder
 {
+    public SqliteQueryBuilder WhereRowValues(IEnumerable<object> columns, string comparison, IEnumerable<object?> values) =>
+        AddRowValues("and", columns, comparison, values);
+    public SqliteQueryBuilder OrWhereRowValues(IEnumerable<object> columns, string comparison, IEnumerable<object?> values) =>
+        AddRowValues("or", columns, comparison, values);
+
     public SqliteQueryBuilder WhereColumn(object first, object second) => WhereColumn(first, "=", second);
     public SqliteQueryBuilder WhereColumn(object first, string comparison, object second) => AddExpressionColumnComparison("and", first, comparison, second);
     public SqliteQueryBuilder WhereBetween(ISqlExpression column, object? lower, object? upper) => AddRange("and", column, "between", lower, upper);
