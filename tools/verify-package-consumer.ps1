@@ -215,6 +215,8 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         packagedDiagnostic.Write("diagnostic"); packagedErrorParent.Write("result");
         if (packagedErrorStdout.ToString() != "result" || packagedErrorStderr.ToString() != "diagnostic") throw new Exception("Packaged error styles lost channel selection.");
     }
+    var packagedDebugFormatter = new ConsoleDebugFormatter();
+    if (!packagedDebugFormatter.Start("import", "command").Contains(" RUN ") || !packagedDebugFormatter.Progress("import", "chunk").Contains(" OUT ") || !packagedDebugFormatter.Stop("import", "done", true).Contains(" RES ")) throw new Exception("Packaged debug formatter lost session markers.");
     if (ConsoleFormatterHelper.FormatSection("cli", "ready") != "<info>[cli]</info> ready" || ConsoleFormatterHelper.FormatBlock("done", "info") != "<info> done </info>" || ConsoleFormatterHelper.Truncate("日本語", 4) != "日本...") throw new Exception("Packaged formatter helper lost markup or wide truncation.");
     using (var packagedCursorBuffer = new StringWriter())
     {
