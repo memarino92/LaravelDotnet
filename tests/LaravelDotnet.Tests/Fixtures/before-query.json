@@ -1,0 +1,1326 @@
+{
+    "cases": [
+        {
+            "operation": "sql",
+            "threshold": 1,
+            "result": "select * from \"users\" where \"id\" >= ?",
+            "calls": [
+                "from",
+                "where"
+            ],
+            "pending": 0,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                }
+            ]
+        },
+        {
+            "operation": "sql",
+            "threshold": 2,
+            "result": "select * from \"users\" where \"id\" >= ?",
+            "calls": [
+                "from",
+                "where"
+            ],
+            "pending": 0,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                }
+            ]
+        },
+        {
+            "operation": "sql",
+            "threshold": 3,
+            "result": "select * from \"users\" where \"id\" >= ?",
+            "calls": [
+                "from",
+                "where"
+            ],
+            "pending": 0,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                }
+            ]
+        },
+        {
+            "operation": "get",
+            "threshold": 1,
+            "result": [
+                1,
+                2,
+                3
+            ],
+            "calls": [
+                "from",
+                "where"
+            ],
+            "pending": 0,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                }
+            ]
+        },
+        {
+            "operation": "get",
+            "threshold": 2,
+            "result": [
+                2,
+                3
+            ],
+            "calls": [
+                "from",
+                "where"
+            ],
+            "pending": 0,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                }
+            ]
+        },
+        {
+            "operation": "get",
+            "threshold": 3,
+            "result": [
+                3
+            ],
+            "calls": [
+                "from",
+                "where"
+            ],
+            "pending": 0,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                }
+            ]
+        },
+        {
+            "operation": "first",
+            "threshold": 1,
+            "result": 1,
+            "calls": [
+                "from",
+                "where"
+            ],
+            "pending": 0,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                }
+            ]
+        },
+        {
+            "operation": "first",
+            "threshold": 2,
+            "result": 2,
+            "calls": [
+                "from",
+                "where"
+            ],
+            "pending": 0,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                }
+            ]
+        },
+        {
+            "operation": "first",
+            "threshold": 3,
+            "result": 3,
+            "calls": [
+                "from",
+                "where"
+            ],
+            "pending": 0,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                }
+            ]
+        },
+        {
+            "operation": "exists",
+            "threshold": 1,
+            "result": true,
+            "calls": [
+                "from",
+                "where"
+            ],
+            "pending": 0,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                }
+            ]
+        },
+        {
+            "operation": "exists",
+            "threshold": 2,
+            "result": true,
+            "calls": [
+                "from",
+                "where"
+            ],
+            "pending": 0,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                }
+            ]
+        },
+        {
+            "operation": "exists",
+            "threshold": 3,
+            "result": true,
+            "calls": [
+                "from",
+                "where"
+            ],
+            "pending": 0,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                }
+            ]
+        },
+        {
+            "operation": "count",
+            "threshold": 1,
+            "result": 3,
+            "calls": [
+                "from",
+                "where"
+            ],
+            "pending": 2,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                }
+            ]
+        },
+        {
+            "operation": "count",
+            "threshold": 2,
+            "result": 2,
+            "calls": [
+                "from",
+                "where"
+            ],
+            "pending": 2,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                }
+            ]
+        },
+        {
+            "operation": "count",
+            "threshold": 3,
+            "result": 1,
+            "calls": [
+                "from",
+                "where"
+            ],
+            "pending": 2,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                }
+            ]
+        },
+        {
+            "operation": "pagination-count",
+            "threshold": 1,
+            "result": 3,
+            "calls": [
+                "from",
+                "where"
+            ],
+            "pending": 2,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                }
+            ]
+        },
+        {
+            "operation": "pagination-count",
+            "threshold": 2,
+            "result": 2,
+            "calls": [
+                "from",
+                "where"
+            ],
+            "pending": 2,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                }
+            ]
+        },
+        {
+            "operation": "pagination-count",
+            "threshold": 3,
+            "result": 1,
+            "calls": [
+                "from",
+                "where"
+            ],
+            "pending": 2,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                }
+            ]
+        },
+        {
+            "operation": "cursor",
+            "threshold": 1,
+            "result": [
+                1,
+                2,
+                3
+            ],
+            "calls": [
+                "from",
+                "where"
+            ],
+            "pending": 0,
+            "deferred": 0,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                }
+            ]
+        },
+        {
+            "operation": "cursor",
+            "threshold": 2,
+            "result": [
+                2,
+                3
+            ],
+            "calls": [
+                "from",
+                "where"
+            ],
+            "pending": 0,
+            "deferred": 0,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                }
+            ]
+        },
+        {
+            "operation": "cursor",
+            "threshold": 3,
+            "result": [
+                3
+            ],
+            "calls": [
+                "from",
+                "where"
+            ],
+            "pending": 0,
+            "deferred": 0,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                }
+            ]
+        },
+        {
+            "operation": "clone",
+            "threshold": 1,
+            "result": [
+                1,
+                2,
+                3
+            ],
+            "calls": [
+                "from",
+                "where"
+            ],
+            "pending": 2,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                }
+            ]
+        },
+        {
+            "operation": "clone",
+            "threshold": 2,
+            "result": [
+                2,
+                3
+            ],
+            "calls": [
+                "from",
+                "where"
+            ],
+            "pending": 2,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                }
+            ]
+        },
+        {
+            "operation": "clone",
+            "threshold": 3,
+            "result": [
+                3
+            ],
+            "calls": [
+                "from",
+                "where"
+            ],
+            "pending": 2,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                }
+            ]
+        },
+        {
+            "operation": "apply",
+            "threshold": 1,
+            "result": [
+                1,
+                2,
+                3
+            ],
+            "calls": [
+                "from",
+                "where"
+            ],
+            "pending": 0,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                }
+            ]
+        },
+        {
+            "operation": "apply",
+            "threshold": 2,
+            "result": [
+                2,
+                3
+            ],
+            "calls": [
+                "from",
+                "where"
+            ],
+            "pending": 0,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                }
+            ]
+        },
+        {
+            "operation": "apply",
+            "threshold": 3,
+            "result": [
+                3
+            ],
+            "calls": [
+                "from",
+                "where"
+            ],
+            "pending": 0,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                }
+            ]
+        },
+        {
+            "operation": "insert",
+            "threshold": 1,
+            "result": true,
+            "calls": [
+                "from"
+            ],
+            "pending": 0,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                },
+                {
+                    "id": 4,
+                    "name": "four"
+                }
+            ]
+        },
+        {
+            "operation": "insert",
+            "threshold": 2,
+            "result": true,
+            "calls": [
+                "from"
+            ],
+            "pending": 0,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                },
+                {
+                    "id": 4,
+                    "name": "four"
+                }
+            ]
+        },
+        {
+            "operation": "insert",
+            "threshold": 3,
+            "result": true,
+            "calls": [
+                "from"
+            ],
+            "pending": 0,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                },
+                {
+                    "id": 4,
+                    "name": "four"
+                }
+            ]
+        },
+        {
+            "operation": "ignore",
+            "threshold": 1,
+            "result": 1,
+            "calls": [
+                "from"
+            ],
+            "pending": 0,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                },
+                {
+                    "id": 4,
+                    "name": "four"
+                }
+            ]
+        },
+        {
+            "operation": "ignore",
+            "threshold": 2,
+            "result": 1,
+            "calls": [
+                "from"
+            ],
+            "pending": 0,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                },
+                {
+                    "id": 4,
+                    "name": "four"
+                }
+            ]
+        },
+        {
+            "operation": "ignore",
+            "threshold": 3,
+            "result": 1,
+            "calls": [
+                "from"
+            ],
+            "pending": 0,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                },
+                {
+                    "id": 4,
+                    "name": "four"
+                }
+            ]
+        },
+        {
+            "operation": "id",
+            "threshold": 1,
+            "result": 4,
+            "calls": [
+                "from"
+            ],
+            "pending": 0,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                },
+                {
+                    "id": 4,
+                    "name": "four"
+                }
+            ]
+        },
+        {
+            "operation": "id",
+            "threshold": 2,
+            "result": 4,
+            "calls": [
+                "from"
+            ],
+            "pending": 0,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                },
+                {
+                    "id": 4,
+                    "name": "four"
+                }
+            ]
+        },
+        {
+            "operation": "id",
+            "threshold": 3,
+            "result": 4,
+            "calls": [
+                "from"
+            ],
+            "pending": 0,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                },
+                {
+                    "id": 4,
+                    "name": "four"
+                }
+            ]
+        },
+        {
+            "operation": "using",
+            "threshold": 1,
+            "result": 1,
+            "calls": [
+                "from"
+            ],
+            "pending": 0,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                },
+                {
+                    "id": 4,
+                    "name": "four"
+                }
+            ]
+        },
+        {
+            "operation": "using",
+            "threshold": 2,
+            "result": 1,
+            "calls": [
+                "from"
+            ],
+            "pending": 0,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                },
+                {
+                    "id": 4,
+                    "name": "four"
+                }
+            ]
+        },
+        {
+            "operation": "using",
+            "threshold": 3,
+            "result": 1,
+            "calls": [
+                "from"
+            ],
+            "pending": 0,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                },
+                {
+                    "id": 4,
+                    "name": "four"
+                }
+            ]
+        },
+        {
+            "operation": "upsert",
+            "threshold": 1,
+            "result": 1,
+            "calls": [
+                "from"
+            ],
+            "pending": 0,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                },
+                {
+                    "id": 4,
+                    "name": "four"
+                }
+            ]
+        },
+        {
+            "operation": "upsert",
+            "threshold": 2,
+            "result": 1,
+            "calls": [
+                "from"
+            ],
+            "pending": 0,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                },
+                {
+                    "id": 4,
+                    "name": "four"
+                }
+            ]
+        },
+        {
+            "operation": "upsert",
+            "threshold": 3,
+            "result": 1,
+            "calls": [
+                "from"
+            ],
+            "pending": 0,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                },
+                {
+                    "id": 4,
+                    "name": "four"
+                }
+            ]
+        },
+        {
+            "operation": "update",
+            "threshold": 1,
+            "result": 3,
+            "calls": [
+                "from",
+                "where"
+            ],
+            "pending": 0,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "changed"
+                },
+                {
+                    "id": 2,
+                    "name": "changed"
+                },
+                {
+                    "id": 3,
+                    "name": "changed"
+                }
+            ]
+        },
+        {
+            "operation": "update",
+            "threshold": 2,
+            "result": 2,
+            "calls": [
+                "from",
+                "where"
+            ],
+            "pending": 0,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "changed"
+                },
+                {
+                    "id": 3,
+                    "name": "changed"
+                }
+            ]
+        },
+        {
+            "operation": "update",
+            "threshold": 3,
+            "result": 1,
+            "calls": [
+                "from",
+                "where"
+            ],
+            "pending": 0,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "changed"
+                }
+            ]
+        },
+        {
+            "operation": "delete",
+            "threshold": 1,
+            "result": 3,
+            "calls": [
+                "from",
+                "where"
+            ],
+            "pending": 0,
+            "deferred": null,
+            "rows": []
+        },
+        {
+            "operation": "delete",
+            "threshold": 2,
+            "result": 2,
+            "calls": [
+                "from",
+                "where"
+            ],
+            "pending": 0,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                }
+            ]
+        },
+        {
+            "operation": "delete",
+            "threshold": 3,
+            "result": 1,
+            "calls": [
+                "from",
+                "where"
+            ],
+            "pending": 0,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                }
+            ]
+        },
+        {
+            "operation": "empty-insert",
+            "threshold": 1,
+            "result": true,
+            "calls": [],
+            "pending": 1,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                }
+            ]
+        },
+        {
+            "operation": "empty-insert",
+            "threshold": 2,
+            "result": true,
+            "calls": [],
+            "pending": 1,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                }
+            ]
+        },
+        {
+            "operation": "empty-insert",
+            "threshold": 3,
+            "result": true,
+            "calls": [],
+            "pending": 1,
+            "deferred": null,
+            "rows": [
+                {
+                    "id": 1,
+                    "name": "one"
+                },
+                {
+                    "id": 2,
+                    "name": "two"
+                },
+                {
+                    "id": 3,
+                    "name": "three"
+                }
+            ]
+        }
+    ]
+}

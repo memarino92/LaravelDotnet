@@ -857,3 +857,13 @@ var writable = Model.Query<User>(connection).Where("permissions", "&", 2).Get();
 Masks and shifts retain SQLite's signed 64-bit behavior, including negative shift counts and counts at/above the word width. Literal null operands are rejected for ordinary WHERE/HAVING operator/value calls before mutation, matching Laravel's argument validation. SQL-expression nulls and nullable columns retain the database's null behavior. Operators unsupported by SQLite, such as `^`, remain rejected.
 
 The `sqlite-bitwise` fixture expands the pinned `DatabaseQueryBuilderTest::testBitwiseOperators` into 512 raw/model cases across conjunctions, negation, column comparisons, grouped HAVING, bound/expression operands, signed boundaries and shifts. It compares native SQL, bindings and rows, and records 16 native null-operand rejection cases with unchanged query SQL.
+
+### Before-query callbacks
+
+`BeforeQuery(Action<SqliteQueryBuilder>)` registers a mutation on raw or model queries. Callbacks receive the raw builder and run in registration order before SQL compilation or execution. `ApplyBeforeQueryCallbacks()` applies them explicitly; `BeforeQueryCallbacks` exposes a read-only view of the pending queue.
+
+Successful application clears the queue, including callbacks registered during application. A callback exception retains the queue for retry; mutations already made remain. Clones copy pending callbacks into independent queues. Count and pagination counts apply callbacks to a clone, leaving the original pending; cursors wait until enumeration. Empty inserts do not consume callbacks. Source snapshots retain their existing independent-copy behavior.
+
+As a .NET safeguard, recursively compiling or executing the same builder from its callback throws `InvalidOperationException`. A callback may execute a different builder. Callbacks and builders are not thread-safe.
+
+The `before-query` fixture translates Laravel's pinned `testPreserveAddsClosureToArray`, `testApplyPreserveCleansArray` and `testPreservedAreAppliedBy*` lifecycle cases into native SQLite scenarios for compilation, reads, deferred cursors, cloning, aggregates and writes. Truncate remains outside the current SQLite builder API.

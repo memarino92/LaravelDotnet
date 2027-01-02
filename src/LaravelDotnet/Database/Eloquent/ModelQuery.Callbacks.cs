@@ -2,6 +2,11 @@ namespace LaravelDotnet.Database.Eloquent;
 
 public partial class ModelQuery<T> where T : Model, new()
 {
+    public ModelQuery<T> BeforeQuery(Action<SqliteQueryBuilder> callback)
+    {
+        QueryBuilder.BeforeQuery(callback); return this;
+    }
+
     public ModelQuery<T> Tap(Action<ModelQuery<T>> callback)
     {
         ArgumentNullException.ThrowIfNull(callback); callback(this); return this;

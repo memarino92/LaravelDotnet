@@ -1,4 +1,4 @@
-#requires -Version 7.3
+﻿#requires -Version 7.3
 param([Parameter(Mandatory)][string] $PackageDirectory, [Parameter(Mandatory)][string] $Version,
     [ValidateSet('Full', 'Windows', 'Beanstalkd', 'LinuxQueues')][string] $Profile = 'Full')
 $ErrorActionPreference = 'Stop'
@@ -340,6 +340,10 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         var packagedBitwiseGroup = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb)
             .SelectRaw("max(id) as flags").GroupByRaw("substr(created_at, 1, 4)").Having("flags", "&", 4).Get();
         if (packagedBitwise.Count != 2 || packagedBitwiseGroup.Count != 1) throw new Exception("Packaged bitwise predicates lost WHERE or grouped HAVING behavior.");
+        var packagedBeforeCalls = 0;
+        var packagedBefore = new LaravelDotnet.Database.SqliteQueryBuilder().BeforeQuery(q => { packagedBeforeCalls++; q.From("items").Where("id", 2); });
+        if (packagedBefore.Count(packagedSimpleDb) != 1 || packagedBeforeCalls != 1 || packagedBefore.BeforeQueryCallbacks.Count != 1 || packagedBefore.Get(packagedSimpleDb).Count != 1 || packagedBeforeCalls != 2 || packagedBefore.BeforeQueryCallbacks.Count != 0) throw new Exception("Packaged before-query callbacks lost clone or clearing behavior.");
+        if (LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb).BeforeQuery(q => q.Where("id", 2)).Get().Count != 1) throw new Exception("Packaged model before-query forwarding failed.");
     }
     var packagedCursorPage = new LaravelDotnet.Pagination.CursorPaginator<int>(new[] { 1, 2, 3 }, 2, id => new Dictionary<string, object?> { ["id"] = id }, null, new Dictionary<string, object?> { ["path"] = "/items/", ["cursorName"] = "after" });
     if (packagedCursorPage.NextPageUrl != "/items?after=" + packagedCursorPage.NextCursor!.Encode() || packagedCursorPage.ToDictionary()["prev_cursor"] is not null) throw new Exception("Packaged cursor paginator lost URL metadata.");
