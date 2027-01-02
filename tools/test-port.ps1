@@ -73,7 +73,8 @@ try {
     }
     $partitions = @(if ($Filter) { @{ Name = 'focused'; Filter = $Filter } } else {
         @{ Name = 'support'; Filter = 'FullyQualifiedName~LaravelDotnet.Tests.Support.' }
-        @{ Name = 'framework'; Filter = 'FullyQualifiedName!~LaravelDotnet.Tests.Support.' }
+        @{ Name = 'framework'; Filter = 'FullyQualifiedName!~LaravelDotnet.Tests.Support.&FullyQualifiedName!~LaravelDotnet.Tests.ConsoleSupport.' }
+        @{ Name = 'console'; Filter = 'FullyQualifiedName~LaravelDotnet.Tests.ConsoleSupport.' }
     })
     if ($Profile -eq 'Windows') {
         foreach ($partition in $partitions) { $partition.Filter = "($($partition.Filter))&(RequiresBeanstalkd!=true)" }
@@ -85,6 +86,7 @@ try {
         $arguments = @('test', '--no-restore', '-c', 'Release', '--filter', $partition.Filter, '--logger', "trx;LogFileName=$($partition.Name).trx", '--results-directory', $results)
         if ($built) { $arguments += '--no-build' }
         dotnet @arguments
+        if ($LASTEXITCODE -ne 0) { throw "The $($partition.Name) test process exited with code $LASTEXITCODE." }
         $built = $true
         $report = Join-Path $results "$($partition.Name).trx"
         if (!(Test-Path -LiteralPath $report)) { throw "The $($partition.Name) test partition produced no verification report." }
