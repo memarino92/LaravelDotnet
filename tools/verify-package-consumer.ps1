@@ -231,6 +231,9 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         var packagedUnionPage = packagedUnion.Clone().CursorPaginate(packagedSimpleDb, 2);
         var packagedUnionNext = packagedUnion.Clone().CursorPaginate(packagedSimpleDb, 2, packagedUnionPage.NextCursor);
         if (packagedUnion.Count(packagedSimpleDb) != 3 || packagedUnionPage.Count != 2 || !Equals(packagedUnionNext.Items.Single()["id"], 3L)) throw new Exception("Packaged union queries lost bindings or cursor propagation.");
+        var packagedModelUnion = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb).Where("id", "<=", 1)
+            .UnionAll(LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb).Where("id", ">", 1)).OrderBy("id");
+        if (packagedModelUnion.ToBase().Count(packagedSimpleDb) != 3 || packagedModelUnion.CursorPaginate(2).Count != 2) throw new Exception("Packaged typed unions lost scoped base conversion or model hydration.");
     }
     var packagedCursorPage = new LaravelDotnet.Pagination.CursorPaginator<int>(new[] { 1, 2, 3 }, 2, id => new Dictionary<string, object?> { ["id"] = id }, null, new Dictionary<string, object?> { ["path"] = "/items/", ["cursorName"] = "after" });
     if (packagedCursorPage.NextPageUrl != "/items?after=" + packagedCursorPage.NextCursor!.Encode() || packagedCursorPage.ToDictionary()["prev_cursor"] is not null) throw new Exception("Packaged cursor paginator lost URL metadata.");
