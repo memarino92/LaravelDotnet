@@ -261,4 +261,84 @@ public partial class ModelQuery<T> where T : Model, new()
     {
         QueryBuilder.OrWhereNotNull(columns); return this;
     }
+    public ModelQuery<T> WhereDate(string column, object value)
+    {
+        QueryBuilder.WhereDate(column, value); return this;
+    }
+    public ModelQuery<T> WhereDate(string column, string comparison, object value)
+    {
+        QueryBuilder.WhereDate(column, comparison, value); return this;
+    }
+    public ModelQuery<T> OrWhereDate(string column, object value)
+    {
+        QueryBuilder.OrWhereDate(column, value); return this;
+    }
+    public ModelQuery<T> OrWhereDate(string column, string comparison, object value)
+    {
+        QueryBuilder.OrWhereDate(column, comparison, value); return this;
+    }
+    public ModelQuery<T> WhereTime(string column, object value)
+    {
+        QueryBuilder.WhereTime(column, value); return this;
+    }
+    public ModelQuery<T> WhereTime(string column, string comparison, object value)
+    {
+        QueryBuilder.WhereTime(column, comparison, value); return this;
+    }
+    public ModelQuery<T> OrWhereTime(string column, object value)
+    {
+        QueryBuilder.OrWhereTime(column, value); return this;
+    }
+    public ModelQuery<T> OrWhereTime(string column, string comparison, object value)
+    {
+        QueryBuilder.OrWhereTime(column, comparison, value); return this;
+    }
+    public ModelQuery<T> WhereDay(string column, object value)
+    {
+        QueryBuilder.WhereDay(column, value); return this;
+    }
+    public ModelQuery<T> WhereDay(string column, string comparison, object value)
+    {
+        QueryBuilder.WhereDay(column, comparison, value); return this;
+    }
+    public ModelQuery<T> OrWhereDay(string column, object value)
+    {
+        QueryBuilder.OrWhereDay(column, value); return this;
+    }
+    public ModelQuery<T> OrWhereDay(string column, string comparison, object value)
+    {
+        QueryBuilder.OrWhereDay(column, comparison, value); return this;
+    }
+    public ModelQuery<T> WhereMonth(string column, object value)
+    {
+        QueryBuilder.WhereMonth(column, value); return this;
+    }
+    public ModelQuery<T> WhereMonth(string column, string comparison, object value)
+    {
+        QueryBuilder.WhereMonth(column, comparison, value); return this;
+    }
+    public ModelQuery<T> OrWhereMonth(string column, object value)
+    {
+        QueryBuilder.OrWhereMonth(column, value); return this;
+    }
+    public ModelQuery<T> OrWhereMonth(string column, string comparison, object value)
+    {
+        QueryBuilder.OrWhereMonth(column, comparison, value); return this;
+    }
+    public ModelQuery<T> WhereYear(string column, object value)
+    {
+        QueryBuilder.WhereYear(column, value); return this;
+    }
+    public ModelQuery<T> WhereYear(string column, string comparison, object value)
+    {
+        QueryBuilder.WhereYear(column, comparison, value); return this;
+    }
+    public ModelQuery<T> OrWhereYear(string column, object value)
+    {
+        QueryBuilder.OrWhereYear(column, value); return this;
+    }
+    public ModelQuery<T> OrWhereYear(string column, string comparison, object value)
+    {
+        QueryBuilder.OrWhereYear(column, comparison, value); return this;
+    }
 }

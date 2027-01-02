@@ -720,4 +720,18 @@ var users = Model.Query<User>(connection).WhereBetween("age", 18, 65)
     .Where(q => q.Where("active", true).OrWhere("role", "admin")).Get();
 ```
 
-The 64 additional overloads are generated from `tools/model-predicate-forwarders.json`. Run `python tools/generate-model-predicate-forwarders.py` after reviewing metadata changes. The generator checks each source signature against `SqliteQueryBuilder`; the local gate runs `--check` to reject drift. The `model-predicates` fixture executes 144 scenarios through native Eloquent, expanding the pinned Laravel ordinary, negated, null, pattern, column, range, row-value and all/any/none query-builder tests and comparing SQL, bindings and selected model IDs.
+The 84 additional overloads are generated from `tools/model-predicate-forwarders.json`. Run `python tools/generate-model-predicate-forwarders.py` after reviewing metadata changes. The generator checks each source signature against `SqliteQueryBuilder`; the local gate runs `--check` to reject drift. The `model-predicates` fixture executes 144 scenarios through native Eloquent, expanding the pinned Laravel ordinary, negated, null, pattern, column, range, row-value and all/any/none query-builder tests and comparing SQL, bindings and selected model IDs.
+
+
+### Absolute date and time predicates
+
+Raw and model queries expose `WhereDate`, `WhereTime`, `WhereDay`, `WhereMonth` and `WhereYear`, plus their OR variants. Each accepts an equality shorthand or explicit comparison. Dates accept strings, `DateOnly`, `DateTime` and `DateTimeOffset`; times accept strings, `TimeOnly`, `DateTime` and `DateTimeOffset`; calendar parts accept integers/strings or supported date values. Date/time values use their own calendar/clock fields, including an offset value's local fields.
+
+```csharp
+var events = Model.Query<Event>(connection).WhereDate("created_at", new DateOnly(2015, 12, 21))
+    .WhereTime("created_at", ">=", new TimeOnly(22, 0)).Get();
+```
+
+These predicates also accept trusted `SqlExpression` values, including date, time and numeric expressions. Expressions remain inline inside SQLite's cast and add no value binding. Ordinary values bind their normalized date/time/calendar representation. The 20 model overloads are included in the predicate generator metadata.
+
+The `calendar-predicates` fixture expands Laravel's pinned SQLite date, day, month, year and time query-builder tests into 400 raw/model scenarios covering explicit/shorthand comparisons, conjunctions, scalar values, date/time values, offsets, .NET date/time-only equivalents and SQL expressions.

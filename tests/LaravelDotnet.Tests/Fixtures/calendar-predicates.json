@@ -1,0 +1,6474 @@
+{
+    "cases": [
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") = cast('2015-12-21' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") >= cast('2015-12-21' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") <= cast('2015-12-21' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") = cast('2015-12-21' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") = cast('2015-12-21' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") >= cast('2015-12-21' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") <= cast('2015-12-21' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") = cast('2015-12-21' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") = cast('22:00:00' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") >= cast('22:00:00' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") <= cast('22:00:00' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") = cast('22:00:00' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") = cast('22:00:00' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") >= cast('22:00:00' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") <= cast('22:00:00' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") = cast('22:00:00' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") = cast(21 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") >= cast(21 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") <= cast(21 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") = cast(21 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") = cast(21 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") >= cast(21 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") <= cast(21 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") = cast(21 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") = cast(12 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") >= cast(12 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") <= cast(12 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") = cast(12 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") = cast(12 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") >= cast(12 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") <= cast(12 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") = cast(12 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                2015
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "2015"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "2015"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "2015"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") = cast(2015 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                2015
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "2015"
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "2015"
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "2015"
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") >= cast(2015 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                2015
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "2015"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "2015"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "2015"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") <= cast(2015 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                2015
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "2015"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "2015"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "2015"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") = cast(2015 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                2015
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "2015"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "2015"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "2015"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") = cast(2015 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                2015
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "2015"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "2015"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "2015"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") >= cast(2015 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                2015
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "2015"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "2015"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "2015"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") <= cast(2015 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                2015
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "2015"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "2015"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "2015"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") = cast(2015 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") = cast('2015-12-21' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") >= cast('2015-12-21' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") <= cast('2015-12-21' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") = cast('2015-12-21' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") = cast('2015-12-21' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") >= cast('2015-12-21' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") <= cast('2015-12-21' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y-%m-%d', \"created_at\") = cast('2015-12-21' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") = cast('22:00:00' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") >= cast('22:00:00' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") <= cast('22:00:00' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") = cast('22:00:00' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") = cast('22:00:00' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") >= cast('22:00:00' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") <= cast('22:00:00' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%H:%M:%S', \"created_at\") = cast('22:00:00' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") = cast(21 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") >= cast(21 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") <= cast(21 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%d', \"created_at\") = cast(21 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") = cast(21 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") >= cast(21 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") <= cast(21 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%d', \"created_at\") = cast(21 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") = cast(12 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") >= cast(12 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") <= cast(12 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%m', \"created_at\") = cast(12 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") = cast(12 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") >= cast(12 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") <= cast(12 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%m', \"created_at\") = cast(12 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                2015
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "2015"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "2015"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "2015"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") = cast(2015 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                2015
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "2015"
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "2015"
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                0,
+                "2015"
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") >= cast(2015 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                2015
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "2015"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "2015"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                0,
+                "2015"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": "<=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") <= cast(2015 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                2015
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "2015"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "2015"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") = cast(? as text)",
+            "bindings": [
+                0,
+                "2015"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? and strftime('%Y', \"created_at\") = cast(2015 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                2015
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "2015"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "2015"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "2015"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") = cast(2015 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                2015
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "2015"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "2015"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") >= cast(? as text)",
+            "bindings": [
+                2,
+                "2015"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") >= cast(2015 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                2015
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "2015"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "2015"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") <= cast(? as text)",
+            "bindings": [
+                2,
+                "2015"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": "<=",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") <= cast(2015 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                2015
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "2015"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "offset",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "2015"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "only",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") = cast(? as text)",
+            "bindings": [
+                2,
+                "2015"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "sql": "select * from \"events\" where \"id\" > ? or strftime('%Y', \"created_at\") = cast(2015 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        }
+    ]
+}
