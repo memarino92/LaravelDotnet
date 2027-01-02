@@ -1170,15 +1170,37 @@ public sealed class SqliteQueryBuilder(string table)
     public LaravelDotnet.Pagination.CursorPaginator<IReadOnlyDictionary<string, object?>> CursorPaginate(
         DbConnection connection, int perPage = 15, LaravelDotnet.Pagination.Cursor? cursor = null,
         DbTransaction? transaction = null)
+        => CursorPaginate(connection, perPage, cursor, "cursor", transaction);
+
+    public LaravelDotnet.Pagination.CursorPaginator<IReadOnlyDictionary<string, object?>> CursorPaginate(
+        DbConnection connection, int perPage, LaravelDotnet.Pagination.Cursor? cursor, string cursorName, DbTransaction? transaction)
     {
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(perPage);
+        ArgumentOutOfRangeException.ThrowIfNegative(perPage); ArgumentNullException.ThrowIfNull(cursorName);
+        var columns = PrepareCursorPage(cursor); limit = (long)perPage + 1;
+        var rows = Get(connection, transaction: transaction);
+        return new(rows, perPage, row =>
+        {
+            var parameters = new Dictionary<string, object?>();
+            foreach (var column in columns)
+            {
+                if (!row.TryGetValue(column.Parameter, out var value) || value is null)
+                    if (!row.TryGetValue(column.Attribute, out value)) throw new InvalidOperationException($"Cursor ordering column [{column.Parameter}] must be selected.");
+                parameters[column.Parameter] = value;
+            }
+            return parameters;
+        }, cursor, new Dictionary<string, object?> { ["path"] = "/", ["cursorName"] = cursorName, ["parameters"] = columns.Select(column => column.Parameter).ToArray() });
+    }
+
+    internal IReadOnlyList<(string Parameter, string Attribute)> PrepareCursorPage(LaravelDotnet.Pagination.Cursor? cursor, string? defaultOrder = null)
+    {
+        if (orders.Count == 0 && defaultOrder is not null) OrderBy(defaultOrder);
         if (orders.Count == 0 || orders.Any(order => order.Column.Length == 0))
             throw new InvalidOperationException("Cursor pagination requires explicit column ordering.");
         var ordering = orders.Select(order => (order.Column, Descending: order.Sql.EndsWith(" desc", StringComparison.Ordinal))).ToArray();
         var names = ordering.Select(order => order.Column[(order.Column.LastIndexOf('.') + 1)..]).ToArray();
         var expressions = ordering.Select(order => ResolveCursorExpression(order.Column)).ToArray();
         var backwards = cursor?.PointsToPreviousItems == true;
-        var values = cursor is null ? null : names.Select(cursor.Parameter).ToArray();
+        var values = cursor is null ? null : ordering.Select((order, index) => cursor.TryGetParameter(order.Column, out var value) ? value : cursor.Parameter(names[index])).ToArray();
         if (values is not null)
         {
             Where(outer =>
@@ -1202,17 +1224,7 @@ public sealed class SqliteQueryBuilder(string table)
             foreach (var order in ordering)
                 OrderBy(order.Column, order.Descending ? "asc" : "desc");
         }
-        offset = null;
-        limit = (long)perPage + 1;
-        var rows = Get(connection, transaction: transaction);
-        return new(rows, perPage, row =>
-        {
-            var parameters = new Dictionary<string, object?>();
-            foreach (var name in names)
-                parameters.Add(name, row.TryGetValue(name, out var value) ? value :
-                    throw new InvalidOperationException($"Cursor ordering column [{name}] must be selected."));
-            return parameters;
-        }, cursor);
+        return Array.AsReadOnly(ordering.Select((order, index) => (Parameter: order.Column, Attribute: names[index])).ToArray());
     }
 
     private string ResolveCursorExpression(string column)
