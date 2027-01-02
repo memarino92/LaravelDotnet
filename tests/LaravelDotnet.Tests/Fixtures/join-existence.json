@@ -1,0 +1,3220 @@
+{
+    "cases": [
+        {
+            "kind": "raw",
+            "join": "inner",
+            "not": false,
+            "or": false,
+            "source": "raw",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "not": false,
+            "or": false,
+            "source": "callback",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "not": false,
+            "or": false,
+            "source": "model-scoped",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "not": false,
+            "or": false,
+            "source": "model-unscoped",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "not": false,
+            "or": false,
+            "source": "nested",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null and \"level_id\" in (select \"id\" from \"levels\" where \"active\" = 1)) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                true,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "not": false,
+            "or": true,
+            "source": "raw",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "not": false,
+            "or": true,
+            "source": "callback",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "not": false,
+            "or": true,
+            "source": "model-scoped",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "not": false,
+            "or": true,
+            "source": "model-unscoped",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "not": false,
+            "or": true,
+            "source": "nested",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null and \"level_id\" in (select \"id\" from \"levels\" where \"active\" = 1)) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                true,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "not": true,
+            "or": false,
+            "source": "raw",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "not": true,
+            "or": false,
+            "source": "callback",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "not": true,
+            "or": false,
+            "source": "model-scoped",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "not": true,
+            "or": false,
+            "source": "model-unscoped",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "not": true,
+            "or": false,
+            "source": "nested",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null and \"level_id\" in (select \"id\" from \"levels\" where \"active\" = 1)) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                true,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "not": true,
+            "or": true,
+            "source": "raw",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "not": true,
+            "or": true,
+            "source": "callback",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "not": true,
+            "or": true,
+            "source": "model-scoped",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "not": true,
+            "or": true,
+            "source": "model-unscoped",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "inner",
+            "not": true,
+            "or": true,
+            "source": "nested",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null and \"level_id\" in (select \"id\" from \"levels\" where \"active\" = 1)) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                true,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "not": false,
+            "or": false,
+            "source": "raw",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "not": false,
+            "or": false,
+            "source": "callback",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "not": false,
+            "or": false,
+            "source": "model-scoped",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "not": false,
+            "or": false,
+            "source": "model-unscoped",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "not": false,
+            "or": false,
+            "source": "nested",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null and \"level_id\" in (select \"id\" from \"levels\" where \"active\" = 1)) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                true,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "not": false,
+            "or": true,
+            "source": "raw",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "not": false,
+            "or": true,
+            "source": "callback",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "not": false,
+            "or": true,
+            "source": "model-scoped",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "not": false,
+            "or": true,
+            "source": "model-unscoped",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "not": false,
+            "or": true,
+            "source": "nested",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null and \"level_id\" in (select \"id\" from \"levels\" where \"active\" = 1)) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                true,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "not": true,
+            "or": false,
+            "source": "raw",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "not": true,
+            "or": false,
+            "source": "callback",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "not": true,
+            "or": false,
+            "source": "model-scoped",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "not": true,
+            "or": false,
+            "source": "model-unscoped",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "not": true,
+            "or": false,
+            "source": "nested",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null and \"level_id\" in (select \"id\" from \"levels\" where \"active\" = 1)) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                true,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "not": true,
+            "or": true,
+            "source": "raw",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "not": true,
+            "or": true,
+            "source": "callback",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "not": true,
+            "or": true,
+            "source": "model-scoped",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "not": true,
+            "or": true,
+            "source": "model-unscoped",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "join": "left",
+            "not": true,
+            "or": true,
+            "source": "nested",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null and \"level_id\" in (select \"id\" from \"levels\" where \"active\" = 1)) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                true,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "not": false,
+            "or": false,
+            "source": "raw",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "not": false,
+            "or": false,
+            "source": "callback",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "not": false,
+            "or": false,
+            "source": "model-scoped",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "not": false,
+            "or": false,
+            "source": "model-unscoped",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "not": false,
+            "or": false,
+            "source": "nested",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null and \"level_id\" in (select \"id\" from \"levels\" where \"active\" = 1)) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                true,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "not": false,
+            "or": true,
+            "source": "raw",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "not": false,
+            "or": true,
+            "source": "callback",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "not": false,
+            "or": true,
+            "source": "model-scoped",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "not": false,
+            "or": true,
+            "source": "model-unscoped",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "not": false,
+            "or": true,
+            "source": "nested",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null and \"level_id\" in (select \"id\" from \"levels\" where \"active\" = 1)) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                true,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "not": true,
+            "or": false,
+            "source": "raw",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "not": true,
+            "or": false,
+            "source": "callback",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "not": true,
+            "or": false,
+            "source": "model-scoped",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "not": true,
+            "or": false,
+            "source": "model-unscoped",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "not": true,
+            "or": false,
+            "source": "nested",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null and \"level_id\" in (select \"id\" from \"levels\" where \"active\" = 1)) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                true,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "not": true,
+            "or": true,
+            "source": "raw",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "not": true,
+            "or": true,
+            "source": "callback",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "not": true,
+            "or": true,
+            "source": "model-scoped",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "not": true,
+            "or": true,
+            "source": "model-unscoped",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "inner",
+            "not": true,
+            "or": true,
+            "source": "nested",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" inner join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null and \"level_id\" in (select \"id\" from \"levels\" where \"active\" = 1)) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                true,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "not": false,
+            "or": false,
+            "source": "raw",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "not": false,
+            "or": false,
+            "source": "callback",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "not": false,
+            "or": false,
+            "source": "model-scoped",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "not": false,
+            "or": false,
+            "source": "model-unscoped",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "not": false,
+            "or": false,
+            "source": "nested",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null and \"level_id\" in (select \"id\" from \"levels\" where \"active\" = 1)) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                true,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "not": false,
+            "or": true,
+            "source": "raw",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "not": false,
+            "or": true,
+            "source": "callback",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "not": false,
+            "or": true,
+            "source": "model-scoped",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "not": false,
+            "or": true,
+            "source": "model-unscoped",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "not": false,
+            "or": true,
+            "source": "nested",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null and \"level_id\" in (select \"id\" from \"levels\" where \"active\" = 1)) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                true,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 4
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "not": true,
+            "or": false,
+            "source": "raw",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "not": true,
+            "or": false,
+            "source": "callback",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "not": true,
+            "or": false,
+            "source": "model-scoped",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "not": true,
+            "or": false,
+            "source": "model-unscoped",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "not": true,
+            "or": false,
+            "source": "nested",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" and not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null and \"level_id\" in (select \"id\" from \"levels\" where \"active\" = 1)) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                true,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": null
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": null
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "not": true,
+            "or": true,
+            "source": "raw",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "not": true,
+            "or": true,
+            "source": "callback",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "not": true,
+            "or": true,
+            "source": "model-scoped",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "not": true,
+            "or": true,
+            "source": "model-unscoped",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "join": "left",
+            "not": true,
+            "or": true,
+            "source": "nested",
+            "sql": "select \"users\".\"id\" as \"user_id\", \"profiles\".\"id\" as \"profile_id\" from \"users\" left join \"profiles\" on \"users\".\"id\" = \"profiles\".\"user_id\" or not exists (select 1 from \"types\" where types.id = profiles.type_id and \"category_id\" = 2 and \"types\".\"deleted_at\" is null and \"level_id\" in (select \"id\" from \"levels\" where \"active\" = 1)) where \"users\".\"id\" > 0",
+            "bindings": [
+                2,
+                true,
+                0
+            ],
+            "rows": [
+                {
+                    "user_id": 1,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 1,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 2
+                },
+                {
+                    "user_id": 2,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 3,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 1
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 3
+                },
+                {
+                    "user_id": 4,
+                    "profile_id": 4
+                }
+            ]
+        }
+    ]
+}

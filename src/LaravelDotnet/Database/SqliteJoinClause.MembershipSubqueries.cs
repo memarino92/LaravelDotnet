@@ -9,80 +9,80 @@ public sealed partial class SqliteJoinClause
     public SqliteJoinClause WhereIn(string column, Action<SqliteQueryBuilder> configure)
     {
         var identifier = SqliteQueryBuilder.Wrap(column);
-        return AddSubqueryMembership("and", identifier, BuildMembershipQuery(configure), false);
+        return AddSubqueryMembership("and", identifier, BuildJoinSubquery(configure), false);
     }
     public SqliteJoinClause WhereIn<TModel>(string column, ModelQuery<TModel> query) where TModel : Model, new() =>
-        AddSubqueryMembership("and", SqliteQueryBuilder.Wrap(column), ModelMembershipQuery(query), false);
+        AddSubqueryMembership("and", SqliteQueryBuilder.Wrap(column), ModelJoinSubquery(query), false);
     public SqliteJoinClause WhereIn(ISqlExpression column, SqliteQueryBuilder query) =>
         AddSubqueryMembership("and", SqlExpressionText.Capture(column), query, false);
     public SqliteJoinClause WhereIn(ISqlExpression column, Action<SqliteQueryBuilder> configure)
     {
         var identifier = SqlExpressionText.Capture(column);
-        return AddSubqueryMembership("and", identifier, BuildMembershipQuery(configure), false);
+        return AddSubqueryMembership("and", identifier, BuildJoinSubquery(configure), false);
     }
     public SqliteJoinClause WhereIn<TModel>(ISqlExpression column, ModelQuery<TModel> query) where TModel : Model, new() =>
-        AddSubqueryMembership("and", SqlExpressionText.Capture(column), ModelMembershipQuery(query), false);
+        AddSubqueryMembership("and", SqlExpressionText.Capture(column), ModelJoinSubquery(query), false);
     public SqliteJoinClause WhereNotIn(string column, SqliteQueryBuilder query) =>
         AddSubqueryMembership("and", SqliteQueryBuilder.Wrap(column), query, true);
     public SqliteJoinClause WhereNotIn(string column, Action<SqliteQueryBuilder> configure)
     {
         var identifier = SqliteQueryBuilder.Wrap(column);
-        return AddSubqueryMembership("and", identifier, BuildMembershipQuery(configure), true);
+        return AddSubqueryMembership("and", identifier, BuildJoinSubquery(configure), true);
     }
     public SqliteJoinClause WhereNotIn<TModel>(string column, ModelQuery<TModel> query) where TModel : Model, new() =>
-        AddSubqueryMembership("and", SqliteQueryBuilder.Wrap(column), ModelMembershipQuery(query), true);
+        AddSubqueryMembership("and", SqliteQueryBuilder.Wrap(column), ModelJoinSubquery(query), true);
     public SqliteJoinClause WhereNotIn(ISqlExpression column, SqliteQueryBuilder query) =>
         AddSubqueryMembership("and", SqlExpressionText.Capture(column), query, true);
     public SqliteJoinClause WhereNotIn(ISqlExpression column, Action<SqliteQueryBuilder> configure)
     {
         var identifier = SqlExpressionText.Capture(column);
-        return AddSubqueryMembership("and", identifier, BuildMembershipQuery(configure), true);
+        return AddSubqueryMembership("and", identifier, BuildJoinSubquery(configure), true);
     }
     public SqliteJoinClause WhereNotIn<TModel>(ISqlExpression column, ModelQuery<TModel> query) where TModel : Model, new() =>
-        AddSubqueryMembership("and", SqlExpressionText.Capture(column), ModelMembershipQuery(query), true);
+        AddSubqueryMembership("and", SqlExpressionText.Capture(column), ModelJoinSubquery(query), true);
     public SqliteJoinClause OrWhereIn(string column, SqliteQueryBuilder query) =>
         AddSubqueryMembership("or", SqliteQueryBuilder.Wrap(column), query, false);
     public SqliteJoinClause OrWhereIn(string column, Action<SqliteQueryBuilder> configure)
     {
         var identifier = SqliteQueryBuilder.Wrap(column);
-        return AddSubqueryMembership("or", identifier, BuildMembershipQuery(configure), false);
+        return AddSubqueryMembership("or", identifier, BuildJoinSubquery(configure), false);
     }
     public SqliteJoinClause OrWhereIn<TModel>(string column, ModelQuery<TModel> query) where TModel : Model, new() =>
-        AddSubqueryMembership("or", SqliteQueryBuilder.Wrap(column), ModelMembershipQuery(query), false);
+        AddSubqueryMembership("or", SqliteQueryBuilder.Wrap(column), ModelJoinSubquery(query), false);
     public SqliteJoinClause OrWhereIn(ISqlExpression column, SqliteQueryBuilder query) =>
         AddSubqueryMembership("or", SqlExpressionText.Capture(column), query, false);
     public SqliteJoinClause OrWhereIn(ISqlExpression column, Action<SqliteQueryBuilder> configure)
     {
         var identifier = SqlExpressionText.Capture(column);
-        return AddSubqueryMembership("or", identifier, BuildMembershipQuery(configure), false);
+        return AddSubqueryMembership("or", identifier, BuildJoinSubquery(configure), false);
     }
     public SqliteJoinClause OrWhereIn<TModel>(ISqlExpression column, ModelQuery<TModel> query) where TModel : Model, new() =>
-        AddSubqueryMembership("or", SqlExpressionText.Capture(column), ModelMembershipQuery(query), false);
+        AddSubqueryMembership("or", SqlExpressionText.Capture(column), ModelJoinSubquery(query), false);
     public SqliteJoinClause OrWhereNotIn(string column, SqliteQueryBuilder query) =>
         AddSubqueryMembership("or", SqliteQueryBuilder.Wrap(column), query, true);
     public SqliteJoinClause OrWhereNotIn(string column, Action<SqliteQueryBuilder> configure)
     {
         var identifier = SqliteQueryBuilder.Wrap(column);
-        return AddSubqueryMembership("or", identifier, BuildMembershipQuery(configure), true);
+        return AddSubqueryMembership("or", identifier, BuildJoinSubquery(configure), true);
     }
     public SqliteJoinClause OrWhereNotIn<TModel>(string column, ModelQuery<TModel> query) where TModel : Model, new() =>
-        AddSubqueryMembership("or", SqliteQueryBuilder.Wrap(column), ModelMembershipQuery(query), true);
+        AddSubqueryMembership("or", SqliteQueryBuilder.Wrap(column), ModelJoinSubquery(query), true);
     public SqliteJoinClause OrWhereNotIn(ISqlExpression column, SqliteQueryBuilder query) =>
         AddSubqueryMembership("or", SqlExpressionText.Capture(column), query, true);
     public SqliteJoinClause OrWhereNotIn(ISqlExpression column, Action<SqliteQueryBuilder> configure)
     {
         var identifier = SqlExpressionText.Capture(column);
-        return AddSubqueryMembership("or", identifier, BuildMembershipQuery(configure), true);
+        return AddSubqueryMembership("or", identifier, BuildJoinSubquery(configure), true);
     }
     public SqliteJoinClause OrWhereNotIn<TModel>(ISqlExpression column, ModelQuery<TModel> query) where TModel : Model, new() =>
-        AddSubqueryMembership("or", SqlExpressionText.Capture(column), ModelMembershipQuery(query), true);
+        AddSubqueryMembership("or", SqlExpressionText.Capture(column), ModelJoinSubquery(query), true);
 
-    private static SqliteQueryBuilder BuildMembershipQuery(Action<SqliteQueryBuilder> configure)
+    private static SqliteQueryBuilder BuildJoinSubquery(Action<SqliteQueryBuilder> configure)
     {
         ArgumentNullException.ThrowIfNull(configure);
         var query = new SqliteQueryBuilder(); configure(query); return query;
     }
-    private static SqliteQueryBuilder ModelMembershipQuery<TModel>(ModelQuery<TModel> query) where TModel : Model, new()
+    private static SqliteQueryBuilder ModelJoinSubquery<TModel>(ModelQuery<TModel> query) where TModel : Model, new()
     {
         ArgumentNullException.ThrowIfNull(query);
         return query.ToBase();
