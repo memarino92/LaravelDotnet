@@ -662,3 +662,18 @@ var excluded = Model.Query<User>(connection).WhereNotIn("id", q =>
 Sources are independent snapshots and can contain unions or correlated column predicates. Empty sources and null-valued projections retain SQLite's `IN`/`NOT IN` semantics. The caller must project a single column. `From(table, alias)` replaces the table source and discards any previous `FromSub` bindings; it retains the query's other clauses. Use the model's expected table name/alias when its scopes or relationships qualify columns.
 
 The `subquery-membership` reference fixture expands Laravel's pinned `DatabaseQueryBuilderTest::testSubSelectWhereIns` across raw/model roots, builder/callback/model sources, AND/OR, negation, limits, empty and null results, unions and correlated sources. Native SQL, positional bindings and selected IDs are compared with the port.
+
+
+### Subquery ordering
+
+`OrderBy(source, direction)` and `OrderByDesc(source)` accept a raw query builder or callback configuring a fresh tableless builder. Typed model queries also accept a model query as the ordering source; its scopes are applied through `ToBase`. Scalar sources can correlate with the outer query.
+
+```csharp
+var latestLogin = new SqliteQueryBuilder("logins").Select("created_at")
+    .WhereColumn("user_id", "users.id").OrderByDesc("created_at").Limit(1);
+var users = Model.Query<User>(connection).OrderByDesc(latestLogin).OrderBy("id").Get();
+```
+
+Ordering captures an independent SQL/binding snapshot. Clones retain their own order bindings; `Reorder` clears them; pagination counts omit them with the order clauses. Ordering added after a union belongs to the compound query. SQLite restricts compound ordering expressions to its output columns, so use a projected alias or wrap the union in `FromSub` when execution requires a scalar ordering expression. For cursor pagination, project the computed value under an alias and order by that alias so the cursor can read it from each row.
+
+The `subquery-ordering` fixture expands the pinned `DatabaseQueryBuilderTest::testOrderBySubQueries` into SQLite-compatible builder, callback and model sources, correlated latest-login queries, bound filters, nested sources, both directions and the descending helper. SQL, bindings, selected IDs and pagination counts are checked against native Laravel.
