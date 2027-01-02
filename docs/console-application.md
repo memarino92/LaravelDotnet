@@ -74,6 +74,22 @@ Help ignores binding/validation errors like its pinned native counterpart, retai
 
 `Invocation` selects the displayed launcher and completion executable (its last token). The completion templates target an executable apphost or wrapper. `Shell` defaults to the host `SHELL` environment variable and can be configured explicitly.
 
+## Runtime command trees
+
+Registered parent commands can dispatch spaced child paths: `tree branch leaf value` selects `tree:branch:leaf`. Ancestor handlers do not execute. Their own options bind at their level, application options flow to the leaf, and local options remain available through `CommandChain`. An explicit `--` keeps remaining tokens as the current node's own arguments. A node with its own arguments can accept a word that names no child; otherwise unknown segments return native command suggestions.
+
+Parent/child aliases resolve to canonical commands. An alias with descendants retains its path when canonicalizing it would orphan those descendants. Implicit intermediate nodes are omitted from the chain; ending on an implicit namespace lists visible descendants and returns status 1, matching the native default command. Global help targets the resolved leaf, while version still takes precedence before tree binding. The call APIs continue requiring a registered initial command name.
+
+`ConsoleApplication.CommandChain` is available during execution and cleared after success, failure or cancellation. Its `Commands`, `Inputs` and `Levels` are read-only snapshots of the resolved levels. Lookup by canonical name or CLR type searches from the leaf backwards; generic `GetCommand<T>()` and `GetInput<T>()` helpers support ancestor access:
+
+```csharp
+var chain = Application!.CommandChain!;
+var rootOptions = chain.GetInput<RootCommand>();
+var scope = rootOptions?.String("scope").ToString();
+```
+
+A flat invocation has one level. Nested Laravel-style class calls retain the outer chain and its identity; a later top-level call gets a new chain. The native fixture covers 80 string/structured cases across nodes with and without their own arguments, ancestor options, shared option names, inherited application flags, hidden children, aliases with descendants, implicit nodes and help/version handling. A real Laravel nested-call observation and CLR failure/cancellation/snapshot checks cover chain lifetime. Fresh-package verification exercises both string and structured trees and class-based ancestor input lookup.
+
 ## Completion
 
 `completion bash`, `completion fish` and `completion zsh` emit the embedded pinned scripts. They call `_complete` with `--shell`, repeated `--input`, `--current` and `--api-version`. The handler completes command names/aliases, options/negations, builtin values, namespace trees and rebased leaf input. Shell framing, descriptions and filesystem hints follow the native protocol; API version 2 enables path/directory markers.
@@ -92,8 +108,8 @@ new CommandArgumentDefinition("path", completion: (input, suggestions) =>
 
 The reference is Laravel 13.45.0 with pinned Symfony Console/String v8.2.3 and PHP 8.4.29. `tools/test-native-framework.ps1 -Suite console-application` executes all fourteen original application tests unchanged (49 assertions), including actual isolated-process kernel discovery and both original missing-input fixtures. PHP token inventory excludes embedded fake test declarations, comments and helper classes.
 
-The deterministic `console-application` fixture contains registrations/global definitions, 784 tokenizer vectors, actual prompt/help/list calls, 202 native cursor observations, 246 `_complete` calls, help/find error cases and alias execution. The exporter records the pinned upstream empty-token warning as observation data with a narrowly scoped handler; vendor code and the unchanged PHPUnit suite remain untouched. The source suite and fixture regeneration both pass locally. The console-focused suite currently passes 2,747 tests.
+The deterministic `console-application` fixture contains registrations/global definitions, 784 tokenizer vectors, actual prompt/help/list calls, 202 native cursor observations, 246 `_complete` calls, help/find error cases and alias execution. The exporter records the pinned upstream empty-token warning as observation data with a narrowly scoped handler; vendor code and the unchanged PHPUnit suite remain untouched. The source suite and fixture regeneration both pass locally. The console-focused suite currently passes 2,831 tests.
 
 RST option descriptions use the actual Symfony String mappings, ICU 77.1 Any-Latin, normalization/mark removal and generated Windows PHP iconv fallback observations. `console-ascii-data` regenerates the embedded table using the pinned Windows PHP runtime; 1,033 observations cover all static mappings, mixed scripts, combining marks, emoji and Unicode samples. The original Laravel transliteration pipeline keeps its original rules. The package includes the Symfony and ICU notices.
 
-The fresh-package verifier exercises public application calls, all five descriptors, Unicode assets, namespaces and real completion protocols. The full local locked-restore/Release/package gate must pass before rebase merge; automatic CI remains manual. Further console slices include the host/kernel entry point, runtime command-tree dispatch, IO/verbosity behavior, bootstrap/isolation and scheduling. The complete Laravel framework port remains active beyond this application layer.
+The fresh-package verifier exercises public application calls, all five descriptors, Unicode assets, namespaces and real completion protocols. The full local locked-restore/Release/package gate must pass before rebase merge; automatic CI remains manual. Further console slices include the host/kernel entry point, IO/verbosity behavior, bootstrap/isolation and scheduling. The complete Laravel framework port remains active beyond this application layer.

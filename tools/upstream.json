@@ -304,6 +304,7 @@
         "Completion/Output/ZshCompletionOutput.php": "79b874eb42d708705c1287806a1ca618c98f6adab50bcf5d52fa3fc09e9bd0b1",
         "Command/CompleteCommand.php": "addfcf0b6b3b214cbe24393a580e3b611a7022debfceab2d20c8573a25d9cba3",
         "Descriptor/ReStructuredTextDescriptor.php": "f95995f4cb3877e3d4979d0de2a9f1c1e142d83d82a5c51c945ad87aed32fb76",
+        "CommandChain.php": "5abc4f9fdacdbba9aca0838845d9abbe7603e79d4f7547f5161d623d9a83376e",
         "Descriptor/JsonDescriptor.php": "e76a81226da2ecb77e9b6d578e467fd20ca82b1828c95f69dffc899780e045a6",
         "Descriptor/TextDescriptor.php": "755c08680120509c88bcbdce469a5cd44765a4f15036abe66914a12b37e2877c",
         "Helper/DescriptorHelper.php": "be7c0087f4b019952b39b43437deeba76b1f217cf28dcb252a35631ac3cf22c2",
@@ -3171,6 +3172,14 @@
       "destination": "../src/LaravelDotnet/ConsoleSupport/console-ascii-map.json",
       "files": {
         "AbstractUnicodeString.php": "78541a0c8797e4b674e28dabf465438d12d82408795bed9f866058b882b75245"
+      }
+    },
+    "console-trees": {
+      "exporter": "export-console-trees.php",
+      "reference": true,
+      "referenceFramework": true,
+      "files": {
+        "src/Illuminate/Console/Application.php": "93b0139168da8817ffd730513ad4ef625b5cb0c3abd1b4cdfe8bd1a5ed0d9f3c"
       }
     },
     "console-dispatch": {

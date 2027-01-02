@@ -15,19 +15,19 @@ public sealed partial class ConsoleApplication
         if (parameters is { Count: > 0 }) return CallValuesAsync(commandLine, parameters, output, input, cancellationToken);
         var tokens = ConsoleCommandLine.Tokenize(commandLine);
         var name = tokens.FirstOrDefault(token => token.Length == 0 || token[0] != '-') ?? "";
-        return InvokeAsync(name, command => BindTokens(command, tokens), output, input, cancellationToken, DispatchOptions.FromTokens(tokens));
+        return InvokeAsync(name, command => BindTokens(command, tokens), output, input, cancellationToken, DispatchOptions.FromTokens(tokens), rawTokens: tokens);
     }
     public ValueTask<int> CallTokensAsync(string name, IEnumerable<string> tokens, TextWriter? output = null, TextReader? input = null, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(tokens);
         var values = new[] { name }.Concat(tokens).ToArray();
-        return InvokeAsync(name, command => BindTokens(command, values), output, input, cancellationToken, DispatchOptions.FromTokens(values));
+        return InvokeAsync(name, command => BindTokens(command, values), output, input, cancellationToken, DispatchOptions.FromTokens(values), rawTokens: values);
     }
     public ValueTask<int> CallValuesAsync(string name, IReadOnlyDictionary<string, object?> parameters, TextWriter? output = null, TextReader? input = null, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(parameters);
         var values = parameters.ToDictionary();
-        return InvokeAsync(name, command => BindValues(command, name, values), output, input, cancellationToken, DispatchOptions.FromValues(name, values));
+        return InvokeAsync(name, command => BindValues(command, name, values), output, input, cancellationToken, DispatchOptions.FromValues(name, values), parameters: values);
     }
     public ValueTask<int> CallAsync(IConsoleCommand command, IReadOnlyDictionary<string, object?>? parameters = null, TextWriter? output = null, TextReader? input = null, CancellationToken cancellationToken = default)
     {
@@ -49,13 +49,15 @@ public sealed partial class ConsoleApplication
         var value = buffer.ToString(); var builder = buffer.GetStringBuilder(); builder.Clear(); builder.Capacity = 0; return value;
     }
 
-    private async ValueTask<int> InvokeAsync(string name, Func<IConsoleCommand, CommandInput> bind, TextWriter? output, TextReader? input, CancellationToken cancellationToken, DispatchOptions options)
+    private async ValueTask<int> InvokeAsync(string name, Func<IConsoleCommand, CommandInput> bind, TextWriter? output, TextReader? input, CancellationToken cancellationToken, DispatchOptions options,
+        IReadOnlyList<string>? rawTokens = null, IReadOnlyDictionary<string, object?>? parameters = null)
     {
         lock (lifetimeGate)
         {
             ObjectDisposedException.ThrowIf(disposed, this);
             if (Interlocked.CompareExchange(ref invoking, 1, 0) != 0) throw new InvalidOperationException("This console application is already running a command.");
         }
+        var previousChain = commandChain;
         try
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -66,15 +68,19 @@ public sealed partial class ConsoleApplication
                 if (!options.SuppressOutput) lastOutput.WriteLine(PlainMarkdown(Version == "UNKNOWN" ? Name : Name + " " + Version));
                 return 0;
             }
+            var tree = ResolveTree(command, name, rawTokens, parameters);
+            if (tree is not null) command = tree.Command;
             if (options.Help)
             {
                 var help = Get("help");
                 if (help is DefaultCommand builtin) builtin.SetHelpTarget(command);
                 command = help;
             }
-            return await ExecuteAsync(command, bind(command), lastOutput, input ?? TextReader.Null, cancellationToken, options.SuppressOutput).ConfigureAwait(false);
+            var values = CommandInputBinder.NormalizeCommand(tree is null ? bind(command) : BindTokens(command, tree.Tokens), command.Definition.Name);
+            commandChain = new CommandChain((tree?.Ancestors ?? []).Append(new CommandChainLevel(tree?.Command ?? command, values)));
+            return await ExecuteAsync(command, values, lastOutput, input ?? TextReader.Null, cancellationToken, options.SuppressOutput).ConfigureAwait(false);
         }
-        finally { Volatile.Write(ref invoking, 0); }
+        finally { commandChain = previousChain; Volatile.Write(ref invoking, 0); }
     }
     private void ReleaseOwnedOutput()
     {
@@ -106,9 +112,13 @@ public sealed partial class ConsoleApplication
         ignoreErrors: command is DefaultCommand { IsHelp: true }, ignoreExtraArguments: command is DefaultCommand { IsHelp: true }, stopOnError: command is DefaultCommand { IsHelp: true });
     private CommandInput BindValues(IConsoleCommand command, string name, IReadOnlyDictionary<string, object?> parameters)
     {
+        return CommandInputBinder.BindValues(CombinedDefinition(command), PrepareValues(name, parameters), false, ignoreErrors: command is DefaultCommand { IsHelp: true }, ignoreExtraArguments: command is DefaultCommand { IsHelp: true });
+    }
+    private static Dictionary<string, object?> PrepareValues(string name, IReadOnlyDictionary<string, object?> parameters)
+    {
         var values = new Dictionary<string, object?>(StringComparer.Ordinal) { ["0"] = name }; var next = 1;
         foreach (var (key, value) in parameters) values[Arr.TryNumericKey(key, out _) ? (next++).ToString(CultureInfo.InvariantCulture) : key] = value;
-        return CommandInputBinder.BindValues(CombinedDefinition(command), values, false, ignoreErrors: command is DefaultCommand { IsHelp: true }, ignoreExtraArguments: command is DefaultCommand { IsHelp: true });
+        return values;
     }
     private CommandSignatureDefinition CombinedDefinition(IConsoleCommand command) =>
         new(command.Definition.Name, Definition.Arguments.Concat(command.Definition.Arguments), command.Definition.Options.Concat(Definition.Options));
