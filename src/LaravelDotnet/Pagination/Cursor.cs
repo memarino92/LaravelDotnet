@@ -62,5 +62,10 @@ public sealed class Cursor : IArrayable
         catch (FormatException) { return null; }
         catch (JsonException) { return null; }
     }
-    public static Cursor? FromEncoded(object? encoded) => encoded is string text ? FromEncoded(text) : null;
+    public static Cursor? FromEncoded(Microsoft.Extensions.Primitives.StringValues encoded)
+        => encoded.Count == 1 ? FromEncoded(encoded[0]) : null;
+    public static Cursor? FromEncoded(object? encoded) => encoded switch
+    {
+        string text => FromEncoded(text), Microsoft.Extensions.Primitives.StringValues values => FromEncoded(values), _ => null,
+    };
 }

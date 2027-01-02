@@ -31,3 +31,17 @@ Length-aware constructor options are available through the overload `new LengthA
 Both numbered paginator types share URL state. Constructor paths trim trailing slashes except `/`; `SetPath`/`WithPath` preserve later strings exactly. This corrects the older length-aware setter behavior that trimmed a later trailing slash. Fragments already embedded in a path are retained as literal path text. Array query appends and URL merges follow the pinned numeric-key reindexing rules; direct key appends retain their separate string-key comparison semantics. Empty paths/page names are supported. `Fragment(null)` leaves stored state unchanged; read it through `FragmentValue`.
 
 `Cursor` tokens use Laravel-compatible default JSON spelling before URL-safe base64 encoding: lowercase Unicode escapes, escaped slashes, native floating-point notation and numeric parameter-key merging. Constructor parameters and returned nested values are snapshots. `FromEncoded` follows the native permissive base64 decoder, rejects invalid/incomplete JSON payloads, and accepts non-string input through an overload that returns null. Decoded direction values retain their original payload representation in `ToDictionary`/re-encoding while the typed direction properties apply PHP truthiness. The original boolean constructor remains available. Cursor array conversion integrates with framework collection/fluent values.
+
+`CursorPaginator<T>` now exposes the native cursor metadata through `ToDictionary`, `ToJson` and `ToPrettyJson`: data, path, page size, next/previous tokens and their URLs. Its existing typed selector constructor remains available; the overload with `cursor` and `options` adds `path`, `cursorName`, nested `query` and `fragment` snapshots. The selector remains authoritative for cursor parameter names/primitive values, including qualified aliases or model/pivot values supplied by the host. `GetParametersForItem` returns a snapshot, and `GetCursorForItem(item, isNext)` builds a cursor explicitly.
+
+Cursor pages share numbered-paginator URL rules through `SetPath`/`WithPath`, `SetCursorName`, `Appends`, `WithQueryString(currentQuery)` and `Fragment`. `Url(null)` omits a new cursor parameter while retaining supplied query values and the native trailing query delimiter. `NextPageUrl`/`PreviousPageUrl` return null when no boundary cursor exists. `CurrentCursor` retains the incoming cursor object. `Through` transforms retained items while preserving directional context; cursors are derived from the transformed values. Backward pages report `HasPages` using the direction-aware `HasMorePages` result, including the first page reached in reverse. Framework array/JSON interfaces support nesting cursor metadata in collection/fluent output.
+
+For ASP.NET Core query input, `Cursor.FromEncoded(request.Query["cursor"])` accepts a single `StringValues` entry explicitly. Missing or multiple query values return null. This preserves normal query-string decoding alongside the object-input overload.
+
+```csharp
+var cursor = Cursor.FromEncoded(context.Request.Query["after"]);
+var page = new SqliteQueryBuilder("users").OrderBy("id")
+    .CursorPaginate(connection, perPage: 15, cursor: cursor)
+    .SetPath("/users").SetCursorName("after");
+return Results.Json(page.ToDictionary());
+```

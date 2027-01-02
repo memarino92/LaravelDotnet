@@ -7,11 +7,12 @@ internal sealed class PaginatorUrlState
 {
     private readonly Dictionary<string, object?> options;
     private readonly Dictionary<string, object?> query = new(StringComparer.Ordinal);
-    public PaginatorUrlState(IReadOnlyDictionary<string, object?>? options = null)
+    public PaginatorUrlState(IReadOnlyDictionary<string, object?>? options = null, string nameOption = "pageName", string defaultName = "page")
     {
+        PageName = defaultName;
         this.options = options is null ? [] : Arr.CopyMap(options);
         if (this.options.TryGetValue("path", out var path)) SetPath(path as string ?? throw new ArgumentException("Paginator path must be a string.", nameof(options)));
-        if (this.options.TryGetValue("pageName", out var name)) SetPageName(name as string ?? throw new ArgumentException("Paginator page name must be a string.", nameof(options)));
+        if (this.options.TryGetValue(nameOption, out var name)) SetPageName(name as string ?? throw new ArgumentException("Paginator parameter name must be a string.", nameof(options)));
         if (this.options.TryGetValue("fragment", out var hash)) Fragment = hash is null or string ? (string?)hash : throw new ArgumentException("Paginator fragment must be a string or null.", nameof(options));
         if (this.options.TryGetValue("query", out var parameters))
         {
@@ -42,15 +43,17 @@ internal sealed class PaginatorUrlState
             // Array keys are coerced to integers by PHP, unlike a directly supplied string key.
             if (pair.Key != PageName || Arr.TryNumericKey(pair.Key, out _)) query[pair.Key] = Arr.Copy(pair.Value);
     }
-    public string Url(long page)
+    public string Url(long page) => BuildUrl(Math.Max(1, page), includeParameter: true);
+    public string CursorUrl(Cursor? cursor) => BuildUrl(cursor?.Encode(), cursor is not null);
+    private string BuildUrl(object? value, bool includeParameter)
     {
         var parameters = new Dictionary<string, object?>(StringComparer.Ordinal);
-        if (query.Count == 0) parameters[PageName] = Math.Max(1, page);
+        if (query.Count == 0) { if (includeParameter) parameters[PageName] = value; }
         else
         {
             var nextIndex = 0;
             foreach (var pair in query) parameters[Arr.ReindexNumericKey(pair.Key, ref nextIndex)] = pair.Value;
-            parameters[Arr.ReindexNumericKey(PageName, ref nextIndex)] = Math.Max(1, page);
+            if (includeParameter) parameters[Arr.ReindexNumericKey(PageName, ref nextIndex)] = value;
         }
         return Path + (Path.Contains('?') ? "&" : "?") + Arr.Query(parameters) + (string.IsNullOrEmpty(Fragment) || Fragment == "0" ? "" : "#" + Fragment);
     }
