@@ -218,11 +218,14 @@ static async Task VerifyPackagedConsoleCommandsAsync()
     using (var packagedSimpleDb = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:"))
     {
         packagedSimpleDb.Open(); using var packagedSimpleSetup = packagedSimpleDb.CreateCommand();
-        packagedSimpleSetup.CommandText = "create table items (id integer); insert into items values (1), (2), (3)"; packagedSimpleSetup.ExecuteNonQuery();
+        packagedSimpleSetup.CommandText = "create table items (id integer, created_at text); insert into items values (1, '2000-01-01 00:01:00'), (2, '2000-01-01 00:02:00'), (3, '2000-01-01 00:03:00')"; packagedSimpleSetup.ExecuteNonQuery();
         var packagedQueryPage = new LaravelDotnet.Database.SqliteQueryBuilder("items").OrderBy("id").SimplePaginate(packagedSimpleDb, 2);
         if (packagedQueryPage.Count != 2 || !packagedQueryPage.HasMorePages) throw new Exception("Packaged simple query pagination lost look-ahead delivery.");
         var packagedModelCursor = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb).CursorPaginate(2, cursorName: "after");
         if (packagedModelCursor.Count != 2 || !Equals(packagedModelCursor.NextCursor!.Parameter("items.id"), 2L) || !packagedModelCursor.NextPageUrl!.StartsWith("/?after=")) throw new Exception("Packaged model cursor pagination lost qualified default ordering.");
+        var packagedNewest = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb).Latest().First();
+        var packagedOldest = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb).Oldest().First();
+        if (!Equals(packagedNewest!["id"], 3L) || !Equals(packagedOldest!["id"], 1L)) throw new Exception("Packaged model timestamp ordering lost newest/oldest selection.");
     }
     var packagedCursorPage = new LaravelDotnet.Pagination.CursorPaginator<int>(new[] { 1, 2, 3 }, 2, id => new Dictionary<string, object?> { ["id"] = id }, null, new Dictionary<string, object?> { ["path"] = "/items/", ["cursorName"] = "after" });
     if (packagedCursorPage.NextPageUrl != "/items?after=" + packagedCursorPage.NextCursor!.Encode() || packagedCursorPage.ToDictionary()["prev_cursor"] is not null) throw new Exception("Packaged cursor paginator lost URL metadata.");

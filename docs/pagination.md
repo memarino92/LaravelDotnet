@@ -56,3 +56,5 @@ var page = Model.Query<User>(connection)
     .CursorPaginate(15, Cursor.FromEncoded(context.Request.Query["after"]), "after")
     .SetPath("/users");
 ```
+
+For chronological model cursor pages, `Model.Query<Post>(connection).Latest().CursorPaginate(15, cursor)` uses the model's configured creation timestamp. `Oldest()` reverses the order. Default timestamp columns are qualified when joins are present; explicitly supplied columns retain their names. For data with duplicate timestamps, append a unique tiebreaker with `OrderBy("posts.id")` and select both ordered fields.
