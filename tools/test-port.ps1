@@ -74,6 +74,7 @@ try {
         ./tools/fixtures.ps1 -Suite model-timestamp-ordering -Php $Php -Check
         ./tools/fixtures.ps1 -Suite union-cursor-queries -Php $Php -Check
         ./tools/fixtures.ps1 -Suite model-union-queries -Php $Php -Check
+        ./tools/fixtures.ps1 -Suite subquery-sources -Php $Php -Check
         ./tools/fixtures.ps1 -Suite simple-paginator -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-process-helper -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-debug-formatter -Php $Php -Check

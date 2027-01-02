@@ -306,7 +306,7 @@ public partial class ModelQuery<T> where T : Model, new()
     {
         if (column is not null) return column;
         var timestamp = new T().CreatedAtColumn ?? "created_at";
-        return QueryBuilder.HasJoins && !QueryBuilder.HasUnions ? Qualify(timestamp) : timestamp;
+        return QueryBuilder.HasJoins && !QueryBuilder.HasUnions && !QueryBuilder.HasSubquerySource ? Qualify(timestamp) : timestamp;
     }
     public ModelQuery<T> Limit(long count)
     {

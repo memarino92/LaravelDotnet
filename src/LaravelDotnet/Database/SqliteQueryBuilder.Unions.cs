@@ -46,6 +46,7 @@ public sealed partial class SqliteQueryBuilder
 
     private IEnumerable<(string Name, object? Value)> AllBindingValues()
     {
+        for (var i = 0; i < fromValues.Count; i++) yield return (FormattableString.Invariant($"@f{i}"), fromValues[i]);
         foreach (var binding in bindings) yield return (binding.Name, binding.Value);
         for (var i = 0; i < selectValues.Count; i++) yield return (FormattableString.Invariant($"@s{i}"), selectValues[i]);
         for (var i = 0; i < groupValues.Count; i++) yield return (FormattableString.Invariant($"@g{i}"), groupValues[i]);
