@@ -17,6 +17,7 @@ public partial class OutputStyle : TextWriter
     private bool newLineWritten;
     private ConsoleFormatter formatter = new();
     private readonly ConsoleFormatter historyFormatter;
+    private readonly Func<int> terminalWidth;
     private byte[] questionHistory = [];
 
     public OutputStyle(TextWriter output) : this(output, null) { }
@@ -24,7 +25,8 @@ public partial class OutputStyle : TextWriter
     {
         this.output = output ?? throw new ArgumentNullException(nameof(output));
         historyFormatter = (output is OutputStyle style ? style.Formatter : formatter).Clone(); historyFormatter.Decorated = false;
-        var width = (terminalWidth ?? ConsoleTerminalWidth.Read)();
+        this.terminalWidth = terminalWidth ?? ConsoleTerminalWidth.Read;
+        var width = this.terminalWidth();
         styledLineLength = Math.Min((width == 0 ? MaximumLineLength : width) - ((windowsPlatform ?? OperatingSystem.IsWindows()) ? 1 : 0), MaximumLineLength);
     }
     public TextWriter GetOutput() => output;
