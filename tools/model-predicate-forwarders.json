@@ -728,5 +728,25 @@
     "name": "OrWhereNot",
     "parameters": "ISqlConditionExpression condition",
     "arguments": "condition"
+  },
+  {
+    "name": "WhereLike",
+    "parameters": "ISqlExpression column, string pattern, bool caseSensitive = false",
+    "arguments": "column, pattern, caseSensitive"
+  },
+  {
+    "name": "OrWhereLike",
+    "parameters": "ISqlExpression column, string pattern, bool caseSensitive = false",
+    "arguments": "column, pattern, caseSensitive"
+  },
+  {
+    "name": "WhereNotLike",
+    "parameters": "ISqlExpression column, string pattern, bool caseSensitive = false",
+    "arguments": "column, pattern, caseSensitive"
+  },
+  {
+    "name": "OrWhereNotLike",
+    "parameters": "ISqlExpression column, string pattern, bool caseSensitive = false",
+    "arguments": "column, pattern, caseSensitive"
   }
 ]

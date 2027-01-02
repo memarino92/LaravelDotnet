@@ -589,4 +589,20 @@ public partial class ModelQuery<T> where T : Model, new()
     {
         QueryBuilder.OrWhereNot(condition); return this;
     }
+    public ModelQuery<T> WhereLike(ISqlExpression column, string pattern, bool caseSensitive = false)
+    {
+        QueryBuilder.WhereLike(column, pattern, caseSensitive); return this;
+    }
+    public ModelQuery<T> OrWhereLike(ISqlExpression column, string pattern, bool caseSensitive = false)
+    {
+        QueryBuilder.OrWhereLike(column, pattern, caseSensitive); return this;
+    }
+    public ModelQuery<T> WhereNotLike(ISqlExpression column, string pattern, bool caseSensitive = false)
+    {
+        QueryBuilder.WhereNotLike(column, pattern, caseSensitive); return this;
+    }
+    public ModelQuery<T> OrWhereNotLike(ISqlExpression column, string pattern, bool caseSensitive = false)
+    {
+        QueryBuilder.OrWhereNotLike(column, pattern, caseSensitive); return this;
+    }
 }

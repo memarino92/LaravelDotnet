@@ -917,3 +917,9 @@ Aggregate execution preserves query projections and applies pending before-query
 `WhereNot` and `OrWhereNot` now accept expression operands, raw scalar query builders and scalar query callbacks, with equality shorthand or an explicit comparison. Model queries also accept scoped model sources. `ISqlConditionExpression` can be supplied alone; it ignores comparison/value arguments when present, matching ordinary condition dispatch.
 
 The existing string, array and nested predicate callback overloads retain their behavior. A callback without a comparison/value creates a nested predicate group; a callback with a comparison/value creates a scalar subquery. The `negated-expressions` fixture expands the pinned basic/nested WhereNot and expression tests into 160 raw/model cases, comparing native rendered SQL and row IDs across conditions, scalar sources, expression values, nulls and conjunctions.
+
+### Pattern predicates with expression columns
+
+`WhereLike`, `WhereNotLike`, `OrWhereLike` and `OrWhereNotLike` accept `ISqlExpression` columns on raw and model builders. Expression text is captured when configured. Case-insensitive matching uses SQLite LIKE; case-sensitive matching uses the existing Laravel GLOB conversion, escaping literal `*`/`?` and converting `%`/`_` wildcards. Boolean condition contracts remain ordinary operands for these methods.
+
+The `expression-patterns` fixture expands pinned `testWhereLikeClauseSqlite` into 384 raw/model cases, comparing native rendered SQL, bindings and IDs across expression columns, nulls, Unicode, wildcard literals, conjunctions, negation and both case modes. Generated forwarding metadata checks the model APIs.

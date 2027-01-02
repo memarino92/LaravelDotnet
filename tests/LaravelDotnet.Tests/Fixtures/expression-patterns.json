@@ -1,0 +1,7284 @@
+{
+    "cases": [
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) like '%a%'",
+            "bindings": [
+                0,
+                "%a%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) like 'A%'",
+            "bindings": [
+                0,
+                "A%"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) like 'Hell* _orld?%'",
+            "bindings": [
+                0,
+                "Hell* _orld?%"
+            ],
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) like '%_'",
+            "bindings": [
+                0,
+                "%_"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) like '[%]'",
+            "bindings": [
+                0,
+                "[%]"
+            ],
+            "ids": [
+                7
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) like ''",
+            "bindings": [
+                0,
+                ""
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) like '?%'",
+            "bindings": [
+                0,
+                "?%"
+            ],
+            "ids": [
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) like '%\u00e9%'",
+            "bindings": [
+                0,
+                "%\u00e9%"
+            ],
+            "ids": [
+                6
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') like '%a%'",
+            "bindings": [
+                0,
+                "%a%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') like 'A%'",
+            "bindings": [
+                0,
+                "A%"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') like 'Hell* _orld?%'",
+            "bindings": [
+                0,
+                "Hell* _orld?%"
+            ],
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') like '%_'",
+            "bindings": [
+                0,
+                "%_"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') like '[%]'",
+            "bindings": [
+                0,
+                "[%]"
+            ],
+            "ids": [
+                7
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') like ''",
+            "bindings": [
+                0,
+                ""
+            ],
+            "ids": [
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') like '?%'",
+            "bindings": [
+                0,
+                "?%"
+            ],
+            "ids": [
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') like '%\u00e9%'",
+            "bindings": [
+                0,
+                "%\u00e9%"
+            ],
+            "ids": [
+                6
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null like '%a%'",
+            "bindings": [
+                0,
+                "%a%"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null like 'A%'",
+            "bindings": [
+                0,
+                "A%"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null like 'Hell* _orld?%'",
+            "bindings": [
+                0,
+                "Hell* _orld?%"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null like '%_'",
+            "bindings": [
+                0,
+                "%_"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null like '[%]'",
+            "bindings": [
+                0,
+                "[%]"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null like ''",
+            "bindings": [
+                0,
+                ""
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null like '?%'",
+            "bindings": [
+                0,
+                "?%"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null like '%\u00e9%'",
+            "bindings": [
+                0,
+                "%\u00e9%"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) glob '*a*'",
+            "bindings": [
+                0,
+                "*a*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) glob 'A*'",
+            "bindings": [
+                0,
+                "A*"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) glob 'Hell[*] ?orld[?]*'",
+            "bindings": [
+                0,
+                "Hell[*] ?orld[?]*"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) glob '*?'",
+            "bindings": [
+                0,
+                "*?"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) glob '[*]'",
+            "bindings": [
+                0,
+                "[*]"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) glob ''",
+            "bindings": [
+                0,
+                ""
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) glob '[?]*'",
+            "bindings": [
+                0,
+                "[?]*"
+            ],
+            "ids": [
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) glob '*\u00e9*'",
+            "bindings": [
+                0,
+                "*\u00e9*"
+            ],
+            "ids": [
+                6
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') glob '*a*'",
+            "bindings": [
+                0,
+                "*a*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') glob 'A*'",
+            "bindings": [
+                0,
+                "A*"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') glob 'Hell[*] ?orld[?]*'",
+            "bindings": [
+                0,
+                "Hell[*] ?orld[?]*"
+            ],
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') glob '*?'",
+            "bindings": [
+                0,
+                "*?"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') glob '[*]'",
+            "bindings": [
+                0,
+                "[*]"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') glob ''",
+            "bindings": [
+                0,
+                ""
+            ],
+            "ids": [
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') glob '[?]*'",
+            "bindings": [
+                0,
+                "[?]*"
+            ],
+            "ids": [
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') glob '*\u00e9*'",
+            "bindings": [
+                0,
+                "*\u00e9*"
+            ],
+            "ids": [
+                6
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null glob '*a*'",
+            "bindings": [
+                0,
+                "*a*"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null glob 'A*'",
+            "bindings": [
+                0,
+                "A*"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null glob 'Hell[*] ?orld[?]*'",
+            "bindings": [
+                0,
+                "Hell[*] ?orld[?]*"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null glob '*?'",
+            "bindings": [
+                0,
+                "*?"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null glob '[*]'",
+            "bindings": [
+                0,
+                "[*]"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null glob ''",
+            "bindings": [
+                0,
+                ""
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null glob '[?]*'",
+            "bindings": [
+                0,
+                "[?]*"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null glob '*\u00e9*'",
+            "bindings": [
+                0,
+                "*\u00e9*"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) like '%a%'",
+            "bindings": [
+                1,
+                "%a%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) like 'A%'",
+            "bindings": [
+                1,
+                "A%"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) like 'Hell* _orld?%'",
+            "bindings": [
+                1,
+                "Hell* _orld?%"
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) like '%_'",
+            "bindings": [
+                1,
+                "%_"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) like '[%]'",
+            "bindings": [
+                1,
+                "[%]"
+            ],
+            "ids": [
+                1,
+                7
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) like ''",
+            "bindings": [
+                1,
+                ""
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) like '?%'",
+            "bindings": [
+                1,
+                "?%"
+            ],
+            "ids": [
+                1,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) like '%\u00e9%'",
+            "bindings": [
+                1,
+                "%\u00e9%"
+            ],
+            "ids": [
+                1,
+                6
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') like '%a%'",
+            "bindings": [
+                1,
+                "%a%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') like 'A%'",
+            "bindings": [
+                1,
+                "A%"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') like 'Hell* _orld?%'",
+            "bindings": [
+                1,
+                "Hell* _orld?%"
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') like '%_'",
+            "bindings": [
+                1,
+                "%_"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') like '[%]'",
+            "bindings": [
+                1,
+                "[%]"
+            ],
+            "ids": [
+                1,
+                7
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') like ''",
+            "bindings": [
+                1,
+                ""
+            ],
+            "ids": [
+                1,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') like '?%'",
+            "bindings": [
+                1,
+                "?%"
+            ],
+            "ids": [
+                1,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') like '%\u00e9%'",
+            "bindings": [
+                1,
+                "%\u00e9%"
+            ],
+            "ids": [
+                1,
+                6
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null like '%a%'",
+            "bindings": [
+                1,
+                "%a%"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null like 'A%'",
+            "bindings": [
+                1,
+                "A%"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null like 'Hell* _orld?%'",
+            "bindings": [
+                1,
+                "Hell* _orld?%"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null like '%_'",
+            "bindings": [
+                1,
+                "%_"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null like '[%]'",
+            "bindings": [
+                1,
+                "[%]"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null like ''",
+            "bindings": [
+                1,
+                ""
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null like '?%'",
+            "bindings": [
+                1,
+                "?%"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null like '%\u00e9%'",
+            "bindings": [
+                1,
+                "%\u00e9%"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) glob '*a*'",
+            "bindings": [
+                1,
+                "*a*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) glob 'A*'",
+            "bindings": [
+                1,
+                "A*"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) glob 'Hell[*] ?orld[?]*'",
+            "bindings": [
+                1,
+                "Hell[*] ?orld[?]*"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) glob '*?'",
+            "bindings": [
+                1,
+                "*?"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) glob '[*]'",
+            "bindings": [
+                1,
+                "[*]"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) glob ''",
+            "bindings": [
+                1,
+                ""
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) glob '[?]*'",
+            "bindings": [
+                1,
+                "[?]*"
+            ],
+            "ids": [
+                1,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) glob '*\u00e9*'",
+            "bindings": [
+                1,
+                "*\u00e9*"
+            ],
+            "ids": [
+                1,
+                6
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') glob '*a*'",
+            "bindings": [
+                1,
+                "*a*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') glob 'A*'",
+            "bindings": [
+                1,
+                "A*"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') glob 'Hell[*] ?orld[?]*'",
+            "bindings": [
+                1,
+                "Hell[*] ?orld[?]*"
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') glob '*?'",
+            "bindings": [
+                1,
+                "*?"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') glob '[*]'",
+            "bindings": [
+                1,
+                "[*]"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') glob ''",
+            "bindings": [
+                1,
+                ""
+            ],
+            "ids": [
+                1,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') glob '[?]*'",
+            "bindings": [
+                1,
+                "[?]*"
+            ],
+            "ids": [
+                1,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') glob '*\u00e9*'",
+            "bindings": [
+                1,
+                "*\u00e9*"
+            ],
+            "ids": [
+                1,
+                6
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null glob '*a*'",
+            "bindings": [
+                1,
+                "*a*"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null glob 'A*'",
+            "bindings": [
+                1,
+                "A*"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null glob 'Hell[*] ?orld[?]*'",
+            "bindings": [
+                1,
+                "Hell[*] ?orld[?]*"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null glob '*?'",
+            "bindings": [
+                1,
+                "*?"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null glob '[*]'",
+            "bindings": [
+                1,
+                "[*]"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null glob ''",
+            "bindings": [
+                1,
+                ""
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null glob '[?]*'",
+            "bindings": [
+                1,
+                "[?]*"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null glob '*\u00e9*'",
+            "bindings": [
+                1,
+                "*\u00e9*"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) not like '%a%'",
+            "bindings": [
+                0,
+                "%a%"
+            ],
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) not like 'A%'",
+            "bindings": [
+                0,
+                "A%"
+            ],
+            "ids": [
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) not like 'Hell* _orld?%'",
+            "bindings": [
+                0,
+                "Hell* _orld?%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) not like '%_'",
+            "bindings": [
+                0,
+                "%_"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) not like '[%]'",
+            "bindings": [
+                0,
+                "[%]"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) not like ''",
+            "bindings": [
+                0,
+                ""
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) not like '?%'",
+            "bindings": [
+                0,
+                "?%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) not like '%\u00e9%'",
+            "bindings": [
+                0,
+                "%\u00e9%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') not like '%a%'",
+            "bindings": [
+                0,
+                "%a%"
+            ],
+            "ids": [
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') not like 'A%'",
+            "bindings": [
+                0,
+                "A%"
+            ],
+            "ids": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') not like 'Hell* _orld?%'",
+            "bindings": [
+                0,
+                "Hell* _orld?%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') not like '%_'",
+            "bindings": [
+                0,
+                "%_"
+            ],
+            "ids": [
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') not like '[%]'",
+            "bindings": [
+                0,
+                "[%]"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') not like ''",
+            "bindings": [
+                0,
+                ""
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') not like '?%'",
+            "bindings": [
+                0,
+                "?%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') not like '%\u00e9%'",
+            "bindings": [
+                0,
+                "%\u00e9%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null not like '%a%'",
+            "bindings": [
+                0,
+                "%a%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null not like 'A%'",
+            "bindings": [
+                0,
+                "A%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null not like 'Hell* _orld?%'",
+            "bindings": [
+                0,
+                "Hell* _orld?%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null not like '%_'",
+            "bindings": [
+                0,
+                "%_"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null not like '[%]'",
+            "bindings": [
+                0,
+                "[%]"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null not like ''",
+            "bindings": [
+                0,
+                ""
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null not like '?%'",
+            "bindings": [
+                0,
+                "?%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null not like '%\u00e9%'",
+            "bindings": [
+                0,
+                "%\u00e9%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) not glob '*a*'",
+            "bindings": [
+                0,
+                "*a*"
+            ],
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) not glob 'A*'",
+            "bindings": [
+                0,
+                "A*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) not glob 'Hell[*] ?orld[?]*'",
+            "bindings": [
+                0,
+                "Hell[*] ?orld[?]*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) not glob '*?'",
+            "bindings": [
+                0,
+                "*?"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) not glob '[*]'",
+            "bindings": [
+                0,
+                "[*]"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) not glob ''",
+            "bindings": [
+                0,
+                ""
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) not glob '[?]*'",
+            "bindings": [
+                0,
+                "[?]*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) not glob '*\u00e9*'",
+            "bindings": [
+                0,
+                "*\u00e9*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') not glob '*a*'",
+            "bindings": [
+                0,
+                "*a*"
+            ],
+            "ids": [
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') not glob 'A*'",
+            "bindings": [
+                0,
+                "A*"
+            ],
+            "ids": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') not glob 'Hell[*] ?orld[?]*'",
+            "bindings": [
+                0,
+                "Hell[*] ?orld[?]*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') not glob '*?'",
+            "bindings": [
+                0,
+                "*?"
+            ],
+            "ids": [
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') not glob '[*]'",
+            "bindings": [
+                0,
+                "[*]"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') not glob ''",
+            "bindings": [
+                0,
+                ""
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') not glob '[?]*'",
+            "bindings": [
+                0,
+                "[?]*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') not glob '*\u00e9*'",
+            "bindings": [
+                0,
+                "*\u00e9*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null not glob '*a*'",
+            "bindings": [
+                0,
+                "*a*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null not glob 'A*'",
+            "bindings": [
+                0,
+                "A*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null not glob 'Hell[*] ?orld[?]*'",
+            "bindings": [
+                0,
+                "Hell[*] ?orld[?]*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null not glob '*?'",
+            "bindings": [
+                0,
+                "*?"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null not glob '[*]'",
+            "bindings": [
+                0,
+                "[*]"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null not glob ''",
+            "bindings": [
+                0,
+                ""
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null not glob '[?]*'",
+            "bindings": [
+                0,
+                "[?]*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null not glob '*\u00e9*'",
+            "bindings": [
+                0,
+                "*\u00e9*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) not like '%a%'",
+            "bindings": [
+                1,
+                "%a%"
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) not like 'A%'",
+            "bindings": [
+                1,
+                "A%"
+            ],
+            "ids": [
+                1,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) not like 'Hell* _orld?%'",
+            "bindings": [
+                1,
+                "Hell* _orld?%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) not like '%_'",
+            "bindings": [
+                1,
+                "%_"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) not like '[%]'",
+            "bindings": [
+                1,
+                "[%]"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) not like ''",
+            "bindings": [
+                1,
+                ""
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) not like '?%'",
+            "bindings": [
+                1,
+                "?%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) not like '%\u00e9%'",
+            "bindings": [
+                1,
+                "%\u00e9%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') not like '%a%'",
+            "bindings": [
+                1,
+                "%a%"
+            ],
+            "ids": [
+                1,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') not like 'A%'",
+            "bindings": [
+                1,
+                "A%"
+            ],
+            "ids": [
+                1,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') not like 'Hell* _orld?%'",
+            "bindings": [
+                1,
+                "Hell* _orld?%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') not like '%_'",
+            "bindings": [
+                1,
+                "%_"
+            ],
+            "ids": [
+                1,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') not like '[%]'",
+            "bindings": [
+                1,
+                "[%]"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') not like ''",
+            "bindings": [
+                1,
+                ""
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') not like '?%'",
+            "bindings": [
+                1,
+                "?%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') not like '%\u00e9%'",
+            "bindings": [
+                1,
+                "%\u00e9%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null not like '%a%'",
+            "bindings": [
+                1,
+                "%a%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null not like 'A%'",
+            "bindings": [
+                1,
+                "A%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null not like 'Hell* _orld?%'",
+            "bindings": [
+                1,
+                "Hell* _orld?%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null not like '%_'",
+            "bindings": [
+                1,
+                "%_"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null not like '[%]'",
+            "bindings": [
+                1,
+                "[%]"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null not like ''",
+            "bindings": [
+                1,
+                ""
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null not like '?%'",
+            "bindings": [
+                1,
+                "?%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null not like '%\u00e9%'",
+            "bindings": [
+                1,
+                "%\u00e9%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) not glob '*a*'",
+            "bindings": [
+                1,
+                "*a*"
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) not glob 'A*'",
+            "bindings": [
+                1,
+                "A*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) not glob 'Hell[*] ?orld[?]*'",
+            "bindings": [
+                1,
+                "Hell[*] ?orld[?]*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) not glob '*?'",
+            "bindings": [
+                1,
+                "*?"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) not glob '[*]'",
+            "bindings": [
+                1,
+                "[*]"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) not glob ''",
+            "bindings": [
+                1,
+                ""
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) not glob '[?]*'",
+            "bindings": [
+                1,
+                "[?]*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) not glob '*\u00e9*'",
+            "bindings": [
+                1,
+                "*\u00e9*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') not glob '*a*'",
+            "bindings": [
+                1,
+                "*a*"
+            ],
+            "ids": [
+                1,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') not glob 'A*'",
+            "bindings": [
+                1,
+                "A*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') not glob 'Hell[*] ?orld[?]*'",
+            "bindings": [
+                1,
+                "Hell[*] ?orld[?]*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') not glob '*?'",
+            "bindings": [
+                1,
+                "*?"
+            ],
+            "ids": [
+                1,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') not glob '[*]'",
+            "bindings": [
+                1,
+                "[*]"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') not glob ''",
+            "bindings": [
+                1,
+                ""
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') not glob '[?]*'",
+            "bindings": [
+                1,
+                "[?]*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') not glob '*\u00e9*'",
+            "bindings": [
+                1,
+                "*\u00e9*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null not glob '*a*'",
+            "bindings": [
+                1,
+                "*a*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null not glob 'A*'",
+            "bindings": [
+                1,
+                "A*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null not glob 'Hell[*] ?orld[?]*'",
+            "bindings": [
+                1,
+                "Hell[*] ?orld[?]*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null not glob '*?'",
+            "bindings": [
+                1,
+                "*?"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null not glob '[*]'",
+            "bindings": [
+                1,
+                "[*]"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null not glob ''",
+            "bindings": [
+                1,
+                ""
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null not glob '[?]*'",
+            "bindings": [
+                1,
+                "[?]*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "raw",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null not glob '*\u00e9*'",
+            "bindings": [
+                1,
+                "*\u00e9*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) like '%a%'",
+            "bindings": [
+                0,
+                "%a%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) like 'A%'",
+            "bindings": [
+                0,
+                "A%"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) like 'Hell* _orld?%'",
+            "bindings": [
+                0,
+                "Hell* _orld?%"
+            ],
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) like '%_'",
+            "bindings": [
+                0,
+                "%_"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) like '[%]'",
+            "bindings": [
+                0,
+                "[%]"
+            ],
+            "ids": [
+                7
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) like ''",
+            "bindings": [
+                0,
+                ""
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) like '?%'",
+            "bindings": [
+                0,
+                "?%"
+            ],
+            "ids": [
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) like '%\u00e9%'",
+            "bindings": [
+                0,
+                "%\u00e9%"
+            ],
+            "ids": [
+                6
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') like '%a%'",
+            "bindings": [
+                0,
+                "%a%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') like 'A%'",
+            "bindings": [
+                0,
+                "A%"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') like 'Hell* _orld?%'",
+            "bindings": [
+                0,
+                "Hell* _orld?%"
+            ],
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') like '%_'",
+            "bindings": [
+                0,
+                "%_"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') like '[%]'",
+            "bindings": [
+                0,
+                "[%]"
+            ],
+            "ids": [
+                7
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') like ''",
+            "bindings": [
+                0,
+                ""
+            ],
+            "ids": [
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') like '?%'",
+            "bindings": [
+                0,
+                "?%"
+            ],
+            "ids": [
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') like '%\u00e9%'",
+            "bindings": [
+                0,
+                "%\u00e9%"
+            ],
+            "ids": [
+                6
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null like '%a%'",
+            "bindings": [
+                0,
+                "%a%"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null like 'A%'",
+            "bindings": [
+                0,
+                "A%"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null like 'Hell* _orld?%'",
+            "bindings": [
+                0,
+                "Hell* _orld?%"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null like '%_'",
+            "bindings": [
+                0,
+                "%_"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null like '[%]'",
+            "bindings": [
+                0,
+                "[%]"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null like ''",
+            "bindings": [
+                0,
+                ""
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null like '?%'",
+            "bindings": [
+                0,
+                "?%"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null like '%\u00e9%'",
+            "bindings": [
+                0,
+                "%\u00e9%"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) glob '*a*'",
+            "bindings": [
+                0,
+                "*a*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) glob 'A*'",
+            "bindings": [
+                0,
+                "A*"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) glob 'Hell[*] ?orld[?]*'",
+            "bindings": [
+                0,
+                "Hell[*] ?orld[?]*"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) glob '*?'",
+            "bindings": [
+                0,
+                "*?"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) glob '[*]'",
+            "bindings": [
+                0,
+                "[*]"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) glob ''",
+            "bindings": [
+                0,
+                ""
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) glob '[?]*'",
+            "bindings": [
+                0,
+                "[?]*"
+            ],
+            "ids": [
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) glob '*\u00e9*'",
+            "bindings": [
+                0,
+                "*\u00e9*"
+            ],
+            "ids": [
+                6
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') glob '*a*'",
+            "bindings": [
+                0,
+                "*a*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') glob 'A*'",
+            "bindings": [
+                0,
+                "A*"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') glob 'Hell[*] ?orld[?]*'",
+            "bindings": [
+                0,
+                "Hell[*] ?orld[?]*"
+            ],
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') glob '*?'",
+            "bindings": [
+                0,
+                "*?"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') glob '[*]'",
+            "bindings": [
+                0,
+                "[*]"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') glob ''",
+            "bindings": [
+                0,
+                ""
+            ],
+            "ids": [
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') glob '[?]*'",
+            "bindings": [
+                0,
+                "[?]*"
+            ],
+            "ids": [
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') glob '*\u00e9*'",
+            "bindings": [
+                0,
+                "*\u00e9*"
+            ],
+            "ids": [
+                6
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null glob '*a*'",
+            "bindings": [
+                0,
+                "*a*"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null glob 'A*'",
+            "bindings": [
+                0,
+                "A*"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null glob 'Hell[*] ?orld[?]*'",
+            "bindings": [
+                0,
+                "Hell[*] ?orld[?]*"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null glob '*?'",
+            "bindings": [
+                0,
+                "*?"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null glob '[*]'",
+            "bindings": [
+                0,
+                "[*]"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null glob ''",
+            "bindings": [
+                0,
+                ""
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null glob '[?]*'",
+            "bindings": [
+                0,
+                "[?]*"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": false,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null glob '*\u00e9*'",
+            "bindings": [
+                0,
+                "*\u00e9*"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) like '%a%'",
+            "bindings": [
+                1,
+                "%a%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) like 'A%'",
+            "bindings": [
+                1,
+                "A%"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) like 'Hell* _orld?%'",
+            "bindings": [
+                1,
+                "Hell* _orld?%"
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) like '%_'",
+            "bindings": [
+                1,
+                "%_"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) like '[%]'",
+            "bindings": [
+                1,
+                "[%]"
+            ],
+            "ids": [
+                1,
+                7
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) like ''",
+            "bindings": [
+                1,
+                ""
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) like '?%'",
+            "bindings": [
+                1,
+                "?%"
+            ],
+            "ids": [
+                1,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) like '%\u00e9%'",
+            "bindings": [
+                1,
+                "%\u00e9%"
+            ],
+            "ids": [
+                1,
+                6
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') like '%a%'",
+            "bindings": [
+                1,
+                "%a%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') like 'A%'",
+            "bindings": [
+                1,
+                "A%"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') like 'Hell* _orld?%'",
+            "bindings": [
+                1,
+                "Hell* _orld?%"
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') like '%_'",
+            "bindings": [
+                1,
+                "%_"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') like '[%]'",
+            "bindings": [
+                1,
+                "[%]"
+            ],
+            "ids": [
+                1,
+                7
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') like ''",
+            "bindings": [
+                1,
+                ""
+            ],
+            "ids": [
+                1,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') like '?%'",
+            "bindings": [
+                1,
+                "?%"
+            ],
+            "ids": [
+                1,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') like '%\u00e9%'",
+            "bindings": [
+                1,
+                "%\u00e9%"
+            ],
+            "ids": [
+                1,
+                6
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null like '%a%'",
+            "bindings": [
+                1,
+                "%a%"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null like 'A%'",
+            "bindings": [
+                1,
+                "A%"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null like 'Hell* _orld?%'",
+            "bindings": [
+                1,
+                "Hell* _orld?%"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null like '%_'",
+            "bindings": [
+                1,
+                "%_"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null like '[%]'",
+            "bindings": [
+                1,
+                "[%]"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null like ''",
+            "bindings": [
+                1,
+                ""
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null like '?%'",
+            "bindings": [
+                1,
+                "?%"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null like '%\u00e9%'",
+            "bindings": [
+                1,
+                "%\u00e9%"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) glob '*a*'",
+            "bindings": [
+                1,
+                "*a*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) glob 'A*'",
+            "bindings": [
+                1,
+                "A*"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) glob 'Hell[*] ?orld[?]*'",
+            "bindings": [
+                1,
+                "Hell[*] ?orld[?]*"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) glob '*?'",
+            "bindings": [
+                1,
+                "*?"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) glob '[*]'",
+            "bindings": [
+                1,
+                "[*]"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) glob ''",
+            "bindings": [
+                1,
+                ""
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) glob '[?]*'",
+            "bindings": [
+                1,
+                "[?]*"
+            ],
+            "ids": [
+                1,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) glob '*\u00e9*'",
+            "bindings": [
+                1,
+                "*\u00e9*"
+            ],
+            "ids": [
+                1,
+                6
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') glob '*a*'",
+            "bindings": [
+                1,
+                "*a*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') glob 'A*'",
+            "bindings": [
+                1,
+                "A*"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') glob 'Hell[*] ?orld[?]*'",
+            "bindings": [
+                1,
+                "Hell[*] ?orld[?]*"
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') glob '*?'",
+            "bindings": [
+                1,
+                "*?"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') glob '[*]'",
+            "bindings": [
+                1,
+                "[*]"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') glob ''",
+            "bindings": [
+                1,
+                ""
+            ],
+            "ids": [
+                1,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') glob '[?]*'",
+            "bindings": [
+                1,
+                "[?]*"
+            ],
+            "ids": [
+                1,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') glob '*\u00e9*'",
+            "bindings": [
+                1,
+                "*\u00e9*"
+            ],
+            "ids": [
+                1,
+                6
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null glob '*a*'",
+            "bindings": [
+                1,
+                "*a*"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null glob 'A*'",
+            "bindings": [
+                1,
+                "A*"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null glob 'Hell[*] ?orld[?]*'",
+            "bindings": [
+                1,
+                "Hell[*] ?orld[?]*"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null glob '*?'",
+            "bindings": [
+                1,
+                "*?"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null glob '[*]'",
+            "bindings": [
+                1,
+                "[*]"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null glob ''",
+            "bindings": [
+                1,
+                ""
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null glob '[?]*'",
+            "bindings": [
+                1,
+                "[?]*"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "not": false,
+            "or": true,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null glob '*\u00e9*'",
+            "bindings": [
+                1,
+                "*\u00e9*"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) not like '%a%'",
+            "bindings": [
+                0,
+                "%a%"
+            ],
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) not like 'A%'",
+            "bindings": [
+                0,
+                "A%"
+            ],
+            "ids": [
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) not like 'Hell* _orld?%'",
+            "bindings": [
+                0,
+                "Hell* _orld?%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) not like '%_'",
+            "bindings": [
+                0,
+                "%_"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) not like '[%]'",
+            "bindings": [
+                0,
+                "[%]"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) not like ''",
+            "bindings": [
+                0,
+                ""
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) not like '?%'",
+            "bindings": [
+                0,
+                "?%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) not like '%\u00e9%'",
+            "bindings": [
+                0,
+                "%\u00e9%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') not like '%a%'",
+            "bindings": [
+                0,
+                "%a%"
+            ],
+            "ids": [
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') not like 'A%'",
+            "bindings": [
+                0,
+                "A%"
+            ],
+            "ids": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') not like 'Hell* _orld?%'",
+            "bindings": [
+                0,
+                "Hell* _orld?%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') not like '%_'",
+            "bindings": [
+                0,
+                "%_"
+            ],
+            "ids": [
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') not like '[%]'",
+            "bindings": [
+                0,
+                "[%]"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') not like ''",
+            "bindings": [
+                0,
+                ""
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') not like '?%'",
+            "bindings": [
+                0,
+                "?%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') not like '%\u00e9%'",
+            "bindings": [
+                0,
+                "%\u00e9%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null not like '%a%'",
+            "bindings": [
+                0,
+                "%a%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null not like 'A%'",
+            "bindings": [
+                0,
+                "A%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null not like 'Hell* _orld?%'",
+            "bindings": [
+                0,
+                "Hell* _orld?%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null not like '%_'",
+            "bindings": [
+                0,
+                "%_"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null not like '[%]'",
+            "bindings": [
+                0,
+                "[%]"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null not like ''",
+            "bindings": [
+                0,
+                ""
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null not like '?%'",
+            "bindings": [
+                0,
+                "?%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null not like '%\u00e9%'",
+            "bindings": [
+                0,
+                "%\u00e9%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) not glob '*a*'",
+            "bindings": [
+                0,
+                "*a*"
+            ],
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) not glob 'A*'",
+            "bindings": [
+                0,
+                "A*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) not glob 'Hell[*] ?orld[?]*'",
+            "bindings": [
+                0,
+                "Hell[*] ?orld[?]*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) not glob '*?'",
+            "bindings": [
+                0,
+                "*?"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) not glob '[*]'",
+            "bindings": [
+                0,
+                "[*]"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) not glob ''",
+            "bindings": [
+                0,
+                ""
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) not glob '[?]*'",
+            "bindings": [
+                0,
+                "[?]*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" > 0 and lower(name) not glob '*\u00e9*'",
+            "bindings": [
+                0,
+                "*\u00e9*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') not glob '*a*'",
+            "bindings": [
+                0,
+                "*a*"
+            ],
+            "ids": [
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') not glob 'A*'",
+            "bindings": [
+                0,
+                "A*"
+            ],
+            "ids": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') not glob 'Hell[*] ?orld[?]*'",
+            "bindings": [
+                0,
+                "Hell[*] ?orld[?]*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') not glob '*?'",
+            "bindings": [
+                0,
+                "*?"
+            ],
+            "ids": [
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') not glob '[*]'",
+            "bindings": [
+                0,
+                "[*]"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') not glob ''",
+            "bindings": [
+                0,
+                ""
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') not glob '[?]*'",
+            "bindings": [
+                0,
+                "[?]*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" > 0 and coalesce(name, '') not glob '*\u00e9*'",
+            "bindings": [
+                0,
+                "*\u00e9*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null not glob '*a*'",
+            "bindings": [
+                0,
+                "*a*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null not glob 'A*'",
+            "bindings": [
+                0,
+                "A*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null not glob 'Hell[*] ?orld[?]*'",
+            "bindings": [
+                0,
+                "Hell[*] ?orld[?]*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null not glob '*?'",
+            "bindings": [
+                0,
+                "*?"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null not glob '[*]'",
+            "bindings": [
+                0,
+                "[*]"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null not glob ''",
+            "bindings": [
+                0,
+                ""
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null not glob '[?]*'",
+            "bindings": [
+                0,
+                "[?]*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": false,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" > 0 and name is not null not glob '*\u00e9*'",
+            "bindings": [
+                0,
+                "*\u00e9*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) not like '%a%'",
+            "bindings": [
+                1,
+                "%a%"
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) not like 'A%'",
+            "bindings": [
+                1,
+                "A%"
+            ],
+            "ids": [
+                1,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) not like 'Hell* _orld?%'",
+            "bindings": [
+                1,
+                "Hell* _orld?%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) not like '%_'",
+            "bindings": [
+                1,
+                "%_"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) not like '[%]'",
+            "bindings": [
+                1,
+                "[%]"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) not like ''",
+            "bindings": [
+                1,
+                ""
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) not like '?%'",
+            "bindings": [
+                1,
+                "?%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "lower(name)",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) not like '%\u00e9%'",
+            "bindings": [
+                1,
+                "%\u00e9%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') not like '%a%'",
+            "bindings": [
+                1,
+                "%a%"
+            ],
+            "ids": [
+                1,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') not like 'A%'",
+            "bindings": [
+                1,
+                "A%"
+            ],
+            "ids": [
+                1,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') not like 'Hell* _orld?%'",
+            "bindings": [
+                1,
+                "Hell* _orld?%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') not like '%_'",
+            "bindings": [
+                1,
+                "%_"
+            ],
+            "ids": [
+                1,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') not like '[%]'",
+            "bindings": [
+                1,
+                "[%]"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') not like ''",
+            "bindings": [
+                1,
+                ""
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') not like '?%'",
+            "bindings": [
+                1,
+                "?%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "coalesce(name, '')",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') not like '%\u00e9%'",
+            "bindings": [
+                1,
+                "%\u00e9%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null not like '%a%'",
+            "bindings": [
+                1,
+                "%a%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null not like 'A%'",
+            "bindings": [
+                1,
+                "A%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null not like 'Hell* _orld?%'",
+            "bindings": [
+                1,
+                "Hell* _orld?%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null not like '%_'",
+            "bindings": [
+                1,
+                "%_"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null not like '[%]'",
+            "bindings": [
+                1,
+                "[%]"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null not like ''",
+            "bindings": [
+                1,
+                ""
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null not like '?%'",
+            "bindings": [
+                1,
+                "?%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": false,
+            "column": "name is not null",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null not like '%\u00e9%'",
+            "bindings": [
+                1,
+                "%\u00e9%"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) not glob '*a*'",
+            "bindings": [
+                1,
+                "*a*"
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) not glob 'A*'",
+            "bindings": [
+                1,
+                "A*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) not glob 'Hell[*] ?orld[?]*'",
+            "bindings": [
+                1,
+                "Hell[*] ?orld[?]*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) not glob '*?'",
+            "bindings": [
+                1,
+                "*?"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) not glob '[*]'",
+            "bindings": [
+                1,
+                "[*]"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) not glob ''",
+            "bindings": [
+                1,
+                ""
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) not glob '[?]*'",
+            "bindings": [
+                1,
+                "[?]*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "lower(name)",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" = 1 or lower(name) not glob '*\u00e9*'",
+            "bindings": [
+                1,
+                "*\u00e9*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') not glob '*a*'",
+            "bindings": [
+                1,
+                "*a*"
+            ],
+            "ids": [
+                1,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') not glob 'A*'",
+            "bindings": [
+                1,
+                "A*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') not glob 'Hell[*] ?orld[?]*'",
+            "bindings": [
+                1,
+                "Hell[*] ?orld[?]*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') not glob '*?'",
+            "bindings": [
+                1,
+                "*?"
+            ],
+            "ids": [
+                1,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') not glob '[*]'",
+            "bindings": [
+                1,
+                "[*]"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') not glob ''",
+            "bindings": [
+                1,
+                ""
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') not glob '[?]*'",
+            "bindings": [
+                1,
+                "[?]*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "coalesce(name, '')",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" = 1 or coalesce(name, '') not glob '*\u00e9*'",
+            "bindings": [
+                1,
+                "*\u00e9*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "%a%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null not glob '*a*'",
+            "bindings": [
+                1,
+                "*a*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "A%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null not glob 'A*'",
+            "bindings": [
+                1,
+                "A*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "Hell* _orld?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null not glob 'Hell[*] ?orld[?]*'",
+            "bindings": [
+                1,
+                "Hell[*] ?orld[?]*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "%_",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null not glob '*?'",
+            "bindings": [
+                1,
+                "*?"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "[%]",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null not glob '[*]'",
+            "bindings": [
+                1,
+                "[*]"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null not glob ''",
+            "bindings": [
+                1,
+                ""
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "?%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null not glob '[?]*'",
+            "bindings": [
+                1,
+                "[?]*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        },
+        {
+            "kind": "model",
+            "not": true,
+            "or": true,
+            "sensitive": true,
+            "column": "name is not null",
+            "pattern": "%\u00e9%",
+            "sql": "select * from \"users\" where \"id\" = 1 or name is not null not glob '*\u00e9*'",
+            "bindings": [
+                1,
+                "*\u00e9*"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+            ]
+        }
+    ]
+}
