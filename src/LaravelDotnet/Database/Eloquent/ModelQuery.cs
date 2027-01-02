@@ -338,7 +338,7 @@ public partial class ModelQuery<T> where T : Model, new()
         if (perPage == 0) perPage = new T().PerPage;
         ArgumentOutOfRangeException.ThrowIfNegative(perPage);
         if (total < 0) throw new ArgumentOutOfRangeException(nameof(total));
-        ArgumentException.ThrowIfNullOrEmpty(pageName);
+        ArgumentNullException.ThrowIfNull(pageName);
         page = Math.Max(1, page);
         if (total is null)
         {
