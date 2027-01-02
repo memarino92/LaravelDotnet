@@ -2,21 +2,20 @@ using System.Globalization;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using LaravelDotnet.Support;
 
-namespace LaravelDotnet.Pagination;
+namespace LaravelDotnet.Support;
 
-internal static class CursorJson
+internal static partial class PhpJsonEncoding
 {
     private static readonly JsonSerializerOptions Options = new()
     {
         Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
         Converters = { new DoubleConverter(), new SingleConverter() },
     };
-    public static string Serialize(object value) => PhpJsonEncoding.Escape(Fluent.SerializeValue(value, Options));
+    public static string Serialize(object value) => Escape(Fluent.SerializeValue(value, Options));
     private static string Number(double value)
     {
-        if (!double.IsFinite(value)) throw new JsonException("Cursor numbers must be finite.");
+        if (!double.IsFinite(value)) throw new JsonException("JSON numbers must be finite.");
         var text = value.ToString("R", CultureInfo.InvariantCulture); var negative = text.StartsWith('-'); if (negative) text = text[1..];
         var exponent = text.IndexOf('E'); var power = exponent < 0 ? 0 : int.Parse(text.AsSpan(exponent + 1), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture);
         var mantissa = exponent < 0 ? text : text[..exponent]; var point = mantissa.IndexOf('.'); if (point < 0) point = mantissa.Length;

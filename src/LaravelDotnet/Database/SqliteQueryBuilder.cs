@@ -416,6 +416,7 @@ public sealed partial class SqliteQueryBuilder(string table)
             return $"{identifier} {condition}";
         }
         var sqlOperator = comparison == "<=>" ? "is" : comparison;
+        if (value is bool flag && column.Contains("->", StringComparison.Ordinal)) return $"{identifier} {sqlOperator} {(flag ? "true" : "false")}";
         return $"{identifier} {sqlOperator} {bind(value)}";
     }
 
@@ -1343,7 +1344,7 @@ public sealed partial class SqliteQueryBuilder(string table)
         CreateCommand(connection, transaction, ToSql());
 
     private string CompileWriteFilter() => limit.HasValue || joins.Count > 0
-        ? $" where rowid in ({CompileSelect(tableQualifier + ".rowid", includeOrdering: true)})"
+        ? $" where \"rowid\" in ({CompileSelect(tableQualifier + ".\"rowid\"", includeOrdering: true)})"
         : CompileFilter();
 
     public int Delete(DbConnection connection, object? id = null, DbTransaction? transaction = null)
@@ -1385,11 +1386,16 @@ public sealed partial class SqliteQueryBuilder(string table)
             AddParameter(command, name, amount.ToString("G29", System.Globalization.CultureInfo.InvariantCulture));
         }
         if (values is not null)
-        foreach (var (column, value) in values)
+        foreach (var (column, value, jsonPatch) in PrepareUpdateValues(values))
         {
             var name = FormattableString.Invariant($"@set{assignments.Count}");
-            assignments.Add($"{Wrap(column[(column.LastIndexOf('.') + 1)..])} = {name}");
-            AddParameter(command, name, value);
+            var field = Wrap(column[(column.LastIndexOf('.') + 1)..]);
+            if (value is SqlExpression expression && !jsonPatch) assignments.Add($"{field} = {expression.Sql}");
+            else
+            {
+                assignments.Add($"{field} = " + (jsonPatch ? $"json_patch(ifnull({field}, json('{{}}')), json({name}))" : name));
+                AddParameter(command, name, value);
+            }
         }
         command.CommandText = $"update {from} set {string.Join(", ", assignments)}{filter}";
         return ExecuteAffecting(command, connection);
