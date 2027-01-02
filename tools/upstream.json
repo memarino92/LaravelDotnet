@@ -3370,6 +3370,15 @@
         "Tests/Helper/TableStyleTest.php": "0ef09e555d142991432474436fa474d6b9b1cf3c84553bdebeedc179dfdda77e",
         "Tests/Helper/TableTest.php": "836c28e8d2b216761bc195cc5d86e783a0c2e15f68b65aa48859eb400338c58b"
       }
+    },
+    "console-tables": {
+      "dependency": "symfony-console",
+      "exporter": "export-console-tables.php",
+      "reference": true,
+      "referenceFramework": true,
+      "files": {
+        "Tests/Helper/TableTest.php": "836c28e8d2b216761bc195cc5d86e783a0c2e15f68b65aa48859eb400338c58b"
+      }
     }
   }
 }

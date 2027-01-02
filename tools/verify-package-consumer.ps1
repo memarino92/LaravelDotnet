@@ -180,6 +180,18 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         if (markupBuffer.ToString() != "\u001b[32mx\u001b[39m\n<info>raw</info>plain" || !ReferenceEquals(inner.Formatter, outer.Formatter)) throw new Exception("Packaged nested normal/raw/plain formatting changed.");
     }
     var formatter = new ConsoleFormatter(colorMode: ConsoleColorMode.Ansi4, supportsHyperlinks: false);
+    using (var tableRenderBuffer = new StringWriter { NewLine = "\n" })
+    {
+        var tableCommand = new Command(); tableCommand.SetOutput(tableRenderBuffer);
+        tableCommand.Table(new[] { "Name" }, new[] { new[] { "Ada" } }, "box");
+        if (tableRenderBuffer.ToString() != "┌──────┐\n│ Name │\n├──────┤\n│ Ada  │\n└──────┘\n") throw new Exception("Packaged command table rendering changed.");
+        tableRenderBuffer.GetStringBuilder().Clear();
+        using var tableRenderOutput = new OutputStyle(tableRenderBuffer) { Decorated = true };
+        var tableSections = new ConsoleSections(tableRenderOutput, () => 80); using var tableSection = tableSections.CreateSection();
+        var renderedTable = new ConsoleTable(tableSection).SetHeaders(new[] { "A" }).SetRows(new[] { new[] { "one" } });
+        renderedTable.Render(); renderedTable.AppendRow(new[] { "two" });
+        if (!tableSection.Content.Contains("two") || !tableRenderBuffer.ToString().Contains("\u001b[")) throw new Exception("Packaged section table appends changed.");
+    }
     var tableModelCellStyle = new ConsoleTableCellStyle(foreground: "red", alignment: ConsoleTableAlignment.Center, cellFormat: "[%s]");
     var tableModelCell = new ConsoleTableCell(12.5, rowSpan: 2, columnSpan: 3, style: tableModelCellStyle);
     if (tableModelCell.ToString() != "12.5" || tableModelCell.RowSpan != 2 || tableModelCell.ColumnSpan != 3 || !ReferenceEquals(tableModelCell.Style, tableModelCellStyle) || tableModelCellStyle.Padding != ConsoleTablePadding.Both) throw new Exception("Packaged table cell value, spans or alignment changed.");
