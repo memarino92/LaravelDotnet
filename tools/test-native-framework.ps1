@@ -100,6 +100,8 @@ $inventoryPhp
     $start.UseShellExecute = $false; $start.CreateNoWindow = $true
     $start.RedirectStandardOutput = $true; $start.RedirectStandardError = $true
     $start.WorkingDirectory = $reference
+    # Native tests that invoke bare "php" must use the same pinned runtime as PHPUnit.
+    $start.Environment['PATH'] = [IO.Path]::GetDirectoryName($start.FileName) + [IO.Path]::PathSeparator + $start.Environment['PATH']
     if ($spec.environment) {
         foreach ($entry in $spec.environment.GetEnumerator()) {
             if ($entry.Value -isnot [string]) { throw 'Native suite environment overrides must be strings.' }

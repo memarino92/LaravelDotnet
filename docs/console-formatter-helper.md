@@ -12,3 +12,5 @@ output.WriteLine(ConsoleFormatterHelper.FormatBlock(new[] { "Import failed", "In
 `Truncate(message, length, suffix = "...")` preserves the upstream boundary behavior: it returns the message unchanged only when `length - width(suffix)` is strictly greater than the message width. Otherwise it takes a prefix of up to `length` terminal columns and appends the suffix. The suffix is additional to that prefix width. Negative lengths use the underlying helper's suffix-relative substring semantics. Formatting tags remain part of the input string; this method does not strip markup before measuring or slicing it.
 
 The helper identifier is available as `ConsoleFormatterHelper.Name` (`"formatter"`). Fixtures compare both returned markup and decorated/plain rendering across escaping, trailing backslashes, empty arrays, Unicode clusters, wide characters, multiline messages and truncation boundaries. All nine original Symfony `FormatterHelperTest` methods run unchanged.
+
+For stateful session transcripts, see [process-debug formatting](console-debug-formatter.md).

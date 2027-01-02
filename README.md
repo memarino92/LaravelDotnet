@@ -51,6 +51,7 @@ Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post sl
 | [View messages](docs/console-view-messages.md) | Labeled messages, alerts, lists, two-column details and command component access |
 | [Component questions](docs/console-component-questions.md) | Styled stream prompts, defaults, retries, choices, secrets and host input integration |
 | [Terminal questions](docs/console-terminal-questions.md) | Completion editing, key replay, Unicode cursor movement, multiselect context and hidden input |
+| [Process-debug formatting](docs/console-debug-formatter.md) | Session borders, output/error transitions and result markup |
 | [Message formatting helper](docs/console-formatter-helper.md) | Section markup, escaped aligned blocks and width-aware truncation |
 | [Styled messages](docs/console-styled-messages.md) | Background and outlined blocks, headings, lists, prefixes and shared output spacing |
 | [Style-guide tables](docs/console-style-tables.md) | Themed table factories, horizontal tables, definition lists and section-aware output |
