@@ -3476,6 +3476,15 @@
         "symfony/console/Formatter/OutputFormatterStyle.php": "94ebd077bc6cd93771fdac9e63970d4fe37eb340392a89470f9fcc2d0c60c11c",
         "symfony/console/Output/AnsiColorMode.php": "f570bb139f2c4806905f092c50a583e748c744b99938d0c7af5967a9fe8ee574"
       }
+    },
+    "console-styled-messages": {
+      "dependency": "symfony-console",
+      "exporter": "export-console-styled-messages.php",
+      "reference": true,
+      "referenceFramework": true,
+      "files": {
+        "Tests/Style/SymfonyStyleTest.php": "f9d6040875139a77afdbca2d67987eea5108a4d5f3d4e24046787ffc8a3db671"
+      }
     }
   }
 }

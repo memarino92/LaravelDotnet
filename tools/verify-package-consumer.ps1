@@ -206,6 +206,13 @@ static async Task VerifyPackagedConsoleCommandsAsync()
     }
     if (ConsoleOutputWrapper.Wrap("one two", 3, "$1") != "one$1two" || ConsoleOutputWrapper.Wrap("日本語", 4) != "日本\n語") throw new Exception("Packaged output wrapping lost custom breaks or wide columns.");
     if (ConsoleOutputWrapper.Wrap("https://example.com/", 3) != "https://example.com/" || ConsoleOutputWrapper.Wrap(new byte[] { 0x61, 0xff, 0x62 }, 2) != "a�\nb") throw new Exception("Packaged output wrapping lost URL preservation or malformed UTF-8 replacement.");
+    using (var styledMessageBuffer = new StringWriter { NewLine = "\n" })
+    {
+        using var styledMessages = new OutputStyle(styledMessageBuffer, () => 40, windowsPlatform: false);
+        styledMessages.Title("Import"); styledMessages.Listing(new[] { "one", "two" }); styledMessages.Success("Done"); styledMessages.OutlineError("Retry");
+        var styledMessageText = styledMessageBuffer.ToString();
+        if (!styledMessageText.Contains("Import\n======\n") || !styledMessageText.Contains(" * one\n * two\n") || !styledMessageText.Contains("[OK] Done") || !styledMessageText.Contains("┌─ ❌ Error")) throw new Exception("Packaged styled messages lost headings, lists, background blocks or outlines.");
+    }
     using (var terminalQuestionBuffer = new StringWriter { NewLine = "\n" })
     using (var terminalQuestionKeys = new StringReader("ap\t\nF\t,A\t\nprivate\n"))
     {
