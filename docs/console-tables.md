@@ -25,6 +25,8 @@ table.Render();
 
 `SetRows` replaces rows, `AddRows` and `AddRow` append, and `SetRow` replaces a numeric or named row. Headers can contain multiple rows. Cells accept scalar or string-convertible values, markup, explicit line breaks, row spans, column spans and [cell styles](console-table-styles.md). Ordinary array values inside a cell are rejected.
 
+`Command.Table` also accepts `IArrayable` rows, including `Collection` and collections containing row collections. The helper converts the outer value once before enumerating rows; `Collection` exports its nested arrayable rows through its existing array conversion. Associative row and cell keys do not appear in the rendered table. Direct `ConsoleTable.SetRows` continues to accept row sequences.
+
 Named styles are `default`, `box`, `box-double`, `markdown`, `compact`, `borderless` and `symfony-style-guide`. `SetStyle` also accepts a `ConsoleTableStyle`; `SetColumnStyle` selects a style for one column. Named style definitions retain shared identity, matching the reference registry. Clone a style before changing it when changes should stay local. The command helper accepts typed column-style dictionaries or named column-style dictionaries.
 
 `SetColumnWidth` sets a minimum content width. `SetColumnWidths` replaces configured widths; `SetColumnMaxWidth` wraps content at a maximum width. Measurements use visible terminal columns, including wide characters and combining sequences. Formatting tags remain balanced across wrapped lines. Horizontal and vertical layouts are selected with `SetHorizontal` or `SetVertical`; titles use `SetHeaderTitle` and `SetFooterTitle`.

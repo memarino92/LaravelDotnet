@@ -186,6 +186,10 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         tableCommand.Table(new[] { "Name" }, new[] { new[] { "Ada" } }, "box");
         if (tableRenderBuffer.ToString() != "┌──────┐\n│ Name │\n├──────┤\n│ Ada  │\n└──────┘\n") throw new Exception("Packaged command table rendering changed.");
         tableRenderBuffer.GetStringBuilder().Clear();
+        var tableArrayableRows = new Collection(new Dictionary<string,object?> { ["person"] = new Collection(new Dictionary<string,object?> { ["name"] = "Ada" }) });
+        tableCommand.Table(new[] { "Name" }, tableArrayableRows, ConsoleTable.GetStyleDefinition("box").Clone(), new Dictionary<int,string>());
+        if (tableRenderBuffer.ToString() != "┌──────┐\n│ Name │\n├──────┤\n│ Ada  │\n└──────┘\n") throw new Exception("Packaged command table array conversion changed.");
+        tableRenderBuffer.GetStringBuilder().Clear();
         using var tableRenderOutput = new OutputStyle(tableRenderBuffer) { Decorated = true };
         var tableSections = new ConsoleSections(tableRenderOutput, () => 80); using var tableSection = tableSections.CreateSection();
         var renderedTable = new ConsoleTable(tableSection).SetHeaders(new[] { "A" }).SetRows(new[] { new[] { "one" } });

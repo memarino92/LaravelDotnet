@@ -482,7 +482,9 @@
       "symfony/console/Helper/TableCellStyle.php": "9855e258d3eb2f6f495b2bfbdc268b35f79ad281fc69aa820e29b3843a72c591",
       "symfony/console/Helper/TableSeparator.php": "f85de2feddc301ef6e36bac48f387e92fb4ee0523583371f7641d3936ee407a2",
       "laravel/framework/src/Illuminate/Console/Command.php": "ae08f9779c96b9c8d9bc3c81c14b7fbca440d318841f65d232d934f54eaacc3d",
-      "laravel/framework/src/Illuminate/Console/Concerns/InteractsWithIO.php": "a57c56a1c9ceb05ab5fef133438640fc94488c1105021f7874399f2b892fa795"
+      "laravel/framework/src/Illuminate/Console/Concerns/InteractsWithIO.php": "a57c56a1c9ceb05ab5fef133438640fc94488c1105021f7874399f2b892fa795",
+      "laravel/framework/src/Illuminate/Collections/Collection.php": "508332f2b85e553f4b1599a3fa3818b0a5a88e95d8faf070487675f72e08b199",
+      "laravel/framework/src/Illuminate/Contracts/Support/Arrayable.php": "118dd63e3c239eb4f078acdb9a5e1cce1119c51b30ddc30d210a31d43d549b01"
     },
     "assertionFreeCases": [
       "testDefaultColorsOpenedInStyledCellSpanningRows"
