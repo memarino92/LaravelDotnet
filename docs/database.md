@@ -677,3 +677,20 @@ var users = Model.Query<User>(connection).OrderByDesc(latestLogin).OrderBy("id")
 Ordering captures an independent SQL/binding snapshot. Clones retain their own order bindings; `Reorder` clears them; pagination counts omit them with the order clauses. Ordering added after a union belongs to the compound query. SQLite restricts compound ordering expressions to its output columns, so use a projected alias or wrap the union in `FromSub` when execution requires a scalar ordering expression. For cursor pagination, project the computed value under an alias and order by that alias so the cursor can read it from each row.
 
 The `subquery-ordering` fixture expands the pinned `DatabaseQueryBuilderTest::testOrderBySubQueries` into SQLite-compatible builder, callback and model sources, correlated latest-login queries, bound filters, nested sources, both directions and the descending helper. SQL, bindings, selected IDs and pagination counts are checked against native Laravel.
+
+
+### Subquery and expression projections
+
+`SelectSub(source, alias)` appends a scalar projection. A raw query accepts another raw builder or a callback configuring a fresh tableless builder. A typed model query additionally accepts another model query, applying its read preparation and scopes through `ToBase`. Model queries expose fluent `Select`, `AddSelect`, `SelectRaw` and `SelectExpression` methods alongside `SelectSub`.
+
+```csharp
+var posts = Model.Query<Post>(connection).Select("id", "title")
+    .SelectSub(q => q.Select("content"), "foo")
+    .SelectExpression("1 + 1", "expr").Get();
+```
+
+The tableless `select content` in this example reads the outer row's content, matching Laravel's integration test. A source with its own `From` can instead select from another table or use correlated predicates. Sources capture independent SQL/binding snapshots, including bound literals and unions. Call `Select` first when retaining base columns; `SelectSub` alone projects only the subquery. Replacing the selection clears previous selection bindings. `Select()` restores `*`, and `AddSelect` appends columns without removing existing projections.
+
+`SelectExpression` accepts a trusted SQL string or `SqlExpression`, wraps it in parentheses and assigns the supplied alias. Use `SelectRaw(sql, values)` or a bound `SelectSub` source for parameterized values.
+
+The `subquery-projections` reference fixture expands pinned integration cases `testSelectWithSubQuery`/`testAddSelectWithSubQuery` and unit cases `testSubSelect`, `testSubSelectResetBindings` and `testSelectExpression`. It checks native SQL, positional bindings and raw/model attributes for correlated, bound, union and tableless sources with appended or replaced projections.
