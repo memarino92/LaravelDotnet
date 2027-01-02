@@ -1,0 +1,3945 @@
+{
+    "reference": "Pinned QuestionHelper::autocomplete replay; original key tapes and comma provider; terminal-mode commands substituted only.",
+    "cases": [
+        {
+            "question": "Bundle",
+            "input": "Acm\nAcs\tTest\n\n\u001b[A\u001b[A\u001b[A\n\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\tTest\n\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\nF\u2b50\t\u2b50\t\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle",
+                "F\u2b50Y"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "testAskWithAutocomplete",
+            "result": "AcmeDemoBundle",
+            "error": null,
+            "calls": [
+                "",
+                "A",
+                "Ac",
+                "Acm",
+                "AcmeDemoBundle"
+            ],
+            "output": "A\u001b[K\u001b7cmeDemoBundle\u001b8c\u001b[K\u001b7meDemoBundle\u001b8m\u001b[K\u001b7eDemoBundle\u001b8eDemoBundle\n",
+            "remaining": "Acs\tTest\n\n\u001b[A\u001b[A\u001b[A\n\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\tTest\n\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\nF\u2b50\t\u2b50\t\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "Acm\nAcs\tTest\n\n\u001b[A\u001b[A\u001b[A\n\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\tTest\n\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\nF\u2b50\t\u2b50\t\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle",
+                "F\u2b50Y"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "testAskWithAutocomplete",
+            "result": "AcmeDemoBundle",
+            "error": null,
+            "calls": [
+                "",
+                "A",
+                "Ac",
+                "Acm",
+                "AcmeDemoBundle"
+            ],
+            "output": "A\u001b[K\u001b7\u001b[30;47mcmeDemoBundle\u001b[39;49m\u001b8c\u001b[K\u001b7\u001b[30;47mmeDemoBundle\u001b[39;49m\u001b8m\u001b[K\u001b7\u001b[30;47meDemoBundle\u001b[39;49m\u001b8eDemoBundle\n",
+            "remaining": "Acs\tTest\n\n\u001b[A\u001b[A\u001b[A\n\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\tTest\n\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\nF\u2b50\t\u2b50\t\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "Acs\tTest\n\n\u001b[A\u001b[A\u001b[A\n\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\tTest\n\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\nF\u2b50\t\u2b50\t\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle",
+                "F\u2b50Y"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "testAskWithAutocomplete",
+            "result": "AsseticBundleTest",
+            "error": null,
+            "calls": [
+                "",
+                "A",
+                "Ac",
+                "As",
+                "AsseticBundle",
+                "AsseticBundleT",
+                "AsseticBundleTe",
+                "AsseticBundleTes",
+                "AsseticBundleTest"
+            ],
+            "output": "A\u001b[K\u001b7cmeDemoBundle\u001b8c\u001b[K\u001b7meDemoBundle\u001b8\u001b[K\u001b[1D\u001b[Ks\u001b[K\u001b7seticBundle\u001b8seticBundleT\u001b[Ke\u001b[Ks\u001b[Kt\u001b[K\n",
+            "remaining": "\n\u001b[A\u001b[A\u001b[A\n\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\tTest\n\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\nF\u2b50\t\u2b50\t\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "Acs\tTest\n\n\u001b[A\u001b[A\u001b[A\n\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\tTest\n\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\nF\u2b50\t\u2b50\t\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle",
+                "F\u2b50Y"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "testAskWithAutocomplete",
+            "result": "AsseticBundleTest",
+            "error": null,
+            "calls": [
+                "",
+                "A",
+                "Ac",
+                "As",
+                "AsseticBundle",
+                "AsseticBundleT",
+                "AsseticBundleTe",
+                "AsseticBundleTes",
+                "AsseticBundleTest"
+            ],
+            "output": "A\u001b[K\u001b7\u001b[30;47mcmeDemoBundle\u001b[39;49m\u001b8c\u001b[K\u001b7\u001b[30;47mmeDemoBundle\u001b[39;49m\u001b8\u001b[K\u001b[1D\u001b[Ks\u001b[K\u001b7\u001b[30;47mseticBundle\u001b[39;49m\u001b8seticBundleT\u001b[Ke\u001b[Ks\u001b[Kt\u001b[K\n",
+            "remaining": "\n\u001b[A\u001b[A\u001b[A\n\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\tTest\n\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\nF\u2b50\t\u2b50\t\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "\n\u001b[A\u001b[A\u001b[A\n\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\tTest\n\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\nF\u2b50\t\u2b50\t\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle",
+                "F\u2b50Y"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "testAskWithAutocomplete",
+            "result": "",
+            "error": null,
+            "calls": [
+                ""
+            ],
+            "output": "\n",
+            "remaining": "\u001b[A\u001b[A\u001b[A\n\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\tTest\n\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\nF\u2b50\t\u2b50\t\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "\n\u001b[A\u001b[A\u001b[A\n\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\tTest\n\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\nF\u2b50\t\u2b50\t\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle",
+                "F\u2b50Y"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "testAskWithAutocomplete",
+            "result": "",
+            "error": null,
+            "calls": [
+                ""
+            ],
+            "output": "\n",
+            "remaining": "\u001b[A\u001b[A\u001b[A\n\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\tTest\n\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\nF\u2b50\t\u2b50\t\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "\u001b[A\u001b[A\u001b[A\n\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\tTest\n\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\nF\u2b50\t\u2b50\t\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle",
+                "F\u2b50Y"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "testAskWithAutocomplete",
+            "result": "SecurityBundle",
+            "error": null,
+            "calls": [
+                "",
+                "SecurityBundle"
+            ],
+            "output": "\u001b[K\u001b7F\u2b50Y\u001b8\u001b[K\u001b7FooBundle\u001b8\u001b[K\u001b7SecurityBundle\u001b8SecurityBundle\n",
+            "remaining": "\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\tTest\n\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\nF\u2b50\t\u2b50\t\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "\u001b[A\u001b[A\u001b[A\n\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\tTest\n\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\nF\u2b50\t\u2b50\t\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle",
+                "F\u2b50Y"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "testAskWithAutocomplete",
+            "result": "SecurityBundle",
+            "error": null,
+            "calls": [
+                "",
+                "SecurityBundle"
+            ],
+            "output": "\u001b[K\u001b7\u001b[30;47mF\u2b50Y\u001b[39;49m\u001b8\u001b[K\u001b7\u001b[30;47mFooBundle\u001b[39;49m\u001b8\u001b[K\u001b7\u001b[30;47mSecurityBundle\u001b[39;49m\u001b8SecurityBundle\n",
+            "remaining": "\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\tTest\n\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\nF\u2b50\t\u2b50\t\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\tTest\n\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\nF\u2b50\t\u2b50\t\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle",
+                "F\u2b50Y"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "testAskWithAutocomplete",
+            "result": "FooBundleTest",
+            "error": null,
+            "calls": [
+                "",
+                "FooBundle",
+                "FooBundleT",
+                "FooBundleTe",
+                "FooBundleTes",
+                "FooBundleTest"
+            ],
+            "output": "\u001b[K\u001b7F\u2b50Y\u001b8\u001b[K\u001b7FooBundle\u001b8\u001b[K\u001b7SecurityBundle\u001b8\u001b[K\u001b7AsseticBundle\u001b8\u001b[K\u001b7AcmeDemoBundle\u001b8\u001b[K\u001b7F\u2b50Y\u001b8\u001b[K\u001b7FooBundle\u001b8FooBundleT\u001b[Ke\u001b[Ks\u001b[Kt\u001b[K\n",
+            "remaining": "\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\nF\u2b50\t\u2b50\t\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\tTest\n\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\nF\u2b50\t\u2b50\t\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle",
+                "F\u2b50Y"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "testAskWithAutocomplete",
+            "result": "FooBundleTest",
+            "error": null,
+            "calls": [
+                "",
+                "FooBundle",
+                "FooBundleT",
+                "FooBundleTe",
+                "FooBundleTes",
+                "FooBundleTest"
+            ],
+            "output": "\u001b[K\u001b7\u001b[30;47mF\u2b50Y\u001b[39;49m\u001b8\u001b[K\u001b7\u001b[30;47mFooBundle\u001b[39;49m\u001b8\u001b[K\u001b7\u001b[30;47mSecurityBundle\u001b[39;49m\u001b8\u001b[K\u001b7\u001b[30;47mAsseticBundle\u001b[39;49m\u001b8\u001b[K\u001b7\u001b[30;47mAcmeDemoBundle\u001b[39;49m\u001b8\u001b[K\u001b7\u001b[30;47mF\u2b50Y\u001b[39;49m\u001b8\u001b[K\u001b7\u001b[30;47mFooBundle\u001b[39;49m\u001b8FooBundleT\u001b[Ke\u001b[Ks\u001b[Kt\u001b[K\n",
+            "remaining": "\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\nF\u2b50\t\u2b50\t\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\nF\u2b50\t\u2b50\t\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle",
+                "F\u2b50Y"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "testAskWithAutocomplete",
+            "result": "AcmeDemoBundle",
+            "error": null,
+            "calls": [
+                "",
+                "AcmeDemoBundle"
+            ],
+            "output": "\u001b[K\u001b7AcmeDemoBundle\u001b8AcmeDemoBundle\n",
+            "remaining": "S\u001b[B\u001b[B\nF00oo\t\nF\u2b50\t\u2b50\t\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\nF\u2b50\t\u2b50\t\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle",
+                "F\u2b50Y"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "testAskWithAutocomplete",
+            "result": "AcmeDemoBundle",
+            "error": null,
+            "calls": [
+                "",
+                "AcmeDemoBundle"
+            ],
+            "output": "\u001b[K\u001b7\u001b[30;47mAcmeDemoBundle\u001b[39;49m\u001b8AcmeDemoBundle\n",
+            "remaining": "S\u001b[B\u001b[B\nF00oo\t\nF\u2b50\t\u2b50\t\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "S\u001b[B\u001b[B\nF00oo\t\nF\u2b50\t\u2b50\t\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle",
+                "F\u2b50Y"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "testAskWithAutocomplete",
+            "result": "AsseticBundle",
+            "error": null,
+            "calls": [
+                "",
+                "S",
+                "S",
+                "AsseticBundle"
+            ],
+            "output": "S\u001b[K\u001b7ecurityBundle\u001b8\u001b[K\u001b[1D\u001b[K\u001b[K\u001b7AcmeDemoBundle\u001b8\u001b[K\u001b7AsseticBundle\u001b8AsseticBundle\n",
+            "remaining": "F00oo\t\nF\u2b50\t\u2b50\t\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "S\u001b[B\u001b[B\nF00oo\t\nF\u2b50\t\u2b50\t\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle",
+                "F\u2b50Y"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "testAskWithAutocomplete",
+            "result": "AsseticBundle",
+            "error": null,
+            "calls": [
+                "",
+                "S",
+                "S",
+                "AsseticBundle"
+            ],
+            "output": "S\u001b[K\u001b7\u001b[30;47mecurityBundle\u001b[39;49m\u001b8\u001b[K\u001b[1D\u001b[K\u001b[K\u001b7\u001b[30;47mAcmeDemoBundle\u001b[39;49m\u001b8\u001b[K\u001b7\u001b[30;47mAsseticBundle\u001b[39;49m\u001b8AsseticBundle\n",
+            "remaining": "F00oo\t\nF\u2b50\t\u2b50\t\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "F00oo\t\nF\u2b50\t\u2b50\t\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle",
+                "F\u2b50Y"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "testAskWithAutocomplete",
+            "result": "FooBundle",
+            "error": null,
+            "calls": [
+                "",
+                "F",
+                "F0",
+                "F00",
+                "Fo",
+                "Foo",
+                "FooBundle"
+            ],
+            "output": "F\u001b[K\u001b7ooBundle\u001b80\u001b[K0\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[Ko\u001b[K\u001b7oBundle\u001b8o\u001b[K\u001b7Bundle\u001b8Bundle\n",
+            "remaining": "F\u2b50\t\u2b50\t\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "F00oo\t\nF\u2b50\t\u2b50\t\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle",
+                "F\u2b50Y"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "testAskWithAutocomplete",
+            "result": "FooBundle",
+            "error": null,
+            "calls": [
+                "",
+                "F",
+                "F0",
+                "F00",
+                "Fo",
+                "Foo",
+                "FooBundle"
+            ],
+            "output": "F\u001b[K\u001b7\u001b[30;47mooBundle\u001b[39;49m\u001b80\u001b[K0\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[Ko\u001b[K\u001b7\u001b[30;47moBundle\u001b[39;49m\u001b8o\u001b[K\u001b7\u001b[30;47mBundle\u001b[39;49m\u001b8Bundle\n",
+            "remaining": "F\u2b50\t\u2b50\t\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "F\u2b50\t\u2b50\t\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle",
+                "F\u2b50Y"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "testAskWithAutocomplete",
+            "result": "F\u2b50Y",
+            "error": null,
+            "calls": [
+                "",
+                "F",
+                "F\u2b50",
+                "F\u2b50Y",
+                "F\u2b50",
+                "F\u2b50Y"
+            ],
+            "output": "F\u001b[K\u001b7ooBundle\u001b8\u2b50\u001b[K\u001b7Y\u001b8Y\u001b[1D\u001b[K\u001b[2D\u001b[K\u2b50\u001b[K\u001b7Y\u001b8Y\n",
+            "remaining": ""
+        },
+        {
+            "question": "Bundle",
+            "input": "F\u2b50\t\u2b50\t\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle",
+                "F\u2b50Y"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "testAskWithAutocomplete",
+            "result": "F\u2b50Y",
+            "error": null,
+            "calls": [
+                "",
+                "F",
+                "F\u2b50",
+                "F\u2b50Y",
+                "F\u2b50",
+                "F\u2b50Y"
+            ],
+            "output": "F\u001b[K\u001b7\u001b[30;47mooBundle\u001b[39;49m\u001b8\u2b50\u001b[K\u001b7\u001b[30;47mY\u001b[39;49m\u001b8Y\u001b[1D\u001b[K\u001b[2D\u001b[K\u2b50\u001b[K\u001b7\u001b[30;47mY\u001b[39;49m\u001b8Y\n",
+            "remaining": ""
+        },
+        {
+            "question": "Bundle",
+            "input": "Zzz\u001b[3~\nZzz\u001b[5~\nZzz\u001b[1;5D\n\u001b[200~pasted\u001b[201~\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "testAskWithAutocompleteIgnoresParameterizedEscapeSequences",
+            "result": "Zzz",
+            "error": null,
+            "calls": [
+                "",
+                "Z",
+                "Zz",
+                "Zzz"
+            ],
+            "output": "Z\u001b[Kz\u001b[Kz\u001b[K\u001b[K\n",
+            "remaining": "Zzz\u001b[5~\nZzz\u001b[1;5D\n\u001b[200~pasted\u001b[201~\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "Zzz\u001b[3~\nZzz\u001b[5~\nZzz\u001b[1;5D\n\u001b[200~pasted\u001b[201~\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "testAskWithAutocompleteIgnoresParameterizedEscapeSequences",
+            "result": "Zzz",
+            "error": null,
+            "calls": [
+                "",
+                "Z",
+                "Zz",
+                "Zzz"
+            ],
+            "output": "Z\u001b[Kz\u001b[Kz\u001b[K\u001b[K\n",
+            "remaining": "Zzz\u001b[5~\nZzz\u001b[1;5D\n\u001b[200~pasted\u001b[201~\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "Zzz\u001b[5~\nZzz\u001b[1;5D\n\u001b[200~pasted\u001b[201~\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "testAskWithAutocompleteIgnoresParameterizedEscapeSequences",
+            "result": "Zzz",
+            "error": null,
+            "calls": [
+                "",
+                "Z",
+                "Zz",
+                "Zzz"
+            ],
+            "output": "Z\u001b[Kz\u001b[Kz\u001b[K\u001b[K\n",
+            "remaining": "Zzz\u001b[1;5D\n\u001b[200~pasted\u001b[201~\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "Zzz\u001b[5~\nZzz\u001b[1;5D\n\u001b[200~pasted\u001b[201~\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "testAskWithAutocompleteIgnoresParameterizedEscapeSequences",
+            "result": "Zzz",
+            "error": null,
+            "calls": [
+                "",
+                "Z",
+                "Zz",
+                "Zzz"
+            ],
+            "output": "Z\u001b[Kz\u001b[Kz\u001b[K\u001b[K\n",
+            "remaining": "Zzz\u001b[1;5D\n\u001b[200~pasted\u001b[201~\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "Zzz\u001b[1;5D\n\u001b[200~pasted\u001b[201~\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "testAskWithAutocompleteIgnoresParameterizedEscapeSequences",
+            "result": "Zzz",
+            "error": null,
+            "calls": [
+                "",
+                "Z",
+                "Zz",
+                "Zzz"
+            ],
+            "output": "Z\u001b[Kz\u001b[Kz\u001b[K\u001b[K\n",
+            "remaining": "\u001b[200~pasted\u001b[201~\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "Zzz\u001b[1;5D\n\u001b[200~pasted\u001b[201~\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "testAskWithAutocompleteIgnoresParameterizedEscapeSequences",
+            "result": "Zzz",
+            "error": null,
+            "calls": [
+                "",
+                "Z",
+                "Zz",
+                "Zzz"
+            ],
+            "output": "Z\u001b[Kz\u001b[Kz\u001b[K\u001b[K\n",
+            "remaining": "\u001b[200~pasted\u001b[201~\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "\u001b[200~pasted\u001b[201~\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "testAskWithAutocompleteIgnoresParameterizedEscapeSequences",
+            "result": "pasted",
+            "error": null,
+            "calls": [
+                "",
+                "p",
+                "pa",
+                "pas",
+                "past",
+                "paste",
+                "pasted"
+            ],
+            "output": "\u001b[Kp\u001b[Ka\u001b[Ks\u001b[Kt\u001b[Ke\u001b[Kd\u001b[K\u001b[K\n",
+            "remaining": ""
+        },
+        {
+            "question": "Bundle",
+            "input": "\u001b[200~pasted\u001b[201~\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "testAskWithAutocompleteIgnoresParameterizedEscapeSequences",
+            "result": "pasted",
+            "error": null,
+            "calls": [
+                "",
+                "p",
+                "pa",
+                "pas",
+                "past",
+                "paste",
+                "pasted"
+            ],
+            "output": "\u001b[Kp\u001b[Ka\u001b[Ks\u001b[Kt\u001b[Ke\u001b[Kd\u001b[K\u001b[K\n",
+            "remaining": ""
+        },
+        {
+            "question": "Bundle",
+            "input": "Acm\nAcs\tTest\n\n\u001b[A\u001b[A\n\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\tTest\n\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\n",
+            "values": [
+                "AcmeDemoBundle ",
+                "AsseticBundle",
+                " SecurityBundle ",
+                "FooBundle"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "testAskWithAutocompleteTrimmable",
+            "result": "AcmeDemoBundle ",
+            "error": null,
+            "calls": [
+                "",
+                "A",
+                "Ac",
+                "Acm",
+                "AcmeDemoBundle "
+            ],
+            "output": "A\u001b[K\u001b7cmeDemoBundle \u001b8c\u001b[K\u001b7meDemoBundle \u001b8m\u001b[K\u001b7eDemoBundle \u001b8eDemoBundle \n",
+            "remaining": "Acs\tTest\n\n\u001b[A\u001b[A\n\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\tTest\n\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "Acm\nAcs\tTest\n\n\u001b[A\u001b[A\n\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\tTest\n\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\n",
+            "values": [
+                "AcmeDemoBundle ",
+                "AsseticBundle",
+                " SecurityBundle ",
+                "FooBundle"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "testAskWithAutocompleteTrimmable",
+            "result": "AcmeDemoBundle ",
+            "error": null,
+            "calls": [
+                "",
+                "A",
+                "Ac",
+                "Acm",
+                "AcmeDemoBundle "
+            ],
+            "output": "A\u001b[K\u001b7\u001b[30;47mcmeDemoBundle \u001b[39;49m\u001b8c\u001b[K\u001b7\u001b[30;47mmeDemoBundle \u001b[39;49m\u001b8m\u001b[K\u001b7\u001b[30;47meDemoBundle \u001b[39;49m\u001b8eDemoBundle \n",
+            "remaining": "Acs\tTest\n\n\u001b[A\u001b[A\n\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\tTest\n\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "Acs\tTest\n\n\u001b[A\u001b[A\n\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\tTest\n\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\n",
+            "values": [
+                "AcmeDemoBundle ",
+                "AsseticBundle",
+                " SecurityBundle ",
+                "FooBundle"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "testAskWithAutocompleteTrimmable",
+            "result": "AsseticBundleTest",
+            "error": null,
+            "calls": [
+                "",
+                "A",
+                "Ac",
+                "As",
+                "AsseticBundle",
+                "AsseticBundleT",
+                "AsseticBundleTe",
+                "AsseticBundleTes",
+                "AsseticBundleTest"
+            ],
+            "output": "A\u001b[K\u001b7cmeDemoBundle \u001b8c\u001b[K\u001b7meDemoBundle \u001b8\u001b[K\u001b[1D\u001b[Ks\u001b[K\u001b7seticBundle\u001b8seticBundleT\u001b[Ke\u001b[Ks\u001b[Kt\u001b[K\n",
+            "remaining": "\n\u001b[A\u001b[A\n\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\tTest\n\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "Acs\tTest\n\n\u001b[A\u001b[A\n\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\tTest\n\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\n",
+            "values": [
+                "AcmeDemoBundle ",
+                "AsseticBundle",
+                " SecurityBundle ",
+                "FooBundle"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "testAskWithAutocompleteTrimmable",
+            "result": "AsseticBundleTest",
+            "error": null,
+            "calls": [
+                "",
+                "A",
+                "Ac",
+                "As",
+                "AsseticBundle",
+                "AsseticBundleT",
+                "AsseticBundleTe",
+                "AsseticBundleTes",
+                "AsseticBundleTest"
+            ],
+            "output": "A\u001b[K\u001b7\u001b[30;47mcmeDemoBundle \u001b[39;49m\u001b8c\u001b[K\u001b7\u001b[30;47mmeDemoBundle \u001b[39;49m\u001b8\u001b[K\u001b[1D\u001b[Ks\u001b[K\u001b7\u001b[30;47mseticBundle\u001b[39;49m\u001b8seticBundleT\u001b[Ke\u001b[Ks\u001b[Kt\u001b[K\n",
+            "remaining": "\n\u001b[A\u001b[A\n\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\tTest\n\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "\n\u001b[A\u001b[A\n\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\tTest\n\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\n",
+            "values": [
+                "AcmeDemoBundle ",
+                "AsseticBundle",
+                " SecurityBundle ",
+                "FooBundle"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "testAskWithAutocompleteTrimmable",
+            "result": "",
+            "error": null,
+            "calls": [
+                ""
+            ],
+            "output": "\n",
+            "remaining": "\u001b[A\u001b[A\n\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\tTest\n\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "\n\u001b[A\u001b[A\n\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\tTest\n\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\n",
+            "values": [
+                "AcmeDemoBundle ",
+                "AsseticBundle",
+                " SecurityBundle ",
+                "FooBundle"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "testAskWithAutocompleteTrimmable",
+            "result": "",
+            "error": null,
+            "calls": [
+                ""
+            ],
+            "output": "\n",
+            "remaining": "\u001b[A\u001b[A\n\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\tTest\n\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "\u001b[A\u001b[A\n\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\tTest\n\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\n",
+            "values": [
+                "AcmeDemoBundle ",
+                "AsseticBundle",
+                " SecurityBundle ",
+                "FooBundle"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "testAskWithAutocompleteTrimmable",
+            "result": " SecurityBundle ",
+            "error": null,
+            "calls": [
+                "",
+                " SecurityBundle "
+            ],
+            "output": "\u001b[K\u001b7FooBundle\u001b8\u001b[K\u001b7 SecurityBundle \u001b8 SecurityBundle \n",
+            "remaining": "\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\tTest\n\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "\u001b[A\u001b[A\n\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\tTest\n\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\n",
+            "values": [
+                "AcmeDemoBundle ",
+                "AsseticBundle",
+                " SecurityBundle ",
+                "FooBundle"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "testAskWithAutocompleteTrimmable",
+            "result": " SecurityBundle ",
+            "error": null,
+            "calls": [
+                "",
+                " SecurityBundle "
+            ],
+            "output": "\u001b[K\u001b7\u001b[30;47mFooBundle\u001b[39;49m\u001b8\u001b[K\u001b7\u001b[30;47m SecurityBundle \u001b[39;49m\u001b8 SecurityBundle \n",
+            "remaining": "\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\tTest\n\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\tTest\n\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\n",
+            "values": [
+                "AcmeDemoBundle ",
+                "AsseticBundle",
+                " SecurityBundle ",
+                "FooBundle"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "testAskWithAutocompleteTrimmable",
+            "result": "FooBundleTest",
+            "error": null,
+            "calls": [
+                "",
+                "FooBundle",
+                "FooBundleT",
+                "FooBundleTe",
+                "FooBundleTes",
+                "FooBundleTest"
+            ],
+            "output": "\u001b[K\u001b7FooBundle\u001b8\u001b[K\u001b7 SecurityBundle \u001b8\u001b[K\u001b7AsseticBundle\u001b8\u001b[K\u001b7AcmeDemoBundle \u001b8\u001b[K\u001b7FooBundle\u001b8FooBundleT\u001b[Ke\u001b[Ks\u001b[Kt\u001b[K\n",
+            "remaining": "\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\tTest\n\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\n",
+            "values": [
+                "AcmeDemoBundle ",
+                "AsseticBundle",
+                " SecurityBundle ",
+                "FooBundle"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "testAskWithAutocompleteTrimmable",
+            "result": "FooBundleTest",
+            "error": null,
+            "calls": [
+                "",
+                "FooBundle",
+                "FooBundleT",
+                "FooBundleTe",
+                "FooBundleTes",
+                "FooBundleTest"
+            ],
+            "output": "\u001b[K\u001b7\u001b[30;47mFooBundle\u001b[39;49m\u001b8\u001b[K\u001b7\u001b[30;47m SecurityBundle \u001b[39;49m\u001b8\u001b[K\u001b7\u001b[30;47mAsseticBundle\u001b[39;49m\u001b8\u001b[K\u001b7\u001b[30;47mAcmeDemoBundle \u001b[39;49m\u001b8\u001b[K\u001b7\u001b[30;47mFooBundle\u001b[39;49m\u001b8FooBundleT\u001b[Ke\u001b[Ks\u001b[Kt\u001b[K\n",
+            "remaining": "\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\n",
+            "values": [
+                "AcmeDemoBundle ",
+                "AsseticBundle",
+                " SecurityBundle ",
+                "FooBundle"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "testAskWithAutocompleteTrimmable",
+            "result": "AcmeDemoBundle ",
+            "error": null,
+            "calls": [
+                "",
+                "AcmeDemoBundle "
+            ],
+            "output": "\u001b[K\u001b7AcmeDemoBundle \u001b8AcmeDemoBundle \n",
+            "remaining": "S\u001b[B\u001b[B\nF00oo\t\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "\u001b[B\nS\u001b[B\u001b[B\nF00oo\t\n",
+            "values": [
+                "AcmeDemoBundle ",
+                "AsseticBundle",
+                " SecurityBundle ",
+                "FooBundle"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "testAskWithAutocompleteTrimmable",
+            "result": "AcmeDemoBundle ",
+            "error": null,
+            "calls": [
+                "",
+                "AcmeDemoBundle "
+            ],
+            "output": "\u001b[K\u001b7\u001b[30;47mAcmeDemoBundle \u001b[39;49m\u001b8AcmeDemoBundle \n",
+            "remaining": "S\u001b[B\u001b[B\nF00oo\t\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "S\u001b[B\u001b[B\nF00oo\t\n",
+            "values": [
+                "AcmeDemoBundle ",
+                "AsseticBundle",
+                " SecurityBundle ",
+                "FooBundle"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "testAskWithAutocompleteTrimmable",
+            "result": "AsseticBundle",
+            "error": null,
+            "calls": [
+                "",
+                "S",
+                "S",
+                "",
+                "AsseticBundle"
+            ],
+            "output": "S\u001b[K\u001b[1D\u001b[K\u001b[K\u001b[K\u001b7AcmeDemoBundle \u001b8\u001b[K\u001b7AsseticBundle\u001b8AsseticBundle\n",
+            "remaining": "F00oo\t\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "S\u001b[B\u001b[B\nF00oo\t\n",
+            "values": [
+                "AcmeDemoBundle ",
+                "AsseticBundle",
+                " SecurityBundle ",
+                "FooBundle"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "testAskWithAutocompleteTrimmable",
+            "result": "AsseticBundle",
+            "error": null,
+            "calls": [
+                "",
+                "S",
+                "S",
+                "",
+                "AsseticBundle"
+            ],
+            "output": "S\u001b[K\u001b[1D\u001b[K\u001b[K\u001b[K\u001b7\u001b[30;47mAcmeDemoBundle \u001b[39;49m\u001b8\u001b[K\u001b7\u001b[30;47mAsseticBundle\u001b[39;49m\u001b8AsseticBundle\n",
+            "remaining": "F00oo\t\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "F00oo\t\n",
+            "values": [
+                "AcmeDemoBundle ",
+                "AsseticBundle",
+                " SecurityBundle ",
+                "FooBundle"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "testAskWithAutocompleteTrimmable",
+            "result": "FooBundle",
+            "error": null,
+            "calls": [
+                "",
+                "F",
+                "F0",
+                "F00",
+                "Fo",
+                "Foo",
+                "FooBundle"
+            ],
+            "output": "F\u001b[K\u001b7ooBundle\u001b80\u001b[K0\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[Ko\u001b[K\u001b7oBundle\u001b8o\u001b[K\u001b7Bundle\u001b8Bundle\n",
+            "remaining": ""
+        },
+        {
+            "question": "Bundle",
+            "input": "F00oo\t\n",
+            "values": [
+                "AcmeDemoBundle ",
+                "AsseticBundle",
+                " SecurityBundle ",
+                "FooBundle"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "testAskWithAutocompleteTrimmable",
+            "result": "FooBundle",
+            "error": null,
+            "calls": [
+                "",
+                "F",
+                "F0",
+                "F00",
+                "Fo",
+                "Foo",
+                "FooBundle"
+            ],
+            "output": "F\u001b[K\u001b7\u001b[30;47mooBundle\u001b[39;49m\u001b80\u001b[K0\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[Ko\u001b[K\u001b7\u001b[30;47moBundle\u001b[39;49m\u001b8o\u001b[K\u001b7\u001b[30;47mBundle\u001b[39;49m\u001b8Bundle\n",
+            "remaining": ""
+        },
+        {
+            "question": "Bundle",
+            "input": "\u001b[A\u001b[A\n\u001b[B\u001b[B\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": false,
+            "source": "testAskWithAutocompleteWithNonSequentialKeys",
+            "result": "AcmeDemoBundle",
+            "error": null,
+            "calls": [
+                "",
+                "AcmeDemoBundle"
+            ],
+            "output": "\u001b[K\u001b7AsseticBundle\u001b8\u001b[K\u001b7AcmeDemoBundle\u001b8AcmeDemoBundle\n",
+            "remaining": "\u001b[B\u001b[B\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "\u001b[A\u001b[A\n\u001b[B\u001b[B\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": true,
+            "source": "testAskWithAutocompleteWithNonSequentialKeys",
+            "result": "AcmeDemoBundle",
+            "error": null,
+            "calls": [
+                "",
+                "AcmeDemoBundle"
+            ],
+            "output": "\u001b[K\u001b7\u001b[30;47mAsseticBundle\u001b[39;49m\u001b8\u001b[K\u001b7\u001b[30;47mAcmeDemoBundle\u001b[39;49m\u001b8AcmeDemoBundle\n",
+            "remaining": "\u001b[B\u001b[B\n"
+        },
+        {
+            "question": "Bundle",
+            "input": "\u001b[B\u001b[B\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": false,
+            "source": "testAskWithAutocompleteWithNonSequentialKeys",
+            "result": "AsseticBundle",
+            "error": null,
+            "calls": [
+                "",
+                "AsseticBundle"
+            ],
+            "output": "\u001b[K\u001b7AcmeDemoBundle\u001b8\u001b[K\u001b7AsseticBundle\u001b8AsseticBundle\n",
+            "remaining": ""
+        },
+        {
+            "question": "Bundle",
+            "input": "\u001b[B\u001b[B\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": true,
+            "source": "testAskWithAutocompleteWithNonSequentialKeys",
+            "result": "AsseticBundle",
+            "error": null,
+            "calls": [
+                "",
+                "AsseticBundle"
+            ],
+            "output": "\u001b[K\u001b7\u001b[30;47mAcmeDemoBundle\u001b[39;49m\u001b8\u001b[K\u001b7\u001b[30;47mAsseticBundle\u001b[39;49m\u001b8AsseticBundle\n",
+            "remaining": ""
+        },
+        {
+            "question": "City",
+            "input": "b\n",
+            "values": [
+                "a",
+                "b",
+                "c",
+                "berlin",
+                "copenhagen",
+                "amsterdam"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": false,
+            "source": "testAskWithAutocompleteWithExactMatch",
+            "result": "b",
+            "error": null,
+            "calls": [
+                "",
+                "b",
+                "b"
+            ],
+            "output": "b\u001b[K\u001b7\u001b8\n",
+            "remaining": ""
+        },
+        {
+            "question": "City",
+            "input": "b\n",
+            "values": [
+                "a",
+                "b",
+                "c",
+                "berlin",
+                "copenhagen",
+                "amsterdam"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": true,
+            "source": "testAskWithAutocompleteWithExactMatch",
+            "result": "b",
+            "error": null,
+            "calls": [
+                "",
+                "b",
+                "b"
+            ],
+            "output": "b\u001b[K\u001b7\u001b8\n",
+            "remaining": ""
+        },
+        {
+            "question": "Choice",
+            "input": "a \t\n",
+            "values": [
+                "a test",
+                "another choice"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": false,
+            "source": "testAutocompleteWithSpaceAfterPartialMatch",
+            "result": "a test",
+            "error": null,
+            "calls": [
+                "",
+                "a",
+                "a ",
+                "a test"
+            ],
+            "output": "a\u001b[K\u001b7 test\u001b8 \u001b[K\u001b7test\u001b8test\n",
+            "remaining": ""
+        },
+        {
+            "question": "Choice",
+            "input": "a \t\n",
+            "values": [
+                "a test",
+                "another choice"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": true,
+            "source": "testAutocompleteWithSpaceAfterPartialMatch",
+            "result": "a test",
+            "error": null,
+            "calls": [
+                "",
+                "a",
+                "a ",
+                "a test"
+            ],
+            "output": "a\u001b[K\u001b7\u001b[30;47m test\u001b[39;49m\u001b8 \u001b[K\u001b7\u001b[30;47mtest\u001b[39;49m\u001b8test\n",
+            "remaining": ""
+        },
+        {
+            "question": "",
+            "input": "E",
+            "values": [
+                "ExampleNamespace\\"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": false,
+            "source": "testAutocompleteWithTrailingBackslash",
+            "result": "E",
+            "error": null,
+            "calls": [
+                "",
+                "E"
+            ],
+            "output": "E\u001b[K\u001b7xampleNamespace\\\u001b8",
+            "remaining": ""
+        },
+        {
+            "question": "",
+            "input": "E",
+            "values": [
+                "ExampleNamespace\\"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": true,
+            "source": "testAutocompleteWithTrailingBackslash",
+            "result": "E",
+            "error": null,
+            "calls": [
+                "",
+                "E"
+            ],
+            "output": "E\u001b[K\u001b7\u001b[30;47mxampleNamespace\\\u001b[39;49m\u001b8",
+            "remaining": ""
+        },
+        {
+            "question": "Bundles",
+            "input": "\nF\t\nA\u001b[A\u001b[A\u001b[A\t,F\t\nF00o\t,A\u001b[B\t, SecurityBundle\nAcme\t, As\tS\t\nAc\t,As\td\t\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle"
+            ],
+            "provider": "values",
+            "multiple": true,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "testTraversableMultiselectAutocomplete",
+            "result": "",
+            "error": null,
+            "calls": [
+                ""
+            ],
+            "output": "\n",
+            "remaining": "F\t\nA\u001b[A\u001b[A\u001b[A\t,F\t\nF00o\t,A\u001b[B\t, SecurityBundle\nAcme\t, As\tS\t\nAc\t,As\td\t\n"
+        },
+        {
+            "question": "Bundles",
+            "input": "\nF\t\nA\u001b[A\u001b[A\u001b[A\t,F\t\nF00o\t,A\u001b[B\t, SecurityBundle\nAcme\t, As\tS\t\nAc\t,As\td\t\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle"
+            ],
+            "provider": "values",
+            "multiple": true,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "testTraversableMultiselectAutocomplete",
+            "result": "",
+            "error": null,
+            "calls": [
+                ""
+            ],
+            "output": "\n",
+            "remaining": "F\t\nA\u001b[A\u001b[A\u001b[A\t,F\t\nF00o\t,A\u001b[B\t, SecurityBundle\nAcme\t, As\tS\t\nAc\t,As\td\t\n"
+        },
+        {
+            "question": "Bundles",
+            "input": "F\t\nA\u001b[A\u001b[A\u001b[A\t,F\t\nF00o\t,A\u001b[B\t, SecurityBundle\nAcme\t, As\tS\t\nAc\t,As\td\t\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle"
+            ],
+            "provider": "values",
+            "multiple": true,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "testTraversableMultiselectAutocomplete",
+            "result": "FooBundle",
+            "error": null,
+            "calls": [
+                "",
+                "F",
+                "FooBundle"
+            ],
+            "output": "F\u001b[K\u001b7ooBundle\u001b8ooBundle\n",
+            "remaining": "A\u001b[A\u001b[A\u001b[A\t,F\t\nF00o\t,A\u001b[B\t, SecurityBundle\nAcme\t, As\tS\t\nAc\t,As\td\t\n"
+        },
+        {
+            "question": "Bundles",
+            "input": "F\t\nA\u001b[A\u001b[A\u001b[A\t,F\t\nF00o\t,A\u001b[B\t, SecurityBundle\nAcme\t, As\tS\t\nAc\t,As\td\t\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle"
+            ],
+            "provider": "values",
+            "multiple": true,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "testTraversableMultiselectAutocomplete",
+            "result": "FooBundle",
+            "error": null,
+            "calls": [
+                "",
+                "F",
+                "FooBundle"
+            ],
+            "output": "F\u001b[K\u001b7\u001b[30;47mooBundle\u001b[39;49m\u001b8ooBundle\n",
+            "remaining": "A\u001b[A\u001b[A\u001b[A\t,F\t\nF00o\t,A\u001b[B\t, SecurityBundle\nAcme\t, As\tS\t\nAc\t,As\td\t\n"
+        },
+        {
+            "question": "Bundles",
+            "input": "A\u001b[A\u001b[A\u001b[A\t,F\t\nF00o\t,A\u001b[B\t, SecurityBundle\nAcme\t, As\tS\t\nAc\t,As\td\t\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle"
+            ],
+            "provider": "values",
+            "multiple": true,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "testTraversableMultiselectAutocomplete",
+            "result": "AsseticBundle,FooBundle",
+            "error": null,
+            "calls": [
+                "",
+                "A",
+                "AsseticBundle",
+                "AsseticBundle,",
+                "AsseticBundle,F",
+                "FooBundle"
+            ],
+            "output": "A\u001b[K\u001b7cmeDemoBundle\u001b8\u001b[K\u001b7sseticBundle\u001b8\u001b[K\u001b7cmeDemoBundle\u001b8\u001b[K\u001b7sseticBundle\u001b8sseticBundle,\u001b[KF\u001b[K\u001b7ooBundle\u001b8ooBundle\n",
+            "remaining": "F00o\t,A\u001b[B\t, SecurityBundle\nAcme\t, As\tS\t\nAc\t,As\td\t\n"
+        },
+        {
+            "question": "Bundles",
+            "input": "A\u001b[A\u001b[A\u001b[A\t,F\t\nF00o\t,A\u001b[B\t, SecurityBundle\nAcme\t, As\tS\t\nAc\t,As\td\t\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle"
+            ],
+            "provider": "values",
+            "multiple": true,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "testTraversableMultiselectAutocomplete",
+            "result": "AsseticBundle,FooBundle",
+            "error": null,
+            "calls": [
+                "",
+                "A",
+                "AsseticBundle",
+                "AsseticBundle,",
+                "AsseticBundle,F",
+                "FooBundle"
+            ],
+            "output": "A\u001b[K\u001b7\u001b[30;47mcmeDemoBundle\u001b[39;49m\u001b8\u001b[K\u001b7\u001b[30;47msseticBundle\u001b[39;49m\u001b8\u001b[K\u001b7\u001b[30;47mcmeDemoBundle\u001b[39;49m\u001b8\u001b[K\u001b7\u001b[30;47msseticBundle\u001b[39;49m\u001b8sseticBundle,\u001b[KF\u001b[K\u001b7\u001b[30;47mooBundle\u001b[39;49m\u001b8ooBundle\n",
+            "remaining": "F00o\t,A\u001b[B\t, SecurityBundle\nAcme\t, As\tS\t\nAc\t,As\td\t\n"
+        },
+        {
+            "question": "Bundles",
+            "input": "F00o\t,A\u001b[B\t, SecurityBundle\nAcme\t, As\tS\t\nAc\t,As\td\t\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle"
+            ],
+            "provider": "values",
+            "multiple": true,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "testTraversableMultiselectAutocomplete",
+            "result": "FooBundle,AsseticBundle, SecurityBundle",
+            "error": null,
+            "calls": [
+                "",
+                "F",
+                "F0",
+                "F00",
+                "Fo",
+                "FooBundle",
+                "FooBundle,",
+                "FooBundle,A",
+                "AsseticBundle",
+                "AsseticBundle,",
+                "AsseticBundle, ",
+                "AsseticBundle, S",
+                "AsseticBundle, Se",
+                "AsseticBundle, Sec",
+                "AsseticBundle, Secu",
+                "AsseticBundle, Secur",
+                "AsseticBundle, Securi",
+                "AsseticBundle, Securit",
+                "AsseticBundle, Security",
+                "AsseticBundle, SecurityB",
+                "AsseticBundle, SecurityBu",
+                "AsseticBundle, SecurityBun",
+                "AsseticBundle, SecurityBund",
+                "AsseticBundle, SecurityBundl",
+                "AsseticBundle, SecurityBundle",
+                "SecurityBundle"
+            ],
+            "output": "F\u001b[K\u001b7ooBundle\u001b80\u001b[K0\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[Ko\u001b[K\u001b7oBundle\u001b8oBundle,\u001b[KA\u001b[K\u001b7cmeDemoBundle\u001b8\u001b[K\u001b7sseticBundle\u001b8sseticBundle,\u001b[K \u001b[KS\u001b[K\u001b7ecurityBundle\u001b8e\u001b[K\u001b7curityBundle\u001b8c\u001b[K\u001b7urityBundle\u001b8u\u001b[K\u001b7rityBundle\u001b8r\u001b[K\u001b7ityBundle\u001b8i\u001b[K\u001b7tyBundle\u001b8t\u001b[K\u001b7yBundle\u001b8y\u001b[K\u001b7Bundle\u001b8B\u001b[K\u001b7undle\u001b8u\u001b[K\u001b7ndle\u001b8n\u001b[K\u001b7dle\u001b8d\u001b[K\u001b7le\u001b8l\u001b[K\u001b7e\u001b8e\u001b[K\u001b7\u001b8\n",
+            "remaining": "Acme\t, As\tS\t\nAc\t,As\td\t\n"
+        },
+        {
+            "question": "Bundles",
+            "input": "F00o\t,A\u001b[B\t, SecurityBundle\nAcme\t, As\tS\t\nAc\t,As\td\t\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle"
+            ],
+            "provider": "values",
+            "multiple": true,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "testTraversableMultiselectAutocomplete",
+            "result": "FooBundle,AsseticBundle, SecurityBundle",
+            "error": null,
+            "calls": [
+                "",
+                "F",
+                "F0",
+                "F00",
+                "Fo",
+                "FooBundle",
+                "FooBundle,",
+                "FooBundle,A",
+                "AsseticBundle",
+                "AsseticBundle,",
+                "AsseticBundle, ",
+                "AsseticBundle, S",
+                "AsseticBundle, Se",
+                "AsseticBundle, Sec",
+                "AsseticBundle, Secu",
+                "AsseticBundle, Secur",
+                "AsseticBundle, Securi",
+                "AsseticBundle, Securit",
+                "AsseticBundle, Security",
+                "AsseticBundle, SecurityB",
+                "AsseticBundle, SecurityBu",
+                "AsseticBundle, SecurityBun",
+                "AsseticBundle, SecurityBund",
+                "AsseticBundle, SecurityBundl",
+                "AsseticBundle, SecurityBundle",
+                "SecurityBundle"
+            ],
+            "output": "F\u001b[K\u001b7\u001b[30;47mooBundle\u001b[39;49m\u001b80\u001b[K0\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[Ko\u001b[K\u001b7\u001b[30;47moBundle\u001b[39;49m\u001b8oBundle,\u001b[KA\u001b[K\u001b7\u001b[30;47mcmeDemoBundle\u001b[39;49m\u001b8\u001b[K\u001b7\u001b[30;47msseticBundle\u001b[39;49m\u001b8sseticBundle,\u001b[K \u001b[KS\u001b[K\u001b7\u001b[30;47mecurityBundle\u001b[39;49m\u001b8e\u001b[K\u001b7\u001b[30;47mcurityBundle\u001b[39;49m\u001b8c\u001b[K\u001b7\u001b[30;47murityBundle\u001b[39;49m\u001b8u\u001b[K\u001b7\u001b[30;47mrityBundle\u001b[39;49m\u001b8r\u001b[K\u001b7\u001b[30;47mityBundle\u001b[39;49m\u001b8i\u001b[K\u001b7\u001b[30;47mtyBundle\u001b[39;49m\u001b8t\u001b[K\u001b7\u001b[30;47myBundle\u001b[39;49m\u001b8y\u001b[K\u001b7\u001b[30;47mBundle\u001b[39;49m\u001b8B\u001b[K\u001b7\u001b[30;47mundle\u001b[39;49m\u001b8u\u001b[K\u001b7\u001b[30;47mndle\u001b[39;49m\u001b8n\u001b[K\u001b7\u001b[30;47mdle\u001b[39;49m\u001b8d\u001b[K\u001b7\u001b[30;47mle\u001b[39;49m\u001b8l\u001b[K\u001b7\u001b[30;47me\u001b[39;49m\u001b8e\u001b[K\u001b7\u001b8\n",
+            "remaining": "Acme\t, As\tS\t\nAc\t,As\td\t\n"
+        },
+        {
+            "question": "Bundles",
+            "input": "Acme\t, As\tS\t\nAc\t,As\td\t\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle"
+            ],
+            "provider": "values",
+            "multiple": true,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "testTraversableMultiselectAutocomplete",
+            "result": "SecurityBundle",
+            "error": null,
+            "calls": [
+                "",
+                "A",
+                "Ac",
+                "Acm",
+                "Acme",
+                "AcmeDemoBundle",
+                "AcmeDemoBundle,",
+                "AcmeDemoBundle, ",
+                "AcmeDemoBundle, A",
+                "AcmeDemoBundle, As",
+                "AsseticBundle",
+                "A",
+                "S",
+                "SecurityBundle"
+            ],
+            "output": "A\u001b[K\u001b7cmeDemoBundle\u001b8c\u001b[K\u001b7meDemoBundle\u001b8m\u001b[K\u001b7eDemoBundle\u001b8e\u001b[K\u001b7DemoBundle\u001b8DemoBundle,\u001b[K \u001b[KA\u001b[K\u001b7cmeDemoBundle\u001b8s\u001b[K\u001b7seticBundle\u001b8seticBundle\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[KS\u001b[K\u001b7ecurityBundle\u001b8ecurityBundle\n",
+            "remaining": "Ac\t,As\td\t\n"
+        },
+        {
+            "question": "Bundles",
+            "input": "Acme\t, As\tS\t\nAc\t,As\td\t\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle"
+            ],
+            "provider": "values",
+            "multiple": true,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "testTraversableMultiselectAutocomplete",
+            "result": "SecurityBundle",
+            "error": null,
+            "calls": [
+                "",
+                "A",
+                "Ac",
+                "Acm",
+                "Acme",
+                "AcmeDemoBundle",
+                "AcmeDemoBundle,",
+                "AcmeDemoBundle, ",
+                "AcmeDemoBundle, A",
+                "AcmeDemoBundle, As",
+                "AsseticBundle",
+                "A",
+                "S",
+                "SecurityBundle"
+            ],
+            "output": "A\u001b[K\u001b7\u001b[30;47mcmeDemoBundle\u001b[39;49m\u001b8c\u001b[K\u001b7\u001b[30;47mmeDemoBundle\u001b[39;49m\u001b8m\u001b[K\u001b7\u001b[30;47meDemoBundle\u001b[39;49m\u001b8e\u001b[K\u001b7\u001b[30;47mDemoBundle\u001b[39;49m\u001b8DemoBundle,\u001b[K \u001b[KA\u001b[K\u001b7\u001b[30;47mcmeDemoBundle\u001b[39;49m\u001b8s\u001b[K\u001b7\u001b[30;47mseticBundle\u001b[39;49m\u001b8seticBundle\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[KS\u001b[K\u001b7\u001b[30;47mecurityBundle\u001b[39;49m\u001b8ecurityBundle\n",
+            "remaining": "Ac\t,As\td\t\n"
+        },
+        {
+            "question": "Bundles",
+            "input": "Ac\t,As\td\t\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle"
+            ],
+            "provider": "values",
+            "multiple": true,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "testTraversableMultiselectAutocomplete",
+            "result": "AcmeDemoBundle,AsseticBundle",
+            "error": null,
+            "calls": [
+                "",
+                "A",
+                "Ac",
+                "AcmeDemoBundle",
+                "AcmeDemoBundle,",
+                "AcmeDemoBundle,A",
+                "AcmeDemoBundle,As",
+                "AsseticBundle",
+                "AsseticBundled",
+                "AsseticBundle"
+            ],
+            "output": "A\u001b[K\u001b7cmeDemoBundle\u001b8c\u001b[K\u001b7meDemoBundle\u001b8meDemoBundle,\u001b[KA\u001b[K\u001b7cmeDemoBundle\u001b8s\u001b[K\u001b7seticBundle\u001b8seticBundle\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[Kd\u001b[K\u001b7le\u001b8le\n",
+            "remaining": ""
+        },
+        {
+            "question": "Bundles",
+            "input": "Ac\t,As\td\t\n",
+            "values": [
+                "AcmeDemoBundle",
+                "AsseticBundle",
+                "SecurityBundle",
+                "FooBundle"
+            ],
+            "provider": "values",
+            "multiple": true,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "testTraversableMultiselectAutocomplete",
+            "result": "AcmeDemoBundle,AsseticBundle",
+            "error": null,
+            "calls": [
+                "",
+                "A",
+                "Ac",
+                "AcmeDemoBundle",
+                "AcmeDemoBundle,",
+                "AcmeDemoBundle,A",
+                "AcmeDemoBundle,As",
+                "AsseticBundle",
+                "AsseticBundled",
+                "AsseticBundle"
+            ],
+            "output": "A\u001b[K\u001b7\u001b[30;47mcmeDemoBundle\u001b[39;49m\u001b8c\u001b[K\u001b7\u001b[30;47mmeDemoBundle\u001b[39;49m\u001b8meDemoBundle,\u001b[KA\u001b[K\u001b7\u001b[30;47mcmeDemoBundle\u001b[39;49m\u001b8s\u001b[K\u001b7\u001b[30;47mseticBundle\u001b[39;49m\u001b8seticBundle\u001b[1D\u001b[K\u001b[1D\u001b[K\u001b[1D\u001b[Kd\u001b[K\u001b7\u001b[30;47mle\u001b[39;49m\u001b8le\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question?",
+            "input": "F\t",
+            "values": [
+                "F\u2b50Y"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "testAutocompleteMoveCursorBackwards",
+            "result": "",
+            "error": null,
+            "calls": [
+                "",
+                "F",
+                "F\u2b50Y",
+                "F"
+            ],
+            "output": "F\u001b[K\u001b7\u2b50Y\u001b8\u2b50Y\u001b[1D\u001b[K\u001b[2D\u001b[K\u001b[1D\u001b[K",
+            "remaining": ""
+        },
+        {
+            "question": "Question?",
+            "input": "F\t",
+            "values": [
+                "F\u2b50Y"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "testAutocompleteMoveCursorBackwards",
+            "result": "",
+            "error": null,
+            "calls": [
+                "",
+                "F",
+                "F\u2b50Y",
+                "F"
+            ],
+            "output": "F\u001b[K\u001b7\u001b[30;47m\u2b50Y\u001b[39;49m\u001b8\u2b50Y\u001b[1D\u001b[K\u001b[2D\u001b[K\u001b[1D\u001b[K",
+            "remaining": ""
+        },
+        {
+            "question": "Food",
+            "input": "Pao\tCr\tP\u001b[A\u001b[A\n",
+            "values": [
+                "Carrot ",
+                "Creme ",
+                "Curry ",
+                "Parsnip ",
+                "Pie ",
+                "Potato ",
+                "Tart "
+            ],
+            "provider": "words",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": false,
+            "source": "testAskWithAutocompleteCallback",
+            "result": "Potato Creme Pie ",
+            "error": null,
+            "calls": [
+                "",
+                "P",
+                "Pa",
+                "Po",
+                "Potato ",
+                "Potato C",
+                "Potato Cr",
+                "Potato Creme ",
+                "Potato Creme P",
+                "Potato Creme Pie "
+            ],
+            "output": "P\u001b[K\u001b7arsnip \u001b8a\u001b[K\u001b7rsnip \u001b8\u001b[K\u001b[1D\u001b[Ko\u001b[K\u001b7tato \u001b8tato C\u001b[K\u001b7arrot \u001b8r\u001b[K\u001b7eme \u001b8eme P\u001b[K\u001b7arsnip \u001b8\u001b[K\u001b7otato \u001b8\u001b[K\u001b7ie \u001b8ie \n",
+            "remaining": ""
+        },
+        {
+            "question": "Food",
+            "input": "Pao\tCr\tP\u001b[A\u001b[A\n",
+            "values": [
+                "Carrot ",
+                "Creme ",
+                "Curry ",
+                "Parsnip ",
+                "Pie ",
+                "Potato ",
+                "Tart "
+            ],
+            "provider": "words",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": true,
+            "source": "testAskWithAutocompleteCallback",
+            "result": "Potato Creme Pie ",
+            "error": null,
+            "calls": [
+                "",
+                "P",
+                "Pa",
+                "Po",
+                "Potato ",
+                "Potato C",
+                "Potato Cr",
+                "Potato Creme ",
+                "Potato Creme P",
+                "Potato Creme Pie "
+            ],
+            "output": "P\u001b[K\u001b7\u001b[30;47marsnip \u001b[39;49m\u001b8a\u001b[K\u001b7\u001b[30;47mrsnip \u001b[39;49m\u001b8\u001b[K\u001b[1D\u001b[Ko\u001b[K\u001b7\u001b[30;47mtato \u001b[39;49m\u001b8tato C\u001b[K\u001b7\u001b[30;47marrot \u001b[39;49m\u001b8r\u001b[K\u001b7\u001b[30;47meme \u001b[39;49m\u001b8eme P\u001b[K\u001b7\u001b[30;47marsnip \u001b[39;49m\u001b8\u001b[K\u001b7\u001b[30;47motato \u001b[39;49m\u001b8\u001b[K\u001b7\u001b[30;47mie \u001b[39;49m\u001b8ie \n",
+            "remaining": ""
+        },
+        {
+            "question": "Who?",
+            "input": "Smith, Ja\n",
+            "values": [
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": false,
+            "source": "provideAnswersToQuestionsWithCommasInValues",
+            "result": "Smith, Jane",
+            "error": null,
+            "calls": [
+                "",
+                "S",
+                "Sm",
+                "Smi",
+                "Smit",
+                "Smith",
+                "Smith,",
+                "Smith, ",
+                "Smith, J",
+                "Smith, Ja",
+                "Smith, Jane"
+            ],
+            "output": "S\u001b[K\u001b7mith, John\u001b8m\u001b[K\u001b7ith, John\u001b8i\u001b[K\u001b7th, John\u001b8t\u001b[K\u001b7h, John\u001b8h\u001b[K\u001b7, John\u001b8,\u001b[K\u001b7 John\u001b8 \u001b[K\u001b7John\u001b8J\u001b[K\u001b7ohn\u001b8a\u001b[K\u001b7ne\u001b8ne\n",
+            "remaining": ""
+        },
+        {
+            "question": "Who?",
+            "input": "Smith, Ja\n",
+            "values": [
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": true,
+            "source": "provideAnswersToQuestionsWithCommasInValues",
+            "result": "Smith, Jane",
+            "error": null,
+            "calls": [
+                "",
+                "S",
+                "Sm",
+                "Smi",
+                "Smit",
+                "Smith",
+                "Smith,",
+                "Smith, ",
+                "Smith, J",
+                "Smith, Ja",
+                "Smith, Jane"
+            ],
+            "output": "S\u001b[K\u001b7\u001b[30;47mmith, John\u001b[39;49m\u001b8m\u001b[K\u001b7\u001b[30;47mith, John\u001b[39;49m\u001b8i\u001b[K\u001b7\u001b[30;47mth, John\u001b[39;49m\u001b8t\u001b[K\u001b7\u001b[30;47mh, John\u001b[39;49m\u001b8h\u001b[K\u001b7\u001b[30;47m, John\u001b[39;49m\u001b8,\u001b[K\u001b7\u001b[30;47m John\u001b[39;49m\u001b8 \u001b[K\u001b7\u001b[30;47mJohn\u001b[39;49m\u001b8J\u001b[K\u001b7\u001b[30;47mohn\u001b[39;49m\u001b8a\u001b[K\u001b7\u001b[30;47mne\u001b[39;49m\u001b8ne\n",
+            "remaining": ""
+        },
+        {
+            "question": "Who?",
+            "input": "Smith, Ja\t\n",
+            "values": [
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": false,
+            "source": "provideAnswersToQuestionsWithCommasInValues",
+            "result": "Smith, Jane",
+            "error": null,
+            "calls": [
+                "",
+                "S",
+                "Sm",
+                "Smi",
+                "Smit",
+                "Smith",
+                "Smith,",
+                "Smith, ",
+                "Smith, J",
+                "Smith, Ja",
+                "Smith, Jane"
+            ],
+            "output": "S\u001b[K\u001b7mith, John\u001b8m\u001b[K\u001b7ith, John\u001b8i\u001b[K\u001b7th, John\u001b8t\u001b[K\u001b7h, John\u001b8h\u001b[K\u001b7, John\u001b8,\u001b[K\u001b7 John\u001b8 \u001b[K\u001b7John\u001b8J\u001b[K\u001b7ohn\u001b8a\u001b[K\u001b7ne\u001b8ne\n",
+            "remaining": ""
+        },
+        {
+            "question": "Who?",
+            "input": "Smith, Ja\t\n",
+            "values": [
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": true,
+            "source": "provideAnswersToQuestionsWithCommasInValues",
+            "result": "Smith, Jane",
+            "error": null,
+            "calls": [
+                "",
+                "S",
+                "Sm",
+                "Smi",
+                "Smit",
+                "Smith",
+                "Smith,",
+                "Smith, ",
+                "Smith, J",
+                "Smith, Ja",
+                "Smith, Jane"
+            ],
+            "output": "S\u001b[K\u001b7\u001b[30;47mmith, John\u001b[39;49m\u001b8m\u001b[K\u001b7\u001b[30;47mith, John\u001b[39;49m\u001b8i\u001b[K\u001b7\u001b[30;47mth, John\u001b[39;49m\u001b8t\u001b[K\u001b7\u001b[30;47mh, John\u001b[39;49m\u001b8h\u001b[K\u001b7\u001b[30;47m, John\u001b[39;49m\u001b8,\u001b[K\u001b7\u001b[30;47m John\u001b[39;49m\u001b8 \u001b[K\u001b7\u001b[30;47mJohn\u001b[39;49m\u001b8J\u001b[K\u001b7\u001b[30;47mohn\u001b[39;49m\u001b8a\u001b[K\u001b7\u001b[30;47mne\u001b[39;49m\u001b8ne\n",
+            "remaining": ""
+        },
+        {
+            "question": "Who?",
+            "input": "Smith, Jane\n",
+            "values": [
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": false,
+            "source": "provideAnswersToQuestionsWithCommasInValues",
+            "result": "Smith, Jane",
+            "error": null,
+            "calls": [
+                "",
+                "S",
+                "Sm",
+                "Smi",
+                "Smit",
+                "Smith",
+                "Smith,",
+                "Smith, ",
+                "Smith, J",
+                "Smith, Ja",
+                "Smith, Jan",
+                "Smith, Jane",
+                "Smith, Jane"
+            ],
+            "output": "S\u001b[K\u001b7mith, John\u001b8m\u001b[K\u001b7ith, John\u001b8i\u001b[K\u001b7th, John\u001b8t\u001b[K\u001b7h, John\u001b8h\u001b[K\u001b7, John\u001b8,\u001b[K\u001b7 John\u001b8 \u001b[K\u001b7John\u001b8J\u001b[K\u001b7ohn\u001b8a\u001b[K\u001b7ne\u001b8n\u001b[K\u001b7e\u001b8e\u001b[K\u001b7\u001b8\n",
+            "remaining": ""
+        },
+        {
+            "question": "Who?",
+            "input": "Smith, Jane\n",
+            "values": [
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": true,
+            "source": "provideAnswersToQuestionsWithCommasInValues",
+            "result": "Smith, Jane",
+            "error": null,
+            "calls": [
+                "",
+                "S",
+                "Sm",
+                "Smi",
+                "Smit",
+                "Smith",
+                "Smith,",
+                "Smith, ",
+                "Smith, J",
+                "Smith, Ja",
+                "Smith, Jan",
+                "Smith, Jane",
+                "Smith, Jane"
+            ],
+            "output": "S\u001b[K\u001b7\u001b[30;47mmith, John\u001b[39;49m\u001b8m\u001b[K\u001b7\u001b[30;47mith, John\u001b[39;49m\u001b8i\u001b[K\u001b7\u001b[30;47mth, John\u001b[39;49m\u001b8t\u001b[K\u001b7\u001b[30;47mh, John\u001b[39;49m\u001b8h\u001b[K\u001b7\u001b[30;47m, John\u001b[39;49m\u001b8,\u001b[K\u001b7\u001b[30;47m John\u001b[39;49m\u001b8 \u001b[K\u001b7\u001b[30;47mJohn\u001b[39;49m\u001b8J\u001b[K\u001b7\u001b[30;47mohn\u001b[39;49m\u001b8a\u001b[K\u001b7\u001b[30;47mne\u001b[39;49m\u001b8n\u001b[K\u001b7\u001b[30;47me\u001b[39;49m\u001b8e\u001b[K\u001b7\u001b8\n",
+            "remaining": ""
+        },
+        {
+            "question": "Continue?",
+            "input": "Yes, overwrite\n",
+            "values": [
+                "Yes, overwrite",
+                "No, keep it"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": false,
+            "source": "provideAnswersToQuestionsWithCommasInValues",
+            "result": "Yes, overwrite",
+            "error": null,
+            "calls": [
+                "",
+                "Y",
+                "Ye",
+                "Yes",
+                "Yes,",
+                "Yes, ",
+                "Yes, o",
+                "Yes, ov",
+                "Yes, ove",
+                "Yes, over",
+                "Yes, overw",
+                "Yes, overwr",
+                "Yes, overwri",
+                "Yes, overwrit",
+                "Yes, overwrite",
+                "Yes, overwrite"
+            ],
+            "output": "Y\u001b[K\u001b7es, overwrite\u001b8e\u001b[K\u001b7s, overwrite\u001b8s\u001b[K\u001b7, overwrite\u001b8,\u001b[K\u001b7 overwrite\u001b8 \u001b[K\u001b7overwrite\u001b8o\u001b[K\u001b7verwrite\u001b8v\u001b[K\u001b7erwrite\u001b8e\u001b[K\u001b7rwrite\u001b8r\u001b[K\u001b7write\u001b8w\u001b[K\u001b7rite\u001b8r\u001b[K\u001b7ite\u001b8i\u001b[K\u001b7te\u001b8t\u001b[K\u001b7e\u001b8e\u001b[K\u001b7\u001b8\n",
+            "remaining": ""
+        },
+        {
+            "question": "Continue?",
+            "input": "Yes, overwrite\n",
+            "values": [
+                "Yes, overwrite",
+                "No, keep it"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": true,
+            "source": "provideAnswersToQuestionsWithCommasInValues",
+            "result": "Yes, overwrite",
+            "error": null,
+            "calls": [
+                "",
+                "Y",
+                "Ye",
+                "Yes",
+                "Yes,",
+                "Yes, ",
+                "Yes, o",
+                "Yes, ov",
+                "Yes, ove",
+                "Yes, over",
+                "Yes, overw",
+                "Yes, overwr",
+                "Yes, overwri",
+                "Yes, overwrit",
+                "Yes, overwrite",
+                "Yes, overwrite"
+            ],
+            "output": "Y\u001b[K\u001b7\u001b[30;47mes, overwrite\u001b[39;49m\u001b8e\u001b[K\u001b7\u001b[30;47ms, overwrite\u001b[39;49m\u001b8s\u001b[K\u001b7\u001b[30;47m, overwrite\u001b[39;49m\u001b8,\u001b[K\u001b7\u001b[30;47m overwrite\u001b[39;49m\u001b8 \u001b[K\u001b7\u001b[30;47moverwrite\u001b[39;49m\u001b8o\u001b[K\u001b7\u001b[30;47mverwrite\u001b[39;49m\u001b8v\u001b[K\u001b7\u001b[30;47merwrite\u001b[39;49m\u001b8e\u001b[K\u001b7\u001b[30;47mrwrite\u001b[39;49m\u001b8r\u001b[K\u001b7\u001b[30;47mwrite\u001b[39;49m\u001b8w\u001b[K\u001b7\u001b[30;47mrite\u001b[39;49m\u001b8r\u001b[K\u001b7\u001b[30;47mite\u001b[39;49m\u001b8i\u001b[K\u001b7\u001b[30;47mte\u001b[39;49m\u001b8t\u001b[K\u001b7\u001b[30;47me\u001b[39;49m\u001b8e\u001b[K\u001b7\u001b8\n",
+            "remaining": ""
+        },
+        {
+            "question": "Character",
+            "input": "$\n",
+            "values": [
+                "$",
+                "\u00a2",
+                "\u20ac",
+                "\ud800\udf48",
+                "1 byte character",
+                "2 bytes character",
+                "3 bytes character",
+                "4 bytes character"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": false,
+            "source": "getInputs",
+            "result": "$",
+            "error": null,
+            "calls": [
+                "",
+                "$",
+                "$"
+            ],
+            "output": "$\u001b[K\u001b7\u001b8\n",
+            "remaining": ""
+        },
+        {
+            "question": "Character",
+            "input": "$\n",
+            "values": [
+                "$",
+                "\u00a2",
+                "\u20ac",
+                "\ud800\udf48",
+                "1 byte character",
+                "2 bytes character",
+                "3 bytes character",
+                "4 bytes character"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": true,
+            "source": "getInputs",
+            "result": "$",
+            "error": null,
+            "calls": [
+                "",
+                "$",
+                "$"
+            ],
+            "output": "$\u001b[K\u001b7\u001b8\n",
+            "remaining": ""
+        },
+        {
+            "question": "Character",
+            "input": "\u00a2\n",
+            "values": [
+                "$",
+                "\u00a2",
+                "\u20ac",
+                "\ud800\udf48",
+                "1 byte character",
+                "2 bytes character",
+                "3 bytes character",
+                "4 bytes character"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": false,
+            "source": "getInputs",
+            "result": "\u00a2",
+            "error": null,
+            "calls": [
+                "",
+                "\u00a2",
+                "\u00a2"
+            ],
+            "output": "\u00a2\u001b[K\u001b7\u001b8\n",
+            "remaining": ""
+        },
+        {
+            "question": "Character",
+            "input": "\u00a2\n",
+            "values": [
+                "$",
+                "\u00a2",
+                "\u20ac",
+                "\ud800\udf48",
+                "1 byte character",
+                "2 bytes character",
+                "3 bytes character",
+                "4 bytes character"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": true,
+            "source": "getInputs",
+            "result": "\u00a2",
+            "error": null,
+            "calls": [
+                "",
+                "\u00a2",
+                "\u00a2"
+            ],
+            "output": "\u00a2\u001b[K\u001b7\u001b8\n",
+            "remaining": ""
+        },
+        {
+            "question": "Character",
+            "input": "\u20ac\n",
+            "values": [
+                "$",
+                "\u00a2",
+                "\u20ac",
+                "\ud800\udf48",
+                "1 byte character",
+                "2 bytes character",
+                "3 bytes character",
+                "4 bytes character"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": false,
+            "source": "getInputs",
+            "result": "\u20ac",
+            "error": null,
+            "calls": [
+                "",
+                "\u20ac",
+                "\u20ac"
+            ],
+            "output": "\u20ac\u001b[K\u001b7\u001b8\n",
+            "remaining": ""
+        },
+        {
+            "question": "Character",
+            "input": "\u20ac\n",
+            "values": [
+                "$",
+                "\u00a2",
+                "\u20ac",
+                "\ud800\udf48",
+                "1 byte character",
+                "2 bytes character",
+                "3 bytes character",
+                "4 bytes character"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": true,
+            "source": "getInputs",
+            "result": "\u20ac",
+            "error": null,
+            "calls": [
+                "",
+                "\u20ac",
+                "\u20ac"
+            ],
+            "output": "\u20ac\u001b[K\u001b7\u001b8\n",
+            "remaining": ""
+        },
+        {
+            "question": "Character",
+            "input": "\ud800\udf48\n",
+            "values": [
+                "$",
+                "\u00a2",
+                "\u20ac",
+                "\ud800\udf48",
+                "1 byte character",
+                "2 bytes character",
+                "3 bytes character",
+                "4 bytes character"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": false,
+            "source": "getInputs",
+            "result": "\ud800\udf48",
+            "error": null,
+            "calls": [
+                "",
+                "\ud800\udf48",
+                "\ud800\udf48"
+            ],
+            "output": "\ud800\udf48\u001b[K\u001b7\u001b8\n",
+            "remaining": ""
+        },
+        {
+            "question": "Character",
+            "input": "\ud800\udf48\n",
+            "values": [
+                "$",
+                "\u00a2",
+                "\u20ac",
+                "\ud800\udf48",
+                "1 byte character",
+                "2 bytes character",
+                "3 bytes character",
+                "4 bytes character"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": true,
+            "source": "getInputs",
+            "result": "\ud800\udf48",
+            "error": null,
+            "calls": [
+                "",
+                "\ud800\udf48",
+                "\ud800\udf48"
+            ],
+            "output": "\ud800\udf48\u001b[K\u001b7\u001b8\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": false,
+            "source": "supplementary",
+            "result": null,
+            "error": "Aborted while asking: Question",
+            "calls": [
+                ""
+            ],
+            "output": "",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": false,
+            "source": "supplementary",
+            "result": "",
+            "error": null,
+            "calls": [
+                ""
+            ],
+            "output": "\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "a\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": false,
+            "source": "supplementary",
+            "result": "apple",
+            "error": null,
+            "calls": [
+                "",
+                "a",
+                "apple"
+            ],
+            "output": "a\u001b[K\u001b7pple\u001b8pple\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "a\t\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": false,
+            "source": "supplementary",
+            "result": "apple",
+            "error": null,
+            "calls": [
+                "",
+                "a",
+                "apple"
+            ],
+            "output": "a\u001b[K\u001b7pple\u001b8pple\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "\u001b[A\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": false,
+            "source": "supplementary",
+            "result": "Smith, Jane",
+            "error": null,
+            "calls": [
+                "",
+                "Smith, Jane"
+            ],
+            "output": "\u001b[K\u001b7Smith, Jane\u001b8Smith, Jane\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "\u001b[B\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": false,
+            "source": "supplementary",
+            "result": "apple",
+            "error": null,
+            "calls": [
+                "",
+                "apple"
+            ],
+            "output": "\u001b[K\u001b7apple\u001b8apple\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "a\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": false,
+            "source": "supplementary",
+            "result": "",
+            "error": null,
+            "calls": [
+                "",
+                "a",
+                "a"
+            ],
+            "output": "a\u001b[K\u001b7pple\u001b8\u001b[K\u001b[1D\u001b[K\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "a\u001b[3~\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": false,
+            "source": "supplementary",
+            "result": "apple",
+            "error": null,
+            "calls": [
+                "",
+                "a",
+                "apple"
+            ],
+            "output": "a\u001b[K\u001b7pple\u001b8\u001b[K\u001b7pple\u001b8pple\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "\u001b[200~pasted\u001b[201~\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": false,
+            "source": "supplementary",
+            "result": "pasted",
+            "error": null,
+            "calls": [
+                "",
+                "p",
+                "pa",
+                "pas",
+                "past",
+                "paste",
+                "pasted"
+            ],
+            "output": "\u001b[Kp\u001b[Ka\u001b[Ks\u001b[Kt\u001b[Ke\u001b[Kd\u001b[K\u001b[K\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "\u65e5\u672c\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": false,
+            "source": "supplementary",
+            "result": "\u65e5\u672c\u8a9e",
+            "error": null,
+            "calls": [
+                "",
+                "\u65e5",
+                "\u65e5\u672c",
+                "\u65e5\u672c\u8a9e"
+            ],
+            "output": "\u65e5\u001b[K\u001b7\u672c\u8a9e\u001b8\u672c\u001b[K\u001b7\u8a9e\u001b8\u8a9e\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "\ud83d\udc69\u200d\ud83d\udcbb\t\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": false,
+            "source": "supplementary",
+            "result": "\ud83d\udc69\u200d\ud83d\udcbb test",
+            "error": null,
+            "calls": [
+                "",
+                "\ud83d\udc69",
+                "\ud83d\udc69\u200d",
+                "\ud83d\udc69\u200d\ud83d\udcbb",
+                "\ud83d\udc69\u200d\ud83d\udcbb test"
+            ],
+            "output": "\ud83d\udc69\u001b[K\u001b7\u200d\ud83d\udcbb test\u001b8\u200d\u001b[K\u001b7\ud83d\udcbb test\u001b8\ud83d\udcbb\u001b[K\u001b7 test\u001b8 test\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "Smith, Ja\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": false,
+            "source": "supplementary",
+            "result": "Smith, Jane",
+            "error": null,
+            "calls": [
+                "",
+                "S",
+                "Sm",
+                "Smi",
+                "Smit",
+                "Smith",
+                "Smith,",
+                "Smith, ",
+                "Smith, J",
+                "Smith, Ja",
+                "Smith, Jane"
+            ],
+            "output": "S\u001b[K\u001b7mith, John\u001b8m\u001b[K\u001b7ith, John\u001b8i\u001b[K\u001b7th, John\u001b8t\u001b[K\u001b7h, John\u001b8h\u001b[K\u001b7, John\u001b8,\u001b[K\u001b7 John\u001b8 \u001b[K\u001b7John\u001b8J\u001b[K\u001b7ohn\u001b8a\u001b[K\u001b7ne\u001b8ne\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "a,b\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": false,
+            "source": "supplementary",
+            "result": "a,b",
+            "error": null,
+            "calls": [
+                "",
+                "a",
+                "a,",
+                "a,b"
+            ],
+            "output": "a\u001b[K\u001b7pple\u001b8,\u001b[Kb\u001b[K\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "a\r\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": false,
+            "source": "supplementary",
+            "result": "apple",
+            "error": null,
+            "calls": [
+                "",
+                "a",
+                "apple"
+            ],
+            "output": "a\u001b[K\u001b7pple\u001b8pple\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "a\u001b[1;5D\t\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": false,
+            "source": "supplementary",
+            "result": "apple",
+            "error": null,
+            "calls": [
+                "",
+                "a",
+                "apple"
+            ],
+            "output": "a\u001b[K\u001b7pple\u001b8\u001b[K\u001b7pple\u001b8pple\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "supplementary",
+            "result": "",
+            "error": null,
+            "calls": [
+                ""
+            ],
+            "output": "",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "supplementary",
+            "result": "",
+            "error": null,
+            "calls": [
+                ""
+            ],
+            "output": "\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "a\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "supplementary",
+            "result": "apple",
+            "error": null,
+            "calls": [
+                "",
+                "a",
+                "apple"
+            ],
+            "output": "a\u001b[K\u001b7pple\u001b8pple\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "a\t\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "supplementary",
+            "result": "apple",
+            "error": null,
+            "calls": [
+                "",
+                "a",
+                "apple"
+            ],
+            "output": "a\u001b[K\u001b7pple\u001b8pple\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "\u001b[A\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "supplementary",
+            "result": "Smith, Jane",
+            "error": null,
+            "calls": [
+                "",
+                "Smith, Jane"
+            ],
+            "output": "\u001b[K\u001b7Smith, Jane\u001b8Smith, Jane\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "\u001b[B\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "supplementary",
+            "result": "apple",
+            "error": null,
+            "calls": [
+                "",
+                "apple"
+            ],
+            "output": "\u001b[K\u001b7apple\u001b8apple\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "a\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "supplementary",
+            "result": "",
+            "error": null,
+            "calls": [
+                "",
+                "a",
+                "a"
+            ],
+            "output": "a\u001b[K\u001b7pple\u001b8\u001b[K\u001b[1D\u001b[K\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "a\u001b[3~\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "supplementary",
+            "result": "apple",
+            "error": null,
+            "calls": [
+                "",
+                "a",
+                "apple"
+            ],
+            "output": "a\u001b[K\u001b7pple\u001b8\u001b[K\u001b7pple\u001b8pple\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "\u001b[200~pasted\u001b[201~\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "supplementary",
+            "result": "pasted",
+            "error": null,
+            "calls": [
+                "",
+                "p",
+                "pa",
+                "pas",
+                "past",
+                "paste",
+                "pasted"
+            ],
+            "output": "\u001b[Kp\u001b[Ka\u001b[Ks\u001b[Kt\u001b[Ke\u001b[Kd\u001b[K\u001b[K\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "\u65e5\u672c\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "supplementary",
+            "result": "\u65e5\u672c\u8a9e",
+            "error": null,
+            "calls": [
+                "",
+                "\u65e5",
+                "\u65e5\u672c",
+                "\u65e5\u672c\u8a9e"
+            ],
+            "output": "\u65e5\u001b[K\u001b7\u672c\u8a9e\u001b8\u672c\u001b[K\u001b7\u8a9e\u001b8\u8a9e\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "\ud83d\udc69\u200d\ud83d\udcbb\t\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "supplementary",
+            "result": "\ud83d\udc69\u200d\ud83d\udcbb test",
+            "error": null,
+            "calls": [
+                "",
+                "\ud83d\udc69",
+                "\ud83d\udc69\u200d",
+                "\ud83d\udc69\u200d\ud83d\udcbb",
+                "\ud83d\udc69\u200d\ud83d\udcbb test"
+            ],
+            "output": "\ud83d\udc69\u001b[K\u001b7\u200d\ud83d\udcbb test\u001b8\u200d\u001b[K\u001b7\ud83d\udcbb test\u001b8\ud83d\udcbb\u001b[K\u001b7 test\u001b8 test\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "Smith, Ja\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "supplementary",
+            "result": "Smith, Jane",
+            "error": null,
+            "calls": [
+                "",
+                "S",
+                "Sm",
+                "Smi",
+                "Smit",
+                "Smith",
+                "Smith,",
+                "Smith, ",
+                "Smith, J",
+                "Smith, Ja",
+                "Smith, Jane"
+            ],
+            "output": "S\u001b[K\u001b7mith, John\u001b8m\u001b[K\u001b7ith, John\u001b8i\u001b[K\u001b7th, John\u001b8t\u001b[K\u001b7h, John\u001b8h\u001b[K\u001b7, John\u001b8,\u001b[K\u001b7 John\u001b8 \u001b[K\u001b7John\u001b8J\u001b[K\u001b7ohn\u001b8a\u001b[K\u001b7ne\u001b8ne\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "a,b\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "supplementary",
+            "result": "a,b",
+            "error": null,
+            "calls": [
+                "",
+                "a",
+                "a,",
+                "a,b"
+            ],
+            "output": "a\u001b[K\u001b7pple\u001b8,\u001b[Kb\u001b[K\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "a\r\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "supplementary",
+            "result": "apple",
+            "error": null,
+            "calls": [
+                "",
+                "a",
+                "apple"
+            ],
+            "output": "a\u001b[K\u001b7pple\u001b8pple\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "a\u001b[1;5D\t\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": false,
+            "source": "supplementary",
+            "result": "apple",
+            "error": null,
+            "calls": [
+                "",
+                "a",
+                "apple"
+            ],
+            "output": "a\u001b[K\u001b7pple\u001b8\u001b[K\u001b7pple\u001b8pple\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": true,
+            "source": "supplementary",
+            "result": null,
+            "error": "Aborted while asking: Question",
+            "calls": [
+                ""
+            ],
+            "output": "",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": true,
+            "source": "supplementary",
+            "result": "",
+            "error": null,
+            "calls": [
+                ""
+            ],
+            "output": "\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "a\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": true,
+            "source": "supplementary",
+            "result": "apple",
+            "error": null,
+            "calls": [
+                "",
+                "a",
+                "apple"
+            ],
+            "output": "a\u001b[K\u001b7\u001b[30;47mpple\u001b[39;49m\u001b8pple\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "a\t\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": true,
+            "source": "supplementary",
+            "result": "apple",
+            "error": null,
+            "calls": [
+                "",
+                "a",
+                "apple"
+            ],
+            "output": "a\u001b[K\u001b7\u001b[30;47mpple\u001b[39;49m\u001b8pple\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "\u001b[A\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": true,
+            "source": "supplementary",
+            "result": "Smith, Jane",
+            "error": null,
+            "calls": [
+                "",
+                "Smith, Jane"
+            ],
+            "output": "\u001b[K\u001b7\u001b[30;47mSmith, Jane\u001b[39;49m\u001b8Smith, Jane\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "\u001b[B\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": true,
+            "source": "supplementary",
+            "result": "apple",
+            "error": null,
+            "calls": [
+                "",
+                "apple"
+            ],
+            "output": "\u001b[K\u001b7\u001b[30;47mapple\u001b[39;49m\u001b8apple\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "a\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": true,
+            "source": "supplementary",
+            "result": "",
+            "error": null,
+            "calls": [
+                "",
+                "a",
+                "a"
+            ],
+            "output": "a\u001b[K\u001b7\u001b[30;47mpple\u001b[39;49m\u001b8\u001b[K\u001b[1D\u001b[K\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "a\u001b[3~\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": true,
+            "source": "supplementary",
+            "result": "apple",
+            "error": null,
+            "calls": [
+                "",
+                "a",
+                "apple"
+            ],
+            "output": "a\u001b[K\u001b7\u001b[30;47mpple\u001b[39;49m\u001b8\u001b[K\u001b7\u001b[30;47mpple\u001b[39;49m\u001b8pple\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "\u001b[200~pasted\u001b[201~\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": true,
+            "source": "supplementary",
+            "result": "pasted",
+            "error": null,
+            "calls": [
+                "",
+                "p",
+                "pa",
+                "pas",
+                "past",
+                "paste",
+                "pasted"
+            ],
+            "output": "\u001b[Kp\u001b[Ka\u001b[Ks\u001b[Kt\u001b[Ke\u001b[Kd\u001b[K\u001b[K\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "\u65e5\u672c\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": true,
+            "source": "supplementary",
+            "result": "\u65e5\u672c\u8a9e",
+            "error": null,
+            "calls": [
+                "",
+                "\u65e5",
+                "\u65e5\u672c",
+                "\u65e5\u672c\u8a9e"
+            ],
+            "output": "\u65e5\u001b[K\u001b7\u001b[30;47m\u672c\u8a9e\u001b[39;49m\u001b8\u672c\u001b[K\u001b7\u001b[30;47m\u8a9e\u001b[39;49m\u001b8\u8a9e\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "\ud83d\udc69\u200d\ud83d\udcbb\t\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": true,
+            "source": "supplementary",
+            "result": "\ud83d\udc69\u200d\ud83d\udcbb test",
+            "error": null,
+            "calls": [
+                "",
+                "\ud83d\udc69",
+                "\ud83d\udc69\u200d",
+                "\ud83d\udc69\u200d\ud83d\udcbb",
+                "\ud83d\udc69\u200d\ud83d\udcbb test"
+            ],
+            "output": "\ud83d\udc69\u001b[K\u001b7\u001b[30;47m\u200d\ud83d\udcbb test\u001b[39;49m\u001b8\u200d\u001b[K\u001b7\u001b[30;47m\ud83d\udcbb test\u001b[39;49m\u001b8\ud83d\udcbb\u001b[K\u001b7\u001b[30;47m test\u001b[39;49m\u001b8 test\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "Smith, Ja\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": true,
+            "source": "supplementary",
+            "result": "Smith, Jane",
+            "error": null,
+            "calls": [
+                "",
+                "S",
+                "Sm",
+                "Smi",
+                "Smit",
+                "Smith",
+                "Smith,",
+                "Smith, ",
+                "Smith, J",
+                "Smith, Ja",
+                "Smith, Jane"
+            ],
+            "output": "S\u001b[K\u001b7\u001b[30;47mmith, John\u001b[39;49m\u001b8m\u001b[K\u001b7\u001b[30;47mith, John\u001b[39;49m\u001b8i\u001b[K\u001b7\u001b[30;47mth, John\u001b[39;49m\u001b8t\u001b[K\u001b7\u001b[30;47mh, John\u001b[39;49m\u001b8h\u001b[K\u001b7\u001b[30;47m, John\u001b[39;49m\u001b8,\u001b[K\u001b7\u001b[30;47m John\u001b[39;49m\u001b8 \u001b[K\u001b7\u001b[30;47mJohn\u001b[39;49m\u001b8J\u001b[K\u001b7\u001b[30;47mohn\u001b[39;49m\u001b8a\u001b[K\u001b7\u001b[30;47mne\u001b[39;49m\u001b8ne\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "a,b\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": true,
+            "source": "supplementary",
+            "result": "a,b",
+            "error": null,
+            "calls": [
+                "",
+                "a",
+                "a,",
+                "a,b"
+            ],
+            "output": "a\u001b[K\u001b7\u001b[30;47mpple\u001b[39;49m\u001b8,\u001b[Kb\u001b[K\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "a\r\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": true,
+            "source": "supplementary",
+            "result": "apple",
+            "error": null,
+            "calls": [
+                "",
+                "a",
+                "apple"
+            ],
+            "output": "a\u001b[K\u001b7\u001b[30;47mpple\u001b[39;49m\u001b8pple\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "a\u001b[1;5D\t\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": false,
+            "decorated": true,
+            "source": "supplementary",
+            "result": "apple",
+            "error": null,
+            "calls": [
+                "",
+                "a",
+                "apple"
+            ],
+            "output": "a\u001b[K\u001b7\u001b[30;47mpple\u001b[39;49m\u001b8\u001b[K\u001b7\u001b[30;47mpple\u001b[39;49m\u001b8pple\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "supplementary",
+            "result": "",
+            "error": null,
+            "calls": [
+                ""
+            ],
+            "output": "",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "supplementary",
+            "result": "",
+            "error": null,
+            "calls": [
+                ""
+            ],
+            "output": "\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "a\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "supplementary",
+            "result": "apple",
+            "error": null,
+            "calls": [
+                "",
+                "a",
+                "apple"
+            ],
+            "output": "a\u001b[K\u001b7\u001b[30;47mpple\u001b[39;49m\u001b8pple\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "a\t\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "supplementary",
+            "result": "apple",
+            "error": null,
+            "calls": [
+                "",
+                "a",
+                "apple"
+            ],
+            "output": "a\u001b[K\u001b7\u001b[30;47mpple\u001b[39;49m\u001b8pple\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "\u001b[A\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "supplementary",
+            "result": "Smith, Jane",
+            "error": null,
+            "calls": [
+                "",
+                "Smith, Jane"
+            ],
+            "output": "\u001b[K\u001b7\u001b[30;47mSmith, Jane\u001b[39;49m\u001b8Smith, Jane\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "\u001b[B\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "supplementary",
+            "result": "apple",
+            "error": null,
+            "calls": [
+                "",
+                "apple"
+            ],
+            "output": "\u001b[K\u001b7\u001b[30;47mapple\u001b[39;49m\u001b8apple\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "a\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "supplementary",
+            "result": "",
+            "error": null,
+            "calls": [
+                "",
+                "a",
+                "a"
+            ],
+            "output": "a\u001b[K\u001b7\u001b[30;47mpple\u001b[39;49m\u001b8\u001b[K\u001b[1D\u001b[K\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "a\u001b[3~\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "supplementary",
+            "result": "apple",
+            "error": null,
+            "calls": [
+                "",
+                "a",
+                "apple"
+            ],
+            "output": "a\u001b[K\u001b7\u001b[30;47mpple\u001b[39;49m\u001b8\u001b[K\u001b7\u001b[30;47mpple\u001b[39;49m\u001b8pple\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "\u001b[200~pasted\u001b[201~\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "supplementary",
+            "result": "pasted",
+            "error": null,
+            "calls": [
+                "",
+                "p",
+                "pa",
+                "pas",
+                "past",
+                "paste",
+                "pasted"
+            ],
+            "output": "\u001b[Kp\u001b[Ka\u001b[Ks\u001b[Kt\u001b[Ke\u001b[Kd\u001b[K\u001b[K\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "\u65e5\u672c\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "supplementary",
+            "result": "\u65e5\u672c\u8a9e",
+            "error": null,
+            "calls": [
+                "",
+                "\u65e5",
+                "\u65e5\u672c",
+                "\u65e5\u672c\u8a9e"
+            ],
+            "output": "\u65e5\u001b[K\u001b7\u001b[30;47m\u672c\u8a9e\u001b[39;49m\u001b8\u672c\u001b[K\u001b7\u001b[30;47m\u8a9e\u001b[39;49m\u001b8\u8a9e\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "\ud83d\udc69\u200d\ud83d\udcbb\t\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "supplementary",
+            "result": "\ud83d\udc69\u200d\ud83d\udcbb test",
+            "error": null,
+            "calls": [
+                "",
+                "\ud83d\udc69",
+                "\ud83d\udc69\u200d",
+                "\ud83d\udc69\u200d\ud83d\udcbb",
+                "\ud83d\udc69\u200d\ud83d\udcbb test"
+            ],
+            "output": "\ud83d\udc69\u001b[K\u001b7\u001b[30;47m\u200d\ud83d\udcbb test\u001b[39;49m\u001b8\u200d\u001b[K\u001b7\u001b[30;47m\ud83d\udcbb test\u001b[39;49m\u001b8\ud83d\udcbb\u001b[K\u001b7\u001b[30;47m test\u001b[39;49m\u001b8 test\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "Smith, Ja\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "supplementary",
+            "result": "Smith, Jane",
+            "error": null,
+            "calls": [
+                "",
+                "S",
+                "Sm",
+                "Smi",
+                "Smit",
+                "Smith",
+                "Smith,",
+                "Smith, ",
+                "Smith, J",
+                "Smith, Ja",
+                "Smith, Jane"
+            ],
+            "output": "S\u001b[K\u001b7\u001b[30;47mmith, John\u001b[39;49m\u001b8m\u001b[K\u001b7\u001b[30;47mith, John\u001b[39;49m\u001b8i\u001b[K\u001b7\u001b[30;47mth, John\u001b[39;49m\u001b8t\u001b[K\u001b7\u001b[30;47mh, John\u001b[39;49m\u001b8h\u001b[K\u001b7\u001b[30;47m, John\u001b[39;49m\u001b8,\u001b[K\u001b7\u001b[30;47m John\u001b[39;49m\u001b8 \u001b[K\u001b7\u001b[30;47mJohn\u001b[39;49m\u001b8J\u001b[K\u001b7\u001b[30;47mohn\u001b[39;49m\u001b8a\u001b[K\u001b7\u001b[30;47mne\u001b[39;49m\u001b8ne\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "a,b\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "supplementary",
+            "result": "a,b",
+            "error": null,
+            "calls": [
+                "",
+                "a",
+                "a,",
+                "a,b"
+            ],
+            "output": "a\u001b[K\u001b7\u001b[30;47mpple\u001b[39;49m\u001b8,\u001b[Kb\u001b[K\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "a\r\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "supplementary",
+            "result": "apple",
+            "error": null,
+            "calls": [
+                "",
+                "a",
+                "apple"
+            ],
+            "output": "a\u001b[K\u001b7\u001b[30;47mpple\u001b[39;49m\u001b8pple\n",
+            "remaining": ""
+        },
+        {
+            "question": "Question",
+            "input": "a\u001b[1;5D\t\n",
+            "values": [
+                "apple",
+                "apricot",
+                "banana",
+                "\u65e5\u672c\u8a9e",
+                "\ud83d\udc69\u200d\ud83d\udcbb test",
+                "Smith, John",
+                "Smith, Jane"
+            ],
+            "provider": "values",
+            "multiple": false,
+            "hasDefault": true,
+            "decorated": true,
+            "source": "supplementary",
+            "result": "apple",
+            "error": null,
+            "calls": [
+                "",
+                "a",
+                "apple"
+            ],
+            "output": "a\u001b[K\u001b7\u001b[30;47mpple\u001b[39;49m\u001b8\u001b[K\u001b7\u001b[30;47mpple\u001b[39;49m\u001b8pple\n",
+            "remaining": ""
+        }
+    ]
+}

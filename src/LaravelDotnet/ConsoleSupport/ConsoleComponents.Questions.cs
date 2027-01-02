@@ -9,7 +9,16 @@ namespace LaravelDotnet.ConsoleSupport;
 public interface IConsoleComponentQuestionInput
 {
     ValueTask<string?> ReadAsync(bool multiline, bool hidden, bool hiddenFallback, Func<string, IEnumerable<string>>? completion, CancellationToken cancellationToken);
+    ValueTask<string?> ReadAsync(ConsoleQuestionReadOptions options, CancellationToken cancellationToken)
+        => ReadAsync(options.Multiline, options.Hidden, options.HiddenFallback, options.Completion, cancellationToken);
 }
+
+/// <summary>Question context supplied to a host editor, including default and multiselect semantics.</summary>
+public sealed record ConsoleQuestionReadOptions(bool Multiline = false, bool Hidden = false, bool HiddenFallback = true,
+    Func<string, IEnumerable<string>>? Completion = null, bool HasDefault = false, bool Multiple = false, string Question = "");
+
+/// <summary>Signals an exhausted question input so the factory can apply its EOF/default policy.</summary>
+public class ConsoleQuestionAbortedException(string message = "Aborted.") : InvalidOperationException(message);
 
 public partial class ConsoleComponents
 {
@@ -23,7 +32,9 @@ public partial class ConsoleComponents
     public ValueTask<string?> SecretAsync(string question, bool fallback = true, CancellationToken cancellationToken = default) => AskTextAsync(question, null, false, true, fallback, null, cancellationToken);
     public ValueTask<string?> AskWithCompletionAsync(string question, IEnumerable<string> choices, string? defaultValue = null, CancellationToken cancellationToken = default)
     {
-        ArgumentNullException.ThrowIfNull(choices); var values = choices.ToArray(); return AskTextAsync(question, defaultValue, false, false, true, _ => values, cancellationToken);
+        ArgumentNullException.ThrowIfNull(choices);
+        var values = new Lazy<string[]>(choices.ToArray);
+        return AskTextAsync(question, defaultValue, false, false, true, _ => values.Value, cancellationToken);
     }
     public ValueTask<string?> AskWithCompletionAsync(string question, Func<string, IEnumerable<string>> choices, string? defaultValue = null, CancellationToken cancellationToken = default)
     {
@@ -43,11 +54,12 @@ public partial class ConsoleComponents
         ArgumentNullException.ThrowIfNull(choices); var entries = Arr.IterableEntries(choices).ToArray();
         if (entries.Length == 0) throw new InvalidOperationException("Choice question must have at least 1 choice available.");
         if (attempts is <= 0) throw new ArgumentException("Maximum number of attempts must be a positive value.");
-        return AskCoreAsync(question, defaultValue, false, false, true, _ => entries.Select(pair => Text(pair.Value)), entries, multiple, attempts, cancellationToken);
+        var associative = entries.Where((pair, index) => pair.Key != index.ToString(CultureInfo.InvariantCulture)).Any();
+        return AskCoreAsync(question, defaultValue, false, false, true, _ => (associative ? entries.Select(pair => pair.Key) : []).Concat(entries.Select(pair => Text(pair.Value))), entries, multiple, attempts, cancellationToken);
     }
     private static string Text(object? value) => ConsoleTextValue.Read(value, "Question values must be scalar or string-convertible.", nameof(value)) ?? "";
     private static string Trim(string value) => value.Trim(' ', '\t', '\r', '\n', '\0', '\v');
-    private sealed class MissingInput : InvalidOperationException { internal MissingInput() : base("Aborted.") { } }
+    private sealed class MissingInput : ConsoleQuestionAbortedException;
     private async ValueTask<object?> AskCoreAsync(string question, object? fallback, bool multiline, bool hidden, bool hiddenFallback, Func<string, IEnumerable<string>>? completion, KeyValuePair<string, object?>[]? choices, bool multiple, int? attempts, CancellationToken token, bool confirmation = false)
     {
         ArgumentNullException.ThrowIfNull(question); if (!token.CanBeCanceled) token = QuestionCancellation; token.ThrowIfCancellationRequested();
@@ -75,12 +87,12 @@ public partial class ConsoleComponents
                 try
                 {
                     WriteQuestion(question, fallback, multiline, choices, confirmation);
-                    var answer = await ReadQuestionAsync(multiline, hidden, hiddenFallback, completion, token).ConfigureAwait(false);
+                    var answer = await ReadQuestionAsync(new(multiline, hidden, hiddenFallback, completion, fallback is not null, multiple, question), token).ConfigureAwait(false);
                     token.ThrowIfCancellationRequested(); if (answer is null) throw new MissingInput();
                     if (hidden) { if (Encoding.UTF8.GetByteCount(answer) == 4095) WriteQuestionBlock("The value was possibly truncated by your shell or terminal emulator", "WARNING", "fg=black;bg=yellow"); output.WriteLine(); }
                     answer = Trim(answer); result = Normalize(answer.Length == 0 ? fallback : answer); break;
                 }
-                catch (MissingInput)
+                catch (ConsoleQuestionAbortedException)
                 {
                     if (last is not null) ExceptionDispatchInfo.Throw(last);
                     InputState.IsInteractive = false; if (fallback is null) throw;
@@ -153,36 +165,9 @@ public partial class ConsoleComponents
         }
         output.NewLines();
     }
-    private ValueTask<string?> ReadQuestionAsync(bool multiline, bool hidden, bool hiddenFallback, Func<string, IEnumerable<string>>? completion, CancellationToken token) =>
-        QuestionInput is not null ? QuestionInput.ReadAsync(multiline, hidden, hiddenFallback, completion, token) : ReferenceEquals(Input, Console.In) && !Console.IsInputRedirected ? ReadTerminalAsync(multiline, hidden, hiddenFallback, token) : ReadStreamAsync(Input, multiline, token);
-    private static async ValueTask<string?> ReadTerminalAsync(bool multiline, bool hidden, bool hiddenFallback, CancellationToken token)
-    {
-        var text = new StringBuilder();
-        while (true)
-        {
-            token.ThrowIfCancellationRequested();
-            bool ready;
-            try { ready = Console.KeyAvailable; }
-            catch (Exception error) when (error is IOException or InvalidOperationException or PlatformNotSupportedException)
-            {
-                if (hidden && !hiddenFallback) throw new InvalidOperationException("Unable to hide the response.", error);
-                return await ReadStreamAsync(Console.In, multiline, token).ConfigureAwait(false);
-            }
-            if (!ready) { await System.Threading.Tasks.Task.Delay(10, token).ConfigureAwait(false); continue; }
-            var key = Console.ReadKey(intercept: true);
-            if (key.KeyChar is '\u0004' or '\u001a') return multiline ? text.ToString() : text.Length == 0 ? null : text.ToString();
-            if (key.Key == ConsoleKey.Enter)
-            {
-                if (!hidden) Console.Out.WriteLine(); if (!multiline) return text.ToString(); text.Append('\n'); continue;
-            }
-            if (key.Key == ConsoleKey.Backspace)
-            {
-                if (text.Length > 0) { text.Length--; if (!hidden) Console.Out.Write("\b \b"); }
-                continue;
-            }
-            if (!char.IsControl(key.KeyChar)) { text.Append(key.KeyChar); if (!hidden) Console.Out.Write(key.KeyChar); }
-        }
-    }
+    private ValueTask<string?> ReadQuestionAsync(ConsoleQuestionReadOptions options, CancellationToken token) =>
+        QuestionInput is not null ? QuestionInput.ReadAsync(options, token) : ReferenceEquals(Input, Console.In) && !Console.IsInputRedirected
+            ? new ConsoleTerminalQuestionInput(output).ReadAsync(options, token) : ReadStreamAsync(Input, options.Multiline, token);
     private static async ValueTask<string?> ReadStreamAsync(TextReader input, bool multiline, CancellationToken token)
     {
         var text = new StringBuilder(); var buffer = new char[1];
