@@ -26,6 +26,12 @@ public partial class ModelQuery<T> where T : Model, new()
         where TRelated : Model, new() where TThrough : Model, new() =>
         AddThroughAggregate(name, expression, function, configure, firstKey, secondKey, localKey, secondLocalKey, alias);
 
+    public ModelQuery<T> WithThroughAggregate<TRelated, TThrough>(string name, ISqlExpression expression, string function,
+        Action<HasManyThroughRelation<TRelated, TThrough>>? configure = null, string? firstKey = null,
+        string? secondKey = null, string? localKey = null, string? secondLocalKey = null, string? alias = null)
+        where TRelated : Model, new() where TThrough : Model, new() =>
+        AddThroughAggregate(name, expression, function, configure, firstKey, secondKey, localKey, secondLocalKey, alias);
+
     private ModelQuery<T> AddThroughAggregate<TRelated, TThrough>(string name, object column, string function,
         Action<HasManyThroughRelation<TRelated, TThrough>>? configure, string? firstKey, string? secondKey,
         string? localKey, string? secondLocalKey, string? alias) where TRelated : Model, new() where TThrough : Model, new()
@@ -35,7 +41,7 @@ public partial class ModelQuery<T> where T : Model, new()
         if (column is string text) ArgumentException.ThrowIfNullOrEmpty(text);
         ArgumentException.ThrowIfNullOrEmpty(function);
         function = function.ToLowerInvariant();
-        alias ??= AggregateAlias(name, function, column is SqlExpression raw ? raw.Sql : (string)column);
+        alias ??= AggregateAlias(name, function, column is ISqlExpression raw ? SqlExpressionText.Capture(raw) : (string)column);
         var scope = NewRelationshipScope<TRelated>();
         var relation = new HasManyThroughRelation<TRelated, TThrough>(new T(), connection, firstKey, secondKey,
             localKey, secondLocalKey, transaction, false, scope.Alias, scope.Path, tableQualifier)

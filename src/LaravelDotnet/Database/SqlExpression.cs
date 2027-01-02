@@ -1,6 +1,6 @@
 namespace LaravelDotnet.Database;
 
-public sealed class SqlExpression
+public sealed class SqlExpression : ISqlExpression
 {
     public SqlExpression(string sql)
     {

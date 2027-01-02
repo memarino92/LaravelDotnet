@@ -37,11 +37,12 @@ public sealed partial class SqliteQueryBuilder
         if (comparison != "<=>") ValidateComparison(comparison);
         return AddExpressionComparison(conjunction, new SqlExpression("(" + ImportSubquery(query, query.ToSql()) + ")"), comparison, value);
     }
-    private SqliteQueryBuilder AddExpressionComparison(string conjunction, SqlExpression expression, string comparison, object? value)
+    private SqliteQueryBuilder AddExpressionComparison(string conjunction, ISqlExpression expression, string comparison, object? value)
     {
         ArgumentNullException.ThrowIfNull(expression);
+        if (expression is ISqlConditionExpression condition) return AddConditionExpression(conjunction, condition);
         if (comparison != "<=>") ValidateComparison(comparison);
-        AddPredicate(conjunction, CompileSqlComparison(expression.Sql, comparison, PrepareScalarValue(value), Bind));
+        AddPredicate(conjunction, CompileSqlComparison(SqlExpressionText.Capture(expression), comparison, PrepareScalarValue(value), Bind));
         return this;
     }
 }

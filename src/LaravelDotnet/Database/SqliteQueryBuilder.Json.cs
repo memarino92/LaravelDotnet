@@ -24,7 +24,7 @@ public sealed partial class SqliteQueryBuilder
     private SqliteQueryBuilder AddJsonContains(string conjunction, string column, object? value, bool negate)
     {
         value = NormalizeJsonInput(value);
-        if (value is not (null or string or bool or byte or sbyte or short or ushort or int or uint or long or ulong or float or double or decimal or SqlExpression))
+        if (value is not (null or string or bool or byte or sbyte or short or ushort or int or uint or long or ulong or float or double or decimal or ISqlExpression))
             throw new ArgumentException("SQLite JSON containment expects a scalar or SQL expression.", nameof(value));
         var (field, path) = WrapJsonFieldAndPath(column);
         AddPredicate(conjunction, (negate ? "not " : "") + $"exists (select 1 from json_each({field}{path}) where \"json_each\".\"value\" is {Bind(value)})");
@@ -40,7 +40,7 @@ public sealed partial class SqliteQueryBuilder
     {
         ValidateComparison(comparison); value = NormalizeJsonInput(value);
         if (value is null && comparison is not ("=" or "!=" or "<>")) throw new ArgumentException("Illegal operator and value combination.", nameof(value));
-        if (value is not SqlExpression)
+        if (value is not ISqlExpression)
         {
             while (value is IEnumerable sequence and not string)
                 value = value is IDictionary dictionary ? dictionary.Values.Cast<object?>().FirstOrDefault() : sequence.Cast<object?>().FirstOrDefault();

@@ -1,0 +1,4334 @@
+{
+    "cases": [
+        {
+            "kind": "raw",
+            "expressionKind": "builtin",
+            "operation": "where-value",
+            "sql": "select * from \"items\" where \"id\" > ? and \"score\" = 3 order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "builtin",
+            "operation": "where-left",
+            "sql": "select * from \"items\" where \"id\" > ? and score + 1 > ? order by \"id\" asc",
+            "bindings": [
+                0,
+                3
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "builtin",
+            "operation": "where-left-short",
+            "sql": "select * from \"items\" where \"id\" > ? and score + 1 = ? order by \"id\" asc",
+            "bindings": [
+                0,
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "builtin",
+            "operation": "or-where-left",
+            "sql": "select * from \"items\" where \"id\" = ? or score + 1 > ? order by \"id\" asc",
+            "bindings": [
+                1,
+                3
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "builtin",
+            "operation": "or-where-left-short",
+            "sql": "select * from \"items\" where \"id\" = ? or score + 1 = ? order by \"id\" asc",
+            "bindings": [
+                1,
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "builtin",
+            "operation": "in",
+            "sql": "select * from \"items\" where \"id\" > ? and \"score\" in (1, 3) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "builtin",
+            "operation": "range",
+            "sql": "select * from \"items\" where \"id\" > ? and score between 1 and 3 order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "builtin",
+            "operation": "date",
+            "sql": "select * from \"items\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") = cast('2020-01-01' as text) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "builtin",
+            "operation": "time",
+            "sql": "select * from \"items\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") = cast('12:00:00' as text) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "builtin",
+            "operation": "day",
+            "sql": "select * from \"items\" where \"id\" > ? and strftime('%d', \"created_at\") = cast('01' as text) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "builtin",
+            "operation": "month",
+            "sql": "select * from \"items\" where \"id\" > ? and strftime('%m', \"created_at\") = cast('01' as text) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "builtin",
+            "operation": "year",
+            "sql": "select * from \"items\" where \"id\" > ? and strftime('%Y', \"created_at\") = cast(2020 as text) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "builtin",
+            "operation": "json-contains",
+            "sql": "select * from \"items\" where \"id\" > ? and exists (select 1 from json_each(\"options\", '$.\"list\"') where \"json_each\".\"value\" is 1) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "builtin",
+            "operation": "json-length",
+            "sql": "select * from \"items\" where \"id\" > ? and json_array_length(\"options\", '$.\"list\"') = 2 order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "builtin",
+            "operation": "projection",
+            "sql": "select \"id\", (score + 1) as \"computed\" from \"items\" where \"id\" > ? order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "computed": 2
+                },
+                {
+                    "id": 2,
+                    "computed": 4
+                },
+                {
+                    "id": 3,
+                    "computed": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "builtin",
+            "operation": "order",
+            "sql": "select * from \"items\" where \"id\" > ? order by score + 1 desc, \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "builtin",
+            "operation": "order-desc",
+            "sql": "select * from \"items\" where \"id\" > ? order by score + 1 desc, \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "builtin",
+            "operation": "insert",
+            "sql": "insert into \"items\" (\"created_at\", \"id\", \"name\", \"options\", \"parent_id\", \"score\") values ('2020-01-03 14:00:00', 4, lower('HELLO'), ?, ?, 2 + 2)",
+            "bindings": [
+                "{\"list\":[]}",
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                },
+                {
+                    "id": 4,
+                    "created_at": "2020-01-03 14:00:00",
+                    "name": "hello",
+                    "options": "{\"list\":[]}",
+                    "parent_id": 2,
+                    "score": 4
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "builtin",
+            "operation": "batch",
+            "sql": "insert into \"items\" (\"created_at\", \"id\", \"name\", \"options\", \"parent_id\", \"score\") values ('2020-01-03 14:00:00', 4, lower('HELLO'), ?, ?, 2 + 2), ('2020-01-03 14:00:00', 5, lower('HELLO'), ?, ?, 3 + 3)",
+            "bindings": [
+                "{\"list\":[]}",
+                2,
+                "{\"list\":[]}",
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                },
+                {
+                    "id": 4,
+                    "created_at": "2020-01-03 14:00:00",
+                    "name": "hello",
+                    "options": "{\"list\":[]}",
+                    "parent_id": 2,
+                    "score": 4
+                },
+                {
+                    "id": 5,
+                    "created_at": "2020-01-03 14:00:00",
+                    "name": "hello",
+                    "options": "{\"list\":[]}",
+                    "parent_id": 2,
+                    "score": 6
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "builtin",
+            "operation": "insert-ignore",
+            "sql": "insert or ignore into \"items\" (\"created_at\", \"id\", \"name\", \"options\", \"parent_id\", \"score\") values ('2020-01-03 14:00:00', 1, lower('HELLO'), ?, ?, 9)",
+            "bindings": [
+                "{\"list\":[]}",
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "builtin",
+            "operation": "insert-id",
+            "sql": "insert into \"items\" (\"created_at\", \"id\", \"name\", \"options\", \"parent_id\", \"score\") values ('2020-01-03 14:00:00', 4, lower('HELLO'), ?, ?, 2 + 2)",
+            "bindings": [
+                "{\"list\":[]}",
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                },
+                {
+                    "id": 4,
+                    "created_at": "2020-01-03 14:00:00",
+                    "name": "hello",
+                    "options": "{\"list\":[]}",
+                    "parent_id": 2,
+                    "score": 4
+                }
+            ],
+            "result": 4
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "builtin",
+            "operation": "upsert",
+            "sql": "insert into \"items\" (\"created_at\", \"id\", \"name\", \"options\", \"parent_id\", \"score\") values ('2020-01-03 14:00:00', 1, lower('HELLO'), ?, ?, 9) on conflict (\"id\") do update set \"score\" = \"excluded\".\"score\"",
+            "bindings": [
+                "{\"list\":[]}",
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 9
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "builtin",
+            "operation": "update",
+            "sql": "update \"items\" set \"score\" = score + 5 where \"id\" = ?",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 6
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "custom",
+            "operation": "where-value",
+            "sql": "select * from \"items\" where \"id\" > ? and \"score\" = 3 order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "custom",
+            "operation": "where-left",
+            "sql": "select * from \"items\" where \"id\" > ? and score + 1 > ? order by \"id\" asc",
+            "bindings": [
+                0,
+                3
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "custom",
+            "operation": "where-left-short",
+            "sql": "select * from \"items\" where \"id\" > ? and score + 1 = ? order by \"id\" asc",
+            "bindings": [
+                0,
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "custom",
+            "operation": "or-where-left",
+            "sql": "select * from \"items\" where \"id\" = ? or score + 1 > ? order by \"id\" asc",
+            "bindings": [
+                1,
+                3
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "custom",
+            "operation": "or-where-left-short",
+            "sql": "select * from \"items\" where \"id\" = ? or score + 1 = ? order by \"id\" asc",
+            "bindings": [
+                1,
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "custom",
+            "operation": "in",
+            "sql": "select * from \"items\" where \"id\" > ? and \"score\" in (1, 3) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "custom",
+            "operation": "range",
+            "sql": "select * from \"items\" where \"id\" > ? and score between 1 and 3 order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "custom",
+            "operation": "date",
+            "sql": "select * from \"items\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") = cast('2020-01-01' as text) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "custom",
+            "operation": "time",
+            "sql": "select * from \"items\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") = cast('12:00:00' as text) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "custom",
+            "operation": "day",
+            "sql": "select * from \"items\" where \"id\" > ? and strftime('%d', \"created_at\") = cast('01' as text) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "custom",
+            "operation": "month",
+            "sql": "select * from \"items\" where \"id\" > ? and strftime('%m', \"created_at\") = cast('01' as text) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "custom",
+            "operation": "year",
+            "sql": "select * from \"items\" where \"id\" > ? and strftime('%Y', \"created_at\") = cast(2020 as text) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "custom",
+            "operation": "json-contains",
+            "sql": "select * from \"items\" where \"id\" > ? and exists (select 1 from json_each(\"options\", '$.\"list\"') where \"json_each\".\"value\" is 1) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "custom",
+            "operation": "json-length",
+            "sql": "select * from \"items\" where \"id\" > ? and json_array_length(\"options\", '$.\"list\"') = 2 order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "custom",
+            "operation": "projection",
+            "sql": "select \"id\", (score + 1) as \"computed\" from \"items\" where \"id\" > ? order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "computed": 2
+                },
+                {
+                    "id": 2,
+                    "computed": 4
+                },
+                {
+                    "id": 3,
+                    "computed": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "custom",
+            "operation": "order",
+            "sql": "select * from \"items\" where \"id\" > ? order by score + 1 desc, \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "custom",
+            "operation": "order-desc",
+            "sql": "select * from \"items\" where \"id\" > ? order by score + 1 desc, \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "custom",
+            "operation": "insert",
+            "sql": "insert into \"items\" (\"created_at\", \"id\", \"name\", \"options\", \"parent_id\", \"score\") values ('2020-01-03 14:00:00', 4, lower('HELLO'), ?, ?, 2 + 2)",
+            "bindings": [
+                "{\"list\":[]}",
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                },
+                {
+                    "id": 4,
+                    "created_at": "2020-01-03 14:00:00",
+                    "name": "hello",
+                    "options": "{\"list\":[]}",
+                    "parent_id": 2,
+                    "score": 4
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "custom",
+            "operation": "batch",
+            "sql": "insert into \"items\" (\"created_at\", \"id\", \"name\", \"options\", \"parent_id\", \"score\") values ('2020-01-03 14:00:00', 4, lower('HELLO'), ?, ?, 2 + 2), ('2020-01-03 14:00:00', 5, lower('HELLO'), ?, ?, 3 + 3)",
+            "bindings": [
+                "{\"list\":[]}",
+                2,
+                "{\"list\":[]}",
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                },
+                {
+                    "id": 4,
+                    "created_at": "2020-01-03 14:00:00",
+                    "name": "hello",
+                    "options": "{\"list\":[]}",
+                    "parent_id": 2,
+                    "score": 4
+                },
+                {
+                    "id": 5,
+                    "created_at": "2020-01-03 14:00:00",
+                    "name": "hello",
+                    "options": "{\"list\":[]}",
+                    "parent_id": 2,
+                    "score": 6
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "custom",
+            "operation": "insert-ignore",
+            "sql": "insert or ignore into \"items\" (\"created_at\", \"id\", \"name\", \"options\", \"parent_id\", \"score\") values ('2020-01-03 14:00:00', 1, lower('HELLO'), ?, ?, 9)",
+            "bindings": [
+                "{\"list\":[]}",
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "custom",
+            "operation": "insert-id",
+            "sql": "insert into \"items\" (\"created_at\", \"id\", \"name\", \"options\", \"parent_id\", \"score\") values ('2020-01-03 14:00:00', 4, lower('HELLO'), ?, ?, 2 + 2)",
+            "bindings": [
+                "{\"list\":[]}",
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                },
+                {
+                    "id": 4,
+                    "created_at": "2020-01-03 14:00:00",
+                    "name": "hello",
+                    "options": "{\"list\":[]}",
+                    "parent_id": 2,
+                    "score": 4
+                }
+            ],
+            "result": 4
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "custom",
+            "operation": "upsert",
+            "sql": "insert into \"items\" (\"created_at\", \"id\", \"name\", \"options\", \"parent_id\", \"score\") values ('2020-01-03 14:00:00', 1, lower('HELLO'), ?, ?, 9) on conflict (\"id\") do update set \"score\" = \"excluded\".\"score\"",
+            "bindings": [
+                "{\"list\":[]}",
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 9
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "custom",
+            "operation": "update",
+            "sql": "update \"items\" set \"score\" = score + 5 where \"id\" = ?",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 6
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "condition",
+            "operation": "where-value",
+            "sql": "select * from \"items\" where \"id\" > ? and \"score\" = 3 order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "condition",
+            "operation": "where-left",
+            "sql": "select * from \"items\" where \"id\" > ? and score + 1 order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "condition",
+            "operation": "where-left-short",
+            "sql": "select * from \"items\" where \"id\" > ? and score + 1 order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "condition",
+            "operation": "or-where-left",
+            "sql": "select * from \"items\" where \"id\" = ? or score + 1 order by \"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "condition",
+            "operation": "or-where-left-short",
+            "sql": "select * from \"items\" where \"id\" = ? or score + 1 order by \"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "condition",
+            "operation": "in",
+            "sql": "select * from \"items\" where \"id\" > ? and \"score\" in (1, 3) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "condition",
+            "operation": "range",
+            "sql": "select * from \"items\" where \"id\" > ? and score between 1 and 3 order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "condition",
+            "operation": "date",
+            "sql": "select * from \"items\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") = cast('2020-01-01' as text) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "condition",
+            "operation": "time",
+            "sql": "select * from \"items\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") = cast('12:00:00' as text) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "condition",
+            "operation": "day",
+            "sql": "select * from \"items\" where \"id\" > ? and strftime('%d', \"created_at\") = cast('01' as text) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "condition",
+            "operation": "month",
+            "sql": "select * from \"items\" where \"id\" > ? and strftime('%m', \"created_at\") = cast('01' as text) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "condition",
+            "operation": "year",
+            "sql": "select * from \"items\" where \"id\" > ? and strftime('%Y', \"created_at\") = cast(2020 as text) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "condition",
+            "operation": "json-contains",
+            "sql": "select * from \"items\" where \"id\" > ? and exists (select 1 from json_each(\"options\", '$.\"list\"') where \"json_each\".\"value\" is 1) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "condition",
+            "operation": "json-length",
+            "sql": "select * from \"items\" where \"id\" > ? and json_array_length(\"options\", '$.\"list\"') = 2 order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "condition",
+            "operation": "projection",
+            "sql": "select \"id\", (score + 1) as \"computed\" from \"items\" where \"id\" > ? order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "computed": 2
+                },
+                {
+                    "id": 2,
+                    "computed": 4
+                },
+                {
+                    "id": 3,
+                    "computed": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "condition",
+            "operation": "order",
+            "sql": "select * from \"items\" where \"id\" > ? order by score + 1 desc, \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "condition",
+            "operation": "order-desc",
+            "sql": "select * from \"items\" where \"id\" > ? order by score + 1 desc, \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "condition",
+            "operation": "insert",
+            "sql": "insert into \"items\" (\"created_at\", \"id\", \"name\", \"options\", \"parent_id\", \"score\") values ('2020-01-03 14:00:00', 4, lower('HELLO'), ?, ?, 2 + 2)",
+            "bindings": [
+                "{\"list\":[]}",
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                },
+                {
+                    "id": 4,
+                    "created_at": "2020-01-03 14:00:00",
+                    "name": "hello",
+                    "options": "{\"list\":[]}",
+                    "parent_id": 2,
+                    "score": 4
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "condition",
+            "operation": "batch",
+            "sql": "insert into \"items\" (\"created_at\", \"id\", \"name\", \"options\", \"parent_id\", \"score\") values ('2020-01-03 14:00:00', 4, lower('HELLO'), ?, ?, 2 + 2), ('2020-01-03 14:00:00', 5, lower('HELLO'), ?, ?, 3 + 3)",
+            "bindings": [
+                "{\"list\":[]}",
+                2,
+                "{\"list\":[]}",
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                },
+                {
+                    "id": 4,
+                    "created_at": "2020-01-03 14:00:00",
+                    "name": "hello",
+                    "options": "{\"list\":[]}",
+                    "parent_id": 2,
+                    "score": 4
+                },
+                {
+                    "id": 5,
+                    "created_at": "2020-01-03 14:00:00",
+                    "name": "hello",
+                    "options": "{\"list\":[]}",
+                    "parent_id": 2,
+                    "score": 6
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "condition",
+            "operation": "insert-ignore",
+            "sql": "insert or ignore into \"items\" (\"created_at\", \"id\", \"name\", \"options\", \"parent_id\", \"score\") values ('2020-01-03 14:00:00', 1, lower('HELLO'), ?, ?, 9)",
+            "bindings": [
+                "{\"list\":[]}",
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "condition",
+            "operation": "insert-id",
+            "sql": "insert into \"items\" (\"created_at\", \"id\", \"name\", \"options\", \"parent_id\", \"score\") values ('2020-01-03 14:00:00', 4, lower('HELLO'), ?, ?, 2 + 2)",
+            "bindings": [
+                "{\"list\":[]}",
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                },
+                {
+                    "id": 4,
+                    "created_at": "2020-01-03 14:00:00",
+                    "name": "hello",
+                    "options": "{\"list\":[]}",
+                    "parent_id": 2,
+                    "score": 4
+                }
+            ],
+            "result": 4
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "condition",
+            "operation": "upsert",
+            "sql": "insert into \"items\" (\"created_at\", \"id\", \"name\", \"options\", \"parent_id\", \"score\") values ('2020-01-03 14:00:00', 1, lower('HELLO'), ?, ?, 9) on conflict (\"id\") do update set \"score\" = \"excluded\".\"score\"",
+            "bindings": [
+                "{\"list\":[]}",
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 9
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "raw",
+            "expressionKind": "condition",
+            "operation": "update",
+            "sql": "update \"items\" set \"score\" = score + 5 where \"id\" = ?",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 6
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "builtin",
+            "operation": "where-value",
+            "sql": "select * from \"items\" where \"id\" > ? and \"score\" = 3 order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "builtin",
+            "operation": "where-left",
+            "sql": "select * from \"items\" where \"id\" > ? and score + 1 > ? order by \"id\" asc",
+            "bindings": [
+                0,
+                3
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "builtin",
+            "operation": "where-left-short",
+            "sql": "select * from \"items\" where \"id\" > ? and score + 1 = ? order by \"id\" asc",
+            "bindings": [
+                0,
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "builtin",
+            "operation": "or-where-left",
+            "sql": "select * from \"items\" where \"id\" = ? or score + 1 > ? order by \"id\" asc",
+            "bindings": [
+                1,
+                3
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "builtin",
+            "operation": "or-where-left-short",
+            "sql": "select * from \"items\" where \"id\" = ? or score + 1 = ? order by \"id\" asc",
+            "bindings": [
+                1,
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "builtin",
+            "operation": "in",
+            "sql": "select * from \"items\" where \"id\" > ? and \"score\" in (1, 3) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "builtin",
+            "operation": "range",
+            "sql": "select * from \"items\" where \"id\" > ? and score between 1 and 3 order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "builtin",
+            "operation": "date",
+            "sql": "select * from \"items\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") = cast('2020-01-01' as text) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "builtin",
+            "operation": "time",
+            "sql": "select * from \"items\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") = cast('12:00:00' as text) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "builtin",
+            "operation": "day",
+            "sql": "select * from \"items\" where \"id\" > ? and strftime('%d', \"created_at\") = cast('01' as text) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "builtin",
+            "operation": "month",
+            "sql": "select * from \"items\" where \"id\" > ? and strftime('%m', \"created_at\") = cast('01' as text) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "builtin",
+            "operation": "year",
+            "sql": "select * from \"items\" where \"id\" > ? and strftime('%Y', \"created_at\") = cast(2020 as text) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "builtin",
+            "operation": "json-contains",
+            "sql": "select * from \"items\" where \"id\" > ? and exists (select 1 from json_each(\"options\", '$.\"list\"') where \"json_each\".\"value\" is 1) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "builtin",
+            "operation": "json-length",
+            "sql": "select * from \"items\" where \"id\" > ? and json_array_length(\"options\", '$.\"list\"') = 2 order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "builtin",
+            "operation": "projection",
+            "sql": "select \"id\", (score + 1) as \"computed\" from \"items\" where \"id\" > ? order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "computed": 2
+                },
+                {
+                    "id": 2,
+                    "computed": 4
+                },
+                {
+                    "id": 3,
+                    "computed": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "builtin",
+            "operation": "order",
+            "sql": "select * from \"items\" where \"id\" > ? order by score + 1 desc, \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "builtin",
+            "operation": "order-desc",
+            "sql": "select * from \"items\" where \"id\" > ? order by score + 1 desc, \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "builtin",
+            "operation": "insert",
+            "sql": "insert into \"items\" (\"created_at\", \"id\", \"name\", \"options\", \"parent_id\", \"score\") values ('2020-01-03 14:00:00', 4, lower('HELLO'), ?, ?, 2 + 2)",
+            "bindings": [
+                "{\"list\":[]}",
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                },
+                {
+                    "id": 4,
+                    "created_at": "2020-01-03 14:00:00",
+                    "name": "hello",
+                    "options": "{\"list\":[]}",
+                    "parent_id": 2,
+                    "score": 4
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "builtin",
+            "operation": "batch",
+            "sql": "insert into \"items\" (\"created_at\", \"id\", \"name\", \"options\", \"parent_id\", \"score\") values ('2020-01-03 14:00:00', 4, lower('HELLO'), ?, ?, 2 + 2), ('2020-01-03 14:00:00', 5, lower('HELLO'), ?, ?, 3 + 3)",
+            "bindings": [
+                "{\"list\":[]}",
+                2,
+                "{\"list\":[]}",
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                },
+                {
+                    "id": 4,
+                    "created_at": "2020-01-03 14:00:00",
+                    "name": "hello",
+                    "options": "{\"list\":[]}",
+                    "parent_id": 2,
+                    "score": 4
+                },
+                {
+                    "id": 5,
+                    "created_at": "2020-01-03 14:00:00",
+                    "name": "hello",
+                    "options": "{\"list\":[]}",
+                    "parent_id": 2,
+                    "score": 6
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "builtin",
+            "operation": "insert-ignore",
+            "sql": "insert or ignore into \"items\" (\"created_at\", \"id\", \"name\", \"options\", \"parent_id\", \"score\") values ('2020-01-03 14:00:00', 1, lower('HELLO'), ?, ?, 9)",
+            "bindings": [
+                "{\"list\":[]}",
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "builtin",
+            "operation": "insert-id",
+            "sql": "insert into \"items\" (\"created_at\", \"id\", \"name\", \"options\", \"parent_id\", \"score\") values ('2020-01-03 14:00:00', 4, lower('HELLO'), ?, ?, 2 + 2)",
+            "bindings": [
+                "{\"list\":[]}",
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                },
+                {
+                    "id": 4,
+                    "created_at": "2020-01-03 14:00:00",
+                    "name": "hello",
+                    "options": "{\"list\":[]}",
+                    "parent_id": 2,
+                    "score": 4
+                }
+            ],
+            "result": 4
+        },
+        {
+            "kind": "model",
+            "expressionKind": "builtin",
+            "operation": "upsert",
+            "sql": "insert into \"items\" (\"created_at\", \"id\", \"name\", \"options\", \"parent_id\", \"score\") values ('2020-01-03 14:00:00', 1, lower('HELLO'), ?, ?, 9) on conflict (\"id\") do update set \"score\" = \"excluded\".\"score\"",
+            "bindings": [
+                "{\"list\":[]}",
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 9
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "builtin",
+            "operation": "update",
+            "sql": "update \"items\" set \"score\" = score + 5 where \"id\" = ?",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 6
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "builtin",
+            "operation": "aggregate-sum",
+            "sql": "select \"parents\".*, (select sum(score + 1) from \"items\" where \"parents\".\"id\" = \"items\".\"parent_id\") as \"items_sum_score1\" from \"parents\" order by \"id\" asc",
+            "bindings": [],
+            "items": [
+                {
+                    "id": 1,
+                    "name": "A",
+                    "items_sum_score1": 6
+                },
+                {
+                    "id": 2,
+                    "name": "B",
+                    "items_sum_score1": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "builtin",
+            "operation": "aggregate-avg",
+            "sql": "select \"parents\".*, (select avg(score + 1) from \"items\" where \"parents\".\"id\" = \"items\".\"parent_id\") as \"items_avg_score1\" from \"parents\" order by \"id\" asc",
+            "bindings": [],
+            "items": [
+                {
+                    "id": 1,
+                    "name": "A",
+                    "items_avg_score1": 3
+                },
+                {
+                    "id": 2,
+                    "name": "B",
+                    "items_avg_score1": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "builtin",
+            "operation": "aggregate-min",
+            "sql": "select \"parents\".*, (select min(score + 1) from \"items\" where \"parents\".\"id\" = \"items\".\"parent_id\") as \"items_min_score1\" from \"parents\" order by \"id\" asc",
+            "bindings": [],
+            "items": [
+                {
+                    "id": 1,
+                    "name": "A",
+                    "items_min_score1": 2
+                },
+                {
+                    "id": 2,
+                    "name": "B",
+                    "items_min_score1": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "builtin",
+            "operation": "aggregate-max",
+            "sql": "select \"parents\".*, (select max(score + 1) from \"items\" where \"parents\".\"id\" = \"items\".\"parent_id\") as \"items_max_score1\" from \"parents\" order by \"id\" asc",
+            "bindings": [],
+            "items": [
+                {
+                    "id": 1,
+                    "name": "A",
+                    "items_max_score1": 4
+                },
+                {
+                    "id": 2,
+                    "name": "B",
+                    "items_max_score1": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "custom",
+            "operation": "where-value",
+            "sql": "select * from \"items\" where \"id\" > ? and \"score\" = 3 order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "custom",
+            "operation": "where-left",
+            "sql": "select * from \"items\" where \"id\" > ? and score + 1 > ? order by \"id\" asc",
+            "bindings": [
+                0,
+                3
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "custom",
+            "operation": "where-left-short",
+            "sql": "select * from \"items\" where \"id\" > ? and score + 1 = ? order by \"id\" asc",
+            "bindings": [
+                0,
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "custom",
+            "operation": "or-where-left",
+            "sql": "select * from \"items\" where \"id\" = ? or score + 1 > ? order by \"id\" asc",
+            "bindings": [
+                1,
+                3
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "custom",
+            "operation": "or-where-left-short",
+            "sql": "select * from \"items\" where \"id\" = ? or score + 1 = ? order by \"id\" asc",
+            "bindings": [
+                1,
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "custom",
+            "operation": "in",
+            "sql": "select * from \"items\" where \"id\" > ? and \"score\" in (1, 3) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "custom",
+            "operation": "range",
+            "sql": "select * from \"items\" where \"id\" > ? and score between 1 and 3 order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "custom",
+            "operation": "date",
+            "sql": "select * from \"items\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") = cast('2020-01-01' as text) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "custom",
+            "operation": "time",
+            "sql": "select * from \"items\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") = cast('12:00:00' as text) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "custom",
+            "operation": "day",
+            "sql": "select * from \"items\" where \"id\" > ? and strftime('%d', \"created_at\") = cast('01' as text) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "custom",
+            "operation": "month",
+            "sql": "select * from \"items\" where \"id\" > ? and strftime('%m', \"created_at\") = cast('01' as text) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "custom",
+            "operation": "year",
+            "sql": "select * from \"items\" where \"id\" > ? and strftime('%Y', \"created_at\") = cast(2020 as text) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "custom",
+            "operation": "json-contains",
+            "sql": "select * from \"items\" where \"id\" > ? and exists (select 1 from json_each(\"options\", '$.\"list\"') where \"json_each\".\"value\" is 1) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "custom",
+            "operation": "json-length",
+            "sql": "select * from \"items\" where \"id\" > ? and json_array_length(\"options\", '$.\"list\"') = 2 order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "custom",
+            "operation": "projection",
+            "sql": "select \"id\", (score + 1) as \"computed\" from \"items\" where \"id\" > ? order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "computed": 2
+                },
+                {
+                    "id": 2,
+                    "computed": 4
+                },
+                {
+                    "id": 3,
+                    "computed": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "custom",
+            "operation": "order",
+            "sql": "select * from \"items\" where \"id\" > ? order by score + 1 desc, \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "custom",
+            "operation": "order-desc",
+            "sql": "select * from \"items\" where \"id\" > ? order by score + 1 desc, \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "custom",
+            "operation": "insert",
+            "sql": "insert into \"items\" (\"created_at\", \"id\", \"name\", \"options\", \"parent_id\", \"score\") values ('2020-01-03 14:00:00', 4, lower('HELLO'), ?, ?, 2 + 2)",
+            "bindings": [
+                "{\"list\":[]}",
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                },
+                {
+                    "id": 4,
+                    "created_at": "2020-01-03 14:00:00",
+                    "name": "hello",
+                    "options": "{\"list\":[]}",
+                    "parent_id": 2,
+                    "score": 4
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "custom",
+            "operation": "batch",
+            "sql": "insert into \"items\" (\"created_at\", \"id\", \"name\", \"options\", \"parent_id\", \"score\") values ('2020-01-03 14:00:00', 4, lower('HELLO'), ?, ?, 2 + 2), ('2020-01-03 14:00:00', 5, lower('HELLO'), ?, ?, 3 + 3)",
+            "bindings": [
+                "{\"list\":[]}",
+                2,
+                "{\"list\":[]}",
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                },
+                {
+                    "id": 4,
+                    "created_at": "2020-01-03 14:00:00",
+                    "name": "hello",
+                    "options": "{\"list\":[]}",
+                    "parent_id": 2,
+                    "score": 4
+                },
+                {
+                    "id": 5,
+                    "created_at": "2020-01-03 14:00:00",
+                    "name": "hello",
+                    "options": "{\"list\":[]}",
+                    "parent_id": 2,
+                    "score": 6
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "custom",
+            "operation": "insert-ignore",
+            "sql": "insert or ignore into \"items\" (\"created_at\", \"id\", \"name\", \"options\", \"parent_id\", \"score\") values ('2020-01-03 14:00:00', 1, lower('HELLO'), ?, ?, 9)",
+            "bindings": [
+                "{\"list\":[]}",
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "custom",
+            "operation": "insert-id",
+            "sql": "insert into \"items\" (\"created_at\", \"id\", \"name\", \"options\", \"parent_id\", \"score\") values ('2020-01-03 14:00:00', 4, lower('HELLO'), ?, ?, 2 + 2)",
+            "bindings": [
+                "{\"list\":[]}",
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                },
+                {
+                    "id": 4,
+                    "created_at": "2020-01-03 14:00:00",
+                    "name": "hello",
+                    "options": "{\"list\":[]}",
+                    "parent_id": 2,
+                    "score": 4
+                }
+            ],
+            "result": 4
+        },
+        {
+            "kind": "model",
+            "expressionKind": "custom",
+            "operation": "upsert",
+            "sql": "insert into \"items\" (\"created_at\", \"id\", \"name\", \"options\", \"parent_id\", \"score\") values ('2020-01-03 14:00:00', 1, lower('HELLO'), ?, ?, 9) on conflict (\"id\") do update set \"score\" = \"excluded\".\"score\"",
+            "bindings": [
+                "{\"list\":[]}",
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 9
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "custom",
+            "operation": "update",
+            "sql": "update \"items\" set \"score\" = score + 5 where \"id\" = ?",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 6
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "custom",
+            "operation": "aggregate-sum",
+            "sql": "select \"parents\".*, (select sum(score + 1) from \"items\" where \"parents\".\"id\" = \"items\".\"parent_id\") as \"items_sum_score1\" from \"parents\" order by \"id\" asc",
+            "bindings": [],
+            "items": [
+                {
+                    "id": 1,
+                    "name": "A",
+                    "items_sum_score1": 6
+                },
+                {
+                    "id": 2,
+                    "name": "B",
+                    "items_sum_score1": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "custom",
+            "operation": "aggregate-avg",
+            "sql": "select \"parents\".*, (select avg(score + 1) from \"items\" where \"parents\".\"id\" = \"items\".\"parent_id\") as \"items_avg_score1\" from \"parents\" order by \"id\" asc",
+            "bindings": [],
+            "items": [
+                {
+                    "id": 1,
+                    "name": "A",
+                    "items_avg_score1": 3
+                },
+                {
+                    "id": 2,
+                    "name": "B",
+                    "items_avg_score1": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "custom",
+            "operation": "aggregate-min",
+            "sql": "select \"parents\".*, (select min(score + 1) from \"items\" where \"parents\".\"id\" = \"items\".\"parent_id\") as \"items_min_score1\" from \"parents\" order by \"id\" asc",
+            "bindings": [],
+            "items": [
+                {
+                    "id": 1,
+                    "name": "A",
+                    "items_min_score1": 2
+                },
+                {
+                    "id": 2,
+                    "name": "B",
+                    "items_min_score1": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "custom",
+            "operation": "aggregate-max",
+            "sql": "select \"parents\".*, (select max(score + 1) from \"items\" where \"parents\".\"id\" = \"items\".\"parent_id\") as \"items_max_score1\" from \"parents\" order by \"id\" asc",
+            "bindings": [],
+            "items": [
+                {
+                    "id": 1,
+                    "name": "A",
+                    "items_max_score1": 4
+                },
+                {
+                    "id": 2,
+                    "name": "B",
+                    "items_max_score1": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "condition",
+            "operation": "where-value",
+            "sql": "select * from \"items\" where \"id\" > ? and \"score\" = 3 order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "condition",
+            "operation": "where-left",
+            "sql": "select * from \"items\" where \"id\" > ? and score + 1 order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "condition",
+            "operation": "where-left-short",
+            "sql": "select * from \"items\" where \"id\" > ? and score + 1 order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "condition",
+            "operation": "or-where-left",
+            "sql": "select * from \"items\" where \"id\" = ? or score + 1 order by \"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "condition",
+            "operation": "or-where-left-short",
+            "sql": "select * from \"items\" where \"id\" = ? or score + 1 order by \"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "condition",
+            "operation": "in",
+            "sql": "select * from \"items\" where \"id\" > ? and \"score\" in (1, 3) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "condition",
+            "operation": "range",
+            "sql": "select * from \"items\" where \"id\" > ? and score between 1 and 3 order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "condition",
+            "operation": "date",
+            "sql": "select * from \"items\" where \"id\" > ? and strftime('%Y-%m-%d', \"created_at\") = cast('2020-01-01' as text) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "condition",
+            "operation": "time",
+            "sql": "select * from \"items\" where \"id\" > ? and strftime('%H:%M:%S', \"created_at\") = cast('12:00:00' as text) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "condition",
+            "operation": "day",
+            "sql": "select * from \"items\" where \"id\" > ? and strftime('%d', \"created_at\") = cast('01' as text) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "condition",
+            "operation": "month",
+            "sql": "select * from \"items\" where \"id\" > ? and strftime('%m', \"created_at\") = cast('01' as text) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "condition",
+            "operation": "year",
+            "sql": "select * from \"items\" where \"id\" > ? and strftime('%Y', \"created_at\") = cast(2020 as text) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "condition",
+            "operation": "json-contains",
+            "sql": "select * from \"items\" where \"id\" > ? and exists (select 1 from json_each(\"options\", '$.\"list\"') where \"json_each\".\"value\" is 1) order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "condition",
+            "operation": "json-length",
+            "sql": "select * from \"items\" where \"id\" > ? and json_array_length(\"options\", '$.\"list\"') = 2 order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "condition",
+            "operation": "projection",
+            "sql": "select \"id\", (score + 1) as \"computed\" from \"items\" where \"id\" > ? order by \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "computed": 2
+                },
+                {
+                    "id": 2,
+                    "computed": 4
+                },
+                {
+                    "id": 3,
+                    "computed": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "condition",
+            "operation": "order",
+            "sql": "select * from \"items\" where \"id\" > ? order by score + 1 desc, \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "condition",
+            "operation": "order-desc",
+            "sql": "select * from \"items\" where \"id\" > ? order by score + 1 desc, \"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "condition",
+            "operation": "insert",
+            "sql": "insert into \"items\" (\"created_at\", \"id\", \"name\", \"options\", \"parent_id\", \"score\") values ('2020-01-03 14:00:00', 4, lower('HELLO'), ?, ?, 2 + 2)",
+            "bindings": [
+                "{\"list\":[]}",
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                },
+                {
+                    "id": 4,
+                    "created_at": "2020-01-03 14:00:00",
+                    "name": "hello",
+                    "options": "{\"list\":[]}",
+                    "parent_id": 2,
+                    "score": 4
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "condition",
+            "operation": "batch",
+            "sql": "insert into \"items\" (\"created_at\", \"id\", \"name\", \"options\", \"parent_id\", \"score\") values ('2020-01-03 14:00:00', 4, lower('HELLO'), ?, ?, 2 + 2), ('2020-01-03 14:00:00', 5, lower('HELLO'), ?, ?, 3 + 3)",
+            "bindings": [
+                "{\"list\":[]}",
+                2,
+                "{\"list\":[]}",
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                },
+                {
+                    "id": 4,
+                    "created_at": "2020-01-03 14:00:00",
+                    "name": "hello",
+                    "options": "{\"list\":[]}",
+                    "parent_id": 2,
+                    "score": 4
+                },
+                {
+                    "id": 5,
+                    "created_at": "2020-01-03 14:00:00",
+                    "name": "hello",
+                    "options": "{\"list\":[]}",
+                    "parent_id": 2,
+                    "score": 6
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "condition",
+            "operation": "insert-ignore",
+            "sql": "insert or ignore into \"items\" (\"created_at\", \"id\", \"name\", \"options\", \"parent_id\", \"score\") values ('2020-01-03 14:00:00', 1, lower('HELLO'), ?, ?, 9)",
+            "bindings": [
+                "{\"list\":[]}",
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "condition",
+            "operation": "insert-id",
+            "sql": "insert into \"items\" (\"created_at\", \"id\", \"name\", \"options\", \"parent_id\", \"score\") values ('2020-01-03 14:00:00', 4, lower('HELLO'), ?, ?, 2 + 2)",
+            "bindings": [
+                "{\"list\":[]}",
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 1
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                },
+                {
+                    "id": 4,
+                    "created_at": "2020-01-03 14:00:00",
+                    "name": "hello",
+                    "options": "{\"list\":[]}",
+                    "parent_id": 2,
+                    "score": 4
+                }
+            ],
+            "result": 4
+        },
+        {
+            "kind": "model",
+            "expressionKind": "condition",
+            "operation": "upsert",
+            "sql": "insert into \"items\" (\"created_at\", \"id\", \"name\", \"options\", \"parent_id\", \"score\") values ('2020-01-03 14:00:00', 1, lower('HELLO'), ?, ?, 9) on conflict (\"id\") do update set \"score\" = \"excluded\".\"score\"",
+            "bindings": [
+                "{\"list\":[]}",
+                2
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 9
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "condition",
+            "operation": "update",
+            "sql": "update \"items\" set \"score\" = score + 5 where \"id\" = ?",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "created_at": "2020-01-01 12:00:00",
+                    "name": "one",
+                    "options": "{\"list\":[1,2]}",
+                    "parent_id": 1,
+                    "score": 6
+                },
+                {
+                    "id": 2,
+                    "created_at": "2020-01-02 13:00:00",
+                    "name": "two",
+                    "options": "{\"list\":[3]}",
+                    "parent_id": 1,
+                    "score": 3
+                },
+                {
+                    "id": 3,
+                    "created_at": null,
+                    "name": null,
+                    "options": null,
+                    "parent_id": 2,
+                    "score": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "condition",
+            "operation": "aggregate-sum",
+            "sql": "select \"parents\".*, (select sum(score + 1) from \"items\" where \"parents\".\"id\" = \"items\".\"parent_id\") as \"items_sum_score1\" from \"parents\" order by \"id\" asc",
+            "bindings": [],
+            "items": [
+                {
+                    "id": 1,
+                    "name": "A",
+                    "items_sum_score1": 6
+                },
+                {
+                    "id": 2,
+                    "name": "B",
+                    "items_sum_score1": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "condition",
+            "operation": "aggregate-avg",
+            "sql": "select \"parents\".*, (select avg(score + 1) from \"items\" where \"parents\".\"id\" = \"items\".\"parent_id\") as \"items_avg_score1\" from \"parents\" order by \"id\" asc",
+            "bindings": [],
+            "items": [
+                {
+                    "id": 1,
+                    "name": "A",
+                    "items_avg_score1": 3
+                },
+                {
+                    "id": 2,
+                    "name": "B",
+                    "items_avg_score1": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "condition",
+            "operation": "aggregate-min",
+            "sql": "select \"parents\".*, (select min(score + 1) from \"items\" where \"parents\".\"id\" = \"items\".\"parent_id\") as \"items_min_score1\" from \"parents\" order by \"id\" asc",
+            "bindings": [],
+            "items": [
+                {
+                    "id": 1,
+                    "name": "A",
+                    "items_min_score1": 2
+                },
+                {
+                    "id": 2,
+                    "name": "B",
+                    "items_min_score1": null
+                }
+            ],
+            "result": null
+        },
+        {
+            "kind": "model",
+            "expressionKind": "condition",
+            "operation": "aggregate-max",
+            "sql": "select \"parents\".*, (select max(score + 1) from \"items\" where \"parents\".\"id\" = \"items\".\"parent_id\") as \"items_max_score1\" from \"parents\" order by \"id\" asc",
+            "bindings": [],
+            "items": [
+                {
+                    "id": 1,
+                    "name": "A",
+                    "items_max_score1": 4
+                },
+                {
+                    "id": 2,
+                    "name": "B",
+                    "items_max_score1": null
+                }
+            ],
+            "result": null
+        }
+    ]
+}

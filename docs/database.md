@@ -812,3 +812,21 @@ var sales = Model.Query<Sale>(connection)
 Condition fragments retain the SQL precedence written by their author; add parentheses when the fragment should form a group. The SQLite adapter captures the `Sql` property once at configuration and retains that text through cloning and subquery imports. Custom implementations should provide stable SQL. Empty/null condition text is rejected before a clause is added. Conditions supply SQL without additional value bindings; use `WhereRaw`/`HavingRaw` with values for parameterized fragments. `SqlExpression` remains the scalar/value-expression API.
 
 The `condition-expressions` fixture expands Laravel's pinned `testWhereExpression` and `testHavingExpression` cases through the native condition contract, with its contract source hashes checked alongside the runtime. It compares 112 raw/model WHERE/HAVING scenarios for SQL, positional bindings and hydrated rows, including quoted parameter-like text. Additional checks cover custom condition capture, validation, nesting and imported-query parameter namespaces.
+
+
+### Custom SQL value expressions
+
+`ISqlExpression` provides a stable SQL value fragment through its `Sql` property. `SqlExpression` implements this contract, and `ISqlConditionExpression` extends it, mirroring Laravel's expression/condition contract hierarchy. Custom implementations work in value predicates, memberships, date/time/calendar comparisons, JSON containment/length, range operands, projections, ordering, ordinary updates, inserts and schema defaults.
+
+```csharp
+sealed class SqlValue(string sql) : ISqlExpression { public string Sql => sql; }
+
+var items = Model.Query<Item>(connection).Where("score", new SqlValue("1 + 2"))
+    .SelectExpression(new SqlValue("score + 1"), "computed").Get();
+```
+
+Expression-valued INSERT, batch INSERT, ignore, identity-returning and UPSERT rows emit their SQL directly and omit those values from the parameter list. Other row fields keep their ordinary bindings. SQLite's identity helper uses `RETURNING last_insert_rowid()`; the native reference uses an INSERT followed by its driver's identity API. Expression fragments supply trusted SQL without new value bindings, and should return stable text. Existing concrete expression overloads remain available.
+
+Model `WithAggregate` and `WithSum`/`WithAvg`/`WithMin`/`WithMax` accept expression arguments, as do pivot/through aggregate expression APIs. Default aliases use Laravel's naming rules, including numeric expression suffixes. A condition expression used as the first WHERE argument retains condition dispatch, even through an `ISqlExpression` reference.
+
+The `expression-contracts` fixture expands pinned expression, date, membership, insert/identity and aggregate cases into 150 native scenarios across built-in expressions, custom value expressions and condition expressions. It compares executed SQL, prepared bindings and results across read/write paths; the identity case accounts for the documented SQLite RETURNING adaptation. Additional checks verify custom schema defaults, returning inserts, conflict handling and rejected expression text.
