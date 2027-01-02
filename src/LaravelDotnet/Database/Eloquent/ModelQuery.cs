@@ -330,15 +330,24 @@ public partial class ModelQuery<T> where T : Model, new()
         return new(Get(), size, page, new Dictionary<string, object?> { ["path"] = "/", ["pageName"] = pageName });
     }
 
-    public LaravelDotnet.Pagination.LengthAwarePaginator<T> Paginate(int perPage = 15, int page = 1)
+    public LaravelDotnet.Pagination.LengthAwarePaginator<T> Paginate(int perPage = 0, int page = 1)
+        => Paginate(perPage, page, "page");
+
+    public LaravelDotnet.Pagination.LengthAwarePaginator<T> Paginate(int perPage, int page, string pageName, long? total = null)
     {
+        if (perPage == 0) perPage = new T().PerPage;
         ArgumentOutOfRangeException.ThrowIfNegative(perPage);
+        if (total < 0) throw new ArgumentOutOfRangeException(nameof(total));
+        ArgumentException.ThrowIfNullOrEmpty(pageName);
         page = Math.Max(1, page);
-        ApplyScopes();
-        var total = QueryBuilder.GetCountForPagination(connection, transaction: transaction);
-        QueryBuilder.ForPage(page, perPage);
-        var items = total == 0 ? Array.Empty<T>() : Get();
-        return new(items, total, perPage, page);
+        if (total is null)
+        {
+            var counted = CopyQuery(notify: false); counted.ApplyScopes();
+            total = counted.QueryBuilder.GetCountForPagination(connection, transaction: transaction);
+        }
+        IReadOnlyList<T> items = Array.Empty<T>();
+        if (total != 0) { QueryBuilder.ForPage(page, perPage); items = Get(); }
+        return new LaravelDotnet.Pagination.LengthAwarePaginator<T>(items, total.Value, perPage, page).SetPageName(pageName);
     }
 
     public virtual T Create(IReadOnlyDictionary<string, object?> attributes)

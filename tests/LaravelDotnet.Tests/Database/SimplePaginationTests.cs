@@ -32,7 +32,7 @@ public sealed class SimplePaginationTests
         using var document = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "database-simple-pagination.json")));
         var index = 0; foreach (var row in document.RootElement.GetProperty("cases").EnumerateArray()) yield return [index++, row.GetRawText()];
     }
-    private static SqliteConnection Database()
+    internal static SqliteConnection Database()
     {
         var db = new SqliteConnection("Data Source=:memory:"); db.Open(); using var setup = db.CreateCommand();
         setup.CommandText = "create table users (id integer primary key, email text, deleted_at text); insert into users values (1, 'taylorotwell@gmail.com', '2000-01-01 00:00:00'), (2, 'abigailotwell@gmail.com', null), (3, 'user3@example.com', null), (4, 'user4@example.com', '2000-01-01 00:00:00'), (5, 'user5@example.com', null), (6, 'user6@example.com', null)";

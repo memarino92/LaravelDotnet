@@ -5,6 +5,7 @@ public sealed class LengthAwarePaginator<T> : IReadOnlyList<T>
     private readonly Dictionary<string, string?> query = [];
     private string? fragment;
     private int onEachSide = 3;
+    public Func<string, string>? LabelResolver { get; set; }
 
     public LengthAwarePaginator<T> OnEachSide(int count)
     {
@@ -37,19 +38,23 @@ public sealed class LengthAwarePaginator<T> : IReadOnlyList<T>
             ranges.Add((LastPage - 1, LastPage));
         }
         var links = new List<IReadOnlyDictionary<string, object?>>();
-        void Add(string? url, string label, bool active) =>
-            links.Add(new Dictionary<string, object?> { ["url"] = url, ["label"] = label, ["active"] = active });
-        Add(PreviousPageUrl, "&laquo; Previous", false);
+        void Add(string? url, string label, bool active, long? page, bool includePage = true)
+        {
+            var link = new Dictionary<string, object?> { ["url"] = url, ["label"] = label };
+            if (includePage) link["page"] = page;
+            link["active"] = active; links.Add(link);
+        }
+        Add(PreviousPageUrl, LabelResolver?.Invoke("pagination.previous") ?? "&laquo; Previous", false, CurrentPage > 1 ? (long)CurrentPage - 1 : null);
         foreach (var (start, end) in ranges)
         {
-            if (links.Count > 1) Add(null, "...", false);
+            if (links.Count > 1) Add(null, "...", false, null, includePage: false);
             for (var page = start; ; page++)
             {
-                Add(Url(page), page.ToString(System.Globalization.CultureInfo.InvariantCulture), page == CurrentPage);
+                Add(Url(page), page.ToString(System.Globalization.CultureInfo.InvariantCulture), page == CurrentPage, page);
                 if (page == end) break;
             }
         }
-        Add(NextPageUrl, "Next &raquo;", false);
+        Add(NextPageUrl, LabelResolver?.Invoke("pagination.next") ?? "Next &raquo;", false, HasMorePages ? (long)CurrentPage + 1 : null);
         return links;
     }
 
