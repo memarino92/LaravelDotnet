@@ -56,6 +56,7 @@ public sealed partial class SqliteQueryBuilder
             offset = offset,
             groupLimit = groupLimit
         };
+        clone.beforeQueryCallbacks.AddRange(beforeQueryCallbacks);
         clone.from = from;
         clone.tableQualifier = tableQualifier;
         clone.HasSubquerySource = HasSubquerySource;
@@ -170,6 +171,7 @@ public sealed partial class SqliteQueryBuilder
         columns ??= [tableQualifier + ".*"];
         var argument = column is ISqlExpression expression ? SqlExpressionText.Capture(expression) : column is string name
             ? name == "*" ? "*" : Wrap(name) : throw new ArgumentException("Expected a column or SQL expression.", nameof(column));
+        query.ApplyBeforeQueryCallbacks();
         var sql = function == "exists" ? "exists (" + query.CompileSelect("1", false) + ")"
             : "(" + query.CompileSelect(function + "(" + argument + ")", false) + ")";
         AddSubqueryProjection(query, alias, sql);
@@ -202,7 +204,11 @@ public sealed partial class SqliteQueryBuilder
         return query;
     }
 
-    public string ToSql() => CompileProjection(columns);
+    public string ToSql()
+    {
+        ApplyBeforeQueryCallbacks();
+        return CompileProjection(columns);
+    }
 
     private string CompileProjection(IEnumerable<string>? selected)
     {
@@ -632,6 +638,7 @@ public sealed partial class SqliteQueryBuilder
     internal SqliteQueryBuilder WhereRelatedCount(SqliteQueryBuilder query, string comparison, long count, bool or)
     {
         ValidateComparison(comparison);
+        query.ApplyBeforeQueryCallbacks();
         var sql = ImportSubquery(query, query.CompileSelect("count(*)", includeOrdering: true));
         AddPredicate(or ? "or" : "and", "(" + sql + ") " + comparison + " " + Bind(count));
         return this;
@@ -1242,6 +1249,7 @@ public sealed partial class SqliteQueryBuilder
     public IReadOnlyList<IReadOnlyDictionary<string, object?>> Get(
         DbConnection connection, IEnumerable<string>? selectedColumns = null, DbTransaction? transaction = null)
     {
+        ApplyBeforeQueryCallbacks();
         using var command = CreateCommand(connection, transaction, CompileProjection(columns ?? selectedColumns?.Select(Wrap)));
         using var reader = command.ExecuteReader();
         var names = Enumerable.Range(0, reader.FieldCount).Select(reader.GetName).ToArray();
@@ -1393,6 +1401,12 @@ public sealed partial class SqliteQueryBuilder
 
     public long GetCountForPagination(DbConnection connection, string column = "*", DbTransaction? transaction = null)
     {
+        if (applyingBeforeQueryCallbacks) ApplyBeforeQueryCallbacks();
+        if (beforeQueryCallbacks.Count > 0)
+        {
+            var snapshot = Clone(); snapshot.ApplyBeforeQueryCallbacks();
+            return snapshot.GetCountForPagination(connection, column, transaction);
+        }
         if (HasUnions)
         {
             var query = Clone(); query.unionOrders.Clear(); query.unionOrderValues.Clear(); query.unionLimit = null; query.unionOffset = null;
@@ -1414,6 +1428,12 @@ public sealed partial class SqliteQueryBuilder
 
     private object? Aggregate(DbConnection connection, string function, string column, DbTransaction? transaction)
     {
+        if (applyingBeforeQueryCallbacks) ApplyBeforeQueryCallbacks();
+        if (beforeQueryCallbacks.Count > 0)
+        {
+            var snapshot = Clone(); snapshot.ApplyBeforeQueryCallbacks();
+            return snapshot.Aggregate(connection, function, column, transaction);
+        }
         if (HasUnions) return UnionAggregate(connection, function, column, transaction);
         var argument = Wrap(column);
         if (distinct && column != "*") argument = "distinct " + argument;
@@ -1459,6 +1479,7 @@ public sealed partial class SqliteQueryBuilder
     public int Delete(DbConnection connection, object? id = null, DbTransaction? transaction = null)
     {
         if (id is not null) Where("id", id);
+        ApplyBeforeQueryCallbacks();
         using var command = CreateCommand(connection, transaction, $"delete from {from}{CompileWriteFilter()}", limit.HasValue || joins.Count > 0, includeSelect: false);
         return ExecuteAffecting(command, connection);
     }
@@ -1482,6 +1503,7 @@ public sealed partial class SqliteQueryBuilder
     {
         if (values is not { Count: > 0 } && amounts is not { Count: > 0 })
             throw new ArgumentException("An update requires at least one column.");
+        ApplyBeforeQueryCallbacks();
         var filter = CompileWriteFilter();
         using var command = CreateCommand(connection, transaction, "", limit.HasValue || joins.Count > 0, includeSelect: false);
         var assignments = new List<string>();
@@ -1545,6 +1567,7 @@ public sealed partial class SqliteQueryBuilder
         ArgumentNullException.ThrowIfNull(rows);
         using var iterator = rows.GetEnumerator();
         if (!iterator.MoveNext()) return [];
+        ApplyBeforeQueryCallbacks();
         var returnedColumns = (returning ?? ["*"]).ToArray();
         if (returnedColumns.Length == 0) throw new ArgumentException("The returning columns must not be empty.", nameof(returning));
         var keys = uniqueBy?.ToArray();
@@ -1585,6 +1608,7 @@ public sealed partial class SqliteQueryBuilder
     private int ExecuteInsertUsing(DbConnection connection, IEnumerable<string> columns, SqliteQueryBuilder source, DbTransaction? transaction, bool ignore)
     {
         ArgumentNullException.ThrowIfNull(source);
+        ApplyBeforeQueryCallbacks();
         var fields = columns.ToArray();
         var targetColumns = fields is [] or ["*"] ? "" : $" ({string.Join(", ", fields.Select(Wrap))})";
         var verb = ignore ? "insert or ignore" : "insert";
@@ -1596,6 +1620,7 @@ public sealed partial class SqliteQueryBuilder
     public long InsertGetId(DbConnection connection, IReadOnlyDictionary<string, object?> values,
         string? column = null, DbTransaction? transaction = null)
     {
+        ApplyBeforeQueryCallbacks();
         using var command = connection.CreateCommand();
         command.Transaction = transaction;
         var fields = values.Keys.ToArray();
@@ -1621,6 +1646,7 @@ public sealed partial class SqliteQueryBuilder
     {
         using var iterator = rows.GetEnumerator();
         if (!iterator.MoveNext()) return 0;
+        ApplyBeforeQueryCallbacks();
         var columns = iterator.Current.Keys.ToArray();
         if (columns.Length == 0) throw new ArgumentException("Batch rows require at least one column.", nameof(rows));
         using var command = connection.CreateCommand();
