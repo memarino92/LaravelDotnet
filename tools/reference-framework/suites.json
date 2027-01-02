@@ -410,5 +410,35 @@
       "symfony/console/Output/StreamOutput.php": "5c22de2afe95f06d6716b08659dfd7aa267652e42b793e0170530ebeccdf8c04",
       "symfony/console/Output/ConsoleSectionOutput.php": "d1b442609eb1cac2de15b3683f7c8e5a13f1c3960f6a22e6bbb09b92f4da90ec"
     }
+  },
+  "console-table-cell-style": {
+    "dependency": "symfony-console",
+    "package": "symfony/console",
+    "testFile": "Tests/Helper/TableCellStyleTest.php",
+    "bootstrapFiles": [],
+    "files": {
+      "Tests/Helper/TableCellStyleTest.php": "8df11bc83848b894aa607ab8da42dba8dd6b5f89e7ce4675d4f9c16fe806b0ed"
+    },
+    "runtimeFiles": {
+      "symfony/console/Helper/TableCellStyle.php": "9855e258d3eb2f6f495b2bfbdc268b35f79ad281fc69aa820e29b3843a72c591",
+      "symfony/console/Helper/TableStyle.php": "d1f9279a57750fa932b4c92f6a6efde7b9758e6dc137dfdb650288a146afde5a",
+      "symfony/console/Helper/TableSeparator.php": "f85de2feddc301ef6e36bac48f387e92fb4ee0523583371f7641d3936ee407a2",
+      "symfony/console/Helper/TableCell.php": "5e3223501f19a28920a1d5e90e0c0b6d66b6069974436e047655dc5d06894457"
+    }
+  },
+  "console-table-style": {
+    "dependency": "symfony-console",
+    "package": "symfony/console",
+    "testFile": "Tests/Helper/TableStyleTest.php",
+    "bootstrapFiles": [],
+    "files": {
+      "Tests/Helper/TableStyleTest.php": "0ef09e555d142991432474436fa474d6b9b1cf3c84553bdebeedc179dfdda77e"
+    },
+    "runtimeFiles": {
+      "symfony/console/Helper/TableCellStyle.php": "9855e258d3eb2f6f495b2bfbdc268b35f79ad281fc69aa820e29b3843a72c591",
+      "symfony/console/Helper/TableStyle.php": "d1f9279a57750fa932b4c92f6a6efde7b9758e6dc137dfdb650288a146afde5a",
+      "symfony/console/Helper/TableSeparator.php": "f85de2feddc301ef6e36bac48f387e92fb4ee0523583371f7641d3936ee407a2",
+      "symfony/console/Helper/TableCell.php": "5e3223501f19a28920a1d5e90e0c0b6d66b6069974436e047655dc5d06894457"
+    }
   }
 }

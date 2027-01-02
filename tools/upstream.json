@@ -3359,6 +3359,17 @@
       "files": {
         "Tests/Helper/ProgressBarTest.php": "599afc2e03051e6f674fee49576f0a9e6c7abd86bec39ae86f64acb03fbe4c72"
       }
+    },
+    "console-table-models": {
+      "dependency": "symfony-console",
+      "exporter": "export-console-table-models.php",
+      "reference": true,
+      "referenceFramework": true,
+      "files": {
+        "Tests/Helper/TableCellStyleTest.php": "8df11bc83848b894aa607ab8da42dba8dd6b5f89e7ce4675d4f9c16fe806b0ed",
+        "Tests/Helper/TableStyleTest.php": "0ef09e555d142991432474436fa474d6b9b1cf3c84553bdebeedc179dfdda77e",
+        "Tests/Helper/TableTest.php": "836c28e8d2b216761bc195cc5d86e783a0c2e15f68b65aa48859eb400338c58b"
+      }
     }
   }
 }

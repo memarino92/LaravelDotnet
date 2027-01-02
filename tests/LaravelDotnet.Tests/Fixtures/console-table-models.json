@@ -1,0 +1,3035 @@
+{
+    "reference": "Pinned table model/style sources and unchanged original test contracts, plus native construction and mutation programs.",
+    "cellStyles": [
+        {
+            "options": {},
+            "result": {
+                "options": {
+                    "fg": "default",
+                    "bg": "default",
+                    "options": null,
+                    "align": "left",
+                    "cellFormat": null
+                },
+                "tags": {
+                    "fg": "default",
+                    "bg": "default"
+                },
+                "padding": 1,
+                "cellFormat": null,
+                "paddingError": null,
+                "warnings": []
+            },
+            "error": null
+        },
+        {
+            "options": {
+                "fg": "red"
+            },
+            "result": {
+                "options": {
+                    "fg": "red",
+                    "bg": "default",
+                    "options": null,
+                    "align": "left",
+                    "cellFormat": null
+                },
+                "tags": {
+                    "fg": "red",
+                    "bg": "default"
+                },
+                "padding": 1,
+                "cellFormat": null,
+                "paddingError": null,
+                "warnings": []
+            },
+            "error": null
+        },
+        {
+            "options": {
+                "fg": null,
+                "bg": null,
+                "options": ""
+            },
+            "result": {
+                "options": {
+                    "fg": null,
+                    "bg": null,
+                    "options": "",
+                    "align": "left",
+                    "cellFormat": null
+                },
+                "tags": {
+                    "options": ""
+                },
+                "padding": 1,
+                "cellFormat": null,
+                "paddingError": null,
+                "warnings": []
+            },
+            "error": null
+        },
+        {
+            "options": {
+                "options": "bold",
+                "align": "center"
+            },
+            "result": {
+                "options": {
+                    "fg": "default",
+                    "bg": "default",
+                    "options": "bold",
+                    "align": "center",
+                    "cellFormat": null
+                },
+                "tags": {
+                    "fg": "default",
+                    "bg": "default",
+                    "options": "bold"
+                },
+                "padding": 2,
+                "cellFormat": null,
+                "paddingError": null,
+                "warnings": []
+            },
+            "error": null
+        },
+        {
+            "options": {
+                "align": "right",
+                "cellFormat": "[%s]"
+            },
+            "result": {
+                "options": {
+                    "fg": "default",
+                    "bg": "default",
+                    "options": null,
+                    "align": "right",
+                    "cellFormat": "[%s]"
+                },
+                "tags": {
+                    "fg": "default",
+                    "bg": "default"
+                },
+                "padding": 0,
+                "cellFormat": "[%s]",
+                "paddingError": null,
+                "warnings": []
+            },
+            "error": null
+        },
+        {
+            "options": {
+                "align": null
+            },
+            "result": {
+                "options": {
+                    "fg": "default",
+                    "bg": "default",
+                    "options": null,
+                    "align": null,
+                    "cellFormat": null
+                },
+                "tags": {
+                    "fg": "default",
+                    "bg": "default"
+                },
+                "padding": null,
+                "cellFormat": null,
+                "paddingError": "Symfony\\Component\\Console\\Helper\\TableCellStyle::getPadByAlign(): Return value must be of type int, null returned",
+                "warnings": [
+                    "Undefined array key \"\""
+                ]
+            },
+            "error": null
+        },
+        {
+            "options": {
+                "align": "wrong"
+            },
+            "result": null,
+            "error": "Wrong align value. Value must be following: 'left', 'center', 'right'."
+        },
+        {
+            "options": {
+                "wrong_key": null
+            },
+            "result": null,
+            "error": "The TableCellStyle does not support the following options: 'wrong_key'."
+        },
+        {
+            "options": {
+                "wrong_key": 0,
+                "extra": false
+            },
+            "result": null,
+            "error": "The TableCellStyle does not support the following options: 'wrong_key', 'extra'."
+        },
+        {
+            "options": {
+                "FG": "red"
+            },
+            "result": null,
+            "error": "The TableCellStyle does not support the following options: 'FG'."
+        },
+        {
+            "options": {
+                "fg": "0",
+                "bg": "0",
+                "options": "0"
+            },
+            "result": {
+                "options": {
+                    "fg": "0",
+                    "bg": "0",
+                    "options": "0",
+                    "align": "left",
+                    "cellFormat": null
+                },
+                "tags": {
+                    "fg": "0",
+                    "bg": "0",
+                    "options": "0"
+                },
+                "padding": 1,
+                "cellFormat": null,
+                "paddingError": null,
+                "warnings": []
+            },
+            "error": null
+        },
+        {
+            "options": {
+                "bg": "#123",
+                "align": "left"
+            },
+            "result": {
+                "options": {
+                    "fg": "default",
+                    "bg": "#123",
+                    "options": null,
+                    "align": "left",
+                    "cellFormat": null
+                },
+                "tags": {
+                    "fg": "default",
+                    "bg": "#123"
+                },
+                "padding": 1,
+                "cellFormat": null,
+                "paddingError": null,
+                "warnings": []
+            },
+            "error": null
+        },
+        {
+            "options": {
+                "cellFormat": false
+            },
+            "result": {
+                "options": {
+                    "fg": "default",
+                    "bg": "default",
+                    "options": null,
+                    "align": "left",
+                    "cellFormat": false
+                },
+                "tags": {
+                    "fg": "default",
+                    "bg": "default"
+                },
+                "padding": 1,
+                "cellFormat": "",
+                "paddingError": null,
+                "warnings": []
+            },
+            "error": null
+        }
+    ],
+    "cells": [
+        {
+            "value": "",
+            "options": {},
+            "separator": false,
+            "result": {
+                "value": "",
+                "rows": 1,
+                "columns": 1,
+                "style": null,
+                "separator": false,
+                "formatted": "",
+                "formattedValue": ""
+            },
+            "error": null
+        },
+        {
+            "value": "",
+            "options": {},
+            "separator": true,
+            "result": {
+                "value": "",
+                "rows": 1,
+                "columns": 1,
+                "style": null,
+                "separator": true,
+                "formatted": "",
+                "formattedValue": ""
+            },
+            "error": null
+        },
+        {
+            "value": "",
+            "options": {
+                "rowspan": 3,
+                "colspan": 2
+            },
+            "separator": false,
+            "result": {
+                "value": "",
+                "rows": 3,
+                "columns": 2,
+                "style": null,
+                "separator": false,
+                "formatted": "",
+                "formattedValue": ""
+            },
+            "error": null
+        },
+        {
+            "value": "",
+            "options": {
+                "rowspan": 3,
+                "colspan": 2
+            },
+            "separator": true,
+            "result": {
+                "value": "",
+                "rows": 3,
+                "columns": 2,
+                "style": null,
+                "separator": true,
+                "formatted": "",
+                "formattedValue": ""
+            },
+            "error": null
+        },
+        {
+            "value": "",
+            "options": {
+                "rowspan": 0,
+                "colspan": -1
+            },
+            "separator": false,
+            "result": {
+                "value": "",
+                "rows": 0,
+                "columns": -1,
+                "style": null,
+                "separator": false,
+                "formatted": "",
+                "formattedValue": ""
+            },
+            "error": null
+        },
+        {
+            "value": "",
+            "options": {
+                "rowspan": 0,
+                "colspan": -1
+            },
+            "separator": true,
+            "result": {
+                "value": "",
+                "rows": 0,
+                "columns": -1,
+                "style": null,
+                "separator": true,
+                "formatted": "",
+                "formattedValue": ""
+            },
+            "error": null
+        },
+        {
+            "value": "",
+            "options": {
+                "rowspan": null,
+                "colspan": 2.9
+            },
+            "separator": false,
+            "result": {
+                "value": "",
+                "rows": 0,
+                "columns": 2,
+                "style": null,
+                "separator": false,
+                "formatted": "",
+                "formattedValue": ""
+            },
+            "error": null
+        },
+        {
+            "value": "",
+            "options": {
+                "rowspan": null,
+                "colspan": 2.9
+            },
+            "separator": true,
+            "result": {
+                "value": "",
+                "rows": 0,
+                "columns": 2,
+                "style": null,
+                "separator": true,
+                "formatted": "",
+                "formattedValue": ""
+            },
+            "error": null
+        },
+        {
+            "value": "",
+            "options": {
+                "rowspan": "2foo",
+                "colspan": "-3"
+            },
+            "separator": false,
+            "result": {
+                "value": "",
+                "rows": 2,
+                "columns": -3,
+                "style": null,
+                "separator": false,
+                "formatted": "",
+                "formattedValue": ""
+            },
+            "error": null
+        },
+        {
+            "value": "",
+            "options": {
+                "rowspan": "2foo",
+                "colspan": "-3"
+            },
+            "separator": true,
+            "result": {
+                "value": "",
+                "rows": 2,
+                "columns": -3,
+                "style": null,
+                "separator": true,
+                "formatted": "",
+                "formattedValue": ""
+            },
+            "error": null
+        },
+        {
+            "value": "",
+            "options": {
+                "rowspan": false,
+                "colspan": true
+            },
+            "separator": false,
+            "result": {
+                "value": "",
+                "rows": 0,
+                "columns": 1,
+                "style": null,
+                "separator": false,
+                "formatted": "",
+                "formattedValue": ""
+            },
+            "error": null
+        },
+        {
+            "value": "",
+            "options": {
+                "rowspan": false,
+                "colspan": true
+            },
+            "separator": true,
+            "result": {
+                "value": "",
+                "rows": 0,
+                "columns": 1,
+                "style": null,
+                "separator": true,
+                "formatted": "",
+                "formattedValue": ""
+            },
+            "error": null
+        },
+        {
+            "value": "",
+            "options": {
+                "rowspan": [],
+                "colspan": [
+                    1
+                ]
+            },
+            "separator": false,
+            "result": {
+                "value": "",
+                "rows": 0,
+                "columns": 1,
+                "style": null,
+                "separator": false,
+                "formatted": "",
+                "formattedValue": ""
+            },
+            "error": null
+        },
+        {
+            "value": "",
+            "options": {
+                "rowspan": [],
+                "colspan": [
+                    1
+                ]
+            },
+            "separator": true,
+            "result": {
+                "value": "",
+                "rows": 0,
+                "columns": 1,
+                "style": null,
+                "separator": true,
+                "formatted": "",
+                "formattedValue": ""
+            },
+            "error": null
+        },
+        {
+            "value": "",
+            "options": {
+                "style": {
+                    "$style": {
+                        "fg": "red",
+                        "align": "right"
+                    }
+                }
+            },
+            "separator": false,
+            "result": {
+                "value": "",
+                "rows": 1,
+                "columns": 1,
+                "style": {
+                    "options": {
+                        "fg": "red",
+                        "bg": "default",
+                        "options": null,
+                        "align": "right",
+                        "cellFormat": null
+                    },
+                    "tags": {
+                        "fg": "red",
+                        "bg": "default"
+                    },
+                    "padding": 0,
+                    "cellFormat": null,
+                    "paddingError": null,
+                    "warnings": []
+                },
+                "separator": false,
+                "formatted": "",
+                "formattedValue": ""
+            },
+            "error": null
+        },
+        {
+            "value": "",
+            "options": {
+                "style": {
+                    "$style": {
+                        "fg": "red",
+                        "align": "right"
+                    }
+                }
+            },
+            "separator": true,
+            "result": {
+                "value": "",
+                "rows": 1,
+                "columns": 1,
+                "style": {
+                    "options": {
+                        "fg": "red",
+                        "bg": "default",
+                        "options": null,
+                        "align": "right",
+                        "cellFormat": null
+                    },
+                    "tags": {
+                        "fg": "red",
+                        "bg": "default"
+                    },
+                    "padding": 0,
+                    "cellFormat": null,
+                    "paddingError": null,
+                    "warnings": []
+                },
+                "separator": true,
+                "formatted": "",
+                "formattedValue": ""
+            },
+            "error": null
+        },
+        {
+            "value": "",
+            "options": {
+                "style": "red"
+            },
+            "separator": false,
+            "result": null,
+            "error": "The style option must be an instance of \"TableCellStyle\"."
+        },
+        {
+            "value": "",
+            "options": {
+                "style": "red"
+            },
+            "separator": true,
+            "result": null,
+            "error": "The style option must be an instance of \"TableCellStyle\"."
+        },
+        {
+            "value": "",
+            "options": {
+                "extra": 1
+            },
+            "separator": false,
+            "result": null,
+            "error": "The TableCell does not support the following options: 'extra'."
+        },
+        {
+            "value": "",
+            "options": {
+                "extra": 1
+            },
+            "separator": true,
+            "result": null,
+            "error": "The TableCell does not support the following options: 'extra'."
+        },
+        {
+            "value": "",
+            "options": {
+                "style": null
+            },
+            "separator": false,
+            "result": {
+                "value": "",
+                "rows": 1,
+                "columns": 1,
+                "style": null,
+                "separator": false,
+                "formatted": "",
+                "formattedValue": ""
+            },
+            "error": null
+        },
+        {
+            "value": "",
+            "options": {
+                "style": null
+            },
+            "separator": true,
+            "result": {
+                "value": "",
+                "rows": 1,
+                "columns": 1,
+                "style": null,
+                "separator": true,
+                "formatted": "",
+                "formattedValue": ""
+            },
+            "error": null
+        },
+        {
+            "value": "hello",
+            "options": {},
+            "separator": false,
+            "result": {
+                "value": "hello",
+                "rows": 1,
+                "columns": 1,
+                "style": null,
+                "separator": false,
+                "formatted": "hello",
+                "formattedValue": "hello"
+            },
+            "error": null
+        },
+        {
+            "value": "hello",
+            "options": {
+                "rowspan": 3,
+                "colspan": 2
+            },
+            "separator": false,
+            "result": {
+                "value": "hello",
+                "rows": 3,
+                "columns": 2,
+                "style": null,
+                "separator": false,
+                "formatted": "hello",
+                "formattedValue": "hello"
+            },
+            "error": null
+        },
+        {
+            "value": "hello",
+            "options": {
+                "rowspan": 0,
+                "colspan": -1
+            },
+            "separator": false,
+            "result": {
+                "value": "hello",
+                "rows": 0,
+                "columns": -1,
+                "style": null,
+                "separator": false,
+                "formatted": "hello",
+                "formattedValue": "hello"
+            },
+            "error": null
+        },
+        {
+            "value": "hello",
+            "options": {
+                "rowspan": null,
+                "colspan": 2.9
+            },
+            "separator": false,
+            "result": {
+                "value": "hello",
+                "rows": 0,
+                "columns": 2,
+                "style": null,
+                "separator": false,
+                "formatted": "hello",
+                "formattedValue": "hello"
+            },
+            "error": null
+        },
+        {
+            "value": "hello",
+            "options": {
+                "rowspan": "2foo",
+                "colspan": "-3"
+            },
+            "separator": false,
+            "result": {
+                "value": "hello",
+                "rows": 2,
+                "columns": -3,
+                "style": null,
+                "separator": false,
+                "formatted": "hello",
+                "formattedValue": "hello"
+            },
+            "error": null
+        },
+        {
+            "value": "hello",
+            "options": {
+                "rowspan": false,
+                "colspan": true
+            },
+            "separator": false,
+            "result": {
+                "value": "hello",
+                "rows": 0,
+                "columns": 1,
+                "style": null,
+                "separator": false,
+                "formatted": "hello",
+                "formattedValue": "hello"
+            },
+            "error": null
+        },
+        {
+            "value": "hello",
+            "options": {
+                "rowspan": [],
+                "colspan": [
+                    1
+                ]
+            },
+            "separator": false,
+            "result": {
+                "value": "hello",
+                "rows": 0,
+                "columns": 1,
+                "style": null,
+                "separator": false,
+                "formatted": "hello",
+                "formattedValue": "hello"
+            },
+            "error": null
+        },
+        {
+            "value": "hello",
+            "options": {
+                "style": {
+                    "$style": {
+                        "fg": "red",
+                        "align": "right"
+                    }
+                }
+            },
+            "separator": false,
+            "result": {
+                "value": "hello",
+                "rows": 1,
+                "columns": 1,
+                "style": {
+                    "options": {
+                        "fg": "red",
+                        "bg": "default",
+                        "options": null,
+                        "align": "right",
+                        "cellFormat": null
+                    },
+                    "tags": {
+                        "fg": "red",
+                        "bg": "default"
+                    },
+                    "padding": 0,
+                    "cellFormat": null,
+                    "paddingError": null,
+                    "warnings": []
+                },
+                "separator": false,
+                "formatted": "hello",
+                "formattedValue": "hello"
+            },
+            "error": null
+        },
+        {
+            "value": "hello",
+            "options": {
+                "style": "red"
+            },
+            "separator": false,
+            "result": null,
+            "error": "The style option must be an instance of \"TableCellStyle\"."
+        },
+        {
+            "value": "hello",
+            "options": {
+                "extra": 1
+            },
+            "separator": false,
+            "result": null,
+            "error": "The TableCell does not support the following options: 'extra'."
+        },
+        {
+            "value": "hello",
+            "options": {
+                "style": null
+            },
+            "separator": false,
+            "result": {
+                "value": "hello",
+                "rows": 1,
+                "columns": 1,
+                "style": null,
+                "separator": false,
+                "formatted": "hello",
+                "formattedValue": "hello"
+            },
+            "error": null
+        },
+        {
+            "value": "\u65e5\u672c",
+            "options": {},
+            "separator": false,
+            "result": {
+                "value": "\u65e5\u672c",
+                "rows": 1,
+                "columns": 1,
+                "style": null,
+                "separator": false,
+                "formatted": "\u65e5\u672c",
+                "formattedValue": "\u65e5\u672c"
+            },
+            "error": null
+        },
+        {
+            "value": "\u65e5\u672c",
+            "options": {
+                "rowspan": 3,
+                "colspan": 2
+            },
+            "separator": false,
+            "result": {
+                "value": "\u65e5\u672c",
+                "rows": 3,
+                "columns": 2,
+                "style": null,
+                "separator": false,
+                "formatted": "\u65e5\u672c",
+                "formattedValue": "\u65e5\u672c"
+            },
+            "error": null
+        },
+        {
+            "value": "\u65e5\u672c",
+            "options": {
+                "rowspan": 0,
+                "colspan": -1
+            },
+            "separator": false,
+            "result": {
+                "value": "\u65e5\u672c",
+                "rows": 0,
+                "columns": -1,
+                "style": null,
+                "separator": false,
+                "formatted": "\u65e5\u672c",
+                "formattedValue": "\u65e5\u672c"
+            },
+            "error": null
+        },
+        {
+            "value": "\u65e5\u672c",
+            "options": {
+                "rowspan": null,
+                "colspan": 2.9
+            },
+            "separator": false,
+            "result": {
+                "value": "\u65e5\u672c",
+                "rows": 0,
+                "columns": 2,
+                "style": null,
+                "separator": false,
+                "formatted": "\u65e5\u672c",
+                "formattedValue": "\u65e5\u672c"
+            },
+            "error": null
+        },
+        {
+            "value": "\u65e5\u672c",
+            "options": {
+                "rowspan": "2foo",
+                "colspan": "-3"
+            },
+            "separator": false,
+            "result": {
+                "value": "\u65e5\u672c",
+                "rows": 2,
+                "columns": -3,
+                "style": null,
+                "separator": false,
+                "formatted": "\u65e5\u672c",
+                "formattedValue": "\u65e5\u672c"
+            },
+            "error": null
+        },
+        {
+            "value": "\u65e5\u672c",
+            "options": {
+                "rowspan": false,
+                "colspan": true
+            },
+            "separator": false,
+            "result": {
+                "value": "\u65e5\u672c",
+                "rows": 0,
+                "columns": 1,
+                "style": null,
+                "separator": false,
+                "formatted": "\u65e5\u672c",
+                "formattedValue": "\u65e5\u672c"
+            },
+            "error": null
+        },
+        {
+            "value": "\u65e5\u672c",
+            "options": {
+                "rowspan": [],
+                "colspan": [
+                    1
+                ]
+            },
+            "separator": false,
+            "result": {
+                "value": "\u65e5\u672c",
+                "rows": 0,
+                "columns": 1,
+                "style": null,
+                "separator": false,
+                "formatted": "\u65e5\u672c",
+                "formattedValue": "\u65e5\u672c"
+            },
+            "error": null
+        },
+        {
+            "value": "\u65e5\u672c",
+            "options": {
+                "style": {
+                    "$style": {
+                        "fg": "red",
+                        "align": "right"
+                    }
+                }
+            },
+            "separator": false,
+            "result": {
+                "value": "\u65e5\u672c",
+                "rows": 1,
+                "columns": 1,
+                "style": {
+                    "options": {
+                        "fg": "red",
+                        "bg": "default",
+                        "options": null,
+                        "align": "right",
+                        "cellFormat": null
+                    },
+                    "tags": {
+                        "fg": "red",
+                        "bg": "default"
+                    },
+                    "padding": 0,
+                    "cellFormat": null,
+                    "paddingError": null,
+                    "warnings": []
+                },
+                "separator": false,
+                "formatted": "\u65e5\u672c",
+                "formattedValue": "\u65e5\u672c"
+            },
+            "error": null
+        },
+        {
+            "value": "\u65e5\u672c",
+            "options": {
+                "style": "red"
+            },
+            "separator": false,
+            "result": null,
+            "error": "The style option must be an instance of \"TableCellStyle\"."
+        },
+        {
+            "value": "\u65e5\u672c",
+            "options": {
+                "extra": 1
+            },
+            "separator": false,
+            "result": null,
+            "error": "The TableCell does not support the following options: 'extra'."
+        },
+        {
+            "value": "\u65e5\u672c",
+            "options": {
+                "style": null
+            },
+            "separator": false,
+            "result": {
+                "value": "\u65e5\u672c",
+                "rows": 1,
+                "columns": 1,
+                "style": null,
+                "separator": false,
+                "formatted": "\u65e5\u672c",
+                "formattedValue": "\u65e5\u672c"
+            },
+            "error": null
+        },
+        {
+            "value": 123,
+            "options": {},
+            "separator": false,
+            "result": {
+                "value": "123",
+                "rows": 1,
+                "columns": 1,
+                "style": null,
+                "separator": false,
+                "formatted": "123",
+                "formattedValue": "123"
+            },
+            "error": null
+        },
+        {
+            "value": 123,
+            "options": {
+                "rowspan": 3,
+                "colspan": 2
+            },
+            "separator": false,
+            "result": {
+                "value": "123",
+                "rows": 3,
+                "columns": 2,
+                "style": null,
+                "separator": false,
+                "formatted": "123",
+                "formattedValue": "123"
+            },
+            "error": null
+        },
+        {
+            "value": 123,
+            "options": {
+                "rowspan": 0,
+                "colspan": -1
+            },
+            "separator": false,
+            "result": {
+                "value": "123",
+                "rows": 0,
+                "columns": -1,
+                "style": null,
+                "separator": false,
+                "formatted": "123",
+                "formattedValue": "123"
+            },
+            "error": null
+        },
+        {
+            "value": 123,
+            "options": {
+                "rowspan": null,
+                "colspan": 2.9
+            },
+            "separator": false,
+            "result": {
+                "value": "123",
+                "rows": 0,
+                "columns": 2,
+                "style": null,
+                "separator": false,
+                "formatted": "123",
+                "formattedValue": "123"
+            },
+            "error": null
+        },
+        {
+            "value": 123,
+            "options": {
+                "rowspan": "2foo",
+                "colspan": "-3"
+            },
+            "separator": false,
+            "result": {
+                "value": "123",
+                "rows": 2,
+                "columns": -3,
+                "style": null,
+                "separator": false,
+                "formatted": "123",
+                "formattedValue": "123"
+            },
+            "error": null
+        },
+        {
+            "value": 123,
+            "options": {
+                "rowspan": false,
+                "colspan": true
+            },
+            "separator": false,
+            "result": {
+                "value": "123",
+                "rows": 0,
+                "columns": 1,
+                "style": null,
+                "separator": false,
+                "formatted": "123",
+                "formattedValue": "123"
+            },
+            "error": null
+        },
+        {
+            "value": 123,
+            "options": {
+                "rowspan": [],
+                "colspan": [
+                    1
+                ]
+            },
+            "separator": false,
+            "result": {
+                "value": "123",
+                "rows": 0,
+                "columns": 1,
+                "style": null,
+                "separator": false,
+                "formatted": "123",
+                "formattedValue": "123"
+            },
+            "error": null
+        },
+        {
+            "value": 123,
+            "options": {
+                "style": {
+                    "$style": {
+                        "fg": "red",
+                        "align": "right"
+                    }
+                }
+            },
+            "separator": false,
+            "result": {
+                "value": "123",
+                "rows": 1,
+                "columns": 1,
+                "style": {
+                    "options": {
+                        "fg": "red",
+                        "bg": "default",
+                        "options": null,
+                        "align": "right",
+                        "cellFormat": null
+                    },
+                    "tags": {
+                        "fg": "red",
+                        "bg": "default"
+                    },
+                    "padding": 0,
+                    "cellFormat": null,
+                    "paddingError": null,
+                    "warnings": []
+                },
+                "separator": false,
+                "formatted": "123",
+                "formattedValue": "123"
+            },
+            "error": null
+        },
+        {
+            "value": 123,
+            "options": {
+                "style": "red"
+            },
+            "separator": false,
+            "result": null,
+            "error": "The style option must be an instance of \"TableCellStyle\"."
+        },
+        {
+            "value": 123,
+            "options": {
+                "extra": 1
+            },
+            "separator": false,
+            "result": null,
+            "error": "The TableCell does not support the following options: 'extra'."
+        },
+        {
+            "value": 123,
+            "options": {
+                "style": null
+            },
+            "separator": false,
+            "result": {
+                "value": "123",
+                "rows": 1,
+                "columns": 1,
+                "style": null,
+                "separator": false,
+                "formatted": "123",
+                "formattedValue": "123"
+            },
+            "error": null
+        },
+        {
+            "value": 123.456,
+            "options": {},
+            "separator": false,
+            "result": {
+                "value": "123.456",
+                "rows": 1,
+                "columns": 1,
+                "style": null,
+                "separator": false,
+                "formatted": "123.456",
+                "formattedValue": "123.456"
+            },
+            "error": null
+        },
+        {
+            "value": 123.456,
+            "options": {
+                "rowspan": 3,
+                "colspan": 2
+            },
+            "separator": false,
+            "result": {
+                "value": "123.456",
+                "rows": 3,
+                "columns": 2,
+                "style": null,
+                "separator": false,
+                "formatted": "123.456",
+                "formattedValue": "123.456"
+            },
+            "error": null
+        },
+        {
+            "value": 123.456,
+            "options": {
+                "rowspan": 0,
+                "colspan": -1
+            },
+            "separator": false,
+            "result": {
+                "value": "123.456",
+                "rows": 0,
+                "columns": -1,
+                "style": null,
+                "separator": false,
+                "formatted": "123.456",
+                "formattedValue": "123.456"
+            },
+            "error": null
+        },
+        {
+            "value": 123.456,
+            "options": {
+                "rowspan": null,
+                "colspan": 2.9
+            },
+            "separator": false,
+            "result": {
+                "value": "123.456",
+                "rows": 0,
+                "columns": 2,
+                "style": null,
+                "separator": false,
+                "formatted": "123.456",
+                "formattedValue": "123.456"
+            },
+            "error": null
+        },
+        {
+            "value": 123.456,
+            "options": {
+                "rowspan": "2foo",
+                "colspan": "-3"
+            },
+            "separator": false,
+            "result": {
+                "value": "123.456",
+                "rows": 2,
+                "columns": -3,
+                "style": null,
+                "separator": false,
+                "formatted": "123.456",
+                "formattedValue": "123.456"
+            },
+            "error": null
+        },
+        {
+            "value": 123.456,
+            "options": {
+                "rowspan": false,
+                "colspan": true
+            },
+            "separator": false,
+            "result": {
+                "value": "123.456",
+                "rows": 0,
+                "columns": 1,
+                "style": null,
+                "separator": false,
+                "formatted": "123.456",
+                "formattedValue": "123.456"
+            },
+            "error": null
+        },
+        {
+            "value": 123.456,
+            "options": {
+                "rowspan": [],
+                "colspan": [
+                    1
+                ]
+            },
+            "separator": false,
+            "result": {
+                "value": "123.456",
+                "rows": 0,
+                "columns": 1,
+                "style": null,
+                "separator": false,
+                "formatted": "123.456",
+                "formattedValue": "123.456"
+            },
+            "error": null
+        },
+        {
+            "value": 123.456,
+            "options": {
+                "style": {
+                    "$style": {
+                        "fg": "red",
+                        "align": "right"
+                    }
+                }
+            },
+            "separator": false,
+            "result": {
+                "value": "123.456",
+                "rows": 1,
+                "columns": 1,
+                "style": {
+                    "options": {
+                        "fg": "red",
+                        "bg": "default",
+                        "options": null,
+                        "align": "right",
+                        "cellFormat": null
+                    },
+                    "tags": {
+                        "fg": "red",
+                        "bg": "default"
+                    },
+                    "padding": 0,
+                    "cellFormat": null,
+                    "paddingError": null,
+                    "warnings": []
+                },
+                "separator": false,
+                "formatted": "123.456",
+                "formattedValue": "123.456"
+            },
+            "error": null
+        },
+        {
+            "value": 123.456,
+            "options": {
+                "style": "red"
+            },
+            "separator": false,
+            "result": null,
+            "error": "The style option must be an instance of \"TableCellStyle\"."
+        },
+        {
+            "value": 123.456,
+            "options": {
+                "extra": 1
+            },
+            "separator": false,
+            "result": null,
+            "error": "The TableCell does not support the following options: 'extra'."
+        },
+        {
+            "value": 123.456,
+            "options": {
+                "style": null
+            },
+            "separator": false,
+            "result": {
+                "value": "123.456",
+                "rows": 1,
+                "columns": 1,
+                "style": null,
+                "separator": false,
+                "formatted": "123.456",
+                "formattedValue": "123.456"
+            },
+            "error": null
+        },
+        {
+            "value": true,
+            "options": {},
+            "separator": false,
+            "result": {
+                "value": "1",
+                "rows": 1,
+                "columns": 1,
+                "style": null,
+                "separator": false,
+                "formatted": "1",
+                "formattedValue": "1"
+            },
+            "error": null
+        },
+        {
+            "value": true,
+            "options": {
+                "rowspan": 3,
+                "colspan": 2
+            },
+            "separator": false,
+            "result": {
+                "value": "1",
+                "rows": 3,
+                "columns": 2,
+                "style": null,
+                "separator": false,
+                "formatted": "1",
+                "formattedValue": "1"
+            },
+            "error": null
+        },
+        {
+            "value": true,
+            "options": {
+                "rowspan": 0,
+                "colspan": -1
+            },
+            "separator": false,
+            "result": {
+                "value": "1",
+                "rows": 0,
+                "columns": -1,
+                "style": null,
+                "separator": false,
+                "formatted": "1",
+                "formattedValue": "1"
+            },
+            "error": null
+        },
+        {
+            "value": true,
+            "options": {
+                "rowspan": null,
+                "colspan": 2.9
+            },
+            "separator": false,
+            "result": {
+                "value": "1",
+                "rows": 0,
+                "columns": 2,
+                "style": null,
+                "separator": false,
+                "formatted": "1",
+                "formattedValue": "1"
+            },
+            "error": null
+        },
+        {
+            "value": true,
+            "options": {
+                "rowspan": "2foo",
+                "colspan": "-3"
+            },
+            "separator": false,
+            "result": {
+                "value": "1",
+                "rows": 2,
+                "columns": -3,
+                "style": null,
+                "separator": false,
+                "formatted": "1",
+                "formattedValue": "1"
+            },
+            "error": null
+        },
+        {
+            "value": true,
+            "options": {
+                "rowspan": false,
+                "colspan": true
+            },
+            "separator": false,
+            "result": {
+                "value": "1",
+                "rows": 0,
+                "columns": 1,
+                "style": null,
+                "separator": false,
+                "formatted": "1",
+                "formattedValue": "1"
+            },
+            "error": null
+        },
+        {
+            "value": true,
+            "options": {
+                "rowspan": [],
+                "colspan": [
+                    1
+                ]
+            },
+            "separator": false,
+            "result": {
+                "value": "1",
+                "rows": 0,
+                "columns": 1,
+                "style": null,
+                "separator": false,
+                "formatted": "1",
+                "formattedValue": "1"
+            },
+            "error": null
+        },
+        {
+            "value": true,
+            "options": {
+                "style": {
+                    "$style": {
+                        "fg": "red",
+                        "align": "right"
+                    }
+                }
+            },
+            "separator": false,
+            "result": {
+                "value": "1",
+                "rows": 1,
+                "columns": 1,
+                "style": {
+                    "options": {
+                        "fg": "red",
+                        "bg": "default",
+                        "options": null,
+                        "align": "right",
+                        "cellFormat": null
+                    },
+                    "tags": {
+                        "fg": "red",
+                        "bg": "default"
+                    },
+                    "padding": 0,
+                    "cellFormat": null,
+                    "paddingError": null,
+                    "warnings": []
+                },
+                "separator": false,
+                "formatted": "1",
+                "formattedValue": "1"
+            },
+            "error": null
+        },
+        {
+            "value": true,
+            "options": {
+                "style": "red"
+            },
+            "separator": false,
+            "result": null,
+            "error": "The style option must be an instance of \"TableCellStyle\"."
+        },
+        {
+            "value": true,
+            "options": {
+                "extra": 1
+            },
+            "separator": false,
+            "result": null,
+            "error": "The TableCell does not support the following options: 'extra'."
+        },
+        {
+            "value": true,
+            "options": {
+                "style": null
+            },
+            "separator": false,
+            "result": {
+                "value": "1",
+                "rows": 1,
+                "columns": 1,
+                "style": null,
+                "separator": false,
+                "formatted": "1",
+                "formattedValue": "1"
+            },
+            "error": null
+        },
+        {
+            "value": false,
+            "options": {},
+            "separator": false,
+            "result": {
+                "value": "",
+                "rows": 1,
+                "columns": 1,
+                "style": null,
+                "separator": false,
+                "formatted": "",
+                "formattedValue": ""
+            },
+            "error": null
+        },
+        {
+            "value": false,
+            "options": {
+                "rowspan": 3,
+                "colspan": 2
+            },
+            "separator": false,
+            "result": {
+                "value": "",
+                "rows": 3,
+                "columns": 2,
+                "style": null,
+                "separator": false,
+                "formatted": "",
+                "formattedValue": ""
+            },
+            "error": null
+        },
+        {
+            "value": false,
+            "options": {
+                "rowspan": 0,
+                "colspan": -1
+            },
+            "separator": false,
+            "result": {
+                "value": "",
+                "rows": 0,
+                "columns": -1,
+                "style": null,
+                "separator": false,
+                "formatted": "",
+                "formattedValue": ""
+            },
+            "error": null
+        },
+        {
+            "value": false,
+            "options": {
+                "rowspan": null,
+                "colspan": 2.9
+            },
+            "separator": false,
+            "result": {
+                "value": "",
+                "rows": 0,
+                "columns": 2,
+                "style": null,
+                "separator": false,
+                "formatted": "",
+                "formattedValue": ""
+            },
+            "error": null
+        },
+        {
+            "value": false,
+            "options": {
+                "rowspan": "2foo",
+                "colspan": "-3"
+            },
+            "separator": false,
+            "result": {
+                "value": "",
+                "rows": 2,
+                "columns": -3,
+                "style": null,
+                "separator": false,
+                "formatted": "",
+                "formattedValue": ""
+            },
+            "error": null
+        },
+        {
+            "value": false,
+            "options": {
+                "rowspan": false,
+                "colspan": true
+            },
+            "separator": false,
+            "result": {
+                "value": "",
+                "rows": 0,
+                "columns": 1,
+                "style": null,
+                "separator": false,
+                "formatted": "",
+                "formattedValue": ""
+            },
+            "error": null
+        },
+        {
+            "value": false,
+            "options": {
+                "rowspan": [],
+                "colspan": [
+                    1
+                ]
+            },
+            "separator": false,
+            "result": {
+                "value": "",
+                "rows": 0,
+                "columns": 1,
+                "style": null,
+                "separator": false,
+                "formatted": "",
+                "formattedValue": ""
+            },
+            "error": null
+        },
+        {
+            "value": false,
+            "options": {
+                "style": {
+                    "$style": {
+                        "fg": "red",
+                        "align": "right"
+                    }
+                }
+            },
+            "separator": false,
+            "result": {
+                "value": "",
+                "rows": 1,
+                "columns": 1,
+                "style": {
+                    "options": {
+                        "fg": "red",
+                        "bg": "default",
+                        "options": null,
+                        "align": "right",
+                        "cellFormat": null
+                    },
+                    "tags": {
+                        "fg": "red",
+                        "bg": "default"
+                    },
+                    "padding": 0,
+                    "cellFormat": null,
+                    "paddingError": null,
+                    "warnings": []
+                },
+                "separator": false,
+                "formatted": "",
+                "formattedValue": ""
+            },
+            "error": null
+        },
+        {
+            "value": false,
+            "options": {
+                "style": "red"
+            },
+            "separator": false,
+            "result": null,
+            "error": "The style option must be an instance of \"TableCellStyle\"."
+        },
+        {
+            "value": false,
+            "options": {
+                "extra": 1
+            },
+            "separator": false,
+            "result": null,
+            "error": "The TableCell does not support the following options: 'extra'."
+        },
+        {
+            "value": false,
+            "options": {
+                "style": null
+            },
+            "separator": false,
+            "result": {
+                "value": "",
+                "rows": 1,
+                "columns": 1,
+                "style": null,
+                "separator": false,
+                "formatted": "",
+                "formattedValue": ""
+            },
+            "error": null
+        },
+        {
+            "value": {
+                "kind": "stringable",
+                "text": "object"
+            },
+            "options": {},
+            "separator": false,
+            "result": {
+                "value": "object",
+                "rows": 1,
+                "columns": 1,
+                "style": null,
+                "separator": false,
+                "formatted": "object",
+                "formattedValue": "object"
+            },
+            "error": null
+        },
+        {
+            "value": {
+                "kind": "stringable",
+                "text": "object"
+            },
+            "options": {
+                "rowspan": 3,
+                "colspan": 2
+            },
+            "separator": false,
+            "result": {
+                "value": "object",
+                "rows": 3,
+                "columns": 2,
+                "style": null,
+                "separator": false,
+                "formatted": "object",
+                "formattedValue": "object"
+            },
+            "error": null
+        },
+        {
+            "value": {
+                "kind": "stringable",
+                "text": "object"
+            },
+            "options": {
+                "rowspan": 0,
+                "colspan": -1
+            },
+            "separator": false,
+            "result": {
+                "value": "object",
+                "rows": 0,
+                "columns": -1,
+                "style": null,
+                "separator": false,
+                "formatted": "object",
+                "formattedValue": "object"
+            },
+            "error": null
+        },
+        {
+            "value": {
+                "kind": "stringable",
+                "text": "object"
+            },
+            "options": {
+                "rowspan": null,
+                "colspan": 2.9
+            },
+            "separator": false,
+            "result": {
+                "value": "object",
+                "rows": 0,
+                "columns": 2,
+                "style": null,
+                "separator": false,
+                "formatted": "object",
+                "formattedValue": "object"
+            },
+            "error": null
+        },
+        {
+            "value": {
+                "kind": "stringable",
+                "text": "object"
+            },
+            "options": {
+                "rowspan": "2foo",
+                "colspan": "-3"
+            },
+            "separator": false,
+            "result": {
+                "value": "object",
+                "rows": 2,
+                "columns": -3,
+                "style": null,
+                "separator": false,
+                "formatted": "object",
+                "formattedValue": "object"
+            },
+            "error": null
+        },
+        {
+            "value": {
+                "kind": "stringable",
+                "text": "object"
+            },
+            "options": {
+                "rowspan": false,
+                "colspan": true
+            },
+            "separator": false,
+            "result": {
+                "value": "object",
+                "rows": 0,
+                "columns": 1,
+                "style": null,
+                "separator": false,
+                "formatted": "object",
+                "formattedValue": "object"
+            },
+            "error": null
+        },
+        {
+            "value": {
+                "kind": "stringable",
+                "text": "object"
+            },
+            "options": {
+                "rowspan": [],
+                "colspan": [
+                    1
+                ]
+            },
+            "separator": false,
+            "result": {
+                "value": "object",
+                "rows": 0,
+                "columns": 1,
+                "style": null,
+                "separator": false,
+                "formatted": "object",
+                "formattedValue": "object"
+            },
+            "error": null
+        },
+        {
+            "value": {
+                "kind": "stringable",
+                "text": "object"
+            },
+            "options": {
+                "style": {
+                    "$style": {
+                        "fg": "red",
+                        "align": "right"
+                    }
+                }
+            },
+            "separator": false,
+            "result": {
+                "value": "object",
+                "rows": 1,
+                "columns": 1,
+                "style": {
+                    "options": {
+                        "fg": "red",
+                        "bg": "default",
+                        "options": null,
+                        "align": "right",
+                        "cellFormat": null
+                    },
+                    "tags": {
+                        "fg": "red",
+                        "bg": "default"
+                    },
+                    "padding": 0,
+                    "cellFormat": null,
+                    "paddingError": null,
+                    "warnings": []
+                },
+                "separator": false,
+                "formatted": "object",
+                "formattedValue": "object"
+            },
+            "error": null
+        },
+        {
+            "value": {
+                "kind": "stringable",
+                "text": "object"
+            },
+            "options": {
+                "style": "red"
+            },
+            "separator": false,
+            "result": null,
+            "error": "The style option must be an instance of \"TableCellStyle\"."
+        },
+        {
+            "value": {
+                "kind": "stringable",
+                "text": "object"
+            },
+            "options": {
+                "extra": 1
+            },
+            "separator": false,
+            "result": null,
+            "error": "The TableCell does not support the following options: 'extra'."
+        },
+        {
+            "value": {
+                "kind": "stringable",
+                "text": "object"
+            },
+            "options": {
+                "style": null
+            },
+            "separator": false,
+            "result": {
+                "value": "object",
+                "rows": 1,
+                "columns": 1,
+                "style": null,
+                "separator": false,
+                "formatted": "object",
+                "formattedValue": "object"
+            },
+            "error": null
+        },
+        {
+            "value": {
+                "kind": "stringable-iterable",
+                "text": "<info>object</info>"
+            },
+            "options": {},
+            "separator": false,
+            "result": {
+                "value": "<info>object</info>",
+                "rows": 1,
+                "columns": 1,
+                "style": null,
+                "separator": false,
+                "formatted": "object",
+                "formattedValue": "object"
+            },
+            "error": null
+        },
+        {
+            "value": {
+                "kind": "stringable-iterable",
+                "text": "<info>object</info>"
+            },
+            "options": {
+                "rowspan": 3,
+                "colspan": 2
+            },
+            "separator": false,
+            "result": {
+                "value": "<info>object</info>",
+                "rows": 3,
+                "columns": 2,
+                "style": null,
+                "separator": false,
+                "formatted": "object",
+                "formattedValue": "object"
+            },
+            "error": null
+        },
+        {
+            "value": {
+                "kind": "stringable-iterable",
+                "text": "<info>object</info>"
+            },
+            "options": {
+                "rowspan": 0,
+                "colspan": -1
+            },
+            "separator": false,
+            "result": {
+                "value": "<info>object</info>",
+                "rows": 0,
+                "columns": -1,
+                "style": null,
+                "separator": false,
+                "formatted": "object",
+                "formattedValue": "object"
+            },
+            "error": null
+        },
+        {
+            "value": {
+                "kind": "stringable-iterable",
+                "text": "<info>object</info>"
+            },
+            "options": {
+                "rowspan": null,
+                "colspan": 2.9
+            },
+            "separator": false,
+            "result": {
+                "value": "<info>object</info>",
+                "rows": 0,
+                "columns": 2,
+                "style": null,
+                "separator": false,
+                "formatted": "object",
+                "formattedValue": "object"
+            },
+            "error": null
+        },
+        {
+            "value": {
+                "kind": "stringable-iterable",
+                "text": "<info>object</info>"
+            },
+            "options": {
+                "rowspan": "2foo",
+                "colspan": "-3"
+            },
+            "separator": false,
+            "result": {
+                "value": "<info>object</info>",
+                "rows": 2,
+                "columns": -3,
+                "style": null,
+                "separator": false,
+                "formatted": "object",
+                "formattedValue": "object"
+            },
+            "error": null
+        },
+        {
+            "value": {
+                "kind": "stringable-iterable",
+                "text": "<info>object</info>"
+            },
+            "options": {
+                "rowspan": false,
+                "colspan": true
+            },
+            "separator": false,
+            "result": {
+                "value": "<info>object</info>",
+                "rows": 0,
+                "columns": 1,
+                "style": null,
+                "separator": false,
+                "formatted": "object",
+                "formattedValue": "object"
+            },
+            "error": null
+        },
+        {
+            "value": {
+                "kind": "stringable-iterable",
+                "text": "<info>object</info>"
+            },
+            "options": {
+                "rowspan": [],
+                "colspan": [
+                    1
+                ]
+            },
+            "separator": false,
+            "result": {
+                "value": "<info>object</info>",
+                "rows": 0,
+                "columns": 1,
+                "style": null,
+                "separator": false,
+                "formatted": "object",
+                "formattedValue": "object"
+            },
+            "error": null
+        },
+        {
+            "value": {
+                "kind": "stringable-iterable",
+                "text": "<info>object</info>"
+            },
+            "options": {
+                "style": {
+                    "$style": {
+                        "fg": "red",
+                        "align": "right"
+                    }
+                }
+            },
+            "separator": false,
+            "result": {
+                "value": "<info>object</info>",
+                "rows": 1,
+                "columns": 1,
+                "style": {
+                    "options": {
+                        "fg": "red",
+                        "bg": "default",
+                        "options": null,
+                        "align": "right",
+                        "cellFormat": null
+                    },
+                    "tags": {
+                        "fg": "red",
+                        "bg": "default"
+                    },
+                    "padding": 0,
+                    "cellFormat": null,
+                    "paddingError": null,
+                    "warnings": []
+                },
+                "separator": false,
+                "formatted": "object",
+                "formattedValue": "object"
+            },
+            "error": null
+        },
+        {
+            "value": {
+                "kind": "stringable-iterable",
+                "text": "<info>object</info>"
+            },
+            "options": {
+                "style": "red"
+            },
+            "separator": false,
+            "result": null,
+            "error": "The style option must be an instance of \"TableCellStyle\"."
+        },
+        {
+            "value": {
+                "kind": "stringable-iterable",
+                "text": "<info>object</info>"
+            },
+            "options": {
+                "extra": 1
+            },
+            "separator": false,
+            "result": null,
+            "error": "The TableCell does not support the following options: 'extra'."
+        },
+        {
+            "value": {
+                "kind": "stringable-iterable",
+                "text": "<info>object</info>"
+            },
+            "options": {
+                "style": null
+            },
+            "separator": false,
+            "result": {
+                "value": "<info>object</info>",
+                "rows": 1,
+                "columns": 1,
+                "style": null,
+                "separator": false,
+                "formatted": "object",
+                "formattedValue": "object"
+            },
+            "error": null
+        }
+    ],
+    "program": [
+        {
+            "action": [
+                "snapshot",
+                0
+            ],
+            "error": null,
+            "styles": [
+                {
+                    "padding": " ",
+                    "padType": 1,
+                    "borders": [
+                        "-",
+                        "|",
+                        "-",
+                        "|"
+                    ],
+                    "crossings": [
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+"
+                    ],
+                    "cross": "+",
+                    "header": "<info>%s</info>",
+                    "row": "%s",
+                    "content": " %s ",
+                    "border": "%s",
+                    "headerTitle": "<fg=black;bg=white;options=bold> %s </>",
+                    "footerTitle": "<fg=black;bg=white;options=bold> %s </>",
+                    "outside": true
+                },
+                null
+            ]
+        },
+        {
+            "action": [
+                "padding",
+                0,
+                "0"
+            ],
+            "error": null,
+            "styles": [
+                {
+                    "padding": "0",
+                    "padType": 1,
+                    "borders": [
+                        "-",
+                        "|",
+                        "-",
+                        "|"
+                    ],
+                    "crossings": [
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+"
+                    ],
+                    "cross": "+",
+                    "header": "<info>%s</info>",
+                    "row": "%s",
+                    "content": " %s ",
+                    "border": "%s",
+                    "headerTitle": "<fg=black;bg=white;options=bold> %s </>",
+                    "footerTitle": "<fg=black;bg=white;options=bold> %s </>",
+                    "outside": true
+                },
+                null
+            ]
+        },
+        {
+            "action": [
+                "padding",
+                0,
+                ""
+            ],
+            "error": "The padding char must not be empty.",
+            "styles": [
+                {
+                    "padding": "0",
+                    "padType": 1,
+                    "borders": [
+                        "-",
+                        "|",
+                        "-",
+                        "|"
+                    ],
+                    "crossings": [
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+"
+                    ],
+                    "cross": "+",
+                    "header": "<info>%s</info>",
+                    "row": "%s",
+                    "content": " %s ",
+                    "border": "%s",
+                    "headerTitle": "<fg=black;bg=white;options=bold> %s </>",
+                    "footerTitle": "<fg=black;bg=white;options=bold> %s </>",
+                    "outside": true
+                },
+                null
+            ]
+        },
+        {
+            "action": [
+                "pad",
+                0,
+                31
+            ],
+            "error": "Invalid padding type. Expected one of (STR_PAD_LEFT, STR_PAD_RIGHT, STR_PAD_BOTH).",
+            "styles": [
+                {
+                    "padding": "0",
+                    "padType": 1,
+                    "borders": [
+                        "-",
+                        "|",
+                        "-",
+                        "|"
+                    ],
+                    "crossings": [
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+"
+                    ],
+                    "cross": "+",
+                    "header": "<info>%s</info>",
+                    "row": "%s",
+                    "content": " %s ",
+                    "border": "%s",
+                    "headerTitle": "<fg=black;bg=white;options=bold> %s </>",
+                    "footerTitle": "<fg=black;bg=white;options=bold> %s </>",
+                    "outside": true
+                },
+                null
+            ]
+        },
+        {
+            "action": [
+                "horizontal",
+                0,
+                "\u2550",
+                null
+            ],
+            "error": null,
+            "styles": [
+                {
+                    "padding": "0",
+                    "padType": 1,
+                    "borders": [
+                        "\u2550",
+                        "|",
+                        "\u2550",
+                        "|"
+                    ],
+                    "crossings": [
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+"
+                    ],
+                    "cross": "+",
+                    "header": "<info>%s</info>",
+                    "row": "%s",
+                    "content": " %s ",
+                    "border": "%s",
+                    "headerTitle": "<fg=black;bg=white;options=bold> %s </>",
+                    "footerTitle": "<fg=black;bg=white;options=bold> %s </>",
+                    "outside": true
+                },
+                null
+            ]
+        },
+        {
+            "action": [
+                "vertical",
+                0,
+                "\u2551",
+                "\u2502"
+            ],
+            "error": null,
+            "styles": [
+                {
+                    "padding": "0",
+                    "padType": 1,
+                    "borders": [
+                        "\u2550",
+                        "\u2551",
+                        "\u2550",
+                        "\u2502"
+                    ],
+                    "crossings": [
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+",
+                        "+"
+                    ],
+                    "cross": "+",
+                    "header": "<info>%s</info>",
+                    "row": "%s",
+                    "content": " %s ",
+                    "border": "%s",
+                    "headerTitle": "<fg=black;bg=white;options=bold> %s </>",
+                    "footerTitle": "<fg=black;bg=white;options=bold> %s </>",
+                    "outside": true
+                },
+                null
+            ]
+        },
+        {
+            "action": [
+                "default-cross",
+                0,
+                "0"
+            ],
+            "error": null,
+            "styles": [
+                {
+                    "padding": "0",
+                    "padType": 1,
+                    "borders": [
+                        "\u2550",
+                        "\u2551",
+                        "\u2550",
+                        "\u2502"
+                    ],
+                    "crossings": [
+                        "0",
+                        "0",
+                        "0",
+                        "0",
+                        "0",
+                        "0",
+                        "0",
+                        "0",
+                        "0",
+                        "0",
+                        "0",
+                        "0"
+                    ],
+                    "cross": "0",
+                    "header": "<info>%s</info>",
+                    "row": "%s",
+                    "content": " %s ",
+                    "border": "%s",
+                    "headerTitle": "<fg=black;bg=white;options=bold> %s </>",
+                    "footerTitle": "<fg=black;bg=white;options=bold> %s </>",
+                    "outside": true
+                },
+                null
+            ]
+        },
+        {
+            "action": [
+                "crossings",
+                0,
+                [
+                    "+",
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6",
+                    "7",
+                    "8"
+                ]
+            ],
+            "error": null,
+            "styles": [
+                {
+                    "padding": "0",
+                    "padType": 1,
+                    "borders": [
+                        "\u2550",
+                        "\u2551",
+                        "\u2550",
+                        "\u2502"
+                    ],
+                    "crossings": [
+                        "+",
+                        "1",
+                        "2",
+                        "3",
+                        "4",
+                        "5",
+                        "6",
+                        "7",
+                        "8",
+                        "8",
+                        "+",
+                        "4"
+                    ],
+                    "cross": "+",
+                    "header": "<info>%s</info>",
+                    "row": "%s",
+                    "content": " %s ",
+                    "border": "%s",
+                    "headerTitle": "<fg=black;bg=white;options=bold> %s </>",
+                    "footerTitle": "<fg=black;bg=white;options=bold> %s </>",
+                    "outside": true
+                },
+                null
+            ]
+        },
+        {
+            "action": [
+                "clone",
+                1
+            ],
+            "error": null,
+            "styles": [
+                {
+                    "padding": "0",
+                    "padType": 1,
+                    "borders": [
+                        "\u2550",
+                        "\u2551",
+                        "\u2550",
+                        "\u2502"
+                    ],
+                    "crossings": [
+                        "+",
+                        "1",
+                        "2",
+                        "3",
+                        "4",
+                        "5",
+                        "6",
+                        "7",
+                        "8",
+                        "8",
+                        "+",
+                        "4"
+                    ],
+                    "cross": "+",
+                    "header": "<info>%s</info>",
+                    "row": "%s",
+                    "content": " %s ",
+                    "border": "%s",
+                    "headerTitle": "<fg=black;bg=white;options=bold> %s </>",
+                    "footerTitle": "<fg=black;bg=white;options=bold> %s </>",
+                    "outside": true
+                },
+                {
+                    "padding": "0",
+                    "padType": 1,
+                    "borders": [
+                        "\u2550",
+                        "\u2551",
+                        "\u2550",
+                        "\u2502"
+                    ],
+                    "crossings": [
+                        "+",
+                        "1",
+                        "2",
+                        "3",
+                        "4",
+                        "5",
+                        "6",
+                        "7",
+                        "8",
+                        "8",
+                        "+",
+                        "4"
+                    ],
+                    "cross": "+",
+                    "header": "<info>%s</info>",
+                    "row": "%s",
+                    "content": " %s ",
+                    "border": "%s",
+                    "headerTitle": "<fg=black;bg=white;options=bold> %s </>",
+                    "footerTitle": "<fg=black;bg=white;options=bold> %s </>",
+                    "outside": true
+                }
+            ]
+        },
+        {
+            "action": [
+                "crossings",
+                1,
+                [
+                    "A",
+                    "B",
+                    "C",
+                    "D",
+                    "E",
+                    "F",
+                    "G",
+                    "H",
+                    "I",
+                    "J",
+                    "K",
+                    "L"
+                ]
+            ],
+            "error": null,
+            "styles": [
+                {
+                    "padding": "0",
+                    "padType": 1,
+                    "borders": [
+                        "\u2550",
+                        "\u2551",
+                        "\u2550",
+                        "\u2502"
+                    ],
+                    "crossings": [
+                        "+",
+                        "1",
+                        "2",
+                        "3",
+                        "4",
+                        "5",
+                        "6",
+                        "7",
+                        "8",
+                        "8",
+                        "+",
+                        "4"
+                    ],
+                    "cross": "+",
+                    "header": "<info>%s</info>",
+                    "row": "%s",
+                    "content": " %s ",
+                    "border": "%s",
+                    "headerTitle": "<fg=black;bg=white;options=bold> %s </>",
+                    "footerTitle": "<fg=black;bg=white;options=bold> %s </>",
+                    "outside": true
+                },
+                {
+                    "padding": "0",
+                    "padType": 1,
+                    "borders": [
+                        "\u2550",
+                        "\u2551",
+                        "\u2550",
+                        "\u2502"
+                    ],
+                    "crossings": [
+                        "A",
+                        "B",
+                        "C",
+                        "D",
+                        "E",
+                        "F",
+                        "G",
+                        "H",
+                        "I",
+                        "J",
+                        "K",
+                        "L"
+                    ],
+                    "cross": "A",
+                    "header": "<info>%s</info>",
+                    "row": "%s",
+                    "content": " %s ",
+                    "border": "%s",
+                    "headerTitle": "<fg=black;bg=white;options=bold> %s </>",
+                    "footerTitle": "<fg=black;bg=white;options=bold> %s </>",
+                    "outside": true
+                }
+            ]
+        },
+        {
+            "action": [
+                "formats",
+                1
+            ],
+            "error": null,
+            "styles": [
+                {
+                    "padding": "0",
+                    "padType": 1,
+                    "borders": [
+                        "\u2550",
+                        "\u2551",
+                        "\u2550",
+                        "\u2502"
+                    ],
+                    "crossings": [
+                        "+",
+                        "1",
+                        "2",
+                        "3",
+                        "4",
+                        "5",
+                        "6",
+                        "7",
+                        "8",
+                        "8",
+                        "+",
+                        "4"
+                    ],
+                    "cross": "+",
+                    "header": "<info>%s</info>",
+                    "row": "%s",
+                    "content": " %s ",
+                    "border": "%s",
+                    "headerTitle": "<fg=black;bg=white;options=bold> %s </>",
+                    "footerTitle": "<fg=black;bg=white;options=bold> %s </>",
+                    "outside": true
+                },
+                {
+                    "padding": "0",
+                    "padType": 1,
+                    "borders": [
+                        "\u2550",
+                        "\u2551",
+                        "\u2550",
+                        "\u2502"
+                    ],
+                    "crossings": [
+                        "A",
+                        "B",
+                        "C",
+                        "D",
+                        "E",
+                        "F",
+                        "G",
+                        "H",
+                        "I",
+                        "J",
+                        "K",
+                        "L"
+                    ],
+                    "cross": "A",
+                    "header": "H:%s",
+                    "row": "R:%s",
+                    "content": "[%s]",
+                    "border": "B:%s",
+                    "headerTitle": "T:%s",
+                    "footerTitle": "F:%s",
+                    "outside": true
+                }
+            ]
+        },
+        {
+            "action": [
+                "outside",
+                0,
+                false
+            ],
+            "error": null,
+            "styles": [
+                {
+                    "padding": "0",
+                    "padType": 1,
+                    "borders": [
+                        "\u2550",
+                        "\u2551",
+                        "\u2550",
+                        "\u2502"
+                    ],
+                    "crossings": [
+                        "+",
+                        "1",
+                        "2",
+                        "3",
+                        "4",
+                        "5",
+                        "6",
+                        "7",
+                        "8",
+                        "8",
+                        "+",
+                        "4"
+                    ],
+                    "cross": "+",
+                    "header": "<info>%s</info>",
+                    "row": "%s",
+                    "content": " %s ",
+                    "border": "%s",
+                    "headerTitle": "<fg=black;bg=white;options=bold> %s </>",
+                    "footerTitle": "<fg=black;bg=white;options=bold> %s </>",
+                    "outside": false
+                },
+                {
+                    "padding": "0",
+                    "padType": 1,
+                    "borders": [
+                        "\u2550",
+                        "\u2551",
+                        "\u2550",
+                        "\u2502"
+                    ],
+                    "crossings": [
+                        "A",
+                        "B",
+                        "C",
+                        "D",
+                        "E",
+                        "F",
+                        "G",
+                        "H",
+                        "I",
+                        "J",
+                        "K",
+                        "L"
+                    ],
+                    "cross": "A",
+                    "header": "H:%s",
+                    "row": "R:%s",
+                    "content": "[%s]",
+                    "border": "B:%s",
+                    "headerTitle": "T:%s",
+                    "footerTitle": "F:%s",
+                    "outside": true
+                }
+            ]
+        },
+        {
+            "action": [
+                "pad",
+                1,
+                2
+            ],
+            "error": null,
+            "styles": [
+                {
+                    "padding": "0",
+                    "padType": 1,
+                    "borders": [
+                        "\u2550",
+                        "\u2551",
+                        "\u2550",
+                        "\u2502"
+                    ],
+                    "crossings": [
+                        "+",
+                        "1",
+                        "2",
+                        "3",
+                        "4",
+                        "5",
+                        "6",
+                        "7",
+                        "8",
+                        "8",
+                        "+",
+                        "4"
+                    ],
+                    "cross": "+",
+                    "header": "<info>%s</info>",
+                    "row": "%s",
+                    "content": " %s ",
+                    "border": "%s",
+                    "headerTitle": "<fg=black;bg=white;options=bold> %s </>",
+                    "footerTitle": "<fg=black;bg=white;options=bold> %s </>",
+                    "outside": false
+                },
+                {
+                    "padding": "0",
+                    "padType": 2,
+                    "borders": [
+                        "\u2550",
+                        "\u2551",
+                        "\u2550",
+                        "\u2502"
+                    ],
+                    "crossings": [
+                        "A",
+                        "B",
+                        "C",
+                        "D",
+                        "E",
+                        "F",
+                        "G",
+                        "H",
+                        "I",
+                        "J",
+                        "K",
+                        "L"
+                    ],
+                    "cross": "A",
+                    "header": "H:%s",
+                    "row": "R:%s",
+                    "content": "[%s]",
+                    "border": "B:%s",
+                    "headerTitle": "T:%s",
+                    "footerTitle": "F:%s",
+                    "outside": true
+                }
+            ]
+        }
+    ]
+}

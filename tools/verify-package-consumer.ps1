@@ -180,6 +180,15 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         if (markupBuffer.ToString() != "\u001b[32mx\u001b[39m\n<info>raw</info>plain" || !ReferenceEquals(inner.Formatter, outer.Formatter)) throw new Exception("Packaged nested normal/raw/plain formatting changed.");
     }
     var formatter = new ConsoleFormatter(colorMode: ConsoleColorMode.Ansi4, supportsHyperlinks: false);
+    var tableModelCellStyle = new ConsoleTableCellStyle(foreground: "red", alignment: ConsoleTableAlignment.Center, cellFormat: "[%s]");
+    var tableModelCell = new ConsoleTableCell(12.5, rowSpan: 2, columnSpan: 3, style: tableModelCellStyle);
+    if (tableModelCell.ToString() != "12.5" || tableModelCell.RowSpan != 2 || tableModelCell.ColumnSpan != 3 || !ReferenceEquals(tableModelCell.Style, tableModelCellStyle) || tableModelCellStyle.Padding != ConsoleTablePadding.Both) throw new Exception("Packaged table cell value, spans or alignment changed.");
+    var tableModelSnapshot = tableModelCellStyle.GetOptions(); tableModelSnapshot["fg"] = "changed";
+    if (tableModelCellStyle.Foreground != "red" || tableModelCellStyle.GetTagOptions().ContainsKey("align") || new ConsoleTableSeparator().ToString() != "") throw new Exception("Packaged cell option snapshots, tag filtering or separator values changed.");
+    var tableModelStyle = new ConsoleTableStyle().SetPaddingCharacter("0").SetHorizontalBorderCharacters("═").SetVerticalBorderCharacters("║", "│");
+    var tableModelClone = tableModelStyle.Clone().SetDefaultCrossingCharacter("*");
+    if (tableModelStyle.CrossingCharacter != "+" || tableModelClone.CrossingCharacter != "*" || !tableModelStyle.BorderCharacters.SequenceEqual(new[] { "═", "║", "═", "│" })) throw new Exception("Packaged table style clone or border ordering changed.");
+    if (formatter.Format(tableModelCell) != "12.5" || formatter.Format(new PackagedIterableTableCell()) != "green") throw new Exception("Packaged formatter lost string-convertible cells or iterable string values.");
     using (var progressBuffer = new StringWriter { NewLine = "\n" })
     {
         var command = new Command(); command.SetOutput(progressBuffer);
@@ -1435,6 +1444,12 @@ sealed class PackagedMessageVerbosityCommand : Command
 {
     public PackagedMessageVerbosityCommand() => SetVerbosity("v");
     public void Restore(string level) => SetVerbosity(level);
+}
+sealed class PackagedIterableTableCell : ConsoleTableCell, IEnumerable<int>
+{
+    public PackagedIterableTableCell() : base("<info>green</info>") { }
+    public IEnumerator<int> GetEnumerator() { yield return 1; }
+    System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
 }
 sealed class PackagedConsoleMarker { }
 sealed class PackagedConsoleTrace

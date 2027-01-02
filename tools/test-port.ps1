@@ -56,6 +56,7 @@ try {
         ./tools/fixtures.ps1 -Suite console-progress -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-sections -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-progress-sections -Php $Php -Check
+        ./tools/fixtures.ps1 -Suite console-table-models -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-ascii-data -Php $Php -Check
     }
     python ./tools/generate-conditional-rule-builders.py --check

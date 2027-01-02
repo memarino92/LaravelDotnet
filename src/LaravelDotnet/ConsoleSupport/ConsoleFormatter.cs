@@ -67,9 +67,7 @@ public sealed partial class ConsoleFormatter
     public string Format(string? message) => FormatAndWrap(message, 0);
     public string Format(object? message)
     {
-        if (message is null) return Format((string?)null);
-        if (Arr.Accessible(message) || message.GetType() == typeof(object)) throw new ArgumentException("The message must be a string, scalar or string-convertible value.", nameof(message));
-        return Format(DataString.Read(message, strict: false));
+        return Format(ConsoleTextValue.Read(message, "The message must be a string, scalar or string-convertible value.", nameof(message)));
     }
     public string FormatAndWrap(string? message, int width)
     {
