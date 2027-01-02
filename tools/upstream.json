@@ -3396,6 +3396,14 @@
       "files": {
         "tests/Console/CacheCommandMutexTest.php": "d30240c855aaefc758c9ce22d4032d3fad55d16847ad211aa51b0816506e696e"
       }
+    },
+    "console-task-components": {
+      "exporter": "export-console-task-components.php",
+      "reference": true,
+      "referenceFramework": true,
+      "files": {
+        "tests/Console/View/ComponentsTest.php": "d27e502a0b2bf5ce9aac567cb505c222fba5a63e509498b91c0420c9a5d7cd2d"
+      }
     }
   }
 }

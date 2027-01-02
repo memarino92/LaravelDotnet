@@ -185,6 +185,16 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         if (markupBuffer.ToString() != "\u001b[32mx\u001b[39m\n<info>raw</info>plain" || !ReferenceEquals(inner.Formatter, outer.Formatter)) throw new Exception("Packaged nested normal/raw/plain formatting changed.");
     }
     var formatter = new ConsoleFormatter(colorMode: ConsoleColorMode.Ansi4, supportsHyperlinks: false);
+    using (var taskComponentBuffer = new StringWriter { NewLine = "\n" })
+    {
+        var taskComponent = new ConsoleTaskComponent(taskComponentBuffer, () => 40, basePath: "/app");
+        taskComponent.Render("Import [/app/users].", () => ConsoleTaskResult.Skipped);
+        if (!taskComponentBuffer.ToString().StartsWith("  Import [users] ", StringComparison.Ordinal) || !taskComponentBuffer.ToString().EndsWith(" SKIPPED\n", StringComparison.Ordinal)) throw new Exception("Packaged task rendering or mutators changed.");
+        taskComponentBuffer.GetStringBuilder().Clear();
+        await taskComponent.RenderAsync("Async", _ => ValueTask.FromResult(ConsoleTaskResult.Success));
+        if (!taskComponentBuffer.ToString().EndsWith(" DONE\n", StringComparison.Ordinal) || ConsoleTaskComponent.FormatRunTime(TimeSpan.FromSeconds(61)) != "1m 1s") throw new Exception("Packaged async task or runtime formatting changed.");
+        if (!Equals(ConsoleComponentMutators.EnsureNoPunctuation(42), 42) || !Equals(ConsoleComponentMutators.EnsurePunctuation("done!"), "done!")) throw new Exception("Packaged component scalar transformations changed.");
+    }
     using (var tableRenderBuffer = new StringWriter { NewLine = "\n" })
     {
         var tableCommand = new Command(); tableCommand.SetOutput(tableRenderBuffer);
