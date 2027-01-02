@@ -178,7 +178,7 @@ public sealed class CommandTests
         Assert.True(index >= 0); using var fixture = JsonDocument.Parse(reference); var row = fixture.RootElement;
         var command = new Command(); command.SetReader(new StringReader(row.GetProperty("input").GetString()!)); command.SetOutput(new StringWriter(CultureInfo.InvariantCulture));
         var fallback = row.GetProperty("fallback").GetString(); var attempts = row.GetProperty("attempts").ValueKind == JsonValueKind.Null ? (int?)null : row.GetProperty("attempts").GetInt32();
-        async Task<object> Invoke() => row.GetProperty("multiple").GetBoolean() ? await command.ChoicesAsync("Choose", ["yes", "no"], fallback, attempts) : await command.ChoiceAsync("Choose", ["yes", "no"], fallback, attempts);
+        async Task<object?> Invoke() => row.GetProperty("multiple").GetBoolean() ? await command.ChoicesAsync("Choose", ["yes", "no"], fallback, attempts) : await command.ChoiceAsync("Choose", ["yes", "no"], fallback, attempts);
         if (row.GetProperty("error").ValueKind != JsonValueKind.Null)
         {
             var error = row.GetProperty("error");

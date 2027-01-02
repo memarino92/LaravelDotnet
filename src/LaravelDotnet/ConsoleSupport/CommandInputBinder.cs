@@ -241,7 +241,9 @@ public static class CommandInputBinder
         var givenArguments = arguments.Keys.Where(key => input.SuppliedArguments?.Contains(key) == true).ToDictionary(key => key, key => { input.TryArgument(key, out var value); return value; });
         var givenOptions = options.Keys.Where(key => input.SuppliedOptions?.Contains(key) == true).ToDictionary(key => key, key => { input.TryOption(key, out var value); return value; });
         givenArguments["command"] = name;
-        return CreateInput(arguments, options, givenArguments, givenOptions, input.UnparsedTokens);
+        var normalized = CreateInput(arguments, options, givenArguments, givenOptions, input.UnparsedTokens);
+        normalized.IsInteractive = input.IsInteractive;
+        return normalized;
     }
 
     private static Dictionary<string, object?> Merge(IEnumerable<KeyValuePair<string, object?>> defaults, Dictionary<string, object?> given) =>

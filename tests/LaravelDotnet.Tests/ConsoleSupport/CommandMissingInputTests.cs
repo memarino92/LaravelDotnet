@@ -19,14 +19,13 @@ public sealed class CommandMissingInputTests
     {
         Assert.True(index >= 0); using var document = JsonDocument.Parse(reference); var row = document.RootElement;
         using var services = new ServiceCollection().BuildServiceProvider(); using var application = new ConsoleApplication(services);
-        var runner = new CommandRunner(services); var array = row.GetProperty("kind").GetString() == "array";
+        var array = row.GetProperty("kind").GetString() == "array";
         var command = new PromptFixture(array);
-        var definition = new CommandSignatureDefinition(command.Name!, application.Definition.Arguments.Concat(command.Definition.Arguments), command.Definition.Options.Concat(application.Definition.Options));
-        var values = new Dictionary<string, object?> { ["command"] = command.Name };
+        application.Add(command);
+        var values = new Dictionary<string, object?>();
         if (row.GetProperty("input").ValueKind == JsonValueKind.Object)
             foreach (var property in row.GetProperty("input").EnumerateObject()) values[property.Name] = Decode(property.Value);
-        var input = CommandInputBinder.BindValues(definition, values, false);
-        async Task<int> Execute() => await ((IConsoleCommand)command).ExecuteAsync(input, runner, TextWriter.Null, TextReader.Null, CancellationToken.None);
+        async Task<int> Execute() => await application.CallValuesAsync(command.Name!, values);
         if (row.GetProperty("error").ValueKind != JsonValueKind.Null)
         {
             var failure = await Assert.ThrowsAsync<CommandInputException>(Execute);

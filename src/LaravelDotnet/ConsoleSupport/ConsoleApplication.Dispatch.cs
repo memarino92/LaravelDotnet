@@ -16,7 +16,7 @@ public sealed partial class ConsoleApplication
         return integer is >= -2 and <= 3 ? (int)integer : 0;
     }
 
-    private readonly record struct DispatchOptions(bool Help, bool Version, ConsoleVerbosity? Verbosity)
+    private readonly record struct DispatchOptions(bool Help, bool Version, ConsoleVerbosity? Verbosity, bool NoInteraction)
     {
         private static ConsoleVerbosity? Level(Func<string[], bool> has, Func<object?> verbose) =>
             has(["--silent"]) ? ConsoleVerbosity.Silent : has(["--quiet", "-q"]) ? ConsoleVerbosity.Quiet :
@@ -46,7 +46,7 @@ public sealed partial class ConsoleApplication
                 }
                 return false;
             }
-            return new(Has("--help", "-h"), Has("--version", "-V"), Level(Has, Verbose));
+            return new(Has("--help", "-h"), Has("--version", "-V"), Level(Has, Verbose), Has("--no-interaction", "-n"));
         }
         internal static DispatchOptions FromValues(string name, IReadOnlyDictionary<string, object?> parameters)
         {
@@ -74,7 +74,7 @@ public sealed partial class ConsoleApplication
                 }
                 return false;
             }
-            return new(Has("--help", "-h"), Has("--version", "-V"), Level(Has, Verbose));
+            return new(Has("--help", "-h"), Has("--version", "-V"), Level(Has, Verbose), Has("--no-interaction", "-n"));
         }
     }
 }
