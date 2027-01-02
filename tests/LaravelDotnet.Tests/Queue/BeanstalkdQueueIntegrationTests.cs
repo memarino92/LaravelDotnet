@@ -40,7 +40,11 @@ public sealed class BeanstalkdQueueIntegrationTests
         try { Assert.Equal(target, job.Queue); Assert.Null(job.Payload["data"]); } finally { job.Delete(); }
         queue.BulkCommands([new Command().WithDelay(30), new Command()]);
         Assert.Equal(1, queue.PendingSize()); Assert.Equal(1, queue.DelayedSize());
-        job = Assert.IsType<BeanstalkdJob>(queue.Pop()); job.Delete();
+        job = Assert.IsType<BeanstalkdJob>(queue.Pop());
+        job.Release(30); Assert.True(job.IsReleased);
+        var released = client.StatsTube(new(target));
+        Assert.Equal(0, released.Ready); Assert.Equal(2, released.Delayed); Assert.Equal(0, released.Reserved);
+        job.Delete();
         // Beanstalkd exposes no browsing/clear capability. The owned server teardown removes the isolated delayed job.
         Assert.Empty(queue.DelayedJobs()); Assert.Equal(0, queue.TotalSize());
     }
@@ -71,12 +75,18 @@ public sealed class BeanstalkdQueueIntegrationTests
             Assert.Equal(new[] { 10 }, provider.GetRequiredService<Trace>().Values); Assert.True(job.IsDeleted); Assert.Equal(0, queue.Size());
 
             ids.Add(writer.Push("foo", new[] { "data" })!); job = Assert.IsType<BeanstalkdJob>(await queue.PopAsync()); var body = job.RawBody;
-            job.Release(1); Assert.True(job.IsReleased); Assert.Equal(1, queue.DelayedSize());
+            job.Release(1); Assert.True(job.IsReleased);
+            // A short delay can expire before stats arrive on a busy test host.
+            // The long-delay case above verifies the delayed state independently.
+            var released = consumer.StatsTube(new(name));
+            Assert.Equal(1, released.Ready + released.Delayed); Assert.Equal(0, released.Reserved);
             job = Assert.IsType<BeanstalkdJob>(await queue.PopAsync()); Assert.Equal(2, job.Attempts); Assert.Equal(body, job.RawBody);
             job.Bury(); Assert.True(job.IsReleased); Assert.False(job.IsDeleted); Assert.Equal(0, queue.Size());
             Assert.Equal(1, consumer.StatsTube(new(name)).Buried); queue.DeleteMessage(name, job.Id); Assert.Equal(0, consumer.StatsTube(new(name)).Buried);
 
-            ids.Add(writer.LaterCommand(1, new Command { Value = 20 })!); Assert.Equal(1, queue.DelayedSize());
+            ids.Add(writer.LaterCommand(1, new Command { Value = 20 })!);
+            var delayed = consumer.StatsTube(new(name));
+            Assert.Equal(1, delayed.Ready + delayed.Delayed); Assert.Equal(0, delayed.Reserved);
             job = Assert.IsType<BeanstalkdJob>(await queue.PopAsync()); Assert.Equal(1L, job.Backoff);
             await provider.GetRequiredService<Worker>().ProcessAsync("beanstalkd", job); Assert.Equal(new[] { 10, 20 }, provider.GetRequiredService<Trace>().Values);
             Assert.Equal(0, queue.Size());
