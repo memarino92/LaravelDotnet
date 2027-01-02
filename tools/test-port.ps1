@@ -65,6 +65,7 @@ try {
         ./tools/fixtures.ps1 -Suite console-output-wrapping -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-terminal-questions -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-helper-trees -Php $Php -Check
+        ./tools/fixtures.ps1 -Suite console-formatter-helper -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-cursor -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-progress-indicator -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-style-progress -Php $Php -Check

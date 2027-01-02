@@ -24,3 +24,5 @@ Width is captured when the style is created, capped at 120 columns, with the Win
 Use these methods for style-guide blocks and headings. [Console component messages](console-view-messages.md) supply Laravel's fixed view layouts. Question retries and long-secret warnings share the block renderer through the component factory.
 
 The native harness runs all 34 original `SymfonyStyleTest` methods and their 72 cases unchanged, with all 62 source/fixture files pinned. Symfony Validator 8.2.3 is an exactly pinned reference-only dependency required by the original event-dispatcher test. Deterministic CLR comparisons cover each message operation, widths, labels, prefixes, styles, escapes, multiline and Unicode values, verbosity changes and mixed-operation sequences. Native tests for additional Symfony style operations do not imply those APIs are all ported to the CLR.
+
+For markup strings without automatic output spacing, see the [message formatting helper](console-formatter-helper.md).
