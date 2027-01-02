@@ -90,6 +90,7 @@ try {
         ./tools/fixtures.ps1 -Suite model-predicates -Php $Php -Check
         ./tools/fixtures.ps1 -Suite calendar-predicates -Php $Php -Check
         ./tools/fixtures.ps1 -Suite model-clauses -Php $Php -Check
+        ./tools/fixtures.ps1 -Suite model-joins -Php $Php -Check
         ./tools/fixtures.ps1 -Suite simple-paginator -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-process-helper -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-debug-formatter -Php $Php -Check
