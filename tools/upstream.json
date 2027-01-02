@@ -3332,6 +3332,33 @@
       "files": {
         "Tests/Helper/HelperTest.php": "4743d45fd35de3d0fbe5236f3b4cd339d5acfa820e1532de7cb5ead56faa9413"
       }
+    },
+    "console-progress": {
+      "dependency": "symfony-console",
+      "exporter": "export-console-progress.php",
+      "reference": true,
+      "referenceFramework": true,
+      "files": {
+        "Tests/Helper/ProgressBarTest.php": "599afc2e03051e6f674fee49576f0a9e6c7abd86bec39ae86f64acb03fbe4c72"
+      }
+    },
+    "console-sections": {
+      "dependency": "symfony-console",
+      "exporter": "export-console-sections.php",
+      "reference": true,
+      "referenceFramework": true,
+      "files": {
+        "Tests/Output/ConsoleSectionOutputTest.php": "7b57632ac9a9821924b6db6f9e490bd1b1af33dbc3c52675df89efd8fcd54f9e"
+      }
+    },
+    "console-progress-sections": {
+      "dependency": "symfony-console",
+      "exporter": "export-console-progress-sections.php",
+      "reference": true,
+      "referenceFramework": true,
+      "files": {
+        "Tests/Helper/ProgressBarTest.php": "599afc2e03051e6f674fee49576f0a9e6c7abd86bec39ae86f64acb03fbe4c72"
+      }
     }
   }
 }

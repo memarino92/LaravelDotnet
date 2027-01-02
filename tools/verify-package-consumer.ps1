@@ -180,6 +180,21 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         if (markupBuffer.ToString() != "\u001b[32mx\u001b[39m\n<info>raw</info>plain" || !ReferenceEquals(inner.Formatter, outer.Formatter)) throw new Exception("Packaged nested normal/raw/plain formatting changed.");
     }
     var formatter = new ConsoleFormatter(colorMode: ConsoleColorMode.Ansi4, supportsHyperlinks: false);
+    using (var progressBuffer = new StringWriter { NewLine = "\n" })
+    {
+        var command = new Command(); command.SetOutput(progressBuffer);
+        IReadOnlyDictionary<string, string> rows = new Dictionary<string, string> { ["first"] = "a", ["second"] = "b" }; var observed = new List<string>();
+        if (!ReferenceEquals(rows, command.WithProgressBar(rows, (value, bar, key) => observed.Add(key + ":" + value + ":" + bar.Progress))) || !observed.SequenceEqual(new[] { "first:a:0", "second:b:1" }) || !progressBuffer.ToString().Contains("2/2")) throw new Exception("Packaged progress callbacks lost collection identity, keys or completion.");
+        progressBuffer.GetStringBuilder().Clear();
+        using var progressOutput = new OutputStyle(progressBuffer) { Decorated = true }; var sections = new ConsoleSections(progressOutput, () => 80);
+        using var left = sections.CreateSection(); using var right = sections.CreateSection(); left.MaxHeight = 1;
+        using var firstBar = new ConsoleProgressBar(left, 2, 0, terminalWidth: () => 80); using var secondBar = new ConsoleProgressBar(right, 1, 0, terminalWidth: () => 80);
+        firstBar.SetFormat("%current%/%max%"); secondBar.SetFormat("%current%/%max%"); firstBar.Start(); secondBar.Start();
+        ConsoleProgressBar.PauseAll(); try { firstBar.Advance(); } finally { ConsoleProgressBar.ResumeAll(); }
+        secondBar.Finish(); firstBar.Finish();
+        if (left.Content.Contains("\u001b]9;") || right.Content.Contains("\u001b]9;") || !progressBuffer.ToString().Contains("\u001b]9;4;0;0\u001b\\")) throw new Exception("Packaged progress taskbar sequences corrupted retained section content or lost reset.");
+        left.Overwrite("done"); if (left.Content != "done\n" || left.VisibleContent != "done\n") throw new Exception("Packaged section overwrite or viewport changed.");
+    }
     if (ConsoleHelper.Length("e\u0301") != 1 || ConsoleHelper.Width("日本") != 4 || ConsoleHelper.Substring("a\r\nb", 1, 1) != "\r\n" || ConsoleHelper.SubstringToWidth("日本語", 3) != "日" || ConsoleHelper.FormatTime(61, 2) != "1 min, 1 s" || ConsoleHelper.FormatMemory(-1536) != "-1 KiB") throw new Exception("Packaged display measurements or progress values changed.");
     var legacyBytes = new byte[] { 0x82, 0xa0, 0x82, 0xa2 }; var legacyEncoding = System.Text.CodePagesEncodingProvider.Instance.GetEncoding(932);
     if (ConsoleHelper.Length(legacyBytes, legacyEncoding) != 2 || !ConsoleHelper.Substring(legacyBytes, 1, 1, legacyEncoding).SequenceEqual(new byte[] { 0x82, 0xa2 })) throw new Exception("Packaged local legacy-encoding slices changed.");

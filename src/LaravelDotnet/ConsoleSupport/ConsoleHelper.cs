@@ -99,7 +99,8 @@ public static class ConsoleHelper
         ArgumentNullException.ThrowIfNull(formatter); text ??= "";
         if(!text.Contains('<') && !text.Contains('\u001b') && !text.Contains("\\>", StringComparison.Ordinal) && !text.Contains('\0')) return text;
         var decorated = formatter.Decorated; formatter.Decorated = false;
-        try { return Links.Replace(Sgr.Replace(formatter.Format(text), ""), ""); }
+        try { return StripAnsi(formatter.Format(text)); }
         finally { formatter.Decorated = decorated; }
     }
+    internal static string StripAnsi(string text) => Links.Replace(Sgr.Replace(text, ""), "");
 }
