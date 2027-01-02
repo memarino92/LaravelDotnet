@@ -3323,6 +3323,15 @@
       "files": {
         "src/Illuminate/Console/Concerns/InteractsWithIO.php": "a57c56a1c9ceb05ab5fef133438640fc94488c1105021f7874399f2b892fa795"
       }
+    },
+    "console-helper": {
+      "dependency": "symfony-console",
+      "exporter": "export-console-helper.php",
+      "reference": true,
+      "referenceFramework": true,
+      "files": {
+        "Tests/Helper/HelperTest.php": "4743d45fd35de3d0fbe5236f3b4cd339d5acfa820e1532de7cb5ead56faa9413"
+      }
     }
   }
 }

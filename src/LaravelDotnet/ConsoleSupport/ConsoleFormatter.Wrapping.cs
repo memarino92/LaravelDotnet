@@ -179,14 +179,14 @@ public sealed partial class ConsoleFormatter
         }
         return wide ? widths.ToArray() : [];
     }
-    private static int HelperLength(string text) => text.All(character => character < 128 && character != '\r') ? text.Length : Elements(text).Length;
+    internal static int HelperLength(string text) => text.All(character => character < 128 && character != '\r') ? text.Length : Elements(text).Length;
     private static bool InRanges(int code, string name)
     {
         var ranges = WidthTables.Value[name]; var low = 0; var high = ranges.Length - 1;
         while (low <= high) { var middle = (low + high) / 2; if (code < ranges[middle][0]) high = middle - 1; else if (code > ranges[middle][1]) low = middle + 1; else return true; }
         return false;
     }
-    private static int HelperWidth(string text)
+    internal static int HelperWidth(string text)
     {
         var controls = Controls.Matches(text).Count; text = Controls.Replace(text, "").Normalize(NormalizationForm.FormC);
         var width = 0; int? last = null; var lastWidth = 0; var joined = false;

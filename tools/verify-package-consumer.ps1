@@ -180,6 +180,10 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         if (markupBuffer.ToString() != "\u001b[32mx\u001b[39m\n<info>raw</info>plain" || !ReferenceEquals(inner.Formatter, outer.Formatter)) throw new Exception("Packaged nested normal/raw/plain formatting changed.");
     }
     var formatter = new ConsoleFormatter(colorMode: ConsoleColorMode.Ansi4, supportsHyperlinks: false);
+    if (ConsoleHelper.Length("e\u0301") != 1 || ConsoleHelper.Width("日本") != 4 || ConsoleHelper.Substring("a\r\nb", 1, 1) != "\r\n" || ConsoleHelper.SubstringToWidth("日本語", 3) != "日" || ConsoleHelper.FormatTime(61, 2) != "1 min, 1 s" || ConsoleHelper.FormatMemory(-1536) != "-1 KiB") throw new Exception("Packaged display measurements or progress values changed.");
+    var legacyBytes = new byte[] { 0x82, 0xa0, 0x82, 0xa2 }; var legacyEncoding = System.Text.CodePagesEncodingProvider.Instance.GetEncoding(932);
+    if (ConsoleHelper.Length(legacyBytes, legacyEncoding) != 2 || !ConsoleHelper.Substring(legacyBytes, 1, 1, legacyEncoding).SequenceEqual(new byte[] { 0x82, 0xa2 })) throw new Exception("Packaged local legacy-encoding slices changed.");
+    if (ConsoleHelper.RemoveDecoration(formatter, "\u001b[32m<info>plain</info>\u001b[39m") != "plain") throw new Exception("Packaged decoration removal changed.");
     using (var thresholdBuffer = new StringWriter { NewLine = "\n" })
     {
         var messages = new PackagedMessageVerbosityCommand(); messages.SetOutput(thresholdBuffer);
