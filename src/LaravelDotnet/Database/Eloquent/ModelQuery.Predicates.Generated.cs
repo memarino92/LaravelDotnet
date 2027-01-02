@@ -477,4 +477,52 @@ public partial class ModelQuery<T> where T : Model, new()
     {
         QueryBuilder.OrWhereNotNull(columns); return this;
     }
+    public ModelQuery<T> WhereAll(IEnumerable<object> columns, object? value)
+    {
+        QueryBuilder.WhereAll(columns, value); return this;
+    }
+    public ModelQuery<T> WhereAll(IEnumerable<object> columns, string comparison, object? value)
+    {
+        QueryBuilder.WhereAll(columns, comparison, value); return this;
+    }
+    public ModelQuery<T> WhereAny(IEnumerable<object> columns, object? value)
+    {
+        QueryBuilder.WhereAny(columns, value); return this;
+    }
+    public ModelQuery<T> WhereAny(IEnumerable<object> columns, string comparison, object? value)
+    {
+        QueryBuilder.WhereAny(columns, comparison, value); return this;
+    }
+    public ModelQuery<T> WhereNone(IEnumerable<object> columns, object? value)
+    {
+        QueryBuilder.WhereNone(columns, value); return this;
+    }
+    public ModelQuery<T> WhereNone(IEnumerable<object> columns, string comparison, object? value)
+    {
+        QueryBuilder.WhereNone(columns, comparison, value); return this;
+    }
+    public ModelQuery<T> OrWhereAll(IEnumerable<object> columns, object? value)
+    {
+        QueryBuilder.OrWhereAll(columns, value); return this;
+    }
+    public ModelQuery<T> OrWhereAll(IEnumerable<object> columns, string comparison, object? value)
+    {
+        QueryBuilder.OrWhereAll(columns, comparison, value); return this;
+    }
+    public ModelQuery<T> OrWhereAny(IEnumerable<object> columns, object? value)
+    {
+        QueryBuilder.OrWhereAny(columns, value); return this;
+    }
+    public ModelQuery<T> OrWhereAny(IEnumerable<object> columns, string comparison, object? value)
+    {
+        QueryBuilder.OrWhereAny(columns, comparison, value); return this;
+    }
+    public ModelQuery<T> OrWhereNone(IEnumerable<object> columns, object? value)
+    {
+        QueryBuilder.OrWhereNone(columns, value); return this;
+    }
+    public ModelQuery<T> OrWhereNone(IEnumerable<object> columns, string comparison, object? value)
+    {
+        QueryBuilder.OrWhereNone(columns, comparison, value); return this;
+    }
 }
