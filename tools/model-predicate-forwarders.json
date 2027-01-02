@@ -588,5 +588,65 @@
     "name": "OrWhereNotNull",
     "parameters": "IEnumerable<ISqlExpression> columns",
     "arguments": "columns"
+  },
+  {
+    "name": "WhereAll",
+    "parameters": "IEnumerable<object> columns, object? value",
+    "arguments": "columns, value"
+  },
+  {
+    "name": "WhereAll",
+    "parameters": "IEnumerable<object> columns, string comparison, object? value",
+    "arguments": "columns, comparison, value"
+  },
+  {
+    "name": "WhereAny",
+    "parameters": "IEnumerable<object> columns, object? value",
+    "arguments": "columns, value"
+  },
+  {
+    "name": "WhereAny",
+    "parameters": "IEnumerable<object> columns, string comparison, object? value",
+    "arguments": "columns, comparison, value"
+  },
+  {
+    "name": "WhereNone",
+    "parameters": "IEnumerable<object> columns, object? value",
+    "arguments": "columns, value"
+  },
+  {
+    "name": "WhereNone",
+    "parameters": "IEnumerable<object> columns, string comparison, object? value",
+    "arguments": "columns, comparison, value"
+  },
+  {
+    "name": "OrWhereAll",
+    "parameters": "IEnumerable<object> columns, object? value",
+    "arguments": "columns, value"
+  },
+  {
+    "name": "OrWhereAll",
+    "parameters": "IEnumerable<object> columns, string comparison, object? value",
+    "arguments": "columns, comparison, value"
+  },
+  {
+    "name": "OrWhereAny",
+    "parameters": "IEnumerable<object> columns, object? value",
+    "arguments": "columns, value"
+  },
+  {
+    "name": "OrWhereAny",
+    "parameters": "IEnumerable<object> columns, string comparison, object? value",
+    "arguments": "columns, comparison, value"
+  },
+  {
+    "name": "OrWhereNone",
+    "parameters": "IEnumerable<object> columns, object? value",
+    "arguments": "columns, value"
+  },
+  {
+    "name": "OrWhereNone",
+    "parameters": "IEnumerable<object> columns, string comparison, object? value",
+    "arguments": "columns, comparison, value"
   }
 ]

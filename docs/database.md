@@ -883,3 +883,11 @@ The `sqlite-truncate` fixture translates the pinned truncate, prefix/schema and 
 Named placeholders inside quoted literals, identifiers and comments remain unchanged. Strings use SQLite single-quote escaping; nulls, booleans and numeric values use invariant literals. Dates use Laravel's second-precision format. .NET decimals, date-only/time-only values and GUIDs use quoted invariant strings; enums use their underlying integers. Byte arrays use SQLite hexadecimal blob literals, validated against the native connection's explicit binary escape API. The pinned PHP query renderer cannot render resource bindings itself, so byte arrays are a .NET extension. Null-containing strings, invalid Unicode, non-finite numbers and unsupported objects are rejected.
 
 The `raw-sql` fixture expands pinned `DatabaseQueryBuilderTest::testToRawSql` into 132 native raw/model scenarios across projections, source snapshots, HAVING, unions and callbacks. Additional tests cover named tokens, comments, repeated references, closed connections, model scopes and .NET binding types.
+
+### Mixed multi-column predicates
+
+`WhereAll`, `WhereAny`, `WhereNone` and their `Or` variants accept `IEnumerable<object>` containing column names, `ISqlExpression`, `ISqlConditionExpression` and scalar `Action<SqliteQueryBuilder>` callbacks. For example, `WhereAny(new object[] { "score", new SqlExpression("coalesce(bonus, 0)") }, 2)` compares both operands with 2. Model overloads are generated from the checked forwarding metadata.
+
+All combines comparisons with AND, Any with OR, and None negates the OR group. Empty lists add no predicate. Condition expressions ignore the comparison and value. With a comparison, callback operands build scalar subqueries; the existing callback-only overloads continue to build nested condition groups. Expressions are captured and the complete list validated before callbacks run or query bindings change.
+
+The `mixed-column-predicates` fixture expands the pinned Laravel All/Any/None and Or tests into 240 raw/model cases comparing native rendered SQL and selected IDs for expressions, mixed names, scalar callbacks, boolean conditions, nulls and empty lists.
