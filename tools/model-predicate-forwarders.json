@@ -418,5 +418,85 @@
     "name": "OrWhereYear",
     "parameters": "string column, string comparison, object value",
     "arguments": "column, comparison, value"
+  },
+  {
+    "name": "WhereBetweenColumns",
+    "parameters": "object column, object lower, object upper",
+    "arguments": "column, lower, upper"
+  },
+  {
+    "name": "WhereNotBetweenColumns",
+    "parameters": "object column, object lower, object upper",
+    "arguments": "column, lower, upper"
+  },
+  {
+    "name": "OrWhereBetweenColumns",
+    "parameters": "object column, object lower, object upper",
+    "arguments": "column, lower, upper"
+  },
+  {
+    "name": "OrWhereNotBetweenColumns",
+    "parameters": "object column, object lower, object upper",
+    "arguments": "column, lower, upper"
+  },
+  {
+    "name": "WhereBetweenColumnsSubquery",
+    "parameters": "Action<SqliteQueryBuilder> column, object lower, object upper",
+    "arguments": "column, lower, upper"
+  },
+  {
+    "name": "WhereNotBetweenColumnsSubquery",
+    "parameters": "Action<SqliteQueryBuilder> column, object lower, object upper",
+    "arguments": "column, lower, upper"
+  },
+  {
+    "name": "OrWhereBetweenColumnsSubquery",
+    "parameters": "Action<SqliteQueryBuilder> column, object lower, object upper",
+    "arguments": "column, lower, upper"
+  },
+  {
+    "name": "OrWhereNotBetweenColumnsSubquery",
+    "parameters": "Action<SqliteQueryBuilder> column, object lower, object upper",
+    "arguments": "column, lower, upper"
+  },
+  {
+    "name": "WhereValueBetween",
+    "parameters": "object? value, string lower, string upper",
+    "arguments": "value, lower, upper"
+  },
+  {
+    "name": "WhereValueNotBetween",
+    "parameters": "object? value, string lower, string upper",
+    "arguments": "value, lower, upper"
+  },
+  {
+    "name": "OrWhereValueBetween",
+    "parameters": "object? value, string lower, string upper",
+    "arguments": "value, lower, upper"
+  },
+  {
+    "name": "OrWhereValueNotBetween",
+    "parameters": "object? value, string lower, string upper",
+    "arguments": "value, lower, upper"
+  },
+  {
+    "name": "WhereValueBetween",
+    "parameters": "object? value, object lower, object upper",
+    "arguments": "value, lower, upper"
+  },
+  {
+    "name": "WhereValueNotBetween",
+    "parameters": "object? value, object lower, object upper",
+    "arguments": "value, lower, upper"
+  },
+  {
+    "name": "OrWhereValueBetween",
+    "parameters": "object? value, object lower, object upper",
+    "arguments": "value, lower, upper"
+  },
+  {
+    "name": "OrWhereValueNotBetween",
+    "parameters": "object? value, object lower, object upper",
+    "arguments": "value, lower, upper"
   }
 ]

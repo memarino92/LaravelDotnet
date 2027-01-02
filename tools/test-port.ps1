@@ -92,6 +92,7 @@ try {
         ./tools/fixtures.ps1 -Suite model-clauses -Php $Php -Check
         ./tools/fixtures.ps1 -Suite model-joins -Php $Php -Check
         ./tools/fixtures.ps1 -Suite integer-membership -Php $Php -Check
+        ./tools/fixtures.ps1 -Suite expression-ranges -Php $Php -Check
         ./tools/fixtures.ps1 -Suite simple-paginator -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-process-helper -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-debug-formatter -Php $Php -Check

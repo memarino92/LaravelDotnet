@@ -840,9 +840,35 @@ public sealed partial class SqliteQueryBuilder
     public SqliteQueryBuilder OrWhereNotBetweenColumns(string column, string lower, string upper) =>
         AddColumnRange("or", column, "not between", lower, upper);
 
-    private SqliteQueryBuilder AddColumnRange(string conjunction, string column, string comparison, string lower, string upper)
+    public SqliteQueryBuilder WhereBetweenColumns(object column, object lower, object upper) =>
+        AddColumnRange("and", column, "between", lower, upper);
+
+    public SqliteQueryBuilder WhereNotBetweenColumns(object column, object lower, object upper) =>
+        AddColumnRange("and", column, "not between", lower, upper);
+
+    public SqliteQueryBuilder OrWhereBetweenColumns(object column, object lower, object upper) =>
+        AddColumnRange("or", column, "between", lower, upper);
+
+    public SqliteQueryBuilder OrWhereNotBetweenColumns(object column, object lower, object upper) =>
+        AddColumnRange("or", column, "not between", lower, upper);
+
+    public SqliteQueryBuilder WhereBetweenColumnsSubquery(Action<SqliteQueryBuilder> column, object lower, object upper) =>
+        WhereBetweenColumns(BuildScalarQuery(column), lower, upper);
+
+    public SqliteQueryBuilder WhereNotBetweenColumnsSubquery(Action<SqliteQueryBuilder> column, object lower, object upper) =>
+        WhereNotBetweenColumns(BuildScalarQuery(column), lower, upper);
+
+    public SqliteQueryBuilder OrWhereBetweenColumnsSubquery(Action<SqliteQueryBuilder> column, object lower, object upper) =>
+        OrWhereBetweenColumns(BuildScalarQuery(column), lower, upper);
+
+    public SqliteQueryBuilder OrWhereNotBetweenColumnsSubquery(Action<SqliteQueryBuilder> column, object lower, object upper) =>
+        OrWhereNotBetweenColumns(BuildScalarQuery(column), lower, upper);
+
+    private SqliteQueryBuilder AddColumnRange(string conjunction, object column, string comparison, object lower, object upper)
     {
-        AddPredicate(conjunction, $"{Wrap(column)} {comparison} {Wrap(lower)} and {Wrap(upper)}");
+        var bounds = $"{WrapRangeOperand(lower)} and {WrapRangeOperand(upper)}";
+        var identifier = WrapRangeOperand(PrepareScalarValue(column));
+        AddPredicate(conjunction, $"{identifier} {comparison} {bounds}");
         return this;
     }
 
@@ -858,9 +884,28 @@ public sealed partial class SqliteQueryBuilder
     public SqliteQueryBuilder OrWhereValueNotBetween(object? value, string lower, string upper) =>
         AddValueRange("or", value, "not between", lower, upper);
 
-    private SqliteQueryBuilder AddValueRange(string conjunction, object? value, string comparison, string lower, string upper)
+    public SqliteQueryBuilder WhereValueBetween(object? value, object lower, object upper) =>
+        AddValueRange("and", value, "between", lower, upper);
+
+    public SqliteQueryBuilder WhereValueNotBetween(object? value, object lower, object upper) =>
+        AddValueRange("and", value, "not between", lower, upper);
+
+    public SqliteQueryBuilder OrWhereValueBetween(object? value, object lower, object upper) =>
+        AddValueRange("or", value, "between", lower, upper);
+
+    public SqliteQueryBuilder OrWhereValueNotBetween(object? value, object lower, object upper) =>
+        AddValueRange("or", value, "not between", lower, upper);
+
+    private static string WrapRangeOperand(object? operand) => operand switch
     {
-        var bounds = $"{Wrap(lower)} and {Wrap(upper)}";
+        string column => Wrap(column),
+        SqlExpression expression => expression.Sql,
+        _ => throw new ArgumentException("Expected a column name or SQL expression.", nameof(operand))
+    };
+
+    private SqliteQueryBuilder AddValueRange(string conjunction, object? value, string comparison, object lower, object upper)
+    {
+        var bounds = $"{WrapRangeOperand(lower)} and {WrapRangeOperand(upper)}";
         AddPredicate(conjunction, $"{Bind(value)} {comparison} {bounds}");
         return this;
     }

@@ -341,4 +341,68 @@ public partial class ModelQuery<T> where T : Model, new()
     {
         QueryBuilder.OrWhereYear(column, comparison, value); return this;
     }
+    public ModelQuery<T> WhereBetweenColumns(object column, object lower, object upper)
+    {
+        QueryBuilder.WhereBetweenColumns(column, lower, upper); return this;
+    }
+    public ModelQuery<T> WhereNotBetweenColumns(object column, object lower, object upper)
+    {
+        QueryBuilder.WhereNotBetweenColumns(column, lower, upper); return this;
+    }
+    public ModelQuery<T> OrWhereBetweenColumns(object column, object lower, object upper)
+    {
+        QueryBuilder.OrWhereBetweenColumns(column, lower, upper); return this;
+    }
+    public ModelQuery<T> OrWhereNotBetweenColumns(object column, object lower, object upper)
+    {
+        QueryBuilder.OrWhereNotBetweenColumns(column, lower, upper); return this;
+    }
+    public ModelQuery<T> WhereBetweenColumnsSubquery(Action<SqliteQueryBuilder> column, object lower, object upper)
+    {
+        QueryBuilder.WhereBetweenColumnsSubquery(column, lower, upper); return this;
+    }
+    public ModelQuery<T> WhereNotBetweenColumnsSubquery(Action<SqliteQueryBuilder> column, object lower, object upper)
+    {
+        QueryBuilder.WhereNotBetweenColumnsSubquery(column, lower, upper); return this;
+    }
+    public ModelQuery<T> OrWhereBetweenColumnsSubquery(Action<SqliteQueryBuilder> column, object lower, object upper)
+    {
+        QueryBuilder.OrWhereBetweenColumnsSubquery(column, lower, upper); return this;
+    }
+    public ModelQuery<T> OrWhereNotBetweenColumnsSubquery(Action<SqliteQueryBuilder> column, object lower, object upper)
+    {
+        QueryBuilder.OrWhereNotBetweenColumnsSubquery(column, lower, upper); return this;
+    }
+    public ModelQuery<T> WhereValueBetween(object? value, string lower, string upper)
+    {
+        QueryBuilder.WhereValueBetween(value, lower, upper); return this;
+    }
+    public ModelQuery<T> WhereValueNotBetween(object? value, string lower, string upper)
+    {
+        QueryBuilder.WhereValueNotBetween(value, lower, upper); return this;
+    }
+    public ModelQuery<T> OrWhereValueBetween(object? value, string lower, string upper)
+    {
+        QueryBuilder.OrWhereValueBetween(value, lower, upper); return this;
+    }
+    public ModelQuery<T> OrWhereValueNotBetween(object? value, string lower, string upper)
+    {
+        QueryBuilder.OrWhereValueNotBetween(value, lower, upper); return this;
+    }
+    public ModelQuery<T> WhereValueBetween(object? value, object lower, object upper)
+    {
+        QueryBuilder.WhereValueBetween(value, lower, upper); return this;
+    }
+    public ModelQuery<T> WhereValueNotBetween(object? value, object lower, object upper)
+    {
+        QueryBuilder.WhereValueNotBetween(value, lower, upper); return this;
+    }
+    public ModelQuery<T> OrWhereValueBetween(object? value, object lower, object upper)
+    {
+        QueryBuilder.OrWhereValueBetween(value, lower, upper); return this;
+    }
+    public ModelQuery<T> OrWhereValueNotBetween(object? value, object lower, object upper)
+    {
+        QueryBuilder.OrWhereValueNotBetween(value, lower, upper); return this;
+    }
 }

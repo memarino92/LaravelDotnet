@@ -313,6 +313,11 @@ static async Task VerifyPackagedConsoleCommandsAsync()
             .WhereIntegerInRaw("id", new object?[] { "1a", new Dictionary<string, object?> { ["id"] = 2 } }).Get();
         var packagedIntegerExcluded = new LaravelDotnet.Database.SqliteQueryBuilder("items").WhereIntegerNotInRaw("id", new[] { 1, 2 }).Get(packagedSimpleDb);
         if (packagedIntegerMembers.Count != 2 || packagedIntegerExcluded.Count != 1 || !Equals(packagedIntegerExcluded[0]["id"], 3L)) throw new Exception("Packaged integer membership lost nested flattening, coercion or negation.");
+        var packagedRanges = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb)
+            .WhereBetweenColumns("id", new LaravelDotnet.Database.SqlExpression("1"), new LaravelDotnet.Database.SqlExpression("3"))
+            .WhereValueBetween(2, new LaravelDotnet.Database.SqlExpression("1"), new LaravelDotnet.Database.SqlExpression("3")).Get();
+        var packagedRangeSubquery = new LaravelDotnet.Database.SqliteQueryBuilder("items").WhereBetweenColumnsSubquery(q => q.SelectRaw("?", 2), "id", "id").Get(packagedSimpleDb);
+        if (packagedRanges.Count != 3 || packagedRangeSubquery.Count != 1 || !Equals(packagedRangeSubquery[0]["id"], 2L)) throw new Exception("Packaged range predicates lost expression bounds, value comparisons or scalar callback bindings.");
     }
     var packagedCursorPage = new LaravelDotnet.Pagination.CursorPaginator<int>(new[] { 1, 2, 3 }, 2, id => new Dictionary<string, object?> { ["id"] = id }, null, new Dictionary<string, object?> { ["path"] = "/items/", ["cursorName"] = "after" });
     if (packagedCursorPage.NextPageUrl != "/items?after=" + packagedCursorPage.NextCursor!.Encode() || packagedCursorPage.ToDictionary()["prev_cursor"] is not null) throw new Exception("Packaged cursor paginator lost URL metadata.");

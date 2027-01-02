@@ -720,7 +720,7 @@ var users = Model.Query<User>(connection).WhereBetween("age", 18, 65)
     .Where(q => q.Where("active", true).OrWhere("role", "admin")).Get();
 ```
 
-The 84 additional overloads are generated from `tools/model-predicate-forwarders.json`. Run `python tools/generate-model-predicate-forwarders.py` after reviewing metadata changes. The generator checks each source signature against `SqliteQueryBuilder`; the local gate runs `--check` to reject drift. The `model-predicates` fixture executes 144 scenarios through native Eloquent, expanding the pinned Laravel ordinary, negated, null, pattern, column, range, row-value and all/any/none query-builder tests and comparing SQL, bindings and selected model IDs.
+The 100 additional overloads are generated from `tools/model-predicate-forwarders.json`. Run `python tools/generate-model-predicate-forwarders.py` after reviewing metadata changes. The generator checks each source signature against `SqliteQueryBuilder`; the local gate runs `--check` to reject drift. The `model-predicates` fixture executes 144 scenarios through native Eloquent, expanding the pinned Laravel ordinary, negated, null, pattern, column, range, row-value and all/any/none query-builder tests and comparing SQL, bindings and selected model IDs.
 
 
 ### Absolute date and time predicates
@@ -781,3 +781,20 @@ var users = Model.Query<User>(connection).WhereIntegerInRaw("id", new object?[]
 Values use the pinned 64-bit PHP integer coercion rules: numeric string prefixes, truncation, booleans/nulls and numeric enum values normalize to integer literals. Duplicates retain their input order. Empty inclusion/exclusion sets become `0 = 1`/`1 = 1`. Sources enumerate once during configuration; later source changes, reads and clones retain the captured literals. Nested cycles and unsupported object values fail before a predicate is added. Use ordinary `WhereIn` for bound values requiring their original types.
 
 The `integer-membership` fixture expands the pinned Laravel integer inclusion/exclusion tests into 256 raw/model and array/collection scenarios, checking SQL, bindings and selected IDs for nested dictionaries, enums, scalar coercion, string prefixes, 64-bit boundaries, floating-point conversion and non-finite values. A local 50,000-ID case verifies execution without value parameters, plus source enumeration, snapshot and validation checks.
+
+
+### Expression and subquery range operands
+
+`WhereBetweenColumns`, `WhereNotBetweenColumns` and their OR variants accept column-name strings or trusted `SqlExpression` bounds, including mixed pairs. The compared column can also be a SQL expression, raw scalar query or model scalar query. Model sources apply scopes and capture an independent SQL/binding snapshot. Use the named `WhereBetweenColumnsSubquery`/`WhereNotBetweenColumnsSubquery` methods and OR variants for callbacks configuring a fresh scalar builder.
+
+`WhereValueBetween`, `WhereValueNotBetween` and their OR variants compare a scalar value against each row's lower/upper columns or expressions. Ordinary values bind normally; a `SqlExpression` value remains inline. Both families expose fluent model APIs through the predicate metadata generator.
+
+```csharp
+var ranges = Model.Query<Range>(connection)
+    .WhereValueBetween(7, "min_value", "max_value")
+    .WhereBetweenColumns("score", new SqlExpression("min_value + 1"), "max_value").Get();
+```
+
+Use ordinary `WhereBetween` when lower/upper values should be parameters. Column-based bounds are names or explicit SQL expressions. Bounds are validated before scalar-source bindings are imported, so rejected operands do not append a partial predicate or its bindings. Nulls and inverted ranges retain SQLite's range semantics.
+
+The `expression-ranges` fixture expands the pinned Laravel column/value BETWEEN tests into 480 raw/model scenarios, comparing SQL, positional bindings and selected IDs for mixed expression bounds, scalar builder/callback/scoped model sources, values, nulls, inverted ranges and date strings. Additional checks cover snapshots, callback timing, existing string overloads and rejected-bound isolation.
