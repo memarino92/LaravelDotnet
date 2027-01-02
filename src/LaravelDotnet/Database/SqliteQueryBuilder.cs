@@ -191,7 +191,7 @@ public sealed partial class SqliteQueryBuilder(string table)
         {
             var ordering = orders.Count == 0 ? "" : " order by " + string.Join(", ", orders.Select(order => order.Sql));
             var row = "row_number() over (partition by " + Wrap(grouped.Column) + ordering + ") as \"laravel_row\"";
-            var inner = CompileSelect((distinct ? "distinct " : "") + projection + ", " + row, false, false);
+            var inner = CompileSelect((distinct ? "distinct " : "") + projection + ", " + row, false, includeOffset: false);
             var upper = (decimal)grouped.Count + (offset ?? 0);
             var sql = FormattableString.Invariant($"select * from ({inner}) as \"laravel_table\" where \"laravel_row\" <= {upper}");
             if (offset is > 0) sql += FormattableString.Invariant($" and \"laravel_row\" > {offset.Value}");
@@ -200,16 +200,16 @@ public sealed partial class SqliteQueryBuilder(string table)
         return CompileSelect((distinct ? "distinct " : "") + projection, includeOrdering: true);
     }
 
-    private string CompileSelect(string projection, bool includeOrdering, bool includePagination = true)
+    private string CompileSelect(string projection, bool includeOrdering, bool includePagination = true, bool includeOffset = true)
     {
         var ordering = includeOrdering && orders.Count > 0 ? " order by " + string.Join(", ", orders.Select(order => order.Sql)) : "";
         var grouping = groups.Count == 0 ? "" : " group by " + string.Join(", ", groups);
         var joined = joins.Count == 0 ? "" : " " + string.Join(" ", joins);
         var having = havings.Count == 0 ? "" : " having " + string.Join(" ", havings);
         var sql = $"select {projection} from {from}{joined}{CompileFilter()}{grouping}{having}{ordering}";
-        if (includePagination && (limit.HasValue || offset.HasValue))
+        if (includePagination && (limit.HasValue || (includeOffset && offset.HasValue)))
             sql += FormattableString.Invariant($" limit {limit ?? -1}");
-        if (includePagination && offset.HasValue)
+        if (includePagination && includeOffset && offset.HasValue)
             sql += FormattableString.Invariant($" offset {offset.Value}");
         return sql;
     }
@@ -1138,15 +1138,20 @@ public sealed partial class SqliteQueryBuilder(string table)
         var rows = new List<IReadOnlyDictionary<string, object?>>();
         while (reader.Read())
         {
-            var row = new Dictionary<string, object?>(names.Length, StringComparer.Ordinal);
-            for (var i = 0; i < names.Length; i++)
-            {
-                if (groupLimit.HasValue && names[i] == "laravel_row") continue;
-                row[names[i]] = reader.IsDBNull(i) ? null : reader.GetValue(i);
-            }
-            rows.Add(row);
+            rows.Add(ReadRow(reader, names, groupLimit.HasValue));
         }
         return rows;
+    }
+
+    private static IReadOnlyDictionary<string, object?> ReadRow(DbDataReader reader, string[] names, bool removeGroupLimitKey)
+    {
+        var row = new Dictionary<string, object?>(names.Length, StringComparer.Ordinal);
+        for (var index = 0; index < names.Length; index++)
+        {
+            if (removeGroupLimitKey && names[index] == "laravel_row") continue;
+            row[names[index]] = reader.IsDBNull(index) ? null : reader.GetValue(index);
+        }
+        return row;
     }
 
     public IReadOnlyDictionary<string, object?>? First(
