@@ -2,6 +2,9 @@ namespace LaravelDotnet.Database.Eloquent;
 
 public partial class ModelQuery<T> where T : Model, new()
 {
+    /// <summary>Removes all table rows and resets identity, bypassing model deletion events and scopes.</summary>
+    public void Truncate() => QueryBuilder.Truncate(connection, transaction);
+
     private Func<ModelQuery<T>, int>? onDelete { get => queryState.onDelete; set => queryState.onDelete = value; }
 
     public int Update(IReadOnlyDictionary<string, object?> values)
