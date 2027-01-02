@@ -1,0 +1,3676 @@
+{
+    "cases": [
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "correlated",
+            "projection": "only",
+            "minimum": 0,
+            "sql": "select (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "foo": "Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "correlated",
+            "projection": "only",
+            "minimum": 1,
+            "sql": "select (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "correlated",
+            "projection": "only",
+            "minimum": 2,
+            "sql": "select (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "correlated",
+            "projection": "append",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\", (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post",
+                    "foo": "Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "correlated",
+            "projection": "append",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\", (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "correlated",
+            "projection": "append",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\", (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "correlated",
+            "projection": "replace",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post"
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "correlated",
+            "projection": "replace",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "correlated",
+            "projection": "replace",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "bound",
+            "projection": "only",
+            "minimum": 0,
+            "sql": "select (select ? || content from \"posts\" as \"source\" where \"source\".\"id\" = ?) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "prefix / 日本 ",
+                1,
+                0
+            ],
+            "items": [
+                {
+                    "foo": "prefix / 日本 Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "foo": "prefix / 日本 Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "bound",
+            "projection": "only",
+            "minimum": 1,
+            "sql": "select (select ? || content from \"posts\" as \"source\" where \"source\".\"id\" = ?) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "prefix / 日本 ",
+                1,
+                1
+            ],
+            "items": [
+                {
+                    "foo": "prefix / 日本 Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "bound",
+            "projection": "only",
+            "minimum": 2,
+            "sql": "select (select ? || content from \"posts\" as \"source\" where \"source\".\"id\" = ?) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "prefix / 日本 ",
+                1,
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "bound",
+            "projection": "append",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\", (select ? || content from \"posts\" as \"source\" where \"source\".\"id\" = ?) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "prefix / 日本 ",
+                1,
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post",
+                    "foo": "prefix / 日本 Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "prefix / 日本 Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "bound",
+            "projection": "append",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\", (select ? || content from \"posts\" as \"source\" where \"source\".\"id\" = ?) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "prefix / 日本 ",
+                1,
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "prefix / 日本 Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "bound",
+            "projection": "append",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\", (select ? || content from \"posts\" as \"source\" where \"source\".\"id\" = ?) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "prefix / 日本 ",
+                1,
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "bound",
+            "projection": "replace",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post"
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "bound",
+            "projection": "replace",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "bound",
+            "projection": "replace",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "union",
+            "projection": "only",
+            "minimum": 0,
+            "sql": "select (select * from (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") union all select * from (select ?) limit 1) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "fallback",
+                0
+            ],
+            "items": [
+                {
+                    "foo": "Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "union",
+            "projection": "only",
+            "minimum": 1,
+            "sql": "select (select * from (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") union all select * from (select ?) limit 1) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "fallback",
+                1
+            ],
+            "items": [
+                {
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "union",
+            "projection": "only",
+            "minimum": 2,
+            "sql": "select (select * from (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") union all select * from (select ?) limit 1) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "fallback",
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "union",
+            "projection": "append",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\", (select * from (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") union all select * from (select ?) limit 1) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "fallback",
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post",
+                    "foo": "Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "union",
+            "projection": "append",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\", (select * from (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") union all select * from (select ?) limit 1) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "fallback",
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "union",
+            "projection": "append",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\", (select * from (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") union all select * from (select ?) limit 1) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "fallback",
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "union",
+            "projection": "replace",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post"
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "union",
+            "projection": "replace",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "union",
+            "projection": "replace",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "tableless",
+            "projection": "only",
+            "minimum": 0,
+            "sql": "select (select \"content\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "foo": "Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "tableless",
+            "projection": "only",
+            "minimum": 1,
+            "sql": "select (select \"content\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "tableless",
+            "projection": "only",
+            "minimum": 2,
+            "sql": "select (select \"content\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "tableless",
+            "projection": "append",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\", (select \"content\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post",
+                    "foo": "Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "tableless",
+            "projection": "append",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\", (select \"content\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "tableless",
+            "projection": "append",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\", (select \"content\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "tableless",
+            "projection": "replace",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post"
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "tableless",
+            "projection": "replace",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "builder",
+            "shape": "tableless",
+            "projection": "replace",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "correlated",
+            "projection": "only",
+            "minimum": 0,
+            "sql": "select (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "foo": "Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "correlated",
+            "projection": "only",
+            "minimum": 1,
+            "sql": "select (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "correlated",
+            "projection": "only",
+            "minimum": 2,
+            "sql": "select (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "correlated",
+            "projection": "append",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\", (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post",
+                    "foo": "Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "correlated",
+            "projection": "append",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\", (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "correlated",
+            "projection": "append",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\", (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "correlated",
+            "projection": "replace",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post"
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "correlated",
+            "projection": "replace",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "correlated",
+            "projection": "replace",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "bound",
+            "projection": "only",
+            "minimum": 0,
+            "sql": "select (select ? || content from \"posts\" as \"source\" where \"source\".\"id\" = ?) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "prefix / 日本 ",
+                1,
+                0
+            ],
+            "items": [
+                {
+                    "foo": "prefix / 日本 Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "foo": "prefix / 日本 Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "bound",
+            "projection": "only",
+            "minimum": 1,
+            "sql": "select (select ? || content from \"posts\" as \"source\" where \"source\".\"id\" = ?) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "prefix / 日本 ",
+                1,
+                1
+            ],
+            "items": [
+                {
+                    "foo": "prefix / 日本 Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "bound",
+            "projection": "only",
+            "minimum": 2,
+            "sql": "select (select ? || content from \"posts\" as \"source\" where \"source\".\"id\" = ?) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "prefix / 日本 ",
+                1,
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "bound",
+            "projection": "append",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\", (select ? || content from \"posts\" as \"source\" where \"source\".\"id\" = ?) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "prefix / 日本 ",
+                1,
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post",
+                    "foo": "prefix / 日本 Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "prefix / 日本 Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "bound",
+            "projection": "append",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\", (select ? || content from \"posts\" as \"source\" where \"source\".\"id\" = ?) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "prefix / 日本 ",
+                1,
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "prefix / 日本 Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "bound",
+            "projection": "append",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\", (select ? || content from \"posts\" as \"source\" where \"source\".\"id\" = ?) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "prefix / 日本 ",
+                1,
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "bound",
+            "projection": "replace",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post"
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "bound",
+            "projection": "replace",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "bound",
+            "projection": "replace",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "union",
+            "projection": "only",
+            "minimum": 0,
+            "sql": "select (select * from (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") union all select * from (select ?) limit 1) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "fallback",
+                0
+            ],
+            "items": [
+                {
+                    "foo": "Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "union",
+            "projection": "only",
+            "minimum": 1,
+            "sql": "select (select * from (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") union all select * from (select ?) limit 1) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "fallback",
+                1
+            ],
+            "items": [
+                {
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "union",
+            "projection": "only",
+            "minimum": 2,
+            "sql": "select (select * from (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") union all select * from (select ?) limit 1) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "fallback",
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "union",
+            "projection": "append",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\", (select * from (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") union all select * from (select ?) limit 1) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "fallback",
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post",
+                    "foo": "Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "union",
+            "projection": "append",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\", (select * from (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") union all select * from (select ?) limit 1) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "fallback",
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "union",
+            "projection": "append",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\", (select * from (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") union all select * from (select ?) limit 1) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "fallback",
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "union",
+            "projection": "replace",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post"
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "union",
+            "projection": "replace",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "union",
+            "projection": "replace",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "tableless",
+            "projection": "only",
+            "minimum": 0,
+            "sql": "select (select \"content\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "foo": "Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "tableless",
+            "projection": "only",
+            "minimum": 1,
+            "sql": "select (select \"content\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "tableless",
+            "projection": "only",
+            "minimum": 2,
+            "sql": "select (select \"content\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "tableless",
+            "projection": "append",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\", (select \"content\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post",
+                    "foo": "Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "tableless",
+            "projection": "append",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\", (select \"content\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "tableless",
+            "projection": "append",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\", (select \"content\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "tableless",
+            "projection": "replace",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post"
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "tableless",
+            "projection": "replace",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "callback",
+            "shape": "tableless",
+            "projection": "replace",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "correlated",
+            "projection": "only",
+            "minimum": 0,
+            "sql": "select (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "foo": "Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "correlated",
+            "projection": "only",
+            "minimum": 1,
+            "sql": "select (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "correlated",
+            "projection": "only",
+            "minimum": 2,
+            "sql": "select (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "correlated",
+            "projection": "append",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\", (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post",
+                    "foo": "Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "correlated",
+            "projection": "append",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\", (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "correlated",
+            "projection": "append",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\", (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "correlated",
+            "projection": "replace",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post"
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "correlated",
+            "projection": "replace",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "correlated",
+            "projection": "replace",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "bound",
+            "projection": "only",
+            "minimum": 0,
+            "sql": "select (select ? || content from \"posts\" as \"source\" where \"source\".\"id\" = ?) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "prefix / 日本 ",
+                1,
+                0
+            ],
+            "items": [
+                {
+                    "foo": "prefix / 日本 Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "foo": "prefix / 日本 Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "bound",
+            "projection": "only",
+            "minimum": 1,
+            "sql": "select (select ? || content from \"posts\" as \"source\" where \"source\".\"id\" = ?) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "prefix / 日本 ",
+                1,
+                1
+            ],
+            "items": [
+                {
+                    "foo": "prefix / 日本 Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "bound",
+            "projection": "only",
+            "minimum": 2,
+            "sql": "select (select ? || content from \"posts\" as \"source\" where \"source\".\"id\" = ?) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "prefix / 日本 ",
+                1,
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "bound",
+            "projection": "append",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\", (select ? || content from \"posts\" as \"source\" where \"source\".\"id\" = ?) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "prefix / 日本 ",
+                1,
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post",
+                    "foo": "prefix / 日本 Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "prefix / 日本 Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "bound",
+            "projection": "append",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\", (select ? || content from \"posts\" as \"source\" where \"source\".\"id\" = ?) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "prefix / 日本 ",
+                1,
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "prefix / 日本 Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "bound",
+            "projection": "append",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\", (select ? || content from \"posts\" as \"source\" where \"source\".\"id\" = ?) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "prefix / 日本 ",
+                1,
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "bound",
+            "projection": "replace",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post"
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "bound",
+            "projection": "replace",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "bound",
+            "projection": "replace",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "union",
+            "projection": "only",
+            "minimum": 0,
+            "sql": "select (select * from (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") union all select * from (select ?) limit 1) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "fallback",
+                0
+            ],
+            "items": [
+                {
+                    "foo": "Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "union",
+            "projection": "only",
+            "minimum": 1,
+            "sql": "select (select * from (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") union all select * from (select ?) limit 1) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "fallback",
+                1
+            ],
+            "items": [
+                {
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "union",
+            "projection": "only",
+            "minimum": 2,
+            "sql": "select (select * from (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") union all select * from (select ?) limit 1) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "fallback",
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "union",
+            "projection": "append",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\", (select * from (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") union all select * from (select ?) limit 1) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "fallback",
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post",
+                    "foo": "Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "union",
+            "projection": "append",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\", (select * from (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") union all select * from (select ?) limit 1) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "fallback",
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "union",
+            "projection": "append",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\", (select * from (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") union all select * from (select ?) limit 1) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "fallback",
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "union",
+            "projection": "replace",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post"
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "union",
+            "projection": "replace",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "raw",
+            "sourceKind": "model",
+            "shape": "union",
+            "projection": "replace",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "correlated",
+            "projection": "only",
+            "minimum": 0,
+            "sql": "select (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "foo": "Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "correlated",
+            "projection": "only",
+            "minimum": 1,
+            "sql": "select (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "correlated",
+            "projection": "only",
+            "minimum": 2,
+            "sql": "select (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "correlated",
+            "projection": "append",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\", (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post",
+                    "foo": "Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "correlated",
+            "projection": "append",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\", (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "correlated",
+            "projection": "append",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\", (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "correlated",
+            "projection": "replace",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post"
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "correlated",
+            "projection": "replace",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "correlated",
+            "projection": "replace",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "bound",
+            "projection": "only",
+            "minimum": 0,
+            "sql": "select (select ? || content from \"posts\" as \"source\" where \"source\".\"id\" = ?) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "prefix / 日本 ",
+                1,
+                0
+            ],
+            "items": [
+                {
+                    "foo": "prefix / 日本 Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "foo": "prefix / 日本 Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "bound",
+            "projection": "only",
+            "minimum": 1,
+            "sql": "select (select ? || content from \"posts\" as \"source\" where \"source\".\"id\" = ?) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "prefix / 日本 ",
+                1,
+                1
+            ],
+            "items": [
+                {
+                    "foo": "prefix / 日本 Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "bound",
+            "projection": "only",
+            "minimum": 2,
+            "sql": "select (select ? || content from \"posts\" as \"source\" where \"source\".\"id\" = ?) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "prefix / 日本 ",
+                1,
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "bound",
+            "projection": "append",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\", (select ? || content from \"posts\" as \"source\" where \"source\".\"id\" = ?) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "prefix / 日本 ",
+                1,
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post",
+                    "foo": "prefix / 日本 Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "prefix / 日本 Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "bound",
+            "projection": "append",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\", (select ? || content from \"posts\" as \"source\" where \"source\".\"id\" = ?) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "prefix / 日本 ",
+                1,
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "prefix / 日本 Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "bound",
+            "projection": "append",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\", (select ? || content from \"posts\" as \"source\" where \"source\".\"id\" = ?) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "prefix / 日本 ",
+                1,
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "bound",
+            "projection": "replace",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post"
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "bound",
+            "projection": "replace",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "bound",
+            "projection": "replace",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "union",
+            "projection": "only",
+            "minimum": 0,
+            "sql": "select (select * from (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") union all select * from (select ?) limit 1) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "fallback",
+                0
+            ],
+            "items": [
+                {
+                    "foo": "Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "union",
+            "projection": "only",
+            "minimum": 1,
+            "sql": "select (select * from (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") union all select * from (select ?) limit 1) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "fallback",
+                1
+            ],
+            "items": [
+                {
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "union",
+            "projection": "only",
+            "minimum": 2,
+            "sql": "select (select * from (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") union all select * from (select ?) limit 1) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "fallback",
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "union",
+            "projection": "append",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\", (select * from (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") union all select * from (select ?) limit 1) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "fallback",
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post",
+                    "foo": "Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "union",
+            "projection": "append",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\", (select * from (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") union all select * from (select ?) limit 1) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "fallback",
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "union",
+            "projection": "append",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\", (select * from (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") union all select * from (select ?) limit 1) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "fallback",
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "union",
+            "projection": "replace",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post"
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "union",
+            "projection": "replace",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "union",
+            "projection": "replace",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "tableless",
+            "projection": "only",
+            "minimum": 0,
+            "sql": "select (select \"content\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "foo": "Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "tableless",
+            "projection": "only",
+            "minimum": 1,
+            "sql": "select (select \"content\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "tableless",
+            "projection": "only",
+            "minimum": 2,
+            "sql": "select (select \"content\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "tableless",
+            "projection": "append",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\", (select \"content\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post",
+                    "foo": "Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "tableless",
+            "projection": "append",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\", (select \"content\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "tableless",
+            "projection": "append",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\", (select \"content\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "tableless",
+            "projection": "replace",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post"
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "tableless",
+            "projection": "replace",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "builder",
+            "shape": "tableless",
+            "projection": "replace",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "correlated",
+            "projection": "only",
+            "minimum": 0,
+            "sql": "select (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "foo": "Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "correlated",
+            "projection": "only",
+            "minimum": 1,
+            "sql": "select (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "correlated",
+            "projection": "only",
+            "minimum": 2,
+            "sql": "select (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "correlated",
+            "projection": "append",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\", (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post",
+                    "foo": "Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "correlated",
+            "projection": "append",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\", (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "correlated",
+            "projection": "append",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\", (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "correlated",
+            "projection": "replace",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post"
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "correlated",
+            "projection": "replace",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "correlated",
+            "projection": "replace",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "bound",
+            "projection": "only",
+            "minimum": 0,
+            "sql": "select (select ? || content from \"posts\" as \"source\" where \"source\".\"id\" = ?) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "prefix / 日本 ",
+                1,
+                0
+            ],
+            "items": [
+                {
+                    "foo": "prefix / 日本 Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "foo": "prefix / 日本 Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "bound",
+            "projection": "only",
+            "minimum": 1,
+            "sql": "select (select ? || content from \"posts\" as \"source\" where \"source\".\"id\" = ?) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "prefix / 日本 ",
+                1,
+                1
+            ],
+            "items": [
+                {
+                    "foo": "prefix / 日本 Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "bound",
+            "projection": "only",
+            "minimum": 2,
+            "sql": "select (select ? || content from \"posts\" as \"source\" where \"source\".\"id\" = ?) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "prefix / 日本 ",
+                1,
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "bound",
+            "projection": "append",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\", (select ? || content from \"posts\" as \"source\" where \"source\".\"id\" = ?) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "prefix / 日本 ",
+                1,
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post",
+                    "foo": "prefix / 日本 Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "prefix / 日本 Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "bound",
+            "projection": "append",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\", (select ? || content from \"posts\" as \"source\" where \"source\".\"id\" = ?) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "prefix / 日本 ",
+                1,
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "prefix / 日本 Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "bound",
+            "projection": "append",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\", (select ? || content from \"posts\" as \"source\" where \"source\".\"id\" = ?) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "prefix / 日本 ",
+                1,
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "bound",
+            "projection": "replace",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post"
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "bound",
+            "projection": "replace",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "bound",
+            "projection": "replace",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "union",
+            "projection": "only",
+            "minimum": 0,
+            "sql": "select (select * from (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") union all select * from (select ?) limit 1) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "fallback",
+                0
+            ],
+            "items": [
+                {
+                    "foo": "Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "union",
+            "projection": "only",
+            "minimum": 1,
+            "sql": "select (select * from (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") union all select * from (select ?) limit 1) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "fallback",
+                1
+            ],
+            "items": [
+                {
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "union",
+            "projection": "only",
+            "minimum": 2,
+            "sql": "select (select * from (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") union all select * from (select ?) limit 1) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "fallback",
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "union",
+            "projection": "append",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\", (select * from (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") union all select * from (select ?) limit 1) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "fallback",
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post",
+                    "foo": "Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "union",
+            "projection": "append",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\", (select * from (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") union all select * from (select ?) limit 1) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "fallback",
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "union",
+            "projection": "append",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\", (select * from (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") union all select * from (select ?) limit 1) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "fallback",
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "union",
+            "projection": "replace",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post"
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "union",
+            "projection": "replace",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "union",
+            "projection": "replace",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "tableless",
+            "projection": "only",
+            "minimum": 0,
+            "sql": "select (select \"content\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "foo": "Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "tableless",
+            "projection": "only",
+            "minimum": 1,
+            "sql": "select (select \"content\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "tableless",
+            "projection": "only",
+            "minimum": 2,
+            "sql": "select (select \"content\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "tableless",
+            "projection": "append",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\", (select \"content\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post",
+                    "foo": "Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "tableless",
+            "projection": "append",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\", (select \"content\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "tableless",
+            "projection": "append",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\", (select \"content\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "tableless",
+            "projection": "replace",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post"
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "tableless",
+            "projection": "replace",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "callback",
+            "shape": "tableless",
+            "projection": "replace",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "correlated",
+            "projection": "only",
+            "minimum": 0,
+            "sql": "select (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "foo": "Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "correlated",
+            "projection": "only",
+            "minimum": 1,
+            "sql": "select (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "correlated",
+            "projection": "only",
+            "minimum": 2,
+            "sql": "select (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "correlated",
+            "projection": "append",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\", (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post",
+                    "foo": "Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "correlated",
+            "projection": "append",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\", (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "correlated",
+            "projection": "append",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\", (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "correlated",
+            "projection": "replace",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post"
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "correlated",
+            "projection": "replace",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "correlated",
+            "projection": "replace",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "bound",
+            "projection": "only",
+            "minimum": 0,
+            "sql": "select (select ? || content from \"posts\" as \"source\" where \"source\".\"id\" = ?) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "prefix / 日本 ",
+                1,
+                0
+            ],
+            "items": [
+                {
+                    "foo": "prefix / 日本 Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "foo": "prefix / 日本 Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "bound",
+            "projection": "only",
+            "minimum": 1,
+            "sql": "select (select ? || content from \"posts\" as \"source\" where \"source\".\"id\" = ?) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "prefix / 日本 ",
+                1,
+                1
+            ],
+            "items": [
+                {
+                    "foo": "prefix / 日本 Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "bound",
+            "projection": "only",
+            "minimum": 2,
+            "sql": "select (select ? || content from \"posts\" as \"source\" where \"source\".\"id\" = ?) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "prefix / 日本 ",
+                1,
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "bound",
+            "projection": "append",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\", (select ? || content from \"posts\" as \"source\" where \"source\".\"id\" = ?) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "prefix / 日本 ",
+                1,
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post",
+                    "foo": "prefix / 日本 Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "prefix / 日本 Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "bound",
+            "projection": "append",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\", (select ? || content from \"posts\" as \"source\" where \"source\".\"id\" = ?) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "prefix / 日本 ",
+                1,
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "prefix / 日本 Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "bound",
+            "projection": "append",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\", (select ? || content from \"posts\" as \"source\" where \"source\".\"id\" = ?) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "prefix / 日本 ",
+                1,
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "bound",
+            "projection": "replace",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post"
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "bound",
+            "projection": "replace",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "bound",
+            "projection": "replace",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "union",
+            "projection": "only",
+            "minimum": 0,
+            "sql": "select (select * from (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") union all select * from (select ?) limit 1) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "fallback",
+                0
+            ],
+            "items": [
+                {
+                    "foo": "Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "union",
+            "projection": "only",
+            "minimum": 1,
+            "sql": "select (select * from (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") union all select * from (select ?) limit 1) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "fallback",
+                1
+            ],
+            "items": [
+                {
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "union",
+            "projection": "only",
+            "minimum": 2,
+            "sql": "select (select * from (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") union all select * from (select ?) limit 1) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "fallback",
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "union",
+            "projection": "append",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\", (select * from (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") union all select * from (select ?) limit 1) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "fallback",
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post",
+                    "foo": "Lorem Ipsum.",
+                    "expr": 2,
+                    "expr2": 4
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "union",
+            "projection": "append",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\", (select * from (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") union all select * from (select ?) limit 1) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "fallback",
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post",
+                    "foo": "Different content.",
+                    "expr": 2,
+                    "expr2": 4
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "union",
+            "projection": "append",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\", (select * from (select \"content\" from \"posts\" as \"source\" where \"source\".\"id\" = \"posts\".\"id\") union all select * from (select ?) limit 1) as \"foo\", (1 + 1) as \"expr\", (2 + 2) as \"expr2\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                "fallback",
+                2
+            ],
+            "items": []
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "union",
+            "projection": "replace",
+            "minimum": 0,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                0
+            ],
+            "items": [
+                {
+                    "id": 1,
+                    "title": "Foo Post"
+                },
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "union",
+            "projection": "replace",
+            "minimum": 1,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                1
+            ],
+            "items": [
+                {
+                    "id": 2,
+                    "title": "Bar Post"
+                }
+            ]
+        },
+        {
+            "kind": "model",
+            "sourceKind": "model",
+            "shape": "union",
+            "projection": "replace",
+            "minimum": 2,
+            "sql": "select \"id\", \"title\" from \"posts\" where \"posts\".\"id\" > ? order by \"posts\".\"id\" asc",
+            "bindings": [
+                2
+            ],
+            "items": []
+        }
+    ]
+}
