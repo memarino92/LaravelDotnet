@@ -203,7 +203,18 @@ static async Task VerifyPackagedConsoleApplicationAsync()
     application.Resolve<PackagedTreeRoot>(); application.Resolve<PackagedTreeLeaf>();
     if (await application.CallAsync("package:tree --scope=parent leaf child") != 23 || application.Output() != "child" + Environment.NewLine || application.CommandChain is not null) throw new Exception("Packaged runtime tree dispatch or chain cleanup failed.");
     if (await application.CallValuesAsync("package:tree", new Dictionary<string, object?> { ["--scope"] = "parent", ["0"] = "leaf", ["1"] = "structured" }) != 23 || application.Output() != "structured" + Environment.NewLine || application.CommandChain is not null) throw new Exception("Packaged structured tree dispatch failed.");
-    Console.WriteLine("Verified packaged application aliases, typed/string/named calls, five descriptors, Unicode ASCII assets, namespaces and real completion protocols.");
+    application.Add(new PackagedVerbosityCommand());
+    if (await application.CallAsync("package:verbosity --quiet") != 0 || application.Output() != "quiet" + Environment.NewLine) throw new Exception("Packaged quiet threshold failed.");
+    if (await application.CallAsync("package:verbosity -vvv") != 0 || application.Output() != "quiet" + Environment.NewLine + "debug" + Environment.NewLine) throw new Exception("Packaged debug threshold failed.");
+    if (await application.CallAsync("package:verbosity --silent") != 0 || application.Output() != "") throw new Exception("Packaged silent threshold failed.");
+    var priorShellVerbosity = Environment.GetEnvironmentVariable("SHELL_VERBOSITY");
+    try
+    {
+        Environment.SetEnvironmentVariable("SHELL_VERBOSITY", " 3.9suffix");
+        if (await application.CallAsync("package:verbosity") != 0 || application.Output() != "quiet" + Environment.NewLine + "debug" + Environment.NewLine || Environment.GetEnvironmentVariable("SHELL_VERBOSITY") != " 3.9suffix") throw new Exception("Packaged shell verbosity parsing or environment isolation failed.");
+    }
+    finally { Environment.SetEnvironmentVariable("SHELL_VERBOSITY", priorShellVerbosity); }
+    Console.WriteLine("Verified packaged application aliases, typed/string/named calls, five descriptors, Unicode ASCII assets, namespaces, verbosity and real completion protocols.");
 }
 static void VerifyPackagedDatabaseUnitContracts()
 {
@@ -1364,6 +1375,14 @@ sealed class PackagedNamedCaller : Command
     protected override ValueTask<int> HandleAsync(CancellationToken cancellationToken) => CallAsync("pkg:echo", new Dictionary<string, object?> { ["word"] = "nested" }, cancellationToken: cancellationToken);
 }
 [LaravelDotnet.ConsoleSupport.Attributes.Signature("package:tree {--scope=}")]
+sealed class PackagedVerbosityCommand : Command
+{
+    protected override string Signature => "package:verbosity";
+    protected override ValueTask<int> HandleAsync(CancellationToken cancellationToken)
+    {
+        Line("quiet", ConsoleVerbosity.Quiet); Info("debug", ConsoleVerbosity.Debug); return ValueTask.FromResult(0);
+    }
+}
 sealed class PackagedTreeRoot : Command
 {
     protected override ValueTask<int> HandleAsync(CancellationToken cancellationToken) => throw new Exception("Packaged ancestor handler must not run.");

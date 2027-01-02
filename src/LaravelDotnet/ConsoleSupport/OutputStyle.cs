@@ -20,8 +20,8 @@ public sealed class OutputStyle : TextWriter
     public override string NewLine { get => output.NewLine; set => output.NewLine = value; }
     public ConsoleVerbosity Verbosity
     {
-        get => output is OutputStyle style ? style.Verbosity : verbosity;
-        set { if (output is OutputStyle style) style.Verbosity = value; else verbosity = value; }
+        get => ReferenceEquals(output, TextWriter.Null) ? ConsoleVerbosity.Silent : output is OutputStyle style ? style.Verbosity : verbosity;
+        set { if (ReferenceEquals(output, TextWriter.Null)) return; if (output is OutputStyle style) style.Verbosity = value; else verbosity = value; }
     }
     public bool IsSilent => Verbosity == ConsoleVerbosity.Silent;
     public bool IsQuiet => Verbosity == ConsoleVerbosity.Quiet;
@@ -69,6 +69,28 @@ public sealed class OutputStyle : TextWriter
     public override void WriteLine(string? value) => WriteLine(value ?? "", ConsoleVerbosity.Normal);
     public override void WriteLine() => WriteLine("");
     public override void Flush() => output.Flush();
+    public override Task FlushAsync() => output.FlushAsync();
+    public override Task FlushAsync(CancellationToken cancellationToken) => output.FlushAsync(cancellationToken);
+    public override Task WriteAsync(string? value) => WriteAsync((value ?? "").AsMemory());
+    public override Task WriteAsync(char value) => WriteAsync(value.ToString().AsMemory());
+    public override Task WriteAsync(char[] buffer, int index, int count) => WriteAsync(buffer.AsMemory(index, count));
+    public override Task WriteAsync(ReadOnlyMemory<char> buffer, CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        Track(Trailing(buffer.ToString()));
+        return Verbosity >= ConsoleVerbosity.Normal ? output.WriteAsync(buffer, cancellationToken) : Task.CompletedTask;
+    }
+    public override Task WriteLineAsync() => WriteLineAsync(ReadOnlyMemory<char>.Empty);
+    public override Task WriteLineAsync(string? value) => WriteLineAsync((value ?? "").AsMemory());
+    public override Task WriteLineAsync(char value) => WriteLineAsync(value.ToString().AsMemory());
+    public override Task WriteLineAsync(char[] buffer, int index, int count) => WriteLineAsync(buffer.AsMemory(index, count));
+    public override Task WriteLineAsync(ReadOnlyMemory<char> buffer, CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        if (Verbosity < ConsoleVerbosity.Normal) return Task.CompletedTask;
+        Track(Trailing(buffer.ToString()) + 1);
+        return output.WriteLineAsync(buffer, cancellationToken);
+    }
 
     private void Emit(string message, bool newline, ConsoleVerbosity minimum, bool lineOperation)
     {
