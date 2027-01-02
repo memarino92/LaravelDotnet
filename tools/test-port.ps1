@@ -111,6 +111,7 @@ try {
         ./tools/fixtures.ps1 -Suite join-subquery-membership -Php $Php -Check
         ./tools/fixtures.ps1 -Suite join-existence -Php $Php -Check
         ./tools/fixtures.ps1 -Suite nested-joins -Php $Php -Check
+        ./tools/fixtures.ps1 -Suite nested-derived-joins -Php $Php -Check
         ./tools/fixtures.ps1 -Suite simple-paginator -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-process-helper -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-debug-formatter -Php $Php -Check
