@@ -57,9 +57,9 @@ public partial class Command : IConsoleCommand
     public void SetOutput(TextWriter value) { ArgumentNullException.ThrowIfNull(value); output = value as OutputStyle ?? new OutputStyle(value); }
     public OutputStyle GetOutput() => output;
     public void SetReader(TextReader value) { ArgumentNullException.ThrowIfNull(value); reader = value; }
-    public void Line(string message) => Line(message, ConsoleVerbosity.Normal);
+    public void Line(string message) => Line(message, ParseVerbosity());
     public void Line(string message, ConsoleVerbosity minimum) => output.WriteLine(message, minimum);
-    public void Info(string message) => Info(message, ConsoleVerbosity.Normal);
+    public void Info(string message) => Info(message, ParseVerbosity());
     public void Info(string message, ConsoleVerbosity minimum) => Line("<info>" + message + "</info>", minimum);
     public virtual void Complete(CompletionInput input, CompletionSuggestions suggestions) => CommandCompletion.Complete(input.Input.BoundDefinition ?? Definition, input, suggestions);
 
