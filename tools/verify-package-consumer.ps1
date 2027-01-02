@@ -215,6 +215,12 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         packagedDiagnostic.Write("diagnostic"); packagedErrorParent.Write("result");
         if (packagedErrorStdout.ToString() != "result" || packagedErrorStderr.ToString() != "diagnostic") throw new Exception("Packaged error styles lost channel selection.");
     }
+    using (var packagedCursorBuffer = new StringWriter())
+    {
+        var packagedCursor = new ConsoleCursor(packagedCursorBuffer, () => (6, 17));
+        packagedCursor.SavePosition().MoveToPosition(6, 16).ClearLineAfter().RestorePosition();
+        if (packagedCursorBuffer.ToString() != "\u001b7\u001b[17;6H\u001b[K\u001b8" || packagedCursor.GetCurrentPosition() != (6, 17)) throw new Exception("Packaged cursor controls lost sequences or host coordinates.");
+    }
     using (var packagedIndicatorBuffer = new StringWriter { NewLine = "\n" })
     {
         var packagedIndicator = new ConsoleProgressIndicator(packagedIndicatorBuffer);
