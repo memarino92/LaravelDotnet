@@ -1,0 +1,3460 @@
+{
+    "cases": [
+        {
+            "kind": "raw",
+            "function": "count",
+            "shape": "plain",
+            "operand": "string",
+            "result": 4,
+            "sql": "select count(\"score\") as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "count",
+            "shape": "plain",
+            "operand": "expression",
+            "result": 5,
+            "sql": "select count(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "count",
+            "shape": "plain",
+            "operand": "condition",
+            "result": 5,
+            "sql": "select count(score is not null) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "count",
+            "shape": "empty",
+            "operand": "string",
+            "result": 0,
+            "sql": "select count(\"score\") as \"aggregate\" from \"users\" where \"id\" > ? and \"id\" < ?",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "count",
+            "shape": "empty",
+            "operand": "expression",
+            "result": 0,
+            "sql": "select count(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ? and \"id\" < ?",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "count",
+            "shape": "empty",
+            "operand": "condition",
+            "result": 0,
+            "sql": "select count(score is not null) as \"aggregate\" from \"users\" where \"id\" > ? and \"id\" < ?",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "count",
+            "shape": "distinct",
+            "operand": "string",
+            "result": 4,
+            "sql": "select count(distinct \"score\") as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "count",
+            "shape": "distinct",
+            "operand": "expression",
+            "result": 5,
+            "sql": "select count(distinct coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "count",
+            "shape": "distinct",
+            "operand": "condition",
+            "result": 2,
+            "sql": "select count(distinct score is not null) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "count",
+            "shape": "grouped",
+            "operand": "string",
+            "result": 1,
+            "sql": "select count(\"score\") as \"aggregate\" from \"users\" where \"id\" > ? group by \"bonus\" order by \"bonus\" asc",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "count",
+            "shape": "grouped",
+            "operand": "expression",
+            "result": 1,
+            "sql": "select count(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ? group by \"bonus\" order by \"bonus\" asc",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "count",
+            "shape": "grouped",
+            "operand": "condition",
+            "result": 1,
+            "sql": "select count(score is not null) as \"aggregate\" from \"users\" where \"id\" > ? group by \"bonus\" order by \"bonus\" asc",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "count",
+            "shape": "having",
+            "operand": "string",
+            "result": 2,
+            "sql": "select count(\"score\") as \"aggregate\" from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? group by \"bonus\" having \"bonus\" > ? order by \"bonus\" asc) as \"temp_table\"",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "count",
+            "shape": "having",
+            "operand": "expression",
+            "result": 2,
+            "sql": "select count(coalesce(score, 0) + 1) as \"aggregate\" from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? group by \"bonus\" having \"bonus\" > ? order by \"bonus\" asc) as \"temp_table\"",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "count",
+            "shape": "having",
+            "operand": "condition",
+            "result": 2,
+            "sql": "select count(score is not null) as \"aggregate\" from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? group by \"bonus\" having \"bonus\" > ? order by \"bonus\" asc) as \"temp_table\"",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "count",
+            "shape": "union",
+            "operand": "string",
+            "result": 4,
+            "sql": "select count(\"score\") as \"aggregate\" from (select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? and \"id\" <= ?) union all select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ?)) as \"temp_table\"",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "count",
+            "shape": "union",
+            "operand": "expression",
+            "result": 5,
+            "sql": "select count(coalesce(score, 0) + 1) as \"aggregate\" from (select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? and \"id\" <= ?) union all select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ?)) as \"temp_table\"",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "count",
+            "shape": "union",
+            "operand": "condition",
+            "result": 5,
+            "sql": "select count(score is not null) as \"aggregate\" from (select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? and \"id\" <= ?) union all select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ?)) as \"temp_table\"",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "count",
+            "shape": "callback",
+            "operand": "string",
+            "result": 3,
+            "sql": "select count(\"score\") as \"aggregate\" from \"users\" where \"id\" > ? and \"score\" >= ?",
+            "bindings": [
+                0,
+                2
+            ],
+            "calls": 1,
+            "pending": 1
+        },
+        {
+            "kind": "raw",
+            "function": "count",
+            "shape": "callback",
+            "operand": "expression",
+            "result": 3,
+            "sql": "select count(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ? and \"score\" >= ?",
+            "bindings": [
+                0,
+                2
+            ],
+            "calls": 1,
+            "pending": 1
+        },
+        {
+            "kind": "raw",
+            "function": "count",
+            "shape": "callback",
+            "operand": "condition",
+            "result": 3,
+            "sql": "select count(score is not null) as \"aggregate\" from \"users\" where \"id\" > ? and \"score\" >= ?",
+            "bindings": [
+                0,
+                2
+            ],
+            "calls": 1,
+            "pending": 1
+        },
+        {
+            "kind": "raw",
+            "function": "sum",
+            "shape": "plain",
+            "operand": "string",
+            "result": 10,
+            "sql": "select sum(\"score\") as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "sum",
+            "shape": "plain",
+            "operand": "expression",
+            "result": 15,
+            "sql": "select sum(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "sum",
+            "shape": "plain",
+            "operand": "condition",
+            "result": 4,
+            "sql": "select sum(score is not null) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "sum",
+            "shape": "empty",
+            "operand": "string",
+            "result": 0,
+            "sql": "select sum(\"score\") as \"aggregate\" from \"users\" where \"id\" > ? and \"id\" < ?",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "sum",
+            "shape": "empty",
+            "operand": "expression",
+            "result": 0,
+            "sql": "select sum(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ? and \"id\" < ?",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "sum",
+            "shape": "empty",
+            "operand": "condition",
+            "result": 0,
+            "sql": "select sum(score is not null) as \"aggregate\" from \"users\" where \"id\" > ? and \"id\" < ?",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "sum",
+            "shape": "distinct",
+            "operand": "string",
+            "result": 10,
+            "sql": "select sum(distinct \"score\") as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "sum",
+            "shape": "distinct",
+            "operand": "expression",
+            "result": 15,
+            "sql": "select sum(distinct coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "sum",
+            "shape": "distinct",
+            "operand": "condition",
+            "result": 1,
+            "sql": "select sum(distinct score is not null) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "sum",
+            "shape": "grouped",
+            "operand": "string",
+            "result": 4,
+            "sql": "select sum(\"score\") as \"aggregate\" from \"users\" where \"id\" > ? group by \"bonus\" order by \"bonus\" asc",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "sum",
+            "shape": "grouped",
+            "operand": "expression",
+            "result": 5,
+            "sql": "select sum(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ? group by \"bonus\" order by \"bonus\" asc",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "sum",
+            "shape": "grouped",
+            "operand": "condition",
+            "result": 1,
+            "sql": "select sum(score is not null) as \"aggregate\" from \"users\" where \"id\" > ? group by \"bonus\" order by \"bonus\" asc",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "sum",
+            "shape": "having",
+            "operand": "string",
+            "result": 4,
+            "sql": "select sum(\"score\") as \"aggregate\" from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? group by \"bonus\" having \"bonus\" > ? order by \"bonus\" asc) as \"temp_table\"",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "sum",
+            "shape": "having",
+            "operand": "expression",
+            "result": 6,
+            "sql": "select sum(coalesce(score, 0) + 1) as \"aggregate\" from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? group by \"bonus\" having \"bonus\" > ? order by \"bonus\" asc) as \"temp_table\"",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "sum",
+            "shape": "having",
+            "operand": "condition",
+            "result": 2,
+            "sql": "select sum(score is not null) as \"aggregate\" from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? group by \"bonus\" having \"bonus\" > ? order by \"bonus\" asc) as \"temp_table\"",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "sum",
+            "shape": "union",
+            "operand": "string",
+            "result": 10,
+            "sql": "select sum(\"score\") as \"aggregate\" from (select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? and \"id\" <= ?) union all select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ?)) as \"temp_table\"",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "sum",
+            "shape": "union",
+            "operand": "expression",
+            "result": 15,
+            "sql": "select sum(coalesce(score, 0) + 1) as \"aggregate\" from (select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? and \"id\" <= ?) union all select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ?)) as \"temp_table\"",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "sum",
+            "shape": "union",
+            "operand": "condition",
+            "result": 4,
+            "sql": "select sum(score is not null) as \"aggregate\" from (select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? and \"id\" <= ?) union all select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ?)) as \"temp_table\"",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "sum",
+            "shape": "callback",
+            "operand": "string",
+            "result": 9,
+            "sql": "select sum(\"score\") as \"aggregate\" from \"users\" where \"id\" > ? and \"score\" >= ?",
+            "bindings": [
+                0,
+                2
+            ],
+            "calls": 1,
+            "pending": 1
+        },
+        {
+            "kind": "raw",
+            "function": "sum",
+            "shape": "callback",
+            "operand": "expression",
+            "result": 12,
+            "sql": "select sum(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ? and \"score\" >= ?",
+            "bindings": [
+                0,
+                2
+            ],
+            "calls": 1,
+            "pending": 1
+        },
+        {
+            "kind": "raw",
+            "function": "sum",
+            "shape": "callback",
+            "operand": "condition",
+            "result": 3,
+            "sql": "select sum(score is not null) as \"aggregate\" from \"users\" where \"id\" > ? and \"score\" >= ?",
+            "bindings": [
+                0,
+                2
+            ],
+            "calls": 1,
+            "pending": 1
+        },
+        {
+            "kind": "raw",
+            "function": "avg",
+            "shape": "plain",
+            "operand": "string",
+            "result": 2.5,
+            "sql": "select avg(\"score\") as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "avg",
+            "shape": "plain",
+            "operand": "expression",
+            "result": 3,
+            "sql": "select avg(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "avg",
+            "shape": "plain",
+            "operand": "condition",
+            "result": 0.8,
+            "sql": "select avg(score is not null) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "avg",
+            "shape": "empty",
+            "operand": "string",
+            "result": null,
+            "sql": "select avg(\"score\") as \"aggregate\" from \"users\" where \"id\" > ? and \"id\" < ?",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "avg",
+            "shape": "empty",
+            "operand": "expression",
+            "result": null,
+            "sql": "select avg(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ? and \"id\" < ?",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "avg",
+            "shape": "empty",
+            "operand": "condition",
+            "result": null,
+            "sql": "select avg(score is not null) as \"aggregate\" from \"users\" where \"id\" > ? and \"id\" < ?",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "avg",
+            "shape": "distinct",
+            "operand": "string",
+            "result": 2.5,
+            "sql": "select avg(distinct \"score\") as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "avg",
+            "shape": "distinct",
+            "operand": "expression",
+            "result": 3,
+            "sql": "select avg(distinct coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "avg",
+            "shape": "distinct",
+            "operand": "condition",
+            "result": 0.5,
+            "sql": "select avg(distinct score is not null) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "avg",
+            "shape": "grouped",
+            "operand": "string",
+            "result": 4,
+            "sql": "select avg(\"score\") as \"aggregate\" from \"users\" where \"id\" > ? group by \"bonus\" order by \"bonus\" asc",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "avg",
+            "shape": "grouped",
+            "operand": "expression",
+            "result": 5,
+            "sql": "select avg(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ? group by \"bonus\" order by \"bonus\" asc",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "avg",
+            "shape": "grouped",
+            "operand": "condition",
+            "result": 1,
+            "sql": "select avg(score is not null) as \"aggregate\" from \"users\" where \"id\" > ? group by \"bonus\" order by \"bonus\" asc",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "avg",
+            "shape": "having",
+            "operand": "string",
+            "result": 2,
+            "sql": "select avg(\"score\") as \"aggregate\" from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? group by \"bonus\" having \"bonus\" > ? order by \"bonus\" asc) as \"temp_table\"",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "avg",
+            "shape": "having",
+            "operand": "expression",
+            "result": 3,
+            "sql": "select avg(coalesce(score, 0) + 1) as \"aggregate\" from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? group by \"bonus\" having \"bonus\" > ? order by \"bonus\" asc) as \"temp_table\"",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "avg",
+            "shape": "having",
+            "operand": "condition",
+            "result": 1,
+            "sql": "select avg(score is not null) as \"aggregate\" from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? group by \"bonus\" having \"bonus\" > ? order by \"bonus\" asc) as \"temp_table\"",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "avg",
+            "shape": "union",
+            "operand": "string",
+            "result": 2.5,
+            "sql": "select avg(\"score\") as \"aggregate\" from (select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? and \"id\" <= ?) union all select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ?)) as \"temp_table\"",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "avg",
+            "shape": "union",
+            "operand": "expression",
+            "result": 3,
+            "sql": "select avg(coalesce(score, 0) + 1) as \"aggregate\" from (select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? and \"id\" <= ?) union all select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ?)) as \"temp_table\"",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "avg",
+            "shape": "union",
+            "operand": "condition",
+            "result": 0.8,
+            "sql": "select avg(score is not null) as \"aggregate\" from (select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? and \"id\" <= ?) union all select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ?)) as \"temp_table\"",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "avg",
+            "shape": "callback",
+            "operand": "string",
+            "result": 3,
+            "sql": "select avg(\"score\") as \"aggregate\" from \"users\" where \"id\" > ? and \"score\" >= ?",
+            "bindings": [
+                0,
+                2
+            ],
+            "calls": 1,
+            "pending": 1
+        },
+        {
+            "kind": "raw",
+            "function": "avg",
+            "shape": "callback",
+            "operand": "expression",
+            "result": 4,
+            "sql": "select avg(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ? and \"score\" >= ?",
+            "bindings": [
+                0,
+                2
+            ],
+            "calls": 1,
+            "pending": 1
+        },
+        {
+            "kind": "raw",
+            "function": "avg",
+            "shape": "callback",
+            "operand": "condition",
+            "result": 1,
+            "sql": "select avg(score is not null) as \"aggregate\" from \"users\" where \"id\" > ? and \"score\" >= ?",
+            "bindings": [
+                0,
+                2
+            ],
+            "calls": 1,
+            "pending": 1
+        },
+        {
+            "kind": "raw",
+            "function": "average",
+            "shape": "plain",
+            "operand": "string",
+            "result": 2.5,
+            "sql": "select avg(\"score\") as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "average",
+            "shape": "plain",
+            "operand": "expression",
+            "result": 3,
+            "sql": "select avg(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "average",
+            "shape": "plain",
+            "operand": "condition",
+            "result": 0.8,
+            "sql": "select avg(score is not null) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "average",
+            "shape": "empty",
+            "operand": "string",
+            "result": null,
+            "sql": "select avg(\"score\") as \"aggregate\" from \"users\" where \"id\" > ? and \"id\" < ?",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "average",
+            "shape": "empty",
+            "operand": "expression",
+            "result": null,
+            "sql": "select avg(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ? and \"id\" < ?",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "average",
+            "shape": "empty",
+            "operand": "condition",
+            "result": null,
+            "sql": "select avg(score is not null) as \"aggregate\" from \"users\" where \"id\" > ? and \"id\" < ?",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "average",
+            "shape": "distinct",
+            "operand": "string",
+            "result": 2.5,
+            "sql": "select avg(distinct \"score\") as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "average",
+            "shape": "distinct",
+            "operand": "expression",
+            "result": 3,
+            "sql": "select avg(distinct coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "average",
+            "shape": "distinct",
+            "operand": "condition",
+            "result": 0.5,
+            "sql": "select avg(distinct score is not null) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "average",
+            "shape": "grouped",
+            "operand": "string",
+            "result": 4,
+            "sql": "select avg(\"score\") as \"aggregate\" from \"users\" where \"id\" > ? group by \"bonus\" order by \"bonus\" asc",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "average",
+            "shape": "grouped",
+            "operand": "expression",
+            "result": 5,
+            "sql": "select avg(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ? group by \"bonus\" order by \"bonus\" asc",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "average",
+            "shape": "grouped",
+            "operand": "condition",
+            "result": 1,
+            "sql": "select avg(score is not null) as \"aggregate\" from \"users\" where \"id\" > ? group by \"bonus\" order by \"bonus\" asc",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "average",
+            "shape": "having",
+            "operand": "string",
+            "result": 2,
+            "sql": "select avg(\"score\") as \"aggregate\" from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? group by \"bonus\" having \"bonus\" > ? order by \"bonus\" asc) as \"temp_table\"",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "average",
+            "shape": "having",
+            "operand": "expression",
+            "result": 3,
+            "sql": "select avg(coalesce(score, 0) + 1) as \"aggregate\" from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? group by \"bonus\" having \"bonus\" > ? order by \"bonus\" asc) as \"temp_table\"",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "average",
+            "shape": "having",
+            "operand": "condition",
+            "result": 1,
+            "sql": "select avg(score is not null) as \"aggregate\" from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? group by \"bonus\" having \"bonus\" > ? order by \"bonus\" asc) as \"temp_table\"",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "average",
+            "shape": "union",
+            "operand": "string",
+            "result": 2.5,
+            "sql": "select avg(\"score\") as \"aggregate\" from (select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? and \"id\" <= ?) union all select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ?)) as \"temp_table\"",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "average",
+            "shape": "union",
+            "operand": "expression",
+            "result": 3,
+            "sql": "select avg(coalesce(score, 0) + 1) as \"aggregate\" from (select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? and \"id\" <= ?) union all select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ?)) as \"temp_table\"",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "average",
+            "shape": "union",
+            "operand": "condition",
+            "result": 0.8,
+            "sql": "select avg(score is not null) as \"aggregate\" from (select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? and \"id\" <= ?) union all select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ?)) as \"temp_table\"",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "average",
+            "shape": "callback",
+            "operand": "string",
+            "result": 3,
+            "sql": "select avg(\"score\") as \"aggregate\" from \"users\" where \"id\" > ? and \"score\" >= ?",
+            "bindings": [
+                0,
+                2
+            ],
+            "calls": 1,
+            "pending": 1
+        },
+        {
+            "kind": "raw",
+            "function": "average",
+            "shape": "callback",
+            "operand": "expression",
+            "result": 4,
+            "sql": "select avg(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ? and \"score\" >= ?",
+            "bindings": [
+                0,
+                2
+            ],
+            "calls": 1,
+            "pending": 1
+        },
+        {
+            "kind": "raw",
+            "function": "average",
+            "shape": "callback",
+            "operand": "condition",
+            "result": 1,
+            "sql": "select avg(score is not null) as \"aggregate\" from \"users\" where \"id\" > ? and \"score\" >= ?",
+            "bindings": [
+                0,
+                2
+            ],
+            "calls": 1,
+            "pending": 1
+        },
+        {
+            "kind": "raw",
+            "function": "min",
+            "shape": "plain",
+            "operand": "string",
+            "result": 1,
+            "sql": "select min(\"score\") as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "min",
+            "shape": "plain",
+            "operand": "expression",
+            "result": 1,
+            "sql": "select min(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "min",
+            "shape": "plain",
+            "operand": "condition",
+            "result": 0,
+            "sql": "select min(score is not null) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "min",
+            "shape": "empty",
+            "operand": "string",
+            "result": null,
+            "sql": "select min(\"score\") as \"aggregate\" from \"users\" where \"id\" > ? and \"id\" < ?",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "min",
+            "shape": "empty",
+            "operand": "expression",
+            "result": null,
+            "sql": "select min(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ? and \"id\" < ?",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "min",
+            "shape": "empty",
+            "operand": "condition",
+            "result": null,
+            "sql": "select min(score is not null) as \"aggregate\" from \"users\" where \"id\" > ? and \"id\" < ?",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "min",
+            "shape": "distinct",
+            "operand": "string",
+            "result": 1,
+            "sql": "select min(distinct \"score\") as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "min",
+            "shape": "distinct",
+            "operand": "expression",
+            "result": 1,
+            "sql": "select min(distinct coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "min",
+            "shape": "distinct",
+            "operand": "condition",
+            "result": 0,
+            "sql": "select min(distinct score is not null) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "min",
+            "shape": "grouped",
+            "operand": "string",
+            "result": 4,
+            "sql": "select min(\"score\") as \"aggregate\" from \"users\" where \"id\" > ? group by \"bonus\" order by \"bonus\" asc",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "min",
+            "shape": "grouped",
+            "operand": "expression",
+            "result": 5,
+            "sql": "select min(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ? group by \"bonus\" order by \"bonus\" asc",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "min",
+            "shape": "grouped",
+            "operand": "condition",
+            "result": 1,
+            "sql": "select min(score is not null) as \"aggregate\" from \"users\" where \"id\" > ? group by \"bonus\" order by \"bonus\" asc",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "min",
+            "shape": "having",
+            "operand": "string",
+            "result": 1,
+            "sql": "select min(\"score\") as \"aggregate\" from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? group by \"bonus\" having \"bonus\" > ? order by \"bonus\" asc) as \"temp_table\"",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "min",
+            "shape": "having",
+            "operand": "expression",
+            "result": 2,
+            "sql": "select min(coalesce(score, 0) + 1) as \"aggregate\" from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? group by \"bonus\" having \"bonus\" > ? order by \"bonus\" asc) as \"temp_table\"",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "min",
+            "shape": "having",
+            "operand": "condition",
+            "result": 1,
+            "sql": "select min(score is not null) as \"aggregate\" from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? group by \"bonus\" having \"bonus\" > ? order by \"bonus\" asc) as \"temp_table\"",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "min",
+            "shape": "union",
+            "operand": "string",
+            "result": 1,
+            "sql": "select min(\"score\") as \"aggregate\" from (select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? and \"id\" <= ?) union all select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ?)) as \"temp_table\"",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "min",
+            "shape": "union",
+            "operand": "expression",
+            "result": 1,
+            "sql": "select min(coalesce(score, 0) + 1) as \"aggregate\" from (select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? and \"id\" <= ?) union all select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ?)) as \"temp_table\"",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "min",
+            "shape": "union",
+            "operand": "condition",
+            "result": 0,
+            "sql": "select min(score is not null) as \"aggregate\" from (select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? and \"id\" <= ?) union all select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ?)) as \"temp_table\"",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "min",
+            "shape": "callback",
+            "operand": "string",
+            "result": 2,
+            "sql": "select min(\"score\") as \"aggregate\" from \"users\" where \"id\" > ? and \"score\" >= ?",
+            "bindings": [
+                0,
+                2
+            ],
+            "calls": 1,
+            "pending": 1
+        },
+        {
+            "kind": "raw",
+            "function": "min",
+            "shape": "callback",
+            "operand": "expression",
+            "result": 3,
+            "sql": "select min(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ? and \"score\" >= ?",
+            "bindings": [
+                0,
+                2
+            ],
+            "calls": 1,
+            "pending": 1
+        },
+        {
+            "kind": "raw",
+            "function": "min",
+            "shape": "callback",
+            "operand": "condition",
+            "result": 1,
+            "sql": "select min(score is not null) as \"aggregate\" from \"users\" where \"id\" > ? and \"score\" >= ?",
+            "bindings": [
+                0,
+                2
+            ],
+            "calls": 1,
+            "pending": 1
+        },
+        {
+            "kind": "raw",
+            "function": "max",
+            "shape": "plain",
+            "operand": "string",
+            "result": 4,
+            "sql": "select max(\"score\") as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "max",
+            "shape": "plain",
+            "operand": "expression",
+            "result": 5,
+            "sql": "select max(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "max",
+            "shape": "plain",
+            "operand": "condition",
+            "result": 1,
+            "sql": "select max(score is not null) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "max",
+            "shape": "empty",
+            "operand": "string",
+            "result": null,
+            "sql": "select max(\"score\") as \"aggregate\" from \"users\" where \"id\" > ? and \"id\" < ?",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "max",
+            "shape": "empty",
+            "operand": "expression",
+            "result": null,
+            "sql": "select max(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ? and \"id\" < ?",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "max",
+            "shape": "empty",
+            "operand": "condition",
+            "result": null,
+            "sql": "select max(score is not null) as \"aggregate\" from \"users\" where \"id\" > ? and \"id\" < ?",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "max",
+            "shape": "distinct",
+            "operand": "string",
+            "result": 4,
+            "sql": "select max(distinct \"score\") as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "max",
+            "shape": "distinct",
+            "operand": "expression",
+            "result": 5,
+            "sql": "select max(distinct coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "max",
+            "shape": "distinct",
+            "operand": "condition",
+            "result": 1,
+            "sql": "select max(distinct score is not null) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "max",
+            "shape": "grouped",
+            "operand": "string",
+            "result": 4,
+            "sql": "select max(\"score\") as \"aggregate\" from \"users\" where \"id\" > ? group by \"bonus\" order by \"bonus\" asc",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "max",
+            "shape": "grouped",
+            "operand": "expression",
+            "result": 5,
+            "sql": "select max(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ? group by \"bonus\" order by \"bonus\" asc",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "max",
+            "shape": "grouped",
+            "operand": "condition",
+            "result": 1,
+            "sql": "select max(score is not null) as \"aggregate\" from \"users\" where \"id\" > ? group by \"bonus\" order by \"bonus\" asc",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "max",
+            "shape": "having",
+            "operand": "string",
+            "result": 3,
+            "sql": "select max(\"score\") as \"aggregate\" from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? group by \"bonus\" having \"bonus\" > ? order by \"bonus\" asc) as \"temp_table\"",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "max",
+            "shape": "having",
+            "operand": "expression",
+            "result": 4,
+            "sql": "select max(coalesce(score, 0) + 1) as \"aggregate\" from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? group by \"bonus\" having \"bonus\" > ? order by \"bonus\" asc) as \"temp_table\"",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "max",
+            "shape": "having",
+            "operand": "condition",
+            "result": 1,
+            "sql": "select max(score is not null) as \"aggregate\" from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? group by \"bonus\" having \"bonus\" > ? order by \"bonus\" asc) as \"temp_table\"",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "max",
+            "shape": "union",
+            "operand": "string",
+            "result": 4,
+            "sql": "select max(\"score\") as \"aggregate\" from (select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? and \"id\" <= ?) union all select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ?)) as \"temp_table\"",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "max",
+            "shape": "union",
+            "operand": "expression",
+            "result": 5,
+            "sql": "select max(coalesce(score, 0) + 1) as \"aggregate\" from (select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? and \"id\" <= ?) union all select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ?)) as \"temp_table\"",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "max",
+            "shape": "union",
+            "operand": "condition",
+            "result": 1,
+            "sql": "select max(score is not null) as \"aggregate\" from (select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? and \"id\" <= ?) union all select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ?)) as \"temp_table\"",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "raw",
+            "function": "max",
+            "shape": "callback",
+            "operand": "string",
+            "result": 4,
+            "sql": "select max(\"score\") as \"aggregate\" from \"users\" where \"id\" > ? and \"score\" >= ?",
+            "bindings": [
+                0,
+                2
+            ],
+            "calls": 1,
+            "pending": 1
+        },
+        {
+            "kind": "raw",
+            "function": "max",
+            "shape": "callback",
+            "operand": "expression",
+            "result": 5,
+            "sql": "select max(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ? and \"score\" >= ?",
+            "bindings": [
+                0,
+                2
+            ],
+            "calls": 1,
+            "pending": 1
+        },
+        {
+            "kind": "raw",
+            "function": "max",
+            "shape": "callback",
+            "operand": "condition",
+            "result": 1,
+            "sql": "select max(score is not null) as \"aggregate\" from \"users\" where \"id\" > ? and \"score\" >= ?",
+            "bindings": [
+                0,
+                2
+            ],
+            "calls": 1,
+            "pending": 1
+        },
+        {
+            "kind": "model",
+            "function": "count",
+            "shape": "plain",
+            "operand": "string",
+            "result": 4,
+            "sql": "select count(\"score\") as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "count",
+            "shape": "plain",
+            "operand": "expression",
+            "result": 5,
+            "sql": "select count(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "count",
+            "shape": "plain",
+            "operand": "condition",
+            "result": 5,
+            "sql": "select count(score is not null) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "count",
+            "shape": "empty",
+            "operand": "string",
+            "result": 0,
+            "sql": "select count(\"score\") as \"aggregate\" from \"users\" where \"id\" > ? and \"id\" < ?",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "count",
+            "shape": "empty",
+            "operand": "expression",
+            "result": 0,
+            "sql": "select count(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ? and \"id\" < ?",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "count",
+            "shape": "empty",
+            "operand": "condition",
+            "result": 0,
+            "sql": "select count(score is not null) as \"aggregate\" from \"users\" where \"id\" > ? and \"id\" < ?",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "count",
+            "shape": "distinct",
+            "operand": "string",
+            "result": 4,
+            "sql": "select count(distinct \"score\") as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "count",
+            "shape": "distinct",
+            "operand": "expression",
+            "result": 5,
+            "sql": "select count(distinct coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "count",
+            "shape": "distinct",
+            "operand": "condition",
+            "result": 2,
+            "sql": "select count(distinct score is not null) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "count",
+            "shape": "grouped",
+            "operand": "string",
+            "result": 1,
+            "sql": "select count(\"score\") as \"aggregate\" from \"users\" where \"id\" > ? group by \"bonus\" order by \"bonus\" asc",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "count",
+            "shape": "grouped",
+            "operand": "expression",
+            "result": 1,
+            "sql": "select count(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ? group by \"bonus\" order by \"bonus\" asc",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "count",
+            "shape": "grouped",
+            "operand": "condition",
+            "result": 1,
+            "sql": "select count(score is not null) as \"aggregate\" from \"users\" where \"id\" > ? group by \"bonus\" order by \"bonus\" asc",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "count",
+            "shape": "having",
+            "operand": "string",
+            "result": 2,
+            "sql": "select count(\"score\") as \"aggregate\" from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? group by \"bonus\" having \"bonus\" > ? order by \"bonus\" asc) as \"temp_table\"",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "count",
+            "shape": "having",
+            "operand": "expression",
+            "result": 2,
+            "sql": "select count(coalesce(score, 0) + 1) as \"aggregate\" from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? group by \"bonus\" having \"bonus\" > ? order by \"bonus\" asc) as \"temp_table\"",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "count",
+            "shape": "having",
+            "operand": "condition",
+            "result": 2,
+            "sql": "select count(score is not null) as \"aggregate\" from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? group by \"bonus\" having \"bonus\" > ? order by \"bonus\" asc) as \"temp_table\"",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "count",
+            "shape": "union",
+            "operand": "string",
+            "result": 4,
+            "sql": "select count(\"score\") as \"aggregate\" from (select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? and \"id\" <= ?) union all select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ?)) as \"temp_table\"",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "count",
+            "shape": "union",
+            "operand": "expression",
+            "result": 5,
+            "sql": "select count(coalesce(score, 0) + 1) as \"aggregate\" from (select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? and \"id\" <= ?) union all select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ?)) as \"temp_table\"",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "count",
+            "shape": "union",
+            "operand": "condition",
+            "result": 5,
+            "sql": "select count(score is not null) as \"aggregate\" from (select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? and \"id\" <= ?) union all select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ?)) as \"temp_table\"",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "count",
+            "shape": "callback",
+            "operand": "string",
+            "result": 3,
+            "sql": "select count(\"score\") as \"aggregate\" from \"users\" where \"id\" > ? and \"score\" >= ?",
+            "bindings": [
+                0,
+                2
+            ],
+            "calls": 1,
+            "pending": 1
+        },
+        {
+            "kind": "model",
+            "function": "count",
+            "shape": "callback",
+            "operand": "expression",
+            "result": 3,
+            "sql": "select count(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ? and \"score\" >= ?",
+            "bindings": [
+                0,
+                2
+            ],
+            "calls": 1,
+            "pending": 1
+        },
+        {
+            "kind": "model",
+            "function": "count",
+            "shape": "callback",
+            "operand": "condition",
+            "result": 3,
+            "sql": "select count(score is not null) as \"aggregate\" from \"users\" where \"id\" > ? and \"score\" >= ?",
+            "bindings": [
+                0,
+                2
+            ],
+            "calls": 1,
+            "pending": 1
+        },
+        {
+            "kind": "model",
+            "function": "sum",
+            "shape": "plain",
+            "operand": "string",
+            "result": 10,
+            "sql": "select sum(\"score\") as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "sum",
+            "shape": "plain",
+            "operand": "expression",
+            "result": 15,
+            "sql": "select sum(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "sum",
+            "shape": "plain",
+            "operand": "condition",
+            "result": 4,
+            "sql": "select sum(score is not null) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "sum",
+            "shape": "empty",
+            "operand": "string",
+            "result": 0,
+            "sql": "select sum(\"score\") as \"aggregate\" from \"users\" where \"id\" > ? and \"id\" < ?",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "sum",
+            "shape": "empty",
+            "operand": "expression",
+            "result": 0,
+            "sql": "select sum(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ? and \"id\" < ?",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "sum",
+            "shape": "empty",
+            "operand": "condition",
+            "result": 0,
+            "sql": "select sum(score is not null) as \"aggregate\" from \"users\" where \"id\" > ? and \"id\" < ?",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "sum",
+            "shape": "distinct",
+            "operand": "string",
+            "result": 10,
+            "sql": "select sum(distinct \"score\") as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "sum",
+            "shape": "distinct",
+            "operand": "expression",
+            "result": 15,
+            "sql": "select sum(distinct coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "sum",
+            "shape": "distinct",
+            "operand": "condition",
+            "result": 1,
+            "sql": "select sum(distinct score is not null) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "sum",
+            "shape": "grouped",
+            "operand": "string",
+            "result": 4,
+            "sql": "select sum(\"score\") as \"aggregate\" from \"users\" where \"id\" > ? group by \"bonus\" order by \"bonus\" asc",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "sum",
+            "shape": "grouped",
+            "operand": "expression",
+            "result": 5,
+            "sql": "select sum(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ? group by \"bonus\" order by \"bonus\" asc",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "sum",
+            "shape": "grouped",
+            "operand": "condition",
+            "result": 1,
+            "sql": "select sum(score is not null) as \"aggregate\" from \"users\" where \"id\" > ? group by \"bonus\" order by \"bonus\" asc",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "sum",
+            "shape": "having",
+            "operand": "string",
+            "result": 4,
+            "sql": "select sum(\"score\") as \"aggregate\" from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? group by \"bonus\" having \"bonus\" > ? order by \"bonus\" asc) as \"temp_table\"",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "sum",
+            "shape": "having",
+            "operand": "expression",
+            "result": 6,
+            "sql": "select sum(coalesce(score, 0) + 1) as \"aggregate\" from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? group by \"bonus\" having \"bonus\" > ? order by \"bonus\" asc) as \"temp_table\"",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "sum",
+            "shape": "having",
+            "operand": "condition",
+            "result": 2,
+            "sql": "select sum(score is not null) as \"aggregate\" from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? group by \"bonus\" having \"bonus\" > ? order by \"bonus\" asc) as \"temp_table\"",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "sum",
+            "shape": "union",
+            "operand": "string",
+            "result": 10,
+            "sql": "select sum(\"score\") as \"aggregate\" from (select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? and \"id\" <= ?) union all select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ?)) as \"temp_table\"",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "sum",
+            "shape": "union",
+            "operand": "expression",
+            "result": 15,
+            "sql": "select sum(coalesce(score, 0) + 1) as \"aggregate\" from (select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? and \"id\" <= ?) union all select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ?)) as \"temp_table\"",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "sum",
+            "shape": "union",
+            "operand": "condition",
+            "result": 4,
+            "sql": "select sum(score is not null) as \"aggregate\" from (select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? and \"id\" <= ?) union all select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ?)) as \"temp_table\"",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "sum",
+            "shape": "callback",
+            "operand": "string",
+            "result": 9,
+            "sql": "select sum(\"score\") as \"aggregate\" from \"users\" where \"id\" > ? and \"score\" >= ?",
+            "bindings": [
+                0,
+                2
+            ],
+            "calls": 1,
+            "pending": 1
+        },
+        {
+            "kind": "model",
+            "function": "sum",
+            "shape": "callback",
+            "operand": "expression",
+            "result": 12,
+            "sql": "select sum(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ? and \"score\" >= ?",
+            "bindings": [
+                0,
+                2
+            ],
+            "calls": 1,
+            "pending": 1
+        },
+        {
+            "kind": "model",
+            "function": "sum",
+            "shape": "callback",
+            "operand": "condition",
+            "result": 3,
+            "sql": "select sum(score is not null) as \"aggregate\" from \"users\" where \"id\" > ? and \"score\" >= ?",
+            "bindings": [
+                0,
+                2
+            ],
+            "calls": 1,
+            "pending": 1
+        },
+        {
+            "kind": "model",
+            "function": "avg",
+            "shape": "plain",
+            "operand": "string",
+            "result": 2.5,
+            "sql": "select avg(\"score\") as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "avg",
+            "shape": "plain",
+            "operand": "expression",
+            "result": 3,
+            "sql": "select avg(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "avg",
+            "shape": "plain",
+            "operand": "condition",
+            "result": 0.8,
+            "sql": "select avg(score is not null) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "avg",
+            "shape": "empty",
+            "operand": "string",
+            "result": null,
+            "sql": "select avg(\"score\") as \"aggregate\" from \"users\" where \"id\" > ? and \"id\" < ?",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "avg",
+            "shape": "empty",
+            "operand": "expression",
+            "result": null,
+            "sql": "select avg(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ? and \"id\" < ?",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "avg",
+            "shape": "empty",
+            "operand": "condition",
+            "result": null,
+            "sql": "select avg(score is not null) as \"aggregate\" from \"users\" where \"id\" > ? and \"id\" < ?",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "avg",
+            "shape": "distinct",
+            "operand": "string",
+            "result": 2.5,
+            "sql": "select avg(distinct \"score\") as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "avg",
+            "shape": "distinct",
+            "operand": "expression",
+            "result": 3,
+            "sql": "select avg(distinct coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "avg",
+            "shape": "distinct",
+            "operand": "condition",
+            "result": 0.5,
+            "sql": "select avg(distinct score is not null) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "avg",
+            "shape": "grouped",
+            "operand": "string",
+            "result": 4,
+            "sql": "select avg(\"score\") as \"aggregate\" from \"users\" where \"id\" > ? group by \"bonus\" order by \"bonus\" asc",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "avg",
+            "shape": "grouped",
+            "operand": "expression",
+            "result": 5,
+            "sql": "select avg(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ? group by \"bonus\" order by \"bonus\" asc",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "avg",
+            "shape": "grouped",
+            "operand": "condition",
+            "result": 1,
+            "sql": "select avg(score is not null) as \"aggregate\" from \"users\" where \"id\" > ? group by \"bonus\" order by \"bonus\" asc",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "avg",
+            "shape": "having",
+            "operand": "string",
+            "result": 2,
+            "sql": "select avg(\"score\") as \"aggregate\" from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? group by \"bonus\" having \"bonus\" > ? order by \"bonus\" asc) as \"temp_table\"",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "avg",
+            "shape": "having",
+            "operand": "expression",
+            "result": 3,
+            "sql": "select avg(coalesce(score, 0) + 1) as \"aggregate\" from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? group by \"bonus\" having \"bonus\" > ? order by \"bonus\" asc) as \"temp_table\"",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "avg",
+            "shape": "having",
+            "operand": "condition",
+            "result": 1,
+            "sql": "select avg(score is not null) as \"aggregate\" from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? group by \"bonus\" having \"bonus\" > ? order by \"bonus\" asc) as \"temp_table\"",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "avg",
+            "shape": "union",
+            "operand": "string",
+            "result": 2.5,
+            "sql": "select avg(\"score\") as \"aggregate\" from (select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? and \"id\" <= ?) union all select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ?)) as \"temp_table\"",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "avg",
+            "shape": "union",
+            "operand": "expression",
+            "result": 3,
+            "sql": "select avg(coalesce(score, 0) + 1) as \"aggregate\" from (select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? and \"id\" <= ?) union all select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ?)) as \"temp_table\"",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "avg",
+            "shape": "union",
+            "operand": "condition",
+            "result": 0.8,
+            "sql": "select avg(score is not null) as \"aggregate\" from (select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? and \"id\" <= ?) union all select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ?)) as \"temp_table\"",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "avg",
+            "shape": "callback",
+            "operand": "string",
+            "result": 3,
+            "sql": "select avg(\"score\") as \"aggregate\" from \"users\" where \"id\" > ? and \"score\" >= ?",
+            "bindings": [
+                0,
+                2
+            ],
+            "calls": 1,
+            "pending": 1
+        },
+        {
+            "kind": "model",
+            "function": "avg",
+            "shape": "callback",
+            "operand": "expression",
+            "result": 4,
+            "sql": "select avg(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ? and \"score\" >= ?",
+            "bindings": [
+                0,
+                2
+            ],
+            "calls": 1,
+            "pending": 1
+        },
+        {
+            "kind": "model",
+            "function": "avg",
+            "shape": "callback",
+            "operand": "condition",
+            "result": 1,
+            "sql": "select avg(score is not null) as \"aggregate\" from \"users\" where \"id\" > ? and \"score\" >= ?",
+            "bindings": [
+                0,
+                2
+            ],
+            "calls": 1,
+            "pending": 1
+        },
+        {
+            "kind": "model",
+            "function": "average",
+            "shape": "plain",
+            "operand": "string",
+            "result": 2.5,
+            "sql": "select avg(\"score\") as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "average",
+            "shape": "plain",
+            "operand": "expression",
+            "result": 3,
+            "sql": "select avg(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "average",
+            "shape": "plain",
+            "operand": "condition",
+            "result": 0.8,
+            "sql": "select avg(score is not null) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "average",
+            "shape": "empty",
+            "operand": "string",
+            "result": null,
+            "sql": "select avg(\"score\") as \"aggregate\" from \"users\" where \"id\" > ? and \"id\" < ?",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "average",
+            "shape": "empty",
+            "operand": "expression",
+            "result": null,
+            "sql": "select avg(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ? and \"id\" < ?",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "average",
+            "shape": "empty",
+            "operand": "condition",
+            "result": null,
+            "sql": "select avg(score is not null) as \"aggregate\" from \"users\" where \"id\" > ? and \"id\" < ?",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "average",
+            "shape": "distinct",
+            "operand": "string",
+            "result": 2.5,
+            "sql": "select avg(distinct \"score\") as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "average",
+            "shape": "distinct",
+            "operand": "expression",
+            "result": 3,
+            "sql": "select avg(distinct coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "average",
+            "shape": "distinct",
+            "operand": "condition",
+            "result": 0.5,
+            "sql": "select avg(distinct score is not null) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "average",
+            "shape": "grouped",
+            "operand": "string",
+            "result": 4,
+            "sql": "select avg(\"score\") as \"aggregate\" from \"users\" where \"id\" > ? group by \"bonus\" order by \"bonus\" asc",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "average",
+            "shape": "grouped",
+            "operand": "expression",
+            "result": 5,
+            "sql": "select avg(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ? group by \"bonus\" order by \"bonus\" asc",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "average",
+            "shape": "grouped",
+            "operand": "condition",
+            "result": 1,
+            "sql": "select avg(score is not null) as \"aggregate\" from \"users\" where \"id\" > ? group by \"bonus\" order by \"bonus\" asc",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "average",
+            "shape": "having",
+            "operand": "string",
+            "result": 2,
+            "sql": "select avg(\"score\") as \"aggregate\" from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? group by \"bonus\" having \"bonus\" > ? order by \"bonus\" asc) as \"temp_table\"",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "average",
+            "shape": "having",
+            "operand": "expression",
+            "result": 3,
+            "sql": "select avg(coalesce(score, 0) + 1) as \"aggregate\" from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? group by \"bonus\" having \"bonus\" > ? order by \"bonus\" asc) as \"temp_table\"",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "average",
+            "shape": "having",
+            "operand": "condition",
+            "result": 1,
+            "sql": "select avg(score is not null) as \"aggregate\" from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? group by \"bonus\" having \"bonus\" > ? order by \"bonus\" asc) as \"temp_table\"",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "average",
+            "shape": "union",
+            "operand": "string",
+            "result": 2.5,
+            "sql": "select avg(\"score\") as \"aggregate\" from (select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? and \"id\" <= ?) union all select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ?)) as \"temp_table\"",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "average",
+            "shape": "union",
+            "operand": "expression",
+            "result": 3,
+            "sql": "select avg(coalesce(score, 0) + 1) as \"aggregate\" from (select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? and \"id\" <= ?) union all select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ?)) as \"temp_table\"",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "average",
+            "shape": "union",
+            "operand": "condition",
+            "result": 0.8,
+            "sql": "select avg(score is not null) as \"aggregate\" from (select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? and \"id\" <= ?) union all select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ?)) as \"temp_table\"",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "average",
+            "shape": "callback",
+            "operand": "string",
+            "result": 3,
+            "sql": "select avg(\"score\") as \"aggregate\" from \"users\" where \"id\" > ? and \"score\" >= ?",
+            "bindings": [
+                0,
+                2
+            ],
+            "calls": 1,
+            "pending": 1
+        },
+        {
+            "kind": "model",
+            "function": "average",
+            "shape": "callback",
+            "operand": "expression",
+            "result": 4,
+            "sql": "select avg(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ? and \"score\" >= ?",
+            "bindings": [
+                0,
+                2
+            ],
+            "calls": 1,
+            "pending": 1
+        },
+        {
+            "kind": "model",
+            "function": "average",
+            "shape": "callback",
+            "operand": "condition",
+            "result": 1,
+            "sql": "select avg(score is not null) as \"aggregate\" from \"users\" where \"id\" > ? and \"score\" >= ?",
+            "bindings": [
+                0,
+                2
+            ],
+            "calls": 1,
+            "pending": 1
+        },
+        {
+            "kind": "model",
+            "function": "min",
+            "shape": "plain",
+            "operand": "string",
+            "result": 1,
+            "sql": "select min(\"score\") as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "min",
+            "shape": "plain",
+            "operand": "expression",
+            "result": 1,
+            "sql": "select min(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "min",
+            "shape": "plain",
+            "operand": "condition",
+            "result": 0,
+            "sql": "select min(score is not null) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "min",
+            "shape": "empty",
+            "operand": "string",
+            "result": null,
+            "sql": "select min(\"score\") as \"aggregate\" from \"users\" where \"id\" > ? and \"id\" < ?",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "min",
+            "shape": "empty",
+            "operand": "expression",
+            "result": null,
+            "sql": "select min(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ? and \"id\" < ?",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "min",
+            "shape": "empty",
+            "operand": "condition",
+            "result": null,
+            "sql": "select min(score is not null) as \"aggregate\" from \"users\" where \"id\" > ? and \"id\" < ?",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "min",
+            "shape": "distinct",
+            "operand": "string",
+            "result": 1,
+            "sql": "select min(distinct \"score\") as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "min",
+            "shape": "distinct",
+            "operand": "expression",
+            "result": 1,
+            "sql": "select min(distinct coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "min",
+            "shape": "distinct",
+            "operand": "condition",
+            "result": 0,
+            "sql": "select min(distinct score is not null) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "min",
+            "shape": "grouped",
+            "operand": "string",
+            "result": 4,
+            "sql": "select min(\"score\") as \"aggregate\" from \"users\" where \"id\" > ? group by \"bonus\" order by \"bonus\" asc",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "min",
+            "shape": "grouped",
+            "operand": "expression",
+            "result": 5,
+            "sql": "select min(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ? group by \"bonus\" order by \"bonus\" asc",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "min",
+            "shape": "grouped",
+            "operand": "condition",
+            "result": 1,
+            "sql": "select min(score is not null) as \"aggregate\" from \"users\" where \"id\" > ? group by \"bonus\" order by \"bonus\" asc",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "min",
+            "shape": "having",
+            "operand": "string",
+            "result": 1,
+            "sql": "select min(\"score\") as \"aggregate\" from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? group by \"bonus\" having \"bonus\" > ? order by \"bonus\" asc) as \"temp_table\"",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "min",
+            "shape": "having",
+            "operand": "expression",
+            "result": 2,
+            "sql": "select min(coalesce(score, 0) + 1) as \"aggregate\" from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? group by \"bonus\" having \"bonus\" > ? order by \"bonus\" asc) as \"temp_table\"",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "min",
+            "shape": "having",
+            "operand": "condition",
+            "result": 1,
+            "sql": "select min(score is not null) as \"aggregate\" from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? group by \"bonus\" having \"bonus\" > ? order by \"bonus\" asc) as \"temp_table\"",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "min",
+            "shape": "union",
+            "operand": "string",
+            "result": 1,
+            "sql": "select min(\"score\") as \"aggregate\" from (select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? and \"id\" <= ?) union all select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ?)) as \"temp_table\"",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "min",
+            "shape": "union",
+            "operand": "expression",
+            "result": 1,
+            "sql": "select min(coalesce(score, 0) + 1) as \"aggregate\" from (select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? and \"id\" <= ?) union all select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ?)) as \"temp_table\"",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "min",
+            "shape": "union",
+            "operand": "condition",
+            "result": 0,
+            "sql": "select min(score is not null) as \"aggregate\" from (select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? and \"id\" <= ?) union all select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ?)) as \"temp_table\"",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "min",
+            "shape": "callback",
+            "operand": "string",
+            "result": 2,
+            "sql": "select min(\"score\") as \"aggregate\" from \"users\" where \"id\" > ? and \"score\" >= ?",
+            "bindings": [
+                0,
+                2
+            ],
+            "calls": 1,
+            "pending": 1
+        },
+        {
+            "kind": "model",
+            "function": "min",
+            "shape": "callback",
+            "operand": "expression",
+            "result": 3,
+            "sql": "select min(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ? and \"score\" >= ?",
+            "bindings": [
+                0,
+                2
+            ],
+            "calls": 1,
+            "pending": 1
+        },
+        {
+            "kind": "model",
+            "function": "min",
+            "shape": "callback",
+            "operand": "condition",
+            "result": 1,
+            "sql": "select min(score is not null) as \"aggregate\" from \"users\" where \"id\" > ? and \"score\" >= ?",
+            "bindings": [
+                0,
+                2
+            ],
+            "calls": 1,
+            "pending": 1
+        },
+        {
+            "kind": "model",
+            "function": "max",
+            "shape": "plain",
+            "operand": "string",
+            "result": 4,
+            "sql": "select max(\"score\") as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "max",
+            "shape": "plain",
+            "operand": "expression",
+            "result": 5,
+            "sql": "select max(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "max",
+            "shape": "plain",
+            "operand": "condition",
+            "result": 1,
+            "sql": "select max(score is not null) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "max",
+            "shape": "empty",
+            "operand": "string",
+            "result": null,
+            "sql": "select max(\"score\") as \"aggregate\" from \"users\" where \"id\" > ? and \"id\" < ?",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "max",
+            "shape": "empty",
+            "operand": "expression",
+            "result": null,
+            "sql": "select max(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ? and \"id\" < ?",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "max",
+            "shape": "empty",
+            "operand": "condition",
+            "result": null,
+            "sql": "select max(score is not null) as \"aggregate\" from \"users\" where \"id\" > ? and \"id\" < ?",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "max",
+            "shape": "distinct",
+            "operand": "string",
+            "result": 4,
+            "sql": "select max(distinct \"score\") as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "max",
+            "shape": "distinct",
+            "operand": "expression",
+            "result": 5,
+            "sql": "select max(distinct coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "max",
+            "shape": "distinct",
+            "operand": "condition",
+            "result": 1,
+            "sql": "select max(distinct score is not null) as \"aggregate\" from \"users\" where \"id\" > ?",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "max",
+            "shape": "grouped",
+            "operand": "string",
+            "result": 4,
+            "sql": "select max(\"score\") as \"aggregate\" from \"users\" where \"id\" > ? group by \"bonus\" order by \"bonus\" asc",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "max",
+            "shape": "grouped",
+            "operand": "expression",
+            "result": 5,
+            "sql": "select max(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ? group by \"bonus\" order by \"bonus\" asc",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "max",
+            "shape": "grouped",
+            "operand": "condition",
+            "result": 1,
+            "sql": "select max(score is not null) as \"aggregate\" from \"users\" where \"id\" > ? group by \"bonus\" order by \"bonus\" asc",
+            "bindings": [
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "max",
+            "shape": "having",
+            "operand": "string",
+            "result": 3,
+            "sql": "select max(\"score\") as \"aggregate\" from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? group by \"bonus\" having \"bonus\" > ? order by \"bonus\" asc) as \"temp_table\"",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "max",
+            "shape": "having",
+            "operand": "expression",
+            "result": 4,
+            "sql": "select max(coalesce(score, 0) + 1) as \"aggregate\" from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? group by \"bonus\" having \"bonus\" > ? order by \"bonus\" asc) as \"temp_table\"",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "max",
+            "shape": "having",
+            "operand": "condition",
+            "result": 1,
+            "sql": "select max(score is not null) as \"aggregate\" from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? group by \"bonus\" having \"bonus\" > ? order by \"bonus\" asc) as \"temp_table\"",
+            "bindings": [
+                0,
+                0
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "max",
+            "shape": "union",
+            "operand": "string",
+            "result": 4,
+            "sql": "select max(\"score\") as \"aggregate\" from (select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? and \"id\" <= ?) union all select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ?)) as \"temp_table\"",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "max",
+            "shape": "union",
+            "operand": "expression",
+            "result": 5,
+            "sql": "select max(coalesce(score, 0) + 1) as \"aggregate\" from (select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? and \"id\" <= ?) union all select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ?)) as \"temp_table\"",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "max",
+            "shape": "union",
+            "operand": "condition",
+            "result": 1,
+            "sql": "select max(score is not null) as \"aggregate\" from (select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ? and \"id\" <= ?) union all select * from (select \"id\", \"score\", \"bonus\" from \"users\" where \"id\" > ?)) as \"temp_table\"",
+            "bindings": [
+                0,
+                2,
+                2
+            ],
+            "calls": 0,
+            "pending": 0
+        },
+        {
+            "kind": "model",
+            "function": "max",
+            "shape": "callback",
+            "operand": "string",
+            "result": 4,
+            "sql": "select max(\"score\") as \"aggregate\" from \"users\" where \"id\" > ? and \"score\" >= ?",
+            "bindings": [
+                0,
+                2
+            ],
+            "calls": 1,
+            "pending": 1
+        },
+        {
+            "kind": "model",
+            "function": "max",
+            "shape": "callback",
+            "operand": "expression",
+            "result": 5,
+            "sql": "select max(coalesce(score, 0) + 1) as \"aggregate\" from \"users\" where \"id\" > ? and \"score\" >= ?",
+            "bindings": [
+                0,
+                2
+            ],
+            "calls": 1,
+            "pending": 1
+        },
+        {
+            "kind": "model",
+            "function": "max",
+            "shape": "callback",
+            "operand": "condition",
+            "result": 1,
+            "sql": "select max(score is not null) as \"aggregate\" from \"users\" where \"id\" > ? and \"score\" >= ?",
+            "bindings": [
+                0,
+                2
+            ],
+            "calls": 1,
+            "pending": 1
+        }
+    ]
+}
