@@ -108,6 +108,7 @@ try {
         ./tools/fixtures.ps1 -Suite expression-patterns -Php $Php -Check
         ./tools/fixtures.ps1 -Suite expression-calendar -Php $Php -Check
         ./tools/fixtures.ps1 -Suite join-expressions -Php $Php -Check
+        ./tools/fixtures.ps1 -Suite join-subquery-membership -Php $Php -Check
         ./tools/fixtures.ps1 -Suite simple-paginator -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-process-helper -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-debug-formatter -Php $Php -Check

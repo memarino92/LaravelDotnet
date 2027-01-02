@@ -648,6 +648,11 @@ public sealed partial class SqliteQueryBuilder
     private string ImportSubquery(SqliteQueryBuilder query, string sql, Func<object?, string>? bind = null)
     {
         bind ??= Bind;
+        return ImportQueryBindings(query, sql, bind);
+    }
+
+    internal static string ImportQueryBindings(SqliteQueryBuilder query, string sql, Func<object?, string> bind)
+    {
         var values = query.AllBindingValues().ToDictionary(pair => pair.Name, pair => pair.Value, StringComparer.Ordinal);
         var imported = new Dictionary<string, string>(StringComparer.Ordinal);
         // Quoted tokens and comments are consumed before recognizing named SQL parameters.

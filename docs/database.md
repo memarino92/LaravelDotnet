@@ -935,3 +935,9 @@ The `expression-calendar` fixture expands the pinned SQLite calendar tests into 
 `SqliteJoinClause.On`/`OrOn` accept mixed string and expression operands. Join `Where`/`OrWhere`, null checks and list membership accept `ISqlExpression` columns; boolean conditions can be supplied directly. String-column comparisons and membership also inline expression values correctly instead of binding expression objects. Nested joins retain independent parameter scopes.
 
 Join expressions are captured during configuration and share the main builder's comparison/membership validation. The `join-expressions` fixture expands pinned nested join, null and membership tests into 176 raw/model scenarios comparing native rendered SQL, bindings and joined rows for inner/left joins, mixed operands, expression values, conjunctions and nested groups.
+
+### Join membership subqueries
+
+Join `WhereIn`/`WhereNotIn` and their `Or` variants accept raw builders, tableless query callbacks and scoped `ModelQuery<T>` sources with string or expression columns. Query SQL and bindings are imported when the join is configured. Model sources use independent scoped base snapshots; raw source before-query callbacks run during compilation. Source SQL changes afterward do not alter the join.
+
+The shared importer assigns join-local parameter names while preserving quoted tokens and comments, including nested/derived source bindings. The `join-subquery-membership` fixture expands pinned join membership tests into 160 native raw/model cases across inner/left joins, negation, conjunctions, nullable source values, expression columns, model scopes and derived sources. SQL comparison normalizes the existing .NET scope parentheses and unqualified soft-delete column in unjoined model subqueries; bindings and joined rows are compared directly.
