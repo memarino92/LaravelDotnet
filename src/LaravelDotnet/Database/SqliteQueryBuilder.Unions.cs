@@ -63,9 +63,9 @@ public sealed partial class SqliteQueryBuilder
                 yield return (UnionParameterName(index, binding.Name), binding.Value);
     }
 
-    private object? UnionAggregate(DbConnection connection, string function, string column, DbTransaction? transaction)
+    private object? UnionAggregate(DbConnection connection, string function, object column, DbTransaction? transaction)
     {
-        var argument = (distinct && column != "*" ? "distinct " : "") + Wrap(column);
+        var argument = (distinct && column is not "*" ? "distinct " : "") + WrapAggregateOperand(column);
         var sql = $"select {function}({argument}) as \"aggregate\" from ({ToSql()}) as \"temp_table\"";
         using var command = CreateCommand(connection, transaction, sql);
         var result = command.ExecuteScalar();

@@ -1428,7 +1428,7 @@ public sealed partial class SqliteQueryBuilder
         return Convert.ToInt64(command.ExecuteScalar());
     }
 
-    private object? Aggregate(DbConnection connection, string function, string column, DbTransaction? transaction)
+    private object? Aggregate(DbConnection connection, string function, object column, DbTransaction? transaction)
     {
         if (applyingBeforeQueryCallbacks) ApplyBeforeQueryCallbacks();
         if (beforeQueryCallbacks.Count > 0)
@@ -1437,8 +1437,8 @@ public sealed partial class SqliteQueryBuilder
             return snapshot.Aggregate(connection, function, column, transaction);
         }
         if (HasUnions) return UnionAggregate(connection, function, column, transaction);
-        var argument = Wrap(column);
-        if (distinct && column != "*") argument = "distinct " + argument;
+        var argument = WrapAggregateOperand(column);
+        if (distinct && column is not "*") argument = "distinct " + argument;
         var projection = $"{function}({argument}) as \"aggregate\"";
         var sql = havings.Count == 0
             ? CompileSelect(projection, includeOrdering: groups.Count > 0)

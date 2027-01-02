@@ -905,3 +905,9 @@ Values may also contain trusted expression contracts. Both lists are enumerated 
 Expression columns and list expression values are captured at configuration. Invalid column expressions are rejected before source callbacks run; invalid list expressions are rejected before importing bindings. Boolean expression contracts are ordinary SQL operands here. Empty lists preserve Laravel's constant true/false predicates.
 
 The `expression-membership` fixture expands pinned ordinary, raw, empty, integer and subquery membership tests into 144 native raw/model scenarios, comparing rendered SQL and selected IDs across conjunctions, negation, expressions, nulls and source forms.
+
+### Direct model aggregates and expression operands
+
+Model queries expose `Count(column)`, `Sum`, `Average`/`Avg`, `Min` and `Max` with string or `ISqlExpression` operands. Raw builders gain matching expression overloads and the `Avg` alias. Model scopes and transactions apply. Counts return `long`, sums return the provider value or zero, averages return nullable `double`, and min/max return nullable provider values.
+
+Aggregate execution preserves query projections and applies pending before-query callbacks to independent clones. Expression operands also work with distinct queries, grouped HAVING and unions. The `direct-aggregates` fixture expands pinned aggregate, reset, HAVING and union tests into 252 native raw/model cases, comparing executed SQL, bindings, numeric/null results and callback lifecycle. Additional tests verify model scopes and projection preservation.
