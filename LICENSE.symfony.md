@@ -8,7 +8,7 @@ Includes query normalization, the default redirect response template and header 
 Symfony HttpFoundation v8.2.3, commit 05abdb74eecea2528f001bcd8fb710f6de8483b5.
 
 Includes command input definitions/binding, command-line tokenization, help/list descriptors, shell completion scripts, choice validation, ANSI colors and formatter style conventions from
-Symfony Console v8.2.3, commit e118ac57813062a47ec6aa20e9a11c08f0aa850c. Also includes console helper measurement, slicing, decoration removal, duration and memory formatting conventions, progress rendering, taskbar sequences, section output, table cells, style configuration, layout, span placement, width calculations and incremental table rendering.
+Symfony Console v8.2.3, commit e118ac57813062a47ec6aa20e9a11c08f0aa850c. Also includes console helper measurement, slicing, decoration removal, duration and memory formatting conventions, progress rendering, taskbar sequences, section output, table cells, style configuration, layout, span placement, width calculations, incremental table rendering, independent console output channels and in-memory buffering.
 
 Includes Unicode ASCII conversion, terminal-column wrapping and Unicode 18 width tables and conventions from Symfony String v8.2.3,
 commit 693fc199ccb4549df25d488665e397a68913b5ce.

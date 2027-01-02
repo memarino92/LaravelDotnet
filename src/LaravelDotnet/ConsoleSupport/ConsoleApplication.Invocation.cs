@@ -45,6 +45,7 @@ public sealed partial class ConsoleApplication
     public string Output()
     {
         ObjectDisposedException.ThrowIf(disposed, this);
+        if (lastOutput is IConsoleOutputBuffer capture) return capture.Fetch();
         if (lastOutput is not StringWriter buffer) return "";
         var value = buffer.ToString(); var builder = buffer.GetStringBuilder(); builder.Clear(); builder.Capacity = 0; return value;
     }

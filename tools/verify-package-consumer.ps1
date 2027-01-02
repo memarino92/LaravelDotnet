@@ -196,6 +196,18 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         renderedTable.Render(); renderedTable.AppendRow(new[] { "two" });
         if (!tableSection.Content.Contains("two") || !tableRenderBuffer.ToString().Contains("\u001b[")) throw new Exception("Packaged section table appends changed.");
     }
+    using (var channelOut = new StringWriter { NewLine = "\n" })
+    using (var channelError = new StringWriter { NewLine = "\n" })
+    using (var channels = new BufferedConsoleOutput(channelOut, channelError, decorated: false))
+    {
+        if (ReferenceEquals(channels.Formatter, channels.ErrorOutput.Formatter)) throw new Exception("Packaged error formatter was not cloned.");
+        channels.WriteLine("<info>stdout</info>"); channels.ErrorOutput.WriteLine("stderr"); channels.Section().WriteLine("section");
+        if (channels.Fetch() != "stdout\n" || channels.Fetch() != "" || channelOut.ToString() != "stdout\nsection\n" || channelError.ToString() != "stderr\n") throw new Exception("Packaged buffered console channels changed.");
+        var channelFormatter = new ConsoleFormatter(); channels.Formatter = channelFormatter;
+        if (!ReferenceEquals(channelFormatter, channels.ErrorOutput.Formatter)) throw new Exception("Packaged channel formatter setter lost identity.");
+        using var memoryOutput = new BufferedOutput(); memoryOutput.NewLine = "\n"; memoryOutput.WriteLine("<info>memory</info>");
+        if (memoryOutput.Fetch() != "memory\n" || memoryOutput.Fetch() != "") throw new Exception("Packaged memory output fetch changed.");
+    }
     var tableModelCellStyle = new ConsoleTableCellStyle(foreground: "red", alignment: ConsoleTableAlignment.Center, cellFormat: "[%s]");
     var tableModelCell = new ConsoleTableCell(12.5, rowSpan: 2, columnSpan: 3, style: tableModelCellStyle);
     if (tableModelCell.ToString() != "12.5" || tableModelCell.RowSpan != 2 || tableModelCell.ColumnSpan != 3 || !ReferenceEquals(tableModelCell.Style, tableModelCellStyle) || tableModelCellStyle.Padding != ConsoleTablePadding.Both) throw new Exception("Packaged table cell value, spans or alignment changed.");
@@ -276,6 +288,10 @@ static async Task VerifyPackagedConsoleApplicationAsync()
     application.Invocation = "packaged-app"; application.Shell = ""; application.Resolve<PackagedApplicationCommand>(); application.Resolve<PackagedNamedCaller>();
     if (!ReferenceEquals(application.Get("package:echo"), application.Get("pkg:echo"))) throw new Exception("Packaged aliases resolved different commands.");
     if (await application.CallAsync("pkg:echo \"hello world\"") != 9 || application.Output() != "hello world" + Environment.NewLine || application.Output() != "") throw new Exception("Packaged application lost tokenization, status or destructive output fetch.");
+    using (var suppliedCapture = new BufferedOutput())
+    {
+        if (await application.CallAsync("pkg:echo supplied", output: suppliedCapture) != 9 || application.Output() != "supplied" + Environment.NewLine || application.Output() != "") throw new Exception("Packaged application did not fetch a supplied output buffer.");
+    }
     if (await application.CallAsync<PackagedApplicationCommand>(new Dictionary<string, object?> { ["word"] = "typed" }) != 9 || application.Output() != "typed" + Environment.NewLine) throw new Exception("Packaged typed application call failed.");
     if (await application.CallAsync("package:call") != 9 || application.Output() != "nested" + Environment.NewLine) throw new Exception("Packaged nested named call failed.");
     if (await application.CallAsync("pkg:echo --version") != 0 || application.Output() != "Laravel Framework 1.0.0" + Environment.NewLine) throw new Exception("Packaged application version dispatch failed.");

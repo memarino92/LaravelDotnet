@@ -19,18 +19,18 @@ public class OutputStyle : TextWriter
 
     public OutputStyle(TextWriter output) => this.output = output ?? throw new ArgumentNullException(nameof(output));
     public TextWriter GetOutput() => output;
-    public ConsoleFormatter Formatter
+    public virtual ConsoleFormatter Formatter
     {
         get => output is OutputStyle style ? style.Formatter : formatter;
         set { ArgumentNullException.ThrowIfNull(value); if (output is OutputStyle style) style.Formatter = value; else formatter = value; }
     }
-    public bool Decorated { get => !ReferenceEquals(output, TextWriter.Null) && Formatter.Decorated; set { if (!ReferenceEquals(output, TextWriter.Null)) Formatter.Decorated = value; } }
+    public virtual bool Decorated { get => !ReferenceEquals(output, TextWriter.Null) && Formatter.Decorated; set { if (!ReferenceEquals(output, TextWriter.Null)) Formatter.Decorated = value; } }
     public TextWriter AsRawWriter() => new RawWriter(this);
     internal static TextWriter Raw(TextWriter writer) => writer is OutputStyle style ? style.AsRawWriter() : writer;
     public override Encoding Encoding => output.Encoding;
     [System.Diagnostics.CodeAnalysis.AllowNull]
     public override string NewLine { get => output.NewLine; set => output.NewLine = value; }
-    public ConsoleVerbosity Verbosity
+    public virtual ConsoleVerbosity Verbosity
     {
         get => ReferenceEquals(output, TextWriter.Null) ? ConsoleVerbosity.Silent : output is OutputStyle style ? style.Verbosity : verbosity;
         set { if (ReferenceEquals(output, TextWriter.Null)) return; if (output is OutputStyle style) style.Verbosity = value; else verbosity = value; }
@@ -115,9 +115,7 @@ public class OutputStyle : TextWriter
         if (!newline || (int)Verbosity >= (int)options) Track(Trailing(message) + (newline ? 1 : 0));
         if (output is OutputStyle style) return style.WriteWithOptionsAsync(buffer, newline, options, cancellationToken);
         if (!Visible(options)) return Task.CompletedTask;
-        var formatted = Format(message, options).AsMemory();
-        if(output is IConsoleOutputSink sink) return sink.WriteOutputAsync(formatted, newline, cancellationToken);
-        return newline ? output.WriteLineAsync(formatted, cancellationToken) : output.WriteAsync(formatted, cancellationToken);
+        return WriteFormattedAsync(Format(message, options).AsMemory(), newline, cancellationToken);
     }
     public override Task WriteLineAsync() => WriteLineAsync(ReadOnlyMemory<char>.Empty);
     public override Task WriteLineAsync(string? value) => WriteLineAsync((value ?? "").AsMemory());
@@ -135,10 +133,19 @@ public class OutputStyle : TextWriter
         }
         else if (Visible(options))
         {
-            var formatted = Format(message, options);
-            if(output is IConsoleOutputSink sink) sink.WriteOutput(formatted, newline);
-            else { output.Write(formatted); if (newline) output.Write(NewLine); }
+            WriteFormatted(Format(message, options), newline);
         }
+    }
+    /// <summary>Writes visible, formatted output to the non-owning sink.</summary>
+    protected virtual void WriteFormatted(string message, bool newline)
+    {
+        if(output is IConsoleOutputSink sink) sink.WriteOutput(message, newline);
+        else { output.Write(message); if(newline) output.Write(NewLine); }
+    }
+    protected virtual Task WriteFormattedAsync(ReadOnlyMemory<char> message, bool newline, CancellationToken cancellationToken)
+    {
+        if(output is IConsoleOutputSink sink) return sink.WriteOutputAsync(message, newline, cancellationToken);
+        return newline ? output.WriteLineAsync(message, cancellationToken) : output.WriteAsync(message, cancellationToken);
     }
     private bool Visible(ConsoleOutputOptions options)
     {
