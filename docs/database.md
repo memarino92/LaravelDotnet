@@ -629,3 +629,20 @@ Model.Query<User>(connection).Where("id", 1).Update(new Dictionary<string, objec
     ["options->obsolete"] = null,
 });
 ```
+
+
+### Scalar subquery comparisons
+
+`Where(source, comparison, value)` and `OrWhere` accept a raw query builder, a trusted `SqlExpression`, or an `Action<SqliteQueryBuilder>` configuring a tableless scalar source on the left. A query builder or model query can also be the value on the right of a column comparison. Model query overloads accept model sources on either side and apply source read preparation and scopes through `ToBase`.
+
+```csharp
+var title = new SqliteQueryBuilder("posts").Select("title").Where("id", 1);
+var sameTitle = new SqliteQueryBuilder("posts").Where("title", title).Get(connection);
+var scalar = new SqliteQueryBuilder().SelectRaw("?", "Foo Post");
+var matches = new SqliteQueryBuilder("posts").Where(scalar, "=", "Foo Post").Get(connection);
+var byCallback = Model.Query<Post>(connection).WhereSubquery("id", q => q.SelectRaw("?", 1)).Get();
+```
+
+Use `WhereSubquery`/`OrWhereSubquery` for a callback on the right of a column comparison. These explicit names preserve the existing `Where("column", null)` overload. Sources are captured as independent SQL/binding snapshots when the predicate is configured; later source mutations do not change the outer query. Tableless builders support scalar `SelectRaw`, execution, cloning and nested predicates. `Select()` resets the projection to `*`; an explicit empty array retains its existing behavior. SQLite determines scalar semantics for empty or multirow sources.
+
+The `scalar-subqueries` fixture expands pinned Laravel integration cases `testWhereValueSubQuery`, `testWhereValueSubQueryBuilder` and `testSelect` into raw/model, callback/expression/builder, comparison and conjunction scenarios. The exporter runs these translated cases against the pinned native framework and checks SQL, positional bindings and selected IDs.

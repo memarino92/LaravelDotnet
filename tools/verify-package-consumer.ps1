@@ -271,6 +271,10 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         var packagedJsonAfter = new LaravelDotnet.Database.SqliteQueryBuilder("items").Select("options->languages[0] as language").Where("id", 1).First(packagedSimpleDb);
         new LaravelDotnet.Database.SqliteQueryBuilder("items").Where("id", 1).Update(packagedSimpleDb, new Dictionary<string, object?> { ["options->enabled"] = null });
         if (packagedJsonUpdated != 1 || !Equals(packagedJsonAfter!["language"], "de") || new LaravelDotnet.Database.SqliteQueryBuilder("items").WhereJsonContainsKey("options->enabled").Count(packagedSimpleDb) != 0) throw new Exception("Packaged JSON updates lost grouped patches, array replacement or null removal.");
+        var packagedScalar = new LaravelDotnet.Database.SqliteQueryBuilder().SelectRaw("?", 1);
+        var packagedScalarRows = new LaravelDotnet.Database.SqliteQueryBuilder("items").Where("id", packagedScalar).Get(packagedSimpleDb);
+        var packagedScalarModels = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb).WhereSubquery("id", q => q.SelectRaw("?", 1)).Get();
+        if (packagedScalarRows.Count != 1 || packagedScalarModels.Count != 1) throw new Exception("Packaged scalar subquery comparisons lost tableless sources or bindings.");
     }
     var packagedCursorPage = new LaravelDotnet.Pagination.CursorPaginator<int>(new[] { 1, 2, 3 }, 2, id => new Dictionary<string, object?> { ["id"] = id }, null, new Dictionary<string, object?> { ["path"] = "/items/", ["cursorName"] = "after" });
     if (packagedCursorPage.NextPageUrl != "/items?after=" + packagedCursorPage.NextCursor!.Encode() || packagedCursorPage.ToDictionary()["prev_cursor"] is not null) throw new Exception("Packaged cursor paginator lost URL metadata.");

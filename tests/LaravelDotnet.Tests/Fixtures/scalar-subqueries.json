@@ -1,0 +1,2838 @@
+{
+    "cases": [
+        {
+            "kind": "raw",
+            "shape": "callback",
+            "operator": "=",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) = ?",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "callback",
+            "operator": "=",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) = ?",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "callback",
+            "operator": "=",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) = ?",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "callback",
+            "operator": "=",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) = ?",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "callback",
+            "operator": "!=",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) != ?",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "callback",
+            "operator": "!=",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) != ?",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "callback",
+            "operator": "!=",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) != ?",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "callback",
+            "operator": "!=",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) != ?",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "callback",
+            "operator": "<",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) < ?",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "callback",
+            "operator": "<",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) < ?",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "callback",
+            "operator": "<",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) < ?",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "callback",
+            "operator": "<",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) < ?",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "callback",
+            "operator": ">=",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) >= ?",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "callback",
+            "operator": ">=",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) >= ?",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "callback",
+            "operator": ">=",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) >= ?",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "callback",
+            "operator": ">=",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) >= ?",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "builder",
+            "operator": "=",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) = ?",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "builder",
+            "operator": "=",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) = ?",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "builder",
+            "operator": "=",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) = ?",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "builder",
+            "operator": "=",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) = ?",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "builder",
+            "operator": "!=",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) != ?",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "builder",
+            "operator": "!=",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) != ?",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "builder",
+            "operator": "!=",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) != ?",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "builder",
+            "operator": "!=",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) != ?",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "builder",
+            "operator": "<",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) < ?",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "builder",
+            "operator": "<",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) < ?",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "builder",
+            "operator": "<",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) < ?",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "builder",
+            "operator": "<",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) < ?",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "builder",
+            "operator": ">=",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) >= ?",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "builder",
+            "operator": ">=",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) >= ?",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "builder",
+            "operator": ">=",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) >= ?",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "builder",
+            "operator": ">=",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) >= ?",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "expression",
+            "operator": "=",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and 'Sub query value' = ?",
+            "bindings": [
+                1,
+                "Sub query value"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "expression",
+            "operator": "=",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or 'Sub query value' = ?",
+            "bindings": [
+                -1,
+                "Sub query value"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "expression",
+            "operator": "=",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and 'Sub query value' = ?",
+            "bindings": [
+                1,
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "expression",
+            "operator": "=",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or 'Sub query value' = ?",
+            "bindings": [
+                -1,
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "expression",
+            "operator": "!=",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and 'Sub query value' != ?",
+            "bindings": [
+                1,
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "expression",
+            "operator": "!=",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or 'Sub query value' != ?",
+            "bindings": [
+                -1,
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "expression",
+            "operator": "!=",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and 'Sub query value' != ?",
+            "bindings": [
+                1,
+                "Does not match"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "expression",
+            "operator": "!=",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or 'Sub query value' != ?",
+            "bindings": [
+                -1,
+                "Does not match"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "expression",
+            "operator": "<",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and 'Sub query value' < ?",
+            "bindings": [
+                1,
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "expression",
+            "operator": "<",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or 'Sub query value' < ?",
+            "bindings": [
+                -1,
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "expression",
+            "operator": "<",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and 'Sub query value' < ?",
+            "bindings": [
+                1,
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "expression",
+            "operator": "<",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or 'Sub query value' < ?",
+            "bindings": [
+                -1,
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "expression",
+            "operator": ">=",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and 'Sub query value' >= ?",
+            "bindings": [
+                1,
+                "Sub query value"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "expression",
+            "operator": ">=",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or 'Sub query value' >= ?",
+            "bindings": [
+                -1,
+                "Sub query value"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "expression",
+            "operator": ">=",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and 'Sub query value' >= ?",
+            "bindings": [
+                1,
+                "Does not match"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "expression",
+            "operator": ">=",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or 'Sub query value' >= ?",
+            "bindings": [
+                -1,
+                "Does not match"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "right",
+            "operator": "=",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and 'Sub query value' = (select ?)",
+            "bindings": [
+                1,
+                "Sub query value"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "right",
+            "operator": "=",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or 'Sub query value' = (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "right",
+            "operator": "=",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and 'Does not match' = (select ?)",
+            "bindings": [
+                1,
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "right",
+            "operator": "=",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or 'Does not match' = (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "right",
+            "operator": "!=",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and 'Sub query value' != (select ?)",
+            "bindings": [
+                1,
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "right",
+            "operator": "!=",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or 'Sub query value' != (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "right",
+            "operator": "!=",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and 'Does not match' != (select ?)",
+            "bindings": [
+                1,
+                "Sub query value"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "right",
+            "operator": "!=",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or 'Does not match' != (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "right",
+            "operator": "<",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and 'Sub query value' < (select ?)",
+            "bindings": [
+                1,
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "right",
+            "operator": "<",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or 'Sub query value' < (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "right",
+            "operator": "<",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and 'Does not match' < (select ?)",
+            "bindings": [
+                1,
+                "Sub query value"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "right",
+            "operator": "<",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or 'Does not match' < (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "right",
+            "operator": ">=",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and 'Sub query value' >= (select ?)",
+            "bindings": [
+                1,
+                "Sub query value"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "right",
+            "operator": ">=",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or 'Sub query value' >= (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "right",
+            "operator": ">=",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and 'Does not match' >= (select ?)",
+            "bindings": [
+                1,
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "right",
+            "operator": ">=",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or 'Does not match' >= (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "both",
+            "operator": "=",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) = (select ?)",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "both",
+            "operator": "=",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) = (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "both",
+            "operator": "=",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) = (select ?)",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "both",
+            "operator": "=",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) = (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "both",
+            "operator": "!=",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) != (select ?)",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "both",
+            "operator": "!=",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) != (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "both",
+            "operator": "!=",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) != (select ?)",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "both",
+            "operator": "!=",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) != (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "both",
+            "operator": "<",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) < (select ?)",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "both",
+            "operator": "<",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) < (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "both",
+            "operator": "<",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) < (select ?)",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "both",
+            "operator": "<",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) < (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "both",
+            "operator": ">=",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) >= (select ?)",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "both",
+            "operator": ">=",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) >= (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "both",
+            "operator": ">=",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) >= (select ?)",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "both",
+            "operator": ">=",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) >= (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "right-callback",
+            "operator": "=",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and \"title\" = (select ?)",
+            "bindings": [
+                1,
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "right-callback",
+            "operator": "=",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or \"title\" = (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "right-callback",
+            "operator": "=",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and \"title\" = (select ?)",
+            "bindings": [
+                1,
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "right-callback",
+            "operator": "=",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or \"title\" = (select ?)",
+            "bindings": [
+                -1,
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "right-callback",
+            "operator": "!=",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and \"title\" != (select ?)",
+            "bindings": [
+                1,
+                "Sub query value"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "right-callback",
+            "operator": "!=",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or \"title\" != (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "right-callback",
+            "operator": "!=",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and \"title\" != (select ?)",
+            "bindings": [
+                1,
+                "Does not match"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "right-callback",
+            "operator": "!=",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or \"title\" != (select ?)",
+            "bindings": [
+                -1,
+                "Does not match"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "right-callback",
+            "operator": "<",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and \"title\" < (select ?)",
+            "bindings": [
+                1,
+                "Sub query value"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "right-callback",
+            "operator": "<",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or \"title\" < (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "right-callback",
+            "operator": "<",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and \"title\" < (select ?)",
+            "bindings": [
+                1,
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "right-callback",
+            "operator": "<",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or \"title\" < (select ?)",
+            "bindings": [
+                -1,
+                "Does not match"
+            ],
+            "ids": [
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "right-callback",
+            "operator": ">=",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and \"title\" >= (select ?)",
+            "bindings": [
+                1,
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "right-callback",
+            "operator": ">=",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or \"title\" >= (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "shape": "right-callback",
+            "operator": ">=",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and \"title\" >= (select ?)",
+            "bindings": [
+                1,
+                "Does not match"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "shape": "right-callback",
+            "operator": ">=",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or \"title\" >= (select ?)",
+            "bindings": [
+                -1,
+                "Does not match"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "callback",
+            "operator": "=",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) = ?",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "callback",
+            "operator": "=",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) = ?",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "callback",
+            "operator": "=",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) = ?",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "callback",
+            "operator": "=",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) = ?",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "callback",
+            "operator": "!=",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) != ?",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "callback",
+            "operator": "!=",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) != ?",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "callback",
+            "operator": "!=",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) != ?",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "callback",
+            "operator": "!=",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) != ?",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "callback",
+            "operator": "<",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) < ?",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "callback",
+            "operator": "<",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) < ?",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "callback",
+            "operator": "<",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) < ?",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "callback",
+            "operator": "<",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) < ?",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "callback",
+            "operator": ">=",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) >= ?",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "callback",
+            "operator": ">=",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) >= ?",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "callback",
+            "operator": ">=",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) >= ?",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "callback",
+            "operator": ">=",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) >= ?",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "builder",
+            "operator": "=",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) = ?",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "builder",
+            "operator": "=",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) = ?",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "builder",
+            "operator": "=",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) = ?",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "builder",
+            "operator": "=",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) = ?",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "builder",
+            "operator": "!=",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) != ?",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "builder",
+            "operator": "!=",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) != ?",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "builder",
+            "operator": "!=",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) != ?",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "builder",
+            "operator": "!=",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) != ?",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "builder",
+            "operator": "<",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) < ?",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "builder",
+            "operator": "<",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) < ?",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "builder",
+            "operator": "<",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) < ?",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "builder",
+            "operator": "<",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) < ?",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "builder",
+            "operator": ">=",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) >= ?",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "builder",
+            "operator": ">=",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) >= ?",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "builder",
+            "operator": ">=",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) >= ?",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "builder",
+            "operator": ">=",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) >= ?",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "expression",
+            "operator": "=",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and 'Sub query value' = ?",
+            "bindings": [
+                1,
+                "Sub query value"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "expression",
+            "operator": "=",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or 'Sub query value' = ?",
+            "bindings": [
+                -1,
+                "Sub query value"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "expression",
+            "operator": "=",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and 'Sub query value' = ?",
+            "bindings": [
+                1,
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "expression",
+            "operator": "=",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or 'Sub query value' = ?",
+            "bindings": [
+                -1,
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "expression",
+            "operator": "!=",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and 'Sub query value' != ?",
+            "bindings": [
+                1,
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "expression",
+            "operator": "!=",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or 'Sub query value' != ?",
+            "bindings": [
+                -1,
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "expression",
+            "operator": "!=",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and 'Sub query value' != ?",
+            "bindings": [
+                1,
+                "Does not match"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "expression",
+            "operator": "!=",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or 'Sub query value' != ?",
+            "bindings": [
+                -1,
+                "Does not match"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "expression",
+            "operator": "<",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and 'Sub query value' < ?",
+            "bindings": [
+                1,
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "expression",
+            "operator": "<",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or 'Sub query value' < ?",
+            "bindings": [
+                -1,
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "expression",
+            "operator": "<",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and 'Sub query value' < ?",
+            "bindings": [
+                1,
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "expression",
+            "operator": "<",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or 'Sub query value' < ?",
+            "bindings": [
+                -1,
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "expression",
+            "operator": ">=",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and 'Sub query value' >= ?",
+            "bindings": [
+                1,
+                "Sub query value"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "expression",
+            "operator": ">=",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or 'Sub query value' >= ?",
+            "bindings": [
+                -1,
+                "Sub query value"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "expression",
+            "operator": ">=",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and 'Sub query value' >= ?",
+            "bindings": [
+                1,
+                "Does not match"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "expression",
+            "operator": ">=",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or 'Sub query value' >= ?",
+            "bindings": [
+                -1,
+                "Does not match"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "right",
+            "operator": "=",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and 'Sub query value' = (select ?)",
+            "bindings": [
+                1,
+                "Sub query value"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "right",
+            "operator": "=",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or 'Sub query value' = (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "right",
+            "operator": "=",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and 'Does not match' = (select ?)",
+            "bindings": [
+                1,
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "right",
+            "operator": "=",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or 'Does not match' = (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "right",
+            "operator": "!=",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and 'Sub query value' != (select ?)",
+            "bindings": [
+                1,
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "right",
+            "operator": "!=",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or 'Sub query value' != (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "right",
+            "operator": "!=",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and 'Does not match' != (select ?)",
+            "bindings": [
+                1,
+                "Sub query value"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "right",
+            "operator": "!=",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or 'Does not match' != (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "right",
+            "operator": "<",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and 'Sub query value' < (select ?)",
+            "bindings": [
+                1,
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "right",
+            "operator": "<",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or 'Sub query value' < (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "right",
+            "operator": "<",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and 'Does not match' < (select ?)",
+            "bindings": [
+                1,
+                "Sub query value"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "right",
+            "operator": "<",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or 'Does not match' < (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "right",
+            "operator": ">=",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and 'Sub query value' >= (select ?)",
+            "bindings": [
+                1,
+                "Sub query value"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "right",
+            "operator": ">=",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or 'Sub query value' >= (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "right",
+            "operator": ">=",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and 'Does not match' >= (select ?)",
+            "bindings": [
+                1,
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "right",
+            "operator": ">=",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or 'Does not match' >= (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "both",
+            "operator": "=",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) = (select ?)",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "both",
+            "operator": "=",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) = (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "both",
+            "operator": "=",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) = (select ?)",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "both",
+            "operator": "=",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) = (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "both",
+            "operator": "!=",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) != (select ?)",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "both",
+            "operator": "!=",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) != (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "both",
+            "operator": "!=",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) != (select ?)",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "both",
+            "operator": "!=",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) != (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "both",
+            "operator": "<",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) < (select ?)",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "both",
+            "operator": "<",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) < (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "both",
+            "operator": "<",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) < (select ?)",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "both",
+            "operator": "<",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) < (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "both",
+            "operator": ">=",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) >= (select ?)",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "both",
+            "operator": ">=",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) >= (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Sub query value"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "both",
+            "operator": ">=",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and (select ?) >= (select ?)",
+            "bindings": [
+                1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "both",
+            "operator": ">=",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or (select ?) >= (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value",
+                "Does not match"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "right-callback",
+            "operator": "=",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and \"title\" = (select ?)",
+            "bindings": [
+                1,
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "right-callback",
+            "operator": "=",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or \"title\" = (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "right-callback",
+            "operator": "=",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and \"title\" = (select ?)",
+            "bindings": [
+                1,
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "right-callback",
+            "operator": "=",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or \"title\" = (select ?)",
+            "bindings": [
+                -1,
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "right-callback",
+            "operator": "!=",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and \"title\" != (select ?)",
+            "bindings": [
+                1,
+                "Sub query value"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "right-callback",
+            "operator": "!=",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or \"title\" != (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "right-callback",
+            "operator": "!=",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and \"title\" != (select ?)",
+            "bindings": [
+                1,
+                "Does not match"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "right-callback",
+            "operator": "!=",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or \"title\" != (select ?)",
+            "bindings": [
+                -1,
+                "Does not match"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "right-callback",
+            "operator": "<",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and \"title\" < (select ?)",
+            "bindings": [
+                1,
+                "Sub query value"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "right-callback",
+            "operator": "<",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or \"title\" < (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value"
+            ],
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "right-callback",
+            "operator": "<",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and \"title\" < (select ?)",
+            "bindings": [
+                1,
+                "Does not match"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "right-callback",
+            "operator": "<",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or \"title\" < (select ?)",
+            "bindings": [
+                -1,
+                "Does not match"
+            ],
+            "ids": [
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "right-callback",
+            "operator": ">=",
+            "value": "Sub query value",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and \"title\" >= (select ?)",
+            "bindings": [
+                1,
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "right-callback",
+            "operator": ">=",
+            "value": "Sub query value",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or \"title\" >= (select ?)",
+            "bindings": [
+                -1,
+                "Sub query value"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "shape": "right-callback",
+            "operator": ">=",
+            "value": "Does not match",
+            "or": false,
+            "sql": "select * from \"posts\" where \"id\" = ? and \"title\" >= (select ?)",
+            "bindings": [
+                1,
+                "Does not match"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "shape": "right-callback",
+            "operator": ">=",
+            "value": "Does not match",
+            "or": true,
+            "sql": "select * from \"posts\" where \"id\" = ? or \"title\" >= (select ?)",
+            "bindings": [
+                -1,
+                "Does not match"
+            ],
+            "ids": [
+                1
+            ]
+        }
+    ]
+}

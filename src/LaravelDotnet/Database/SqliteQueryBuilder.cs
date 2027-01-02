@@ -3,10 +3,11 @@ using System.Text.RegularExpressions;
 
 namespace LaravelDotnet.Database;
 
-public sealed partial class SqliteQueryBuilder(string table)
+public sealed partial class SqliteQueryBuilder
 {
-    private string from = Wrap(table);
-    private string tableQualifier = Quote(GetTableName(table));
+    private readonly string? table;
+    private string from;
+    private string tableQualifier;
     private readonly List<object?> fromValues = [];
     internal bool HasSubquerySource { get; private set; }
     private readonly List<string> joins = [];
@@ -21,7 +22,15 @@ public sealed partial class SqliteQueryBuilder(string table)
     private readonly int havingBindingOffset;
     private int whereBindingOffset;
 
-    private SqliteQueryBuilder(string table, int havingBindingOffset) : this(table)
+    public SqliteQueryBuilder(string table) : this(table, withoutFrom: false) { }
+    public SqliteQueryBuilder() : this(null, withoutFrom: true) { }
+    private SqliteQueryBuilder(string? table, bool withoutFrom)
+    {
+        this.table = table;
+        from = withoutFrom ? "" : Wrap(table!);
+        tableQualifier = withoutFrom ? "" : Quote(GetTableName(table!));
+    }
+    private SqliteQueryBuilder(string? table, int havingBindingOffset) : this(table, withoutFrom: table is null)
     {
         this.havingBindingOffset = havingBindingOffset;
     }
@@ -90,6 +99,7 @@ public sealed partial class SqliteQueryBuilder(string table)
         return this;
     }
 
+    public SqliteQueryBuilder Select() => Select("*");
     public SqliteQueryBuilder Select(params string[] columns)
     {
         Array.ForEach(columns, column => ArgumentException.ThrowIfNullOrEmpty(column));
@@ -165,7 +175,7 @@ public sealed partial class SqliteQueryBuilder(string table)
 
     internal SqliteQueryBuilder AggregateLoadingQuery(string key, IReadOnlyCollection<string> aliases)
     {
-        var query = new SqliteQueryBuilder(table).Select(key);
+        var query = new SqliteQueryBuilder(table, 0).Select(key);
         foreach (var alias in aliases)
         {
             var suffix = " as " + Quote(alias);
@@ -206,7 +216,7 @@ public sealed partial class SqliteQueryBuilder(string table)
         var grouping = groups.Count == 0 ? "" : " group by " + string.Join(", ", groups);
         var joined = joins.Count == 0 ? "" : " " + string.Join(" ", joins);
         var having = havings.Count == 0 ? "" : " having " + string.Join(" ", havings);
-        var sql = $"select {projection} from {from}{joined}{CompileFilter()}{grouping}{having}{ordering}";
+        var sql = $"select {projection}" + (from.Length == 0 ? "" : $" from {from}") + $"{joined}{CompileFilter()}{grouping}{having}{ordering}";
         if (includePagination && (limit.HasValue || (includeOffset && offset.HasValue)))
             sql += FormattableString.Invariant($" limit {limit ?? -1}");
         if (includePagination && includeOffset && offset.HasValue)
@@ -396,15 +406,19 @@ public sealed partial class SqliteQueryBuilder(string table)
 
     private SqliteQueryBuilder AddValueComparison(string conjunction, string column, string comparison, object? value, bool negate = false)
     {
+        if (comparison != "<=>") ValidateComparison(comparison);
+        value = PrepareScalarValue(value);
         var predicate = CompileValueComparison(column, comparison, value, Bind);
         AddPredicate(conjunction, negate ? "not " + predicate : predicate);
         return this;
     }
 
     internal static string CompileValueComparison(string column, string comparison, object? value, Func<object?, string> bind)
+        => CompileSqlComparison(Wrap(column), comparison, value, bind, column.Contains("->", StringComparison.Ordinal));
+
+    private static string CompileSqlComparison(string identifier, string comparison, object? value, Func<object?, string> bind, bool jsonSelector = false)
     {
         if (comparison != "<=>") ValidateComparison(comparison);
-        var identifier = Wrap(column);
         if (value is null or DBNull)
         {
             var condition = comparison switch
@@ -416,7 +430,7 @@ public sealed partial class SqliteQueryBuilder(string table)
             return $"{identifier} {condition}";
         }
         var sqlOperator = comparison == "<=>" ? "is" : comparison;
-        if (value is bool flag && column.Contains("->", StringComparison.Ordinal)) return $"{identifier} {sqlOperator} {(flag ? "true" : "false")}";
+        if (value is bool flag && jsonSelector) return $"{identifier} {sqlOperator} {(flag ? "true" : "false")}";
         return $"{identifier} {sqlOperator} {bind(value)}";
     }
 
@@ -525,7 +539,7 @@ public sealed partial class SqliteQueryBuilder(string table)
     private SqliteQueryBuilder AddNestedWhere(string conjunction, Action<SqliteQueryBuilder> configure, bool negate = false)
     {
         ArgumentNullException.ThrowIfNull(configure);
-        var nested = new SqliteQueryBuilder(table)
+        var nested = new SqliteQueryBuilder(table, 0)
         {
             whereBindingOffset = whereBindingOffset + bindings.Count
         };
