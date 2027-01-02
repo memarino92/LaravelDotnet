@@ -1,0 +1,1962 @@
+{
+    "cases": [
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "expression",
+            "comparison": "=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and not coalesce(score, 0) = 2",
+            "ids": [
+                1,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "expression",
+            "comparison": "=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and not coalesce(score, 0) = 2",
+            "ids": [
+                1,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "expression",
+            "comparison": "=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and not coalesce(score, 0) is null",
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "expression",
+            "comparison": "!=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and not coalesce(score, 0) != 2",
+            "ids": [
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "expression",
+            "comparison": "!=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and not coalesce(score, 0) != 2",
+            "ids": [
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "expression",
+            "comparison": "!=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and not coalesce(score, 0) is not null",
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "expression",
+            "comparison": ">",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and not coalesce(score, 0) > 2",
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "expression",
+            "comparison": ">",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and not coalesce(score, 0) > 2",
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "condition",
+            "comparison": "=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and not score is not null",
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "condition",
+            "comparison": "=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and not score is not null",
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "condition",
+            "comparison": "=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and not score is not null",
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "condition",
+            "comparison": "!=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and not score is not null",
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "condition",
+            "comparison": "!=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and not score is not null",
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "condition",
+            "comparison": "!=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and not score is not null",
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "condition",
+            "comparison": ">",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and not score is not null",
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "condition",
+            "comparison": ">",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and not score is not null",
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "subquery",
+            "comparison": "=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) = 2",
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "subquery",
+            "comparison": "=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) = 2",
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "subquery",
+            "comparison": "=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) is null",
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "subquery",
+            "comparison": "!=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) != 2",
+            "ids": [
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "subquery",
+            "comparison": "!=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) != 2",
+            "ids": [
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "subquery",
+            "comparison": "!=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) is not null",
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "subquery",
+            "comparison": ">",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) > 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "subquery",
+            "comparison": ">",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) > 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "callback",
+            "comparison": "=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) = 2",
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "callback",
+            "comparison": "=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) = 2",
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "callback",
+            "comparison": "=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) is null",
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "callback",
+            "comparison": "!=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) != 2",
+            "ids": [
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "callback",
+            "comparison": "!=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) != 2",
+            "ids": [
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "callback",
+            "comparison": "!=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) is not null",
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "callback",
+            "comparison": ">",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) > 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "callback",
+            "comparison": ">",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) > 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "model-source",
+            "comparison": "=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) = 2",
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "model-source",
+            "comparison": "=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) = 2",
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "model-source",
+            "comparison": "=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) is null",
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "model-source",
+            "comparison": "!=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) != 2",
+            "ids": [
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "model-source",
+            "comparison": "!=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) != 2",
+            "ids": [
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "model-source",
+            "comparison": "!=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) is not null",
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "model-source",
+            "comparison": ">",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) > 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": false,
+            "shape": "model-source",
+            "comparison": ">",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) > 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "expression",
+            "comparison": "=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or not coalesce(score, 0) = 2",
+            "ids": [
+                1,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "expression",
+            "comparison": "=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or not coalesce(score, 0) = 2",
+            "ids": [
+                1,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "expression",
+            "comparison": "=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or not coalesce(score, 0) is null",
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "expression",
+            "comparison": "!=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or not coalesce(score, 0) != 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "expression",
+            "comparison": "!=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or not coalesce(score, 0) != 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "expression",
+            "comparison": "!=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or not coalesce(score, 0) is not null",
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "expression",
+            "comparison": ">",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or not coalesce(score, 0) > 2",
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "expression",
+            "comparison": ">",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or not coalesce(score, 0) > 2",
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "condition",
+            "comparison": "=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or not score is not null",
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "condition",
+            "comparison": "=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or not score is not null",
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "condition",
+            "comparison": "=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or not score is not null",
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "condition",
+            "comparison": "!=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or not score is not null",
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "condition",
+            "comparison": "!=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or not score is not null",
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "condition",
+            "comparison": "!=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or not score is not null",
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "condition",
+            "comparison": ">",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or not score is not null",
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "condition",
+            "comparison": ">",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or not score is not null",
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "subquery",
+            "comparison": "=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) = 2",
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "subquery",
+            "comparison": "=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) = 2",
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "subquery",
+            "comparison": "=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) is null",
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "subquery",
+            "comparison": "!=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) != 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "subquery",
+            "comparison": "!=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) != 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "subquery",
+            "comparison": "!=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) is not null",
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "subquery",
+            "comparison": ">",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) > 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "subquery",
+            "comparison": ">",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) > 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "callback",
+            "comparison": "=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) = 2",
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "callback",
+            "comparison": "=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) = 2",
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "callback",
+            "comparison": "=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) is null",
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "callback",
+            "comparison": "!=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) != 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "callback",
+            "comparison": "!=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) != 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "callback",
+            "comparison": "!=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) is not null",
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "callback",
+            "comparison": ">",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) > 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "callback",
+            "comparison": ">",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) > 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "model-source",
+            "comparison": "=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) = 2",
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "model-source",
+            "comparison": "=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) = 2",
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "model-source",
+            "comparison": "=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) is null",
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "model-source",
+            "comparison": "!=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) != 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "model-source",
+            "comparison": "!=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) != 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "model-source",
+            "comparison": "!=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) is not null",
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "model-source",
+            "comparison": ">",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) > 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "raw",
+            "or": true,
+            "shape": "model-source",
+            "comparison": ">",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) > 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "expression",
+            "comparison": "=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and not coalesce(score, 0) = 2",
+            "ids": [
+                1,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "expression",
+            "comparison": "=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and not coalesce(score, 0) = 2",
+            "ids": [
+                1,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "expression",
+            "comparison": "=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and not coalesce(score, 0) is null",
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "expression",
+            "comparison": "!=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and not coalesce(score, 0) != 2",
+            "ids": [
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "expression",
+            "comparison": "!=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and not coalesce(score, 0) != 2",
+            "ids": [
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "expression",
+            "comparison": "!=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and not coalesce(score, 0) is not null",
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "expression",
+            "comparison": ">",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and not coalesce(score, 0) > 2",
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "expression",
+            "comparison": ">",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and not coalesce(score, 0) > 2",
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "condition",
+            "comparison": "=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and not score is not null",
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "condition",
+            "comparison": "=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and not score is not null",
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "condition",
+            "comparison": "=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and not score is not null",
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "condition",
+            "comparison": "!=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and not score is not null",
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "condition",
+            "comparison": "!=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and not score is not null",
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "condition",
+            "comparison": "!=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and not score is not null",
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "condition",
+            "comparison": ">",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and not score is not null",
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "condition",
+            "comparison": ">",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and not score is not null",
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "subquery",
+            "comparison": "=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) = 2",
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "subquery",
+            "comparison": "=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) = 2",
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "subquery",
+            "comparison": "=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) is null",
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "subquery",
+            "comparison": "!=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) != 2",
+            "ids": [
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "subquery",
+            "comparison": "!=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) != 2",
+            "ids": [
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "subquery",
+            "comparison": "!=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) is not null",
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "subquery",
+            "comparison": ">",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) > 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "subquery",
+            "comparison": ">",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) > 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "callback",
+            "comparison": "=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) = 2",
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "callback",
+            "comparison": "=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) = 2",
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "callback",
+            "comparison": "=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) is null",
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "callback",
+            "comparison": "!=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) != 2",
+            "ids": [
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "callback",
+            "comparison": "!=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) != 2",
+            "ids": [
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "callback",
+            "comparison": "!=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) is not null",
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "callback",
+            "comparison": ">",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) > 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "callback",
+            "comparison": ">",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) > 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "model-source",
+            "comparison": "=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) = 2",
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "model-source",
+            "comparison": "=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) = 2",
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "model-source",
+            "comparison": "=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) is null",
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "model-source",
+            "comparison": "!=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) != 2",
+            "ids": [
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "model-source",
+            "comparison": "!=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) != 2",
+            "ids": [
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "model-source",
+            "comparison": "!=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) is not null",
+            "ids": [
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "model-source",
+            "comparison": ">",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) > 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "or": false,
+            "shape": "model-source",
+            "comparison": ">",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" > 0 and not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) > 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "expression",
+            "comparison": "=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or not coalesce(score, 0) = 2",
+            "ids": [
+                1,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "expression",
+            "comparison": "=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or not coalesce(score, 0) = 2",
+            "ids": [
+                1,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "expression",
+            "comparison": "=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or not coalesce(score, 0) is null",
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "expression",
+            "comparison": "!=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or not coalesce(score, 0) != 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "expression",
+            "comparison": "!=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or not coalesce(score, 0) != 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "expression",
+            "comparison": "!=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or not coalesce(score, 0) is not null",
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "expression",
+            "comparison": ">",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or not coalesce(score, 0) > 2",
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "expression",
+            "comparison": ">",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or not coalesce(score, 0) > 2",
+            "ids": [
+                1,
+                2,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "condition",
+            "comparison": "=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or not score is not null",
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "condition",
+            "comparison": "=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or not score is not null",
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "condition",
+            "comparison": "=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or not score is not null",
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "condition",
+            "comparison": "!=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or not score is not null",
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "condition",
+            "comparison": "!=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or not score is not null",
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "condition",
+            "comparison": "!=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or not score is not null",
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "condition",
+            "comparison": ">",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or not score is not null",
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "condition",
+            "comparison": ">",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or not score is not null",
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "subquery",
+            "comparison": "=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) = 2",
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "subquery",
+            "comparison": "=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) = 2",
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "subquery",
+            "comparison": "=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) is null",
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "subquery",
+            "comparison": "!=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) != 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "subquery",
+            "comparison": "!=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) != 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "subquery",
+            "comparison": "!=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) is not null",
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "subquery",
+            "comparison": ">",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) > 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "subquery",
+            "comparison": ">",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) > 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "callback",
+            "comparison": "=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) = 2",
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "callback",
+            "comparison": "=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) = 2",
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "callback",
+            "comparison": "=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) is null",
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "callback",
+            "comparison": "!=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) != 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "callback",
+            "comparison": "!=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) != 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "callback",
+            "comparison": "!=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) is not null",
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "callback",
+            "comparison": ">",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) > 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "callback",
+            "comparison": ">",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) > 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "model-source",
+            "comparison": "=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) = 2",
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "model-source",
+            "comparison": "=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) = 2",
+            "ids": [
+                1,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "model-source",
+            "comparison": "=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) is null",
+            "ids": [
+                1,
+                2,
+                3,
+                5
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "model-source",
+            "comparison": "!=",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) != 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "model-source",
+            "comparison": "!=",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) != 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "model-source",
+            "comparison": "!=",
+            "rhs": "null",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) is not null",
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "model-source",
+            "comparison": ">",
+            "rhs": "bound",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) > 2",
+            "ids": [
+                1,
+                2
+            ]
+        },
+        {
+            "kind": "model",
+            "or": true,
+            "shape": "model-source",
+            "comparison": ">",
+            "rhs": "expression",
+            "sql": "select * from \"users\" where \"id\" = 1 or not (select \"lookup\".\"score\" from \"users\" as \"lookup\" where \"lookup\".\"id\" = \"users\".\"id\" and \"lookup\".\"id\" > 0) > 2",
+            "ids": [
+                1,
+                2
+            ]
+        }
+    ]
+}

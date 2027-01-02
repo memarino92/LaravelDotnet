@@ -358,6 +358,8 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         if (new LaravelDotnet.Database.SqliteQueryBuilder("items").WhereIntegerInRaw(new PackagedSqlValue("id + 1"), new[] { "2", "4" }).Count(packagedSimpleDb) != 2) throw new Exception("Packaged integer membership expression columns failed.");
         var packagedAggregates = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb);
         if (!Equals(packagedAggregates.Sum(new PackagedSqlValue("id + 1")), 14L) || packagedAggregates.Avg("id") != 2.5 || packagedAggregates.Count("id") != 4 || !Equals(packagedAggregates.Max("id"), 4L)) throw new Exception("Packaged direct model aggregates or expression operands failed.");
+        if (LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb).WhereNot(new PackagedSqlValue("id + 1"), 3).Get().Count != 3) throw new Exception("Packaged negated expression forwarding failed.");
+        if (new LaravelDotnet.Database.SqliteQueryBuilder("items").WhereNot(q => q.SelectRaw("1"), 2).Count(packagedSimpleDb) != 4) throw new Exception("Packaged negated scalar callbacks failed.");
         if (LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb).Where("id", 2).ToRawSql() != "select * from \"items\" where \"id\" = 2") throw new Exception("Packaged model raw SQL inspection failed.");
     }
     var packagedCursorPage = new LaravelDotnet.Pagination.CursorPaginator<int>(new[] { 1, 2, 3 }, 2, id => new Dictionary<string, object?> { ["id"] = id }, null, new Dictionary<string, object?> { ["path"] = "/items/", ["cursorName"] = "after" });

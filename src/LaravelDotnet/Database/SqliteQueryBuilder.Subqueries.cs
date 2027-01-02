@@ -31,18 +31,19 @@ public sealed partial class SqliteQueryBuilder
         if (value is Action<SqliteQueryBuilder> configure) value = BuildScalarQuery(configure);
         return value is SqliteQueryBuilder query ? new SqlExpression("(" + ImportSubquery(query, query.ToSql()) + ")") : value;
     }
-    private SqliteQueryBuilder AddScalarComparison(string conjunction, SqliteQueryBuilder query, string comparison, object? value)
+    private SqliteQueryBuilder AddScalarComparison(string conjunction, SqliteQueryBuilder query, string comparison, object? value, bool negate = false)
     {
         ArgumentNullException.ThrowIfNull(query);
         if (comparison != "<=>") ValidateComparison(comparison);
-        return AddExpressionComparison(conjunction, new SqlExpression("(" + ImportSubquery(query, query.ToSql()) + ")"), comparison, value);
+        return AddExpressionComparison(conjunction, new SqlExpression("(" + ImportSubquery(query, query.ToSql()) + ")"), comparison, value, negate);
     }
-    private SqliteQueryBuilder AddExpressionComparison(string conjunction, ISqlExpression expression, string comparison, object? value)
+    private SqliteQueryBuilder AddExpressionComparison(string conjunction, ISqlExpression expression, string comparison, object? value, bool negate = false)
     {
         ArgumentNullException.ThrowIfNull(expression);
-        if (expression is ISqlConditionExpression condition) return AddConditionExpression(conjunction, condition);
+        if (expression is ISqlConditionExpression condition) return AddConditionExpression(conjunction, condition, negate);
         if (comparison != "<=>") ValidateComparison(comparison);
-        AddPredicate(conjunction, CompileSqlComparison(SqlExpressionText.Capture(expression), comparison, PrepareScalarValue(value), Bind));
+        var predicate = CompileSqlComparison(SqlExpressionText.Capture(expression), comparison, PrepareScalarValue(value), Bind);
+        AddPredicate(conjunction, negate ? "not " + predicate : predicate);
         return this;
     }
 }
