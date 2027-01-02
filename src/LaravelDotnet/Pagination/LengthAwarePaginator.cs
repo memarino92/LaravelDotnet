@@ -1,9 +1,11 @@
+using System.Text.Json;
+using LaravelDotnet.Support;
+
 namespace LaravelDotnet.Pagination;
 
-public sealed class LengthAwarePaginator<T> : IReadOnlyList<T>
+public sealed class LengthAwarePaginator<T> : IReadOnlyList<T>, IArrayable, IJsonSerializable, IJsonable
 {
-    private readonly Dictionary<string, string?> query = [];
-    private string? fragment;
+    private readonly PaginatorUrlState urls;
     private int onEachSide = 3;
     public Func<string, string>? LabelResolver { get; set; }
 
@@ -75,48 +77,53 @@ public sealed class LengthAwarePaginator<T> : IReadOnlyList<T>
         ["total"] = Total
     };
 
-    public string ToJson() => System.Text.Json.JsonSerializer.Serialize(ToDictionary());
-    public string Path { get; private set; } = "/";
-    public string PageName { get; private set; } = "page";
+    public object JsonSerialize() => ToDictionary();
+    object IArrayable.ToArrayValue() => ToDictionary();
+    public string ToJson() => ToJson(null);
+    public string ToJson(JsonSerializerOptions? options) => Fluent.SerializeValue(ToDictionary(), options);
+    public string ToPrettyJson(JsonSerializerOptions? options = null) => ToJson(Fluent.PrettyOptions(options));
+    public string Path => urls.Path;
+    public string PageName => urls.PageName;
+    public string? FragmentValue => urls.Fragment;
+    public IReadOnlyDictionary<string, object?> Options => urls.Options;
 
     public LengthAwarePaginator<T> SetPath(string path)
     {
-        ArgumentException.ThrowIfNullOrEmpty(path);
-        Path = path == "/" ? path : path.TrimEnd('/');
+        urls.SetPath(path);
         return this;
     }
 
     public LengthAwarePaginator<T> SetPageName(string name)
     {
-        ArgumentException.ThrowIfNullOrEmpty(name);
-        PageName = name;
+        urls.SetPageName(name);
         return this;
     }
 
     public LengthAwarePaginator<T> Fragment(string? value)
     {
-        fragment = value;
+        urls.SetFragment(value);
         return this;
     }
 
     public LengthAwarePaginator<T> Appends(IReadOnlyDictionary<string, string?> values)
     {
         ArgumentNullException.ThrowIfNull(values);
-        foreach (var (key, value) in values)
-            if (key != PageName) query[key] = value;
+        urls.AppendValues(values);
         return this;
     }
-
-    public string Url(long page)
+    public LengthAwarePaginator<T> Appends(object? values) { urls.AppendValues(values); return this; }
+    public LengthAwarePaginator<T> Appends(string key, object? value = null) { urls.Append(key, value); return this; }
+    public LengthAwarePaginator<T> WithQueryString(IReadOnlyDictionary<string, object?>? currentQuery) => Appends((object?)currentQuery);
+    public LengthAwarePaginator<T> WithPath(string path) => SetPath(path);
+    public LengthAwarePaginator<T> Through(Func<T, T> transform)
     {
-        var hash = Path.IndexOf('#');
-        var path = hash < 0 ? Path : Path[..hash];
-        var suffix = fragment is null ? (hash < 0 ? "" : Path[hash..]) : "#" + fragment;
-        var parameters = query.Where(pair => pair.Key != PageName && pair.Value is not null)
-            .Select(pair => Uri.EscapeDataString(pair.Key) + "=" + Uri.EscapeDataString(pair.Value!))
-            .Append(Uri.EscapeDataString(PageName) + "=" + Math.Max(1, page).ToString(System.Globalization.CultureInfo.InvariantCulture));
-        return path + (path.Contains('?') ? "&" : "?") + string.Join("&", parameters) + suffix;
+        ArgumentNullException.ThrowIfNull(transform); return Through((item, _) => transform(item));
     }
+    public LengthAwarePaginator<T> Through(Func<T, int, T> transform)
+    {
+        ArgumentNullException.ThrowIfNull(transform); Items = Array.AsReadOnly(Items.Select(transform).ToArray()); return this;
+    }
+    public string Url(long page) => urls.Url(page);
 
     public string? PreviousPageUrl => OnFirstPage ? null : Url((long)CurrentPage - 1);
     public string? NextPageUrl => HasMorePages ? Url((long)CurrentPage + 1) : null;
@@ -139,19 +146,25 @@ public sealed class LengthAwarePaginator<T> : IReadOnlyList<T>
     System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
 
     public LengthAwarePaginator(IEnumerable<T> items, long total, int perPage, int currentPage = 1)
+        : this(items, total, perPage, currentPage, null) { }
+
+    public LengthAwarePaginator(IEnumerable<T> items, long total, int perPage, int? currentPage,
+        IReadOnlyDictionary<string, object?>? options, Func<string, int>? currentPageResolver = null)
     {
         ArgumentNullException.ThrowIfNull(items);
         ArgumentOutOfRangeException.ThrowIfNegative(total);
         ArgumentOutOfRangeException.ThrowIfNegative(perPage);
+        urls = new(options);
+        if (urls.TryGetOption("onEachSide", out var side)) OnEachSide(Convert.ToInt32(side, System.Globalization.CultureInfo.InvariantCulture));
         Items = Array.AsReadOnly(items.ToArray());
         Total = total;
         PerPage = perPage;
-        CurrentPage = Math.Max(1, currentPage);
+        CurrentPage = urls.ResolvePage(currentPage, currentPageResolver);
         var divisor = Math.Max(1, perPage);
         LastPage = Math.Max(1, total / divisor + (total % divisor == 0 ? 0 : 1));
     }
 
-    public IReadOnlyList<T> Items { get; }
+    public IReadOnlyList<T> Items { get; private set; }
     public long Total { get; }
     public int PerPage { get; }
     public int CurrentPage { get; }

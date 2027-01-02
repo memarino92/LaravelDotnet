@@ -222,6 +222,9 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         var packagedQueryPage = new LaravelDotnet.Database.SqliteQueryBuilder("items").OrderBy("id").SimplePaginate(packagedSimpleDb, 2);
         if (packagedQueryPage.Count != 2 || !packagedQueryPage.HasMorePages) throw new Exception("Packaged simple query pagination lost look-ahead delivery.");
     }
+    var packagedOptionPage = new LaravelDotnet.Pagination.LengthAwarePaginator<int>(new[] { 1, 2 }, 5, 1, null, new Dictionary<string, object?> { ["path"] = "/items/", ["pageName"] = "comments" }, _ => 2);
+    packagedOptionPage.Appends(new Dictionary<string, object?> { ["filter"] = new[] { "a b" } });
+    if (packagedOptionPage.CurrentPage != 2 || packagedOptionPage.Count != 2 || packagedOptionPage.Url(2) != "/items?filter%5B0%5D=a%20b&comments=2") throw new Exception("Packaged paginator options lost URL or item contracts.");
     var packagedCountLinks = new LaravelDotnet.Pagination.LengthAwarePaginator<int>(new[] { 2 }, 3, 1, 2).LinkCollection();
     if (!Equals(packagedCountLinks[0]["page"], 1L) || !Equals(packagedCountLinks[^1]["page"], 3L)) throw new Exception("Packaged count-aware links lost page metadata.");
     var packagedSimplePage = new LaravelDotnet.Pagination.Paginator<int>(new[] { 3, 4, 5 }, 2, 2);

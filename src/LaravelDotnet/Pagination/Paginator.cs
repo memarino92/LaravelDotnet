@@ -7,35 +7,22 @@ namespace LaravelDotnet.Pagination;
 /// <summary>A simple paginator that detects another page from a look-ahead item, without a total count.</summary>
 public sealed class Paginator<T> : IReadOnlyList<T>, IArrayable, IJsonSerializable, IJsonable
 {
-    private readonly Dictionary<string, object?> options;
-    private readonly Dictionary<string, object?> query = new(StringComparer.Ordinal);
-    private string? fragment;
+    private readonly PaginatorUrlState urls;
     private bool hasMore;
     public Paginator(IEnumerable<T> items, int perPage, int? currentPage = null,
         IReadOnlyDictionary<string, object?>? options = null, Func<string, int>? currentPageResolver = null)
     {
         ArgumentNullException.ThrowIfNull(items); ArgumentOutOfRangeException.ThrowIfNegative(perPage);
-        this.options = options is null ? [] : Arr.CopyMap(options);
-        if (this.options.TryGetValue("path", out var path)) SetPath(path as string ?? throw new ArgumentException("Paginator path must be a string.", nameof(options)));
-        if (this.options.TryGetValue("pageName", out var name)) SetPageName(name as string ?? throw new ArgumentException("Paginator page name must be a string.", nameof(options)));
-        if (this.options.TryGetValue("fragment", out var hash)) fragment = hash is null or string ? (string?)hash : throw new ArgumentException("Paginator fragment must be a string or null.", nameof(options));
-        if (this.options.TryGetValue("query", out var parameters))
-        {
-            if (!Arr.Accessible(parameters)) throw new ArgumentException("Paginator query must be a collection.", nameof(options));
-            foreach (var pair in Arr.Entries(parameters!)) query[pair.Key] = Arr.Copy(pair.Value);
-        }
-        var resolved = currentPage is null or 0 ? currentPageResolver?.Invoke(PageName) ?? 1 : currentPage.Value;
-        CurrentPage = Math.Max(1, resolved); PerPage = perPage;
-        if (Path != "/") Path = Path.TrimEnd('/');
+        urls = new(options); CurrentPage = urls.ResolvePage(currentPage, currentPageResolver); PerPage = perPage;
         var fetched = items.ToArray(); hasMore = fetched.Length > perPage; Items = Array.AsReadOnly(fetched.Take(perPage).ToArray());
     }
     public IReadOnlyList<T> Items { get; private set; }
     public int PerPage { get; }
     public int CurrentPage { get; }
-    public string Path { get; private set; } = "/";
-    public string PageName { get; private set; } = "page";
-    public string? FragmentValue => fragment;
-    public IReadOnlyDictionary<string, object?> Options => new ReadOnlyDictionary<string, object?>(Arr.CopyMap(options));
+    public string Path => urls.Path;
+    public string PageName => urls.PageName;
+    public string? FragmentValue => urls.Fragment;
+    public IReadOnlyDictionary<string, object?> Options => urls.Options;
     public bool HasMorePages => hasMore;
     public bool OnFirstPage => CurrentPage <= 1;
     public bool OnLastPage => !hasMore;
@@ -46,17 +33,17 @@ public sealed class Paginator<T> : IReadOnlyList<T>, IArrayable, IJsonSerializab
     public T this[int index] => Items[index];
     public string? PreviousPageUrl => OnFirstPage ? null : Url((long)CurrentPage - 1);
     public string? NextPageUrl => hasMore ? Url((long)CurrentPage + 1) : null;
-    public Paginator<T> SetPath(string path) { ArgumentNullException.ThrowIfNull(path); Path = path; return this; }
+    public Paginator<T> SetPath(string path) { urls.SetPath(path); return this; }
     public Paginator<T> WithPath(string path) => SetPath(path);
-    public Paginator<T> SetPageName(string name) { ArgumentNullException.ThrowIfNull(name); PageName = name; return this; }
-    public Paginator<T> Fragment(string? value) { if (value is not null) fragment = value; return this; }
+    public Paginator<T> SetPageName(string name) { urls.SetPageName(name); return this; }
+    public Paginator<T> Fragment(string? value) { urls.SetFragment(value); return this; }
     public Paginator<T> Appends(string key, object? value)
     {
-        ArgumentNullException.ThrowIfNull(key); if (key != PageName) query[key] = Arr.Copy(value); return this;
+        urls.Append(key, value); return this;
     }
     public Paginator<T> Appends(IReadOnlyDictionary<string, object?>? values)
     {
-        if (values is not null) foreach (var pair in values) Appends(pair.Key, pair.Value); return this;
+        urls.AppendValues(values); return this;
     }
     public Paginator<T> WithQueryString(IReadOnlyDictionary<string, object?>? currentQuery) => Appends(currentQuery);
     public Paginator<T> HasMorePagesWhen(bool value = true) { hasMore = value; return this; }
@@ -68,11 +55,7 @@ public sealed class Paginator<T> : IReadOnlyList<T>, IArrayable, IJsonSerializab
     {
         ArgumentNullException.ThrowIfNull(transform); Items = Array.AsReadOnly(Items.Select(transform).ToArray()); return this;
     }
-    public string Url(long page)
-    {
-        var parameters = new Dictionary<string, object?>(query, StringComparer.Ordinal) { [PageName] = Math.Max(1, page) };
-        return Path + (Path.Contains('?') ? "&" : "?") + Arr.Query(parameters) + (string.IsNullOrEmpty(fragment) || fragment == "0" ? "" : "#" + fragment);
-    }
+    public string Url(long page) => urls.Url(page);
     public IReadOnlyDictionary<int, string> GetUrlRange(int start, int end)
     {
         var result = new Dictionary<int, string>(); var direction = start <= end ? 1L : -1L;
