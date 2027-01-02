@@ -204,6 +204,8 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         await viewComponents.TaskAsync("Async view task", _ => ValueTask.FromResult(ConsoleTaskResult.Success));
         if (!viewBuffer.ToString().Contains("DONE")) throw new Exception("Packaged view tasks lost async forwarding.");
     }
+    if (ConsoleOutputWrapper.Wrap("one two", 3, "$1") != "one$1two" || ConsoleOutputWrapper.Wrap("日本語", 4) != "日本\n語") throw new Exception("Packaged output wrapping lost custom breaks or wide columns.");
+    if (ConsoleOutputWrapper.Wrap("https://example.com/", 3) != "https://example.com/" || ConsoleOutputWrapper.Wrap(new byte[] { 0x61, 0xff, 0x62 }, 2) != "a�\nb") throw new Exception("Packaged output wrapping lost URL preservation or malformed UTF-8 replacement.");
     using (var questionBuffer = new StringWriter { NewLine = "\n" })
     using (var questionReader = new StringReader("Ada\nyes\nsecond\nprivate\n"))
     {

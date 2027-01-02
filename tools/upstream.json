@@ -312,7 +312,8 @@
         "Output/NullOutput.php": "1be363b532c2540561495e93bb3105b2b172f69b8f83d4daaa52a43a13028678",
         "Input/Input.php": "106b9da42e44219bba82bb9262b6287e7756ec9270926aaa2e5a324974296594",
         "Helper/QuestionHelper.php": "9299a201811a4e95579180afef8ce7e6d9a3c8e55d3df4bce15104d3a1f5ffbc",
-        "Question/ConfirmationQuestion.php": "de3e85b106401387a3d86eb46f1b3da099aba7edf34c3817994de79cc80b22b8"
+        "Question/ConfirmationQuestion.php": "de3e85b106401387a3d86eb46f1b3da099aba7edf34c3817994de79cc80b22b8",
+        "Helper/OutputWrapper.php": "d053238055fc6001e92d14d97b7b2172ea6c91df796a2cae7a0924b37391a485"
       }
     },
     "colormath": {
@@ -3437,6 +3438,15 @@
       "referenceFramework": true,
       "files": {
         "tests/Console/View/ComponentsTest.php": "d27e502a0b2bf5ce9aac567cb505c222fba5a63e509498b91c0420c9a5d7cd2d"
+      }
+    },
+    "console-output-wrapping": {
+      "dependency": "symfony-console",
+      "exporter": "export-console-output-wrapping.php",
+      "reference": true,
+      "referenceFramework": true,
+      "files": {
+        "Tests/Helper/OutputWrapperTest.php": "3112069a8a89fa75c5d5c19033bd92534dbb62d8a0be07f4ecee98c2bfa68fc1"
       }
     }
   }

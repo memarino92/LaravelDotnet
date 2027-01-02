@@ -62,6 +62,7 @@ try {
         ./tools/fixtures.ps1 -Suite console-command-mutex -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-task-components -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-view-messages -Php $Php -Check
+        ./tools/fixtures.ps1 -Suite console-output-wrapping -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-component-questions -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-manual-failure -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-ascii-data -Php $Php -Check

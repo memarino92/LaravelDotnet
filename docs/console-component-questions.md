@@ -11,7 +11,7 @@ var selected = await components.ChoiceAsync("Environment", new[] { "local", "pro
 var password = await components.SecretAsync("Password", fallback: false);
 ```
 
-Prompts preserve the reference punctuation, default labels, ANSI styles, two-column choice rows, retry error blocks and spacing after earlier output. Multiline stream input consumes through EOT (`\u0004`) or EOF and preserves embedded line breaks before trimming the result. Single-line input consumes through LF. The component does not print answers from readers, dispose input/output, or replace command prompt helpers.
+Prompts preserve the reference punctuation, default labels, ANSI styles, two-column choice rows, retry error blocks and spacing after earlier output. Retry and warning blocks use the [tagged output wrapper](console-output-wrapping.md). Multiline stream input consumes through EOT (`\u0004`) or EOF and preserves embedded line breaks before trimming the result. Single-line input consumes through LF. The component does not print answers from readers, dispose input/output, or replace command prompt helpers.
 
 `InputState.IsInteractive = false` returns defaults without reading or printing. EOF disables further interactive questions; without a default it throws `InvalidOperationException("Aborted.")`. EOF after an invalid choice rethrows the previous validation error and keeps the interactive flag. Failed validation retries until success or the optional positive `attempts` limit is exhausted. Confirmation recognizes a leading `y` or `Y`; its default is false.
 
