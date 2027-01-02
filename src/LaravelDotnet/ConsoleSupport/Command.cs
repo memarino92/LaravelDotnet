@@ -9,7 +9,7 @@ public partial class Command : IConsoleCommand
     private readonly Lazy<Metadata> metadata;
     private readonly string? suppliedSignature;
     private CommandInput input = new();
-    private TextWriter output = TextWriter.Null;
+    private OutputStyle output = new(TextWriter.Null);
     private TextReader reader = TextReader.Null;
     private CommandRunner? runner;
     private CancellationToken invocationToken;
@@ -54,10 +54,11 @@ public partial class Command : IConsoleCommand
     public object? Argument(string key) => input.TryArgument(key, out var value) ? value : throw new ArgumentException($"The \"{key}\" argument does not exist.");
     public object? Option(string key) => input.TryOption(key, out var value) ? value : throw new ArgumentException($"The \"{key}\" option does not exist.");
     public void SetInput(CommandInput value) { ArgumentNullException.ThrowIfNull(value); input = value; }
-    public void SetOutput(TextWriter value) { ArgumentNullException.ThrowIfNull(value); output = value; }
+    public void SetOutput(TextWriter value) { ArgumentNullException.ThrowIfNull(value); output = value as OutputStyle ?? new OutputStyle(value); }
+    public OutputStyle GetOutput() => output;
     public void SetReader(TextReader value) { ArgumentNullException.ThrowIfNull(value); reader = value; }
-    public void Line(string message) => output.WriteLine(message);
-    public void Info(string message) => Line(message);
+    public void Line(string message, ConsoleVerbosity minimum = ConsoleVerbosity.Normal) => output.WriteLine(message, minimum);
+    public void Info(string message, ConsoleVerbosity minimum = ConsoleVerbosity.Normal) => Line(message, minimum);
     public virtual void Complete(CompletionInput input, CompletionSuggestions suggestions) => CommandCompletion.Complete(input.Input.BoundDefinition ?? Definition, input, suggestions);
 
     protected virtual ValueTask<int> HandleAsync(CancellationToken cancellationToken) => throw new InvalidOperationException("The command does not define a handler.");

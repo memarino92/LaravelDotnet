@@ -63,9 +63,16 @@ public sealed partial class ConsoleApplication
             cancellationToken.ThrowIfCancellationRequested();
             var command = Get(name);
             ReleaseOwnedOutput(); lastOutput = output ?? (ownedOutput = new StringWriter(CultureInfo.InvariantCulture));
+            var writer = lastOutput as OutputStyle ?? new OutputStyle(lastOutput);
+            writer.Verbosity = options.Verbosity ?? ReadShellVerbosity() switch
+            {
+                -2 => ConsoleVerbosity.Silent, -1 => ConsoleVerbosity.Quiet,
+                1 => ConsoleVerbosity.Verbose, 2 => ConsoleVerbosity.VeryVerbose, 3 => ConsoleVerbosity.Debug,
+                _ => writer.Verbosity,
+            };
             if (options.Version)
             {
-                if (!options.SuppressOutput) lastOutput.WriteLine(PlainMarkdown(Version == "UNKNOWN" ? Name : Name + " " + Version));
+                writer.WriteLine(PlainMarkdown(Version == "UNKNOWN" ? Name : Name + " " + Version));
                 return 0;
             }
             var tree = ResolveTree(command, name, rawTokens, parameters);
@@ -78,7 +85,7 @@ public sealed partial class ConsoleApplication
             }
             var values = CommandInputBinder.NormalizeCommand(tree is null ? bind(command) : BindTokens(command, tree.Tokens), command.Definition.Name);
             commandChain = new CommandChain((tree?.Ancestors ?? []).Append(new CommandChainLevel(tree?.Command ?? command, values)));
-            return await ExecuteAsync(command, values, lastOutput, input ?? TextReader.Null, cancellationToken, options.SuppressOutput).ConfigureAwait(false);
+            return await ExecuteAsync(command, values, writer, input ?? TextReader.Null, cancellationToken).ConfigureAwait(false);
         }
         finally { commandChain = previousChain; Volatile.Write(ref invoking, 0); }
     }
@@ -98,15 +105,13 @@ public sealed partial class ConsoleApplication
         return ExecuteAsync(command, Inherit(BindValues(command, name, values), caller), output, input, cancellationToken);
     }
 
-    private ValueTask<int> ExecuteAsync(IConsoleCommand command, CommandInput values, TextWriter output, TextReader input, CancellationToken cancellationToken, bool? suppressOutput = null)
+    private ValueTask<int> ExecuteAsync(IConsoleCommand command, CommandInput values, TextWriter output, TextReader input, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
         Attach(command);
         values = CommandInputBinder.NormalizeCommand(values, command.Definition.Name);
         if (command is not Command) CommandInputBinder.Validate(values, command.Definition);
-        var quiet = values.TryOption("quiet", out var quietValue) && Arr.Truthy(quietValue);
-        var silent = values.TryOption("silent", out var silentValue) && Arr.Truthy(silentValue);
-        return command.ExecuteAsync(values, new CommandRunner(services, this, values), (suppressOutput ?? (quiet || silent)) ? TextWriter.Null : output, input, cancellationToken);
+        return command.ExecuteAsync(values, new CommandRunner(services, this, values), output, input, cancellationToken);
     }
     private CommandInput BindTokens(IConsoleCommand command, IEnumerable<string> tokens) => CommandInputBinder.Bind(CombinedDefinition(command), tokens, false,
         ignoreErrors: command is DefaultCommand { IsHelp: true }, ignoreExtraArguments: command is DefaultCommand { IsHelp: true }, stopOnError: command is DefaultCommand { IsHelp: true });

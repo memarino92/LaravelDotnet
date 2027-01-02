@@ -308,7 +308,8 @@
         "Descriptor/JsonDescriptor.php": "e76a81226da2ecb77e9b6d578e467fd20ca82b1828c95f69dffc899780e045a6",
         "Descriptor/TextDescriptor.php": "755c08680120509c88bcbdce469a5cd44765a4f15036abe66914a12b37e2877c",
         "Helper/DescriptorHelper.php": "be7c0087f4b019952b39b43437deeba76b1f217cf28dcb252a35631ac3cf22c2",
-        "Helper/CommandInvocation.php": "46630c08c869cbdbc4b0c9d7efd402f937e5f6342157746a9daf40ae32307302"
+        "Helper/CommandInvocation.php": "46630c08c869cbdbc4b0c9d7efd402f937e5f6342157746a9daf40ae32307302",
+        "Output/NullOutput.php": "1be363b532c2540561495e93bb3105b2b172f69b8f83d4daaa52a43a13028678"
       }
     }
   },
@@ -3207,6 +3208,14 @@
       },
       "exporter": "export-console-output-style.php",
       "reference": true
+    },
+    "console-verbosity": {
+      "exporter": "export-console-verbosity.php",
+      "files": {
+        "src/Illuminate/Console/Application.php": "93b0139168da8817ffd730513ad4ef625b5cb0c3abd1b4cdfe8bd1a5ed0d9f3c"
+      },
+      "reference": true,
+      "referenceFramework": true
     }
   }
 }

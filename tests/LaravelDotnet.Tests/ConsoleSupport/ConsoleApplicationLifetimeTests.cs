@@ -57,12 +57,12 @@ public sealed class ConsoleApplicationLifetimeTests
     {
         using var services = new ServiceCollection().BuildServiceProvider(); using var application = new ConsoleApplication(services);
         var command = new BufferCommand(); application.Add(command);
-        Assert.Equal(0, await application.CallAsync("buffer")); var first = Assert.IsType<StringWriter>(command.LastOutput);
+        Assert.Equal(0, await application.CallAsync("buffer")); var first = Assert.IsType<StringWriter>(Assert.IsType<OutputStyle>(command.LastOutput).GetOutput());
         Assert.Equal(new string('x', 100_000), application.Output()); Assert.Equal(0, first.GetStringBuilder().Capacity);
         Assert.Equal(0, await application.CallAsync("buffer")); Assert.Throws<ObjectDisposedException>(() => first.Write("closed"));
-        var second = Assert.IsType<StringWriter>(command.LastOutput); Assert.Equal(0, await application.CallAsync("buffer"));
+        var second = Assert.IsType<StringWriter>(Assert.IsType<OutputStyle>(command.LastOutput).GetOutput()); Assert.Equal(0, await application.CallAsync("buffer"));
         Assert.Equal(0, second.GetStringBuilder().Capacity); Assert.Throws<ObjectDisposedException>(() => second.Write("closed"));
-        var third = Assert.IsType<StringWriter>(command.LastOutput); using var external = new StringWriter();
+        var third = Assert.IsType<StringWriter>(Assert.IsType<OutputStyle>(command.LastOutput).GetOutput()); using var external = new StringWriter();
         Assert.Equal(0, await application.CallAsync("buffer", output: external)); Assert.Equal(0, third.GetStringBuilder().Capacity);
         application.Dispose(); external.Write("still open"); Assert.EndsWith("still open", external.ToString());
     }
