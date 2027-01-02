@@ -328,7 +328,7 @@ static async Task VerifyPackagedConsoleCommandsAsync()
             .Where("id", new PackagedSqlValue("2")).Select("id").SelectExpression(new PackagedSqlValue("id + 1"), "next").Get();
         var packagedExpressionInsert = new LaravelDotnet.Database.SqliteQueryBuilder("items").Insert(packagedSimpleDb,
             new Dictionary<string, object?> { ["created_at"] = new PackagedSqlValue("'2000-01-01 00:04:00'"), ["id"] = new PackagedSqlValue("4") });
-        if (packagedCustomExpression.Count != 1 || !Equals(packagedCustomExpression[0]["next"], 3L) || packagedExpressionInsert != 1 || new LaravelDotnet.Database.SqliteQueryBuilder("items").Where("id", 4).Count(packagedSimpleDb) != 1) throw new Exception("Packaged custom expressions lost scalar, projection or INSERT handling.");
+        if (packagedCustomExpression.Count != 1 || !Equals(packagedCustomExpression[0]["next"], 3L) || !packagedExpressionInsert || new LaravelDotnet.Database.SqliteQueryBuilder("items").Where("id", 4).Count(packagedSimpleDb) != 1) throw new Exception("Packaged custom expressions lost scalar, projection or INSERT handling.");
     }
     var packagedCursorPage = new LaravelDotnet.Pagination.CursorPaginator<int>(new[] { 1, 2, 3 }, 2, id => new Dictionary<string, object?> { ["id"] = id }, null, new Dictionary<string, object?> { ["path"] = "/items/", ["cursorName"] = "after" });
     if (packagedCursorPage.NextPageUrl != "/items?after=" + packagedCursorPage.NextCursor!.Encode() || packagedCursorPage.ToDictionary()["prev_cursor"] is not null) throw new Exception("Packaged cursor paginator lost URL metadata.");
