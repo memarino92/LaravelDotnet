@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.RegularExpressions;
@@ -65,20 +64,5 @@ public sealed partial class ConsoleApplication
     };
     private static object PhpMap(Dictionary<string, object?> map) => map.Keys.Select((key, index) => key == index.ToString(CultureInfo.InvariantCulture)).All(value => value) ? map.Values.ToArray() : map;
     private static string PhpJson(object value)
-    {
-        var json = JsonSerializer.Serialize(value, DescriptorJson); var result = new StringBuilder();
-        for (var index = 0; index < json.Length; index++)
-        {
-            var current = json[index];
-            if (current == '\\' && index + 1 < json.Length)
-            {
-                result.Append(current).Append(json[++index]);
-                if (json[index] == 'u' && index + 4 < json.Length) { result.Append(json.AsSpan(index + 1, 4).ToString().ToLowerInvariant()); index += 4; }
-            }
-            else if (current == '/') result.Append("\\/");
-            else if (current >= 128) result.Append("\\u").Append(((int)current).ToString("x4", CultureInfo.InvariantCulture));
-            else result.Append(current);
-        }
-        return result.ToString();
-    }
+        => PhpJsonEncoding.Escape(JsonSerializer.Serialize(value, DescriptorJson));
 }

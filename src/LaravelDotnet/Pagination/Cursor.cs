@@ -1,35 +1,41 @@
 using System.Text;
 using System.Text.Json;
+using LaravelDotnet.Support;
 
 namespace LaravelDotnet.Pagination;
 
-public sealed class Cursor
+public sealed class Cursor : IArrayable
 {
     private readonly Dictionary<string, object?> parameters;
+    private readonly object? direction;
 
     public Cursor(IReadOnlyDictionary<string, object?> parameters, bool pointsToNextItems = true)
+        : this(parameters, (object)pointsToNextItems) { }
+
+    private Cursor(IReadOnlyDictionary<string, object?> parameters, object? direction)
     {
         ArgumentNullException.ThrowIfNull(parameters);
-        this.parameters = new(parameters);
-        PointsToNextItems = pointsToNextItems;
+        this.parameters = Arr.CopyMap(parameters); this.direction = Arr.Copy(direction);
     }
 
-    public bool PointsToNextItems { get; }
+    public bool PointsToNextItems => Arr.Truthy(direction);
     public bool PointsToPreviousItems => !PointsToNextItems;
 
     public object? Parameter(string name) => parameters.TryGetValue(name, out var value)
-        ? value : throw new KeyNotFoundException($"Unable to find parameter [{name}] in pagination item.");
+        ? Arr.Copy(value) : throw new KeyNotFoundException($"Unable to find parameter [{name}] in pagination item.");
 
     public IReadOnlyList<object?> Parameters(IEnumerable<string> names) => names.Select(Parameter).ToArray();
 
     public IReadOnlyDictionary<string, object?> ToDictionary()
     {
-        var result = new Dictionary<string, object?>(parameters);
-        result["_pointsToNextItems"] = PointsToNextItems;
+        var result = new Dictionary<string, object?>(); var nextIndex = 0;
+        foreach (var pair in parameters) result[Arr.ReindexNumericKey(pair.Key, ref nextIndex)] = Arr.Copy(pair.Value);
+        result["_pointsToNextItems"] = Arr.Copy(direction);
         return result;
     }
 
-    public string Encode() => Convert.ToBase64String(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(ToDictionary())))
+    object IArrayable.ToArrayValue() => ToDictionary();
+    public string Encode() => Convert.ToBase64String(Encoding.UTF8.GetBytes(CursorJson.Serialize(ToDictionary())))
         .Replace('+', '-').Replace('/', '_').TrimEnd('=');
 
     public static Cursor? FromEncoded(string? encoded)
@@ -37,31 +43,24 @@ public sealed class Cursor
         if (encoded is null) return null;
         try
         {
-            var base64 = encoded.Replace('-', '+').Replace('_', '/');
-            base64 = base64.PadRight(base64.Length + (4 - base64.Length % 4) % 4, '=');
+            // PHP's default base64_decode ignores non-alphabet bytes, including padding.
+            var alphabet = new StringBuilder();
+            foreach (var value in encoded)
+            {
+                var character = value switch { '-' => '+', '_' => '/', _ => value };
+                if (character is >= 'A' and <= 'Z' or >= 'a' and <= 'z' or >= '0' and <= '9' or '+' or '/') alphabet.Append(character);
+            }
+            if (alphabet.Length % 4 == 1) alphabet.Length--;
+            var base64 = alphabet.ToString(); base64 = base64.PadRight(base64.Length + (4 - base64.Length % 4) % 4, '=');
             using var document = JsonDocument.Parse(Convert.FromBase64String(base64));
             var root = document.RootElement;
             if (root.ValueKind != JsonValueKind.Object ||
-                !root.TryGetProperty("_pointsToNextItems", out var direction) ||
-                direction.ValueKind is not (JsonValueKind.True or JsonValueKind.False)) return null;
-            var values = new Dictionary<string, object?>();
-            foreach (var property in root.EnumerateObject())
-            {
-                if (property.Name == "_pointsToNextItems") continue;
-                values[property.Name] = property.Value.ValueKind switch
-                {
-                    JsonValueKind.String => property.Value.GetString(),
-                    JsonValueKind.Number when property.Value.TryGetInt64(out var integer) => integer,
-                    JsonValueKind.Number => property.Value.GetDouble(),
-                    JsonValueKind.True => true,
-                    JsonValueKind.False => false,
-                    JsonValueKind.Null => null,
-                    _ => property.Value.Clone()
-                };
-            }
-            return new(values, direction.GetBoolean());
+                !root.TryGetProperty("_pointsToNextItems", out var flag)) return null;
+            var values = (Dictionary<string, object?>)JsonData.ConvertJson(root)!; values.Remove("_pointsToNextItems");
+            return new(values, JsonData.ConvertJson(flag));
         }
         catch (FormatException) { return null; }
         catch (JsonException) { return null; }
     }
+    public static Cursor? FromEncoded(object? encoded) => encoded is string text ? FromEncoded(text) : null;
 }

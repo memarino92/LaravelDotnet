@@ -3948,6 +3948,19 @@
         "laravel/framework/src/Illuminate/Pagination/UrlWindow.php": "90300aee65503bcdeb73b5a11ef4ad602c0080e1ab952b53481a2f4dc55753d6",
         "laravel/framework/src/Illuminate/Translation/lang/en/pagination.php": "5c9bed6d2c965666d0c8b9f17f93f87cbfc7a240ead19b3b061764e8238e219f"
       }
+    },
+    "pagination-cursor-codec": {
+      "exporter": "export-pagination-cursor-codec.php",
+      "reference": true,
+      "referenceFramework": true,
+      "files": {
+        "tests/Pagination/CursorTest.php": "5de7cc438803c068f91cae2fa3240e7fff3a96d4de4e86da709a1cf4132f64a8"
+      },
+      "runtimeFiles": {
+        "laravel/framework/src/Illuminate/Pagination/Cursor.php": "29b8ae08874fef361935814f11cf5cb4735bff3584788b1f9eae1bad5cf95ac5",
+        "laravel/framework/src/Illuminate/Collections/Collection.php": "508332f2b85e553f4b1599a3fa3818b0a5a88e95d8faf070487675f72e08b199",
+        "laravel/framework/src/Illuminate/Collections/Traits/EnumeratesValues.php": "7a678daf4b3ffa9c33801a7311ff2ccad1ac3b6bcb1e052acba12b0247e19a58"
+      }
     }
   }
 }
