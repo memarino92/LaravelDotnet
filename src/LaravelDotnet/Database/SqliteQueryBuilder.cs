@@ -823,10 +823,12 @@ public sealed partial class SqliteQueryBuilder
         return this;
     }
 
-    internal static string CompileMembership<T>(string column, IEnumerable<T> values, bool negate, Func<object?, string> bind)
+    internal static string CompileMembership<T>(string column, IEnumerable<T> values, bool negate, Func<object?, string> bind) =>
+        CompileMembershipSql(Wrap(column), values, negate, bind);
+
+    private static string CompileMembershipSql<T>(string identifier, IEnumerable<T> values, bool negate, Func<object?, string> bind)
     {
-        var identifier = Wrap(column);
-        var items = values.ToArray();
+        var items = values.Select(item => item is ISqlExpression expression ? new SqlExpression(SqlExpressionText.Capture(expression)) : (object?)item).ToArray();
         if (items.Any(item => item is System.Collections.IEnumerable and not string and not byte[]))
             throw new ArgumentException("Membership values must be a flat sequence.", nameof(values));
 

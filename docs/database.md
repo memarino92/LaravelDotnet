@@ -897,3 +897,11 @@ The `mixed-column-predicates` fixture expands the pinned Laravel All/Any/None an
 `WhereRowValues` and `OrWhereRowValues` accept `IEnumerable<object>` with string columns and `ISqlExpression` operands, alongside the existing string-list overloads. For example, `WhereRowValues(new object[] { "score", new SqlExpression("coalesce(bonus, 0)") }, "<", new object?[] { 2, 2 })` compares the two-field tuple. Raw and model builders support the same overloads.
 
 Values may also contain trusted expression contracts. Both lists are enumerated once, expressions captured, and arity/operator validation completed before binding values. The `row-value-expressions` fixture expands pinned row-value and validation tests into 216 raw/model scenarios with mixed operands, expression values, nulls, conjunctions and six comparison operators, checking native rendered SQL, bindings and row IDs.
+
+### Expression columns in membership predicates
+
+`WhereIn`, `WhereNotIn`, `OrWhereIn`, `OrWhereNotIn` and all four integer-raw variants accept `ISqlExpression` columns on raw and model queries. Membership supports list values, raw query sources and scalar query callbacks; model builders also accept scoped model sources. Raw builders use `modelQuery.ToBase()` for model sources, as with string columns.
+
+Expression columns and list expression values are captured at configuration. Invalid column expressions are rejected before source callbacks run; invalid list expressions are rejected before importing bindings. Boolean expression contracts are ordinary SQL operands here. Empty lists preserve Laravel's constant true/false predicates.
+
+The `expression-membership` fixture expands pinned ordinary, raw, empty, integer and subquery membership tests into 144 native raw/model scenarios, comparing rendered SQL and selected IDs across conjunctions, negation, expressions, nulls and source forms.

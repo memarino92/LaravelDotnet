@@ -14,7 +14,12 @@ public sealed partial class SqliteQueryBuilder
     private SqliteQueryBuilder AddSubqueryMembership(string conjunction, string column, SqliteQueryBuilder query, bool negate)
     {
         ArgumentNullException.ThrowIfNull(query);
-        var identifier = Wrap(column);
+        return AddSubqueryMembershipSql(conjunction, Wrap(column), query, negate);
+    }
+
+    private SqliteQueryBuilder AddSubqueryMembershipSql(string conjunction, string identifier, SqliteQueryBuilder query, bool negate)
+    {
+        ArgumentNullException.ThrowIfNull(query);
         var sql = ImportSubquery(query, query.ToSql());
         AddPredicate(conjunction, identifier + (negate ? " not in (" : " in (") + sql + ")");
         return this;

@@ -13,7 +13,12 @@ public sealed partial class SqliteQueryBuilder
     private SqliteQueryBuilder AddIntegerMembership<T>(string conjunction, string column, IEnumerable<T> values, bool negate)
     {
         ArgumentNullException.ThrowIfNull(values);
-        var identifier = Wrap(column);
+        return AddIntegerMembershipSql(conjunction, Wrap(column), values, negate);
+    }
+
+    private SqliteQueryBuilder AddIntegerMembershipSql<T>(string conjunction, string identifier, IEnumerable<T> values, bool negate)
+    {
+        ArgumentNullException.ThrowIfNull(values);
         var integers = Arr.Flatten(values).Select(IntegerMembershipValue).ToArray();
         var predicate = integers.Length == 0 ? (negate ? "1 = 1" : "0 = 1")
             : identifier + (negate ? " not in (" : " in (") + string.Join(", ", integers.Select(value => value.ToString(CultureInfo.InvariantCulture))) + ")";
