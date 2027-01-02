@@ -581,3 +581,12 @@ foreach (var user in Model.Query<User>(connection).Lazy(200))
 The default key column is `id` for raw queries or the model's `KeyName`. Supply `column` and `alias` when ordering by a qualified or renamed selected field, for example `ChunkById(200, callback, "users.id", "user_id")` with `id as user_id` selected. Missing continuation fields raise the native operation-specific error; an early callback stop does not require a continuation key. Model traversal uses `GetRawOriginal(alias)`, preserving text keys and avoiding cast/accessor or callback changes to the current attribute. `GetRawOriginal()` returns the raw original snapshot, while its keyed overload accepts a default for missing attributes.
 
 Direct unions are rejected for key-based batching. Wrap union results with `FromSub` to constrain the complete compound result before traversal. Offset-based `Chunk` and `Lazy` continue to support direct unions. Use a unique monotonic key and avoid conflicting earlier ordering when processing rows that may be updated or deleted. Lazy enumerator disposal releases the retained batch even when traversal ends early.
+
+`SqliteQueryBuilder.Cursor(connection, transaction)` streams rows through one deferred database reader. Model `Cursor()` prepares the query/scopes and hydrates each streamed row. It leaves eager-load definitions unevaluated, matching Laravel; use batched `Lazy` when relations must be eager loaded. Opening/enumerating the cursor does not require ordering, and query projections, bounds, union sources and subquery sources compose normally. Each enumeration opens a new command/reader from the query's current state. Creating a raw cursor initializes its default selection to `*`.
+
+Keep the caller's connection and transaction available throughout enumeration. `foreach`, LINQ `Take` and normal enumerator disposal release the reader/command on completion, early stop or consumer exceptions, without closing the caller's connection. Rows are independent snapshots. A group-window cursor retains the native `laravel_row` field; ordinary limits remain inside the window query. Streaming uses a live reader, so provider rules govern other commands issued during enumeration.
+
+```csharp
+foreach (var user in Model.Query<User>(connection).OrderBy("id").Cursor())
+    ProcessUser(user);
+```

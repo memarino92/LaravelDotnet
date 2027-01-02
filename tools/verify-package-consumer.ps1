@@ -248,6 +248,9 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         packagedKeyQuery.ChunkById(2, (items, _) => { packagedKeyIds.AddRange(items.Select(item => (long)item.GetRawOriginal("id")!)); return true; });
         var packagedDescendingKeys = new LaravelDotnet.Database.SqliteQueryBuilder("items").LazyByIdDesc(packagedSimpleDb, 2).Select(item => (long)item["id"]!).ToArray();
         if (!packagedKeyIds.SequenceEqual(new long[] { 1, 2, 3 }) || !packagedDescendingKeys.SequenceEqual(new long[] { 3, 2, 1 })) throw new Exception("Packaged key batches lost raw original keys or descending traversal.");
+        var packagedStreaming = new LaravelDotnet.Database.SqliteQueryBuilder("items").OrderBy("id").Cursor(packagedSimpleDb).Take(1).ToArray();
+        var packagedStreamModels = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb).OrderBy("id").Cursor().Take(2).ToArray();
+        if (!Equals(packagedStreaming.Single()["id"], 1L) || packagedStreamModels.Length != 2 || !packagedStreamModels.All(item => item.Exists)) throw new Exception("Packaged streaming cursors lost row delivery or model hydration.");
     }
     var packagedCursorPage = new LaravelDotnet.Pagination.CursorPaginator<int>(new[] { 1, 2, 3 }, 2, id => new Dictionary<string, object?> { ["id"] = id }, null, new Dictionary<string, object?> { ["path"] = "/items/", ["cursorName"] = "after" });
     if (packagedCursorPage.NextPageUrl != "/items?after=" + packagedCursorPage.NextCursor!.Encode() || packagedCursorPage.ToDictionary()["prev_cursor"] is not null) throw new Exception("Packaged cursor paginator lost URL metadata.");
