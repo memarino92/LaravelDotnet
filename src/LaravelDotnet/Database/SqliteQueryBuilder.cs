@@ -1092,7 +1092,7 @@ public sealed partial class SqliteQueryBuilder
         return this;
     }
 
-    private static string BindRaw(string sql, object?[] values, Func<object?, string> bind)
+    internal static string BindRaw(string sql, object?[] values, Func<object?, string> bind)
     {
         ArgumentException.ThrowIfNullOrEmpty(sql);
         ArgumentNullException.ThrowIfNull(values);
@@ -1102,13 +1102,14 @@ public sealed partial class SqliteQueryBuilder
             .Where(match => match.Value.StartsWith('?')).ToArray();
         if (placeholders.Length != values.Length || placeholders.Any(match => match.Length != 1))
             throw new ArgumentException("Supply one value for each unnumbered SQL placeholder.", nameof(values));
+        var captured = values.Select(value => value is ISqlExpression expression ? new SqlExpression(SqlExpressionText.Capture(expression)) : value).ToArray();
         var result = new System.Text.StringBuilder();
         var position = 0;
         for (int i = 0; i < placeholders.Length; i++)
         {
             var placeholder = placeholders[i];
             result.Append(sql, position, placeholder.Index - position);
-            result.Append(bind(values[i]));
+            result.Append(bind(captured[i]));
             position = placeholder.Index + placeholder.Length;
         }
         result.Append(sql, position, sql.Length - position);

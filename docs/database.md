@@ -959,3 +959,9 @@ Bindings from nested tables precede parent ON-condition bindings regardless of r
 Nested `JoinSub`, `LeftJoinSub` and `RightJoinSub` support raw builders, callbacks and model sources with equality shorthand, explicit comparisons or child condition callbacks. `CrossJoinSub` supports the same source forms. Derived tables can contain unions/derived queries and their own nested joined tables.
 
 Source bindings precede child-table and parent-condition bindings. Sources compile before condition callbacks, matching Laravel at root and nested levels. Failed condition callbacks leave imported source bindings out of the parent query. The `nested-derived-joins` fixture expands pinned derived/nested join tests into 280 native raw/model cases comparing SQL, ordered bindings and rows, and records native callback ordering at both levels. Additional checks cover all thirty overloads and rejected-source isolation.
+
+### Raw predicates in joins and expression SQL
+
+Join callbacks expose `WhereRaw` and `OrWhereRaw` with SQL strings or `ISqlExpression` fragments and positional values. Raw/model query builders also accept expression-backed raw SQL. These methods use the shared placeholder parser, preserving quoted text, identifiers and comments, and support nested condition groups.
+
+Supply one value for each unnumbered placeholder. SQL fragments and expression values are captured before binding; invalid expressions or placeholder counts leave conditions and bindings unchanged. Existing .NET inline expression-value behavior is retained. The `raw-join-predicates` fixture expands pinned advanced join conditions into 384 native root/join scenarios comparing prepared SQL, bindings and rows across groups, contracts, nulls, quoted/commented placeholders and SQLite calendar extraction. Prepared SQL is used because Laravel's debug substitution treats some comment placeholders differently.

@@ -685,4 +685,12 @@ public partial class ModelQuery<T> where T : Model, new()
     {
         QueryBuilder.OrWhereYear(column, comparison, value); return this;
     }
+    public ModelQuery<T> WhereRaw(ISqlExpression sql, params object?[] values)
+    {
+        QueryBuilder.WhereRaw(sql, values); return this;
+    }
+    public ModelQuery<T> OrWhereRaw(ISqlExpression sql, params object?[] values)
+    {
+        QueryBuilder.OrWhereRaw(sql, values); return this;
+    }
 }
