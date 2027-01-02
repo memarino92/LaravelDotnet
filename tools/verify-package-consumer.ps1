@@ -309,6 +309,10 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         var packagedJoinSub = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb).Select("items.*")
             .JoinSub(packagedJoinSource, "other", j => j.On("items.id", "other.id")).Get();
         if (packagedJoin.Count != 1 || !Equals(packagedJoin[0]["id"], 2L) || packagedJoinSub.Count != 1 || !Equals(packagedJoinSub[0]["id"], 1L)) throw new Exception("Packaged model joins lost table conditions, scoped sources or ON callbacks.");
+        var packagedIntegerMembers = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb)
+            .WhereIntegerInRaw("id", new object?[] { "1a", new Dictionary<string, object?> { ["id"] = 2 } }).Get();
+        var packagedIntegerExcluded = new LaravelDotnet.Database.SqliteQueryBuilder("items").WhereIntegerNotInRaw("id", new[] { 1, 2 }).Get(packagedSimpleDb);
+        if (packagedIntegerMembers.Count != 2 || packagedIntegerExcluded.Count != 1 || !Equals(packagedIntegerExcluded[0]["id"], 3L)) throw new Exception("Packaged integer membership lost nested flattening, coercion or negation.");
     }
     var packagedCursorPage = new LaravelDotnet.Pagination.CursorPaginator<int>(new[] { 1, 2, 3 }, 2, id => new Dictionary<string, object?> { ["id"] = id }, null, new Dictionary<string, object?> { ["path"] = "/items/", ["cursorName"] = "after" });
     if (packagedCursorPage.NextPageUrl != "/items?after=" + packagedCursorPage.NextCursor!.Encode() || packagedCursorPage.ToDictionary()["prev_cursor"] is not null) throw new Exception("Packaged cursor paginator lost URL metadata.");
