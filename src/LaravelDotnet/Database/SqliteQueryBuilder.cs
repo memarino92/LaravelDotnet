@@ -1599,7 +1599,8 @@ public sealed partial class SqliteQueryBuilder(string table)
         var aliasIndex = identifier.IndexOf(" as ", StringComparison.OrdinalIgnoreCase);
         var path = aliasIndex < 0 ? identifier : identifier[..aliasIndex];
         var segments = path.Split('.');
-        var name = string.Join(".", segments.Select(segment => segment == "*" ? "*" : Quote(segment)));
+        var name = path.Contains("->", StringComparison.Ordinal) ? WrapJsonSelector(path) :
+            string.Join(".", segments.Select(segment => segment == "*" ? "*" : Quote(segment)));
         return aliasIndex < 0 ? name : $"{name} as {Quote(identifier[(aliasIndex + 4)..])}";
     }
 
