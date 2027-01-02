@@ -57,8 +57,10 @@ public partial class Command : IConsoleCommand
     public void SetOutput(TextWriter value) { ArgumentNullException.ThrowIfNull(value); output = value as OutputStyle ?? new OutputStyle(value); }
     public OutputStyle GetOutput() => output;
     public void SetReader(TextReader value) { ArgumentNullException.ThrowIfNull(value); reader = value; }
-    public void Line(string message, ConsoleVerbosity minimum = ConsoleVerbosity.Normal) => output.WriteLine(message, minimum);
-    public void Info(string message, ConsoleVerbosity minimum = ConsoleVerbosity.Normal) => Line(message, minimum);
+    public void Line(string message) => Line(message, ConsoleVerbosity.Normal);
+    public void Line(string message, ConsoleVerbosity minimum) => output.WriteLine(message, minimum);
+    public void Info(string message) => Info(message, ConsoleVerbosity.Normal);
+    public void Info(string message, ConsoleVerbosity minimum) => Line(message, minimum);
     public virtual void Complete(CompletionInput input, CompletionSuggestions suggestions) => CommandCompletion.Complete(input.Input.BoundDefinition ?? Definition, input, suggestions);
 
     protected virtual ValueTask<int> HandleAsync(CancellationToken cancellationToken) => throw new InvalidOperationException("The command does not define a handler.");

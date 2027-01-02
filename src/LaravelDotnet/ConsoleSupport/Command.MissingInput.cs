@@ -6,6 +6,19 @@ public interface IPromptsForMissingInput { }
 
 public partial class Command
 {
+    /// <summary>Whether any bound option differs strictly from its definition's default, including application options.</summary>
+    protected virtual bool DidReceiveOptions(CommandInput? values = null)
+    {
+        values ??= input;
+        var definition = runner is null ? Definition : input.BoundDefinition ?? Definition;
+        foreach (var option in definition.Options)
+        {
+            if (!values.TryOption(option.Name, out var value)) throw new ArgumentException($"The \"{option.Name}\" option does not exist.");
+            if (!Arr.ValuesEqual(value, option.DefaultValue, strict: true)) return true;
+        }
+        return false;
+    }
+
     protected virtual async ValueTask<object?> PromptForMissingArgumentAsync(CommandArgumentDefinition argument, CancellationToken cancellationToken)
     {
         var label = argument.Description.Length > 0 ? argument.Description : "the " + argument.Name;

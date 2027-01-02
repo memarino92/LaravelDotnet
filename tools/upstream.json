@@ -3216,6 +3216,14 @@
       },
       "reference": true,
       "referenceFramework": true
+    },
+    "console-option-defaults": {
+      "reference": true,
+      "files": {
+        "tests/Console/PromptsForMissingInputTest.php": "24fa59775746d3e9603e255c06b596e18cfabea115758643a2b560b13a081d94"
+      },
+      "exporter": "export-console-option-defaults.php",
+      "referenceFramework": true
     }
   }
 }

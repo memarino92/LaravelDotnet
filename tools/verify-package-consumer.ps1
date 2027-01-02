@@ -214,7 +214,10 @@ static async Task VerifyPackagedConsoleApplicationAsync()
         if (await application.CallAsync("package:verbosity") != 0 || application.Output() != "quiet" + Environment.NewLine + "debug" + Environment.NewLine || Environment.GetEnvironmentVariable("SHELL_VERBOSITY") != " 3.9suffix") throw new Exception("Packaged shell verbosity parsing or environment isolation failed.");
     }
     finally { Environment.SetEnvironmentVariable("SHELL_VERBOSITY", priorShellVerbosity); }
-    Console.WriteLine("Verified packaged application aliases, typed/string/named calls, five descriptors, Unicode ASCII assets, namespaces, verbosity and real completion protocols.");
+    application.Add(new PackagedOptionDefaultsCommand());
+    if (await application.CallValuesAsync("package:defaults", new Dictionary<string, object?> { ["--name"] = "default-name", ["--force"] = false }) != 0 || application.Output() != "defaults" + Environment.NewLine) throw new Exception("Packaged explicitly supplied default options counted as changes.");
+    if (await application.CallAsync("package:defaults --force") != 1 || application.Output() != "changed" + Environment.NewLine) throw new Exception("Packaged changed option was not detected.");
+    Console.WriteLine("Verified packaged application aliases, typed/string/named calls, five descriptors, Unicode ASCII assets, namespaces, verbosity, option defaults and real completion protocols.");
 }
 static void VerifyPackagedDatabaseUnitContracts()
 {
@@ -1380,6 +1383,15 @@ sealed class PackagedVerbosityCommand : Command
     protected override ValueTask<int> HandleAsync(CancellationToken cancellationToken)
     {
         Line("quiet", ConsoleVerbosity.Quiet); Info("debug", ConsoleVerbosity.Debug); return ValueTask.FromResult(0);
+    }
+}
+sealed class PackagedOptionDefaultsCommand : Command
+{
+    protected override string Signature => "package:defaults {--force} {--name=default-name}";
+    protected override ValueTask<int> HandleAsync(CancellationToken cancellationToken)
+    {
+        var changed = DidReceiveOptions(); Action<string> print = Info; print(changed ? "changed" : "defaults");
+        return ValueTask.FromResult(changed ? 1 : 0);
     }
 }
 [LaravelDotnet.ConsoleSupport.Attributes.Signature("package:tree {--scope=}")]
