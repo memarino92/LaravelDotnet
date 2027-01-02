@@ -180,6 +180,12 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         if (markupBuffer.ToString() != "\u001b[32mx\u001b[39m\n<info>raw</info>plain" || !ReferenceEquals(inner.Formatter, outer.Formatter)) throw new Exception("Packaged nested normal/raw/plain formatting changed.");
     }
     var formatter = new ConsoleFormatter(colorMode: ConsoleColorMode.Ansi4, supportsHyperlinks: false);
+    using (var helperBuffer = new StringWriter { NewLine = "\n" })
+    {
+        var messages = new Command(); messages.SetOutput(helperBuffer);
+        messages.Comment("comment"); messages.Question("question"); messages.Error("error"); messages.Warn("warning"); messages.Alert("日本");
+        if (!ReferenceEquals(messages.NewLine(0), messages) || !messages.GetOutput().Formatter.HasStyle("warning") || helperBuffer.ToString() != "comment\nquestion\nerror\nwarning\n**************\n*     日本     *\n**************\n\n") throw new Exception("Packaged message styles, alert length or fluent blank lines changed.");
+    }
     if (formatter.Format("<info>green</info> \\<literal\\>") != "green <literal>" || formatter.FormatAndWrap("日本語", 4) != "日本\n語") throw new Exception("Packaged markup or embedded Unicode width tables changed.");
     formatter.Decorated = true;
     if (formatter.Format("<info>green</info>") != "\u001b[32mgreen\u001b[39m") throw new Exception("Packaged formatter decoration changed.");
