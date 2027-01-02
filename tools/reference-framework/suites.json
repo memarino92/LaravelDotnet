@@ -148,5 +148,30 @@
     "files": {
       "tests/Console/PromptsForMissingInputTest.php": "24fa59775746d3e9603e255c06b596e18cfabea115758643a2b560b13a081d94"
     }
+  },
+  "console-configures-prompts": {
+    "testFile": "tests/Console/ConfiguresPromptsTest.php",
+    "bootstrapFiles": [],
+    "runtimeFiles": {
+      "laravel/prompts/src/SelectPrompt.php": "75be184a9ff4d9182b4becf44dc1ee91ca8c0440f7f3737bd13c23bb8e695849",
+      "symfony/console/Question/ChoiceQuestion.php": "b9b7c2413d9508c5706b7dd9400f751e33653e2d97a4c930053369526112a3f2",
+      "laravel/framework/src/Illuminate/Console/View/Components/Component.php": "da3e66c64ac7a0caf4bb1530222c2f412ded3c2e739eaa6af27fcdf74ccd0c36",
+      "symfony/console/Helper/QuestionHelper.php": "9299a201811a4e95579180afef8ce7e6d9a3c8e55d3df4bce15104d3a1f5ffbc",
+      "laravel/framework/src/Illuminate/Console/View/Components/Choice.php": "b14db08d250220c8220534d35d9e59919c0e8b9e757298704292adddc0731fa1",
+      "laravel/prompts/src/MultiSelectPrompt.php": "a318616c60d5173ef046f94a19db60754128765bff1e4156e78a600c2b4b53ca",
+      "laravel/framework/src/Illuminate/Console/QuestionHelper.php": "75c6ec5737aaaefd7a71a2ac7fc04766b501453d9239cbec2e81f0774c894f3e",
+      "laravel/prompts/src/Prompt.php": "780d3eb1b22152cb51aa90d7d61a822d49a00b6e28e1ab6ddd5be629d3bcfe19",
+      "laravel/framework/src/Illuminate/Console/Concerns/ConfiguresPrompts.php": "9a7d6af9548b86c148a14216ed4251831be448b34f714339c130ba6b1f09155e",
+      "laravel/prompts/src/Concerns/Fallback.php": "3ae3aaaceaf6de37d89f8135918c11a6763ef1d23e46a3ccee81b78ffa380a4c",
+      "laravel/framework/src/Illuminate/Console/Command.php": "ae08f9779c96b9c8d9bc3c81c14b7fbca440d318841f65d232d934f54eaacc3d",
+      "laravel/framework/src/Illuminate/Console/Concerns/InteractsWithIO.php": "a57c56a1c9ceb05ab5fef133438640fc94488c1105021f7874399f2b892fa795",
+      "laravel/framework/src/Illuminate/Console/OutputStyle.php": "6bbb7e1fd19da44690344576282912041a42b2ce830c1067691c99ee0fdb139c",
+      "laravel/prompts/src/helpers.php": "f58f6f369f17ab76aca7882120f3b2c4eddebfddad8922259d3aa4bc0418a2e2",
+      "symfony/console/Style/SymfonyStyle.php": "4834c897ad44e0ce28f023f8e2039bc5e002285a07341b53ce260a6c419b3c45"
+    },
+    "files": {
+      "tests/Console/ConfiguresPromptsTest.php": "f1d558fc6ba50c730a5004cfa2350239ed17f620a02bbfc5276480e4fd13b028"
+    },
+    "inventoryDataProviders": true
   }
 }

@@ -40,7 +40,20 @@ try {
     $inventoryPhp = @'
 require_once base64_decode('@HELPER@');
 require_once base64_decode('@CHECK@');
-file_put_contents(base64_decode('@OUTPUT@'), json_encode(\LaravelDotnetReference\NativeTestInventory::fromSource(file_get_contents(base64_decode('@SOURCE@')), base64_decode('@CLASS@')), JSON_THROW_ON_ERROR), LOCK_EX);
+$source=base64_decode('@SOURCE@'); $shortClass=base64_decode('@CLASS@');
+$methods=\LaravelDotnetReference\NativeTestInventory::fromSource(file_get_contents($source),$shortClass);
+$cases=$methods;
+if (base64_decode('@PROVIDERS@')==='1') {
+    require_once base64_decode('@PROVIDER_CHECK@');
+    require_once $source;
+    $classes=array_values(array_filter(get_declared_classes(),function($class) use ($source,$shortClass) {
+        $reflection=new ReflectionClass($class);
+        return $reflection->getShortName()===$shortClass && $reflection->getFileName()===realpath($source);
+    }));
+    if (count($classes)!==1) throw new RuntimeException('The original native provider test class is ambiguous.');
+    $cases=\LaravelDotnetReference\NativeTestInventory::caseNames($classes[0],$methods);
+}
+file_put_contents(base64_decode('@OUTPUT@'), json_encode(compact('methods','cases'), JSON_THROW_ON_ERROR), LOCK_EX);
 '@
     foreach ($entry in @{
         '@HELPER@' = Join-Path $PSScriptRoot 'native-test-inventory.php'
@@ -48,6 +61,8 @@ file_put_contents(base64_decode('@OUTPUT@'), json_encode(\LaravelDotnetReference
         '@OUTPUT@' = $inventory
         '@SOURCE@' = Resolve-NativeSourcePath $spec.testFile
         '@CLASS@' = [IO.Path]::GetFileNameWithoutExtension($spec.testFile)
+        '@PROVIDERS@' = if ($spec.inventoryDataProviders) { '1' } else { '0' }
+        '@PROVIDER_CHECK@' = Join-Path $PSScriptRoot 'test-native-provider-inventory.php'
     }.GetEnumerator()) { $inventoryPhp = $inventoryPhp.Replace($entry.Key, [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($entry.Value))) }
     $encodedAutoload = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($autoload))
     $bootstrapRequires = (@($spec.bootstrapFiles) | ForEach-Object {
@@ -89,15 +104,16 @@ $inventoryPhp
     Write-Output $stdout.GetAwaiter().GetResult()
     $errorText = $stderr.GetAwaiter().GetResult(); if ($errorText) { Write-Output $errorText }
     if ($process.ExitCode -ne 0) { throw "Native PHPUnit failed with exit code $($process.ExitCode)." }
-    $expected = @(Get-Content -LiteralPath $inventory -Raw | ConvertFrom-Json)
-    if ($expected.Count -eq 0) { throw 'The pinned native test contains no original public methods.' }
+    $inventoryData = Get-Content -LiteralPath $inventory -Raw | ConvertFrom-Json
+    $expected = @($inventoryData.cases)
+    if (@($inventoryData.methods).Count -eq 0 -or $expected.Count -eq 0) { throw 'The pinned native test contains no original public methods/cases.' }
     [xml]$document = Get-Content -LiteralPath $report -Raw
     $cases = @($document.SelectNodes('//testcase'))
     if ($cases.Count -ne $expected.Count -or $document.SelectNodes('//failure|//error|//skipped').Count -gt 0 -or
         (Compare-Object $expected @($cases | ForEach-Object name | Sort-Object) -CaseSensitive) -or @($cases | Where-Object { [int]$_.assertions -le 0 }).Count) {
         throw 'Native verification did not execute every original method with assertions and without failures, errors or skips.'
     }
-    Write-Output "Verified all $($cases.Count) original $Suite methods unchanged with pinned Laravel and PHPUnit."
+    Write-Output "Verified all $(@($inventoryData.methods).Count) original $Suite methods / $($cases.Count) cases unchanged with pinned Laravel and PHPUnit."
 } finally {
     if ($process) { try { if (!$process.HasExited) { $process.Kill($true); if (!$process.WaitForExit(5000)) { throw 'The owned native PHPUnit process did not terminate.' } } } finally { $process.Dispose() } }
     $resolved = [IO.Path]::GetFullPath($scratch.FullName)
