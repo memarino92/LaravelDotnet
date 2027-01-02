@@ -65,6 +65,7 @@ try {
         ./tools/fixtures.ps1 -Suite console-output-wrapping -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-terminal-questions -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-helper-trees -Php $Php -Check
+        ./tools/fixtures.ps1 -Suite cursor-paginator-urls -Php $Php -Check
         ./tools/fixtures.ps1 -Suite pagination-cursor-codec -Php $Php -Check
         ./tools/fixtures.ps1 -Suite paginator-options -Php $Php -Check
         ./tools/fixtures.ps1 -Suite model-pagination-counts -Php $Php -Check

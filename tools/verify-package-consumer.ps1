@@ -222,6 +222,8 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         var packagedQueryPage = new LaravelDotnet.Database.SqliteQueryBuilder("items").OrderBy("id").SimplePaginate(packagedSimpleDb, 2);
         if (packagedQueryPage.Count != 2 || !packagedQueryPage.HasMorePages) throw new Exception("Packaged simple query pagination lost look-ahead delivery.");
     }
+    var packagedCursorPage = new LaravelDotnet.Pagination.CursorPaginator<int>(new[] { 1, 2, 3 }, 2, id => new Dictionary<string, object?> { ["id"] = id }, null, new Dictionary<string, object?> { ["path"] = "/items/", ["cursorName"] = "after" });
+    if (packagedCursorPage.NextPageUrl != "/items?after=" + packagedCursorPage.NextCursor!.Encode() || packagedCursorPage.ToDictionary()["prev_cursor"] is not null) throw new Exception("Packaged cursor paginator lost URL metadata.");
     var packagedUnicodeCursor = new LaravelDotnet.Pagination.Cursor(new Dictionary<string, object?> { ["name"] = "日本/" });
     var packagedUnicodeToken = packagedUnicodeCursor.Encode();
     if (!Equals(LaravelDotnet.Pagination.Cursor.FromEncoded("!" + packagedUnicodeToken + "?")?.Parameter("name"), "日本/")) throw new Exception("Packaged cursor codec lost Unicode or native base64 decoding.");
