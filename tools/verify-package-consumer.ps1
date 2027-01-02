@@ -266,6 +266,11 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         var packagedJsonKeys = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb).WhereJsonContainsKey("options->languages").Count();
         var packagedJsonSelected = new LaravelDotnet.Database.SqliteQueryBuilder("items").Select("options->languages[0] as language").Where("id", 1).First(packagedSimpleDb);
         if (packagedJsonContains != 1 || packagedJsonLength != 1 || packagedJsonKeys != 3 || !Equals(packagedJsonSelected!["language"], "en")) throw new Exception("Packaged JSON predicates lost scalar containment, null key presence or arrow projections.");
+        var packagedJsonUpdated = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb).Where("id", 1)
+            .Update(new Dictionary<string, object?> { ["options->languages"] = new[] { "de" }, ["options->enabled"] = true });
+        var packagedJsonAfter = new LaravelDotnet.Database.SqliteQueryBuilder("items").Select("options->languages[0] as language").Where("id", 1).First(packagedSimpleDb);
+        new LaravelDotnet.Database.SqliteQueryBuilder("items").Where("id", 1).Update(packagedSimpleDb, new Dictionary<string, object?> { ["options->enabled"] = null });
+        if (packagedJsonUpdated != 1 || !Equals(packagedJsonAfter!["language"], "de") || new LaravelDotnet.Database.SqliteQueryBuilder("items").WhereJsonContainsKey("options->enabled").Count(packagedSimpleDb) != 0) throw new Exception("Packaged JSON updates lost grouped patches, array replacement or null removal.");
     }
     var packagedCursorPage = new LaravelDotnet.Pagination.CursorPaginator<int>(new[] { 1, 2, 3 }, 2, id => new Dictionary<string, object?> { ["id"] = id }, null, new Dictionary<string, object?> { ["path"] = "/items/", ["cursorName"] = "after" });
     if (packagedCursorPage.NextPageUrl != "/items?after=" + packagedCursorPage.NextCursor!.Encode() || packagedCursorPage.ToDictionary()["prev_cursor"] is not null) throw new Exception("Packaged cursor paginator lost URL metadata.");
@@ -1900,7 +1905,7 @@ sealed class PackagedLifecycleModel : LaravelDotnet.Database.Eloquent.Model
     [LaravelDotnet.Database.Eloquent.Boot] public static void BootPackage() => AddGlobalScope<PackagedLifecycleModel>("package", _ => { });
 }
 sealed class PackagedQueuedModel : LaravelDotnet.Database.Eloquent.Model { public override string Table => "packaged_models"; }
-sealed class PackagedCursorModel : LaravelDotnet.Database.Eloquent.Model { public override string Table => "items"; }
+sealed class PackagedCursorModel : LaravelDotnet.Database.Eloquent.Model { public override string Table => "items"; public override bool Timestamps => false; }
 sealed class PackagedModelCommand : Queueable, IShouldQueue
 {
     public static string? Seen; public PackagedQueuedModel Model { get; set; } = null!;

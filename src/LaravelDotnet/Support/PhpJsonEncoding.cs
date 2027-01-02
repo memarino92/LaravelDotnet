@@ -3,7 +3,7 @@ using System.Text;
 
 namespace LaravelDotnet.Support;
 
-internal static class PhpJsonEncoding
+internal static partial class PhpJsonEncoding
 {
     // Normalize JSON emitted with UnsafeRelaxedJsonEscaping to PHP's default string escaping.
     public static string Escape(string json)

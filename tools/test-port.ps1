@@ -81,6 +81,7 @@ try {
         ./tools/fixtures.ps1 -Suite query-callback-composition -Php $Php -Check
         ./tools/fixtures.ps1 -Suite relative-date-predicates -Php $Php -Check
         ./tools/fixtures.ps1 -Suite sqlite-json-predicates -Php $Php -Check
+        ./tools/fixtures.ps1 -Suite sqlite-json-updates -Php $Php -Check
         ./tools/fixtures.ps1 -Suite simple-paginator -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-process-helper -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-debug-formatter -Php $Php -Check

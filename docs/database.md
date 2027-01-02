@@ -616,3 +616,16 @@ SQLite JSON filtering is available on raw/model queries through `WhereJsonContai
 Arrow selectors such as `options->languages`, `users.options->nested->value` and `options->matrix[0][1]` work in predicates, ordinary comparisons, null checks, projections and ordering. Use `Select("options->languages[0] as language")` to name extracted output. Dots inside a path segment denote a literal key; arrows separate nested keys. Paths preserve the pinned SQLite grammar's quoting for apostrophes, Unicode keys and array-index suffixes.
 
 Key existence distinguishes an explicit JSON null from a missing path: `WhereJsonContainsKey("options->language")` includes present null values. Ordinary `WhereNull` on an arrow selector uses SQLite's extracted value, which is null for missing paths and JSON nulls. Predicates bind scalar values independently and compose through cloning and imported subqueries. The underlying SQLite connection must support its JSON functions.
+
+SQLite `Update` accepts JSON paths in its value dictionary, including model bulk updates. Paths targeting the same document become one `json_patch(ifnull(column, json('{}')), json(parameter))` assignment. Nested objects merge; arrays replace their target value; patch nulls remove object keys. A SQL-null document starts as an empty object. Ordinary array/dictionary column values are encoded as whole JSON documents. Ordinary `SqlExpression` assignments remain trusted SQL, and date/time assignments use the native SQL timestamp format.
+
+Write paths follow Laravel's SQLite merge-patch grouping rules. Numeric arrow segments construct array-shaped patches when sequential. Bracket suffixes such as `meta->tags[0][2]` become literal object keys in the patch, as in the pinned tests; they do not perform an indexed array-element replacement. Multiple path updates share one canonical PHP-compatible JSON encoder, also used by cursor tokens, preserving Unicode/slash escaping and finite-number spelling. Caller transactions, row limits and joined-update filters remain available. Invalid stored JSON errors propagate from SQLite.
+
+```csharp
+Model.Query<User>(connection).Where("id", 1).Update(new Dictionary<string, object?>
+{
+    ["options->security->enabled"] = true,
+    ["options->languages"] = new[] { "en", "fr" },
+    ["options->obsolete"] = null,
+});
+```

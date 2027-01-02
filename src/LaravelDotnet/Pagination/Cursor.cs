@@ -40,7 +40,7 @@ public sealed class Cursor : IArrayable
     }
 
     object IArrayable.ToArrayValue() => ToDictionary();
-    public string Encode() => Convert.ToBase64String(Encoding.UTF8.GetBytes(CursorJson.Serialize(ToDictionary())))
+    public string Encode() => Convert.ToBase64String(Encoding.UTF8.GetBytes(PhpJsonEncoding.Serialize(ToDictionary())))
         .Replace('+', '-').Replace('/', '_').TrimEnd('=');
 
     public static Cursor? FromEncoded(string? encoded)
