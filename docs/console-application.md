@@ -90,6 +90,14 @@ var scope = rootOptions?.String("scope").ToString();
 
 A flat invocation has one level. Nested Laravel-style class calls retain the outer chain and its identity; a later top-level call gets a new chain. The native fixture covers 80 string/structured cases across nodes with and without their own arguments, ancestor options, shared option names, inherited application flags, hidden children, aliases with descendants, implicit nodes and help/version handling. A real Laravel nested-call observation and CLR failure/cancellation/snapshot checks cover chain lifetime. Fresh-package verification exercises both string and structured trees and class-based ancestor input lookup.
 
+## Output state and verbosity
+
+`OutputStyle` wraps a `TextWriter` without owning it and can be passed to `Command.SetOutput`. It is itself a writer, so existing `Line`, `Info` and normal writer calls use its newline tracking and filtering. `Verbosity` accepts `Silent`, `Quiet`, `Normal`, `Verbose`, `VeryVerbose` and `Debug`; nested styles share the underlying threshold. `WriteMessage`, `WriteMessages`, `WriteLines` and the verbosity overload of `WriteLine` accept a minimum threshold. `NewLines(count)` emits blank lines; negative counts fail before changing state.
+
+`NewLinesWritten` starts at one (the shell's initial newline), while `NewLineWritten` starts false. As in Laravel, a suppressed `WriteMessage` updates tracking, whereas a suppressed `WriteLine` retains it. Nested styles consult their underlying style for the current count. `GetOutput()` exposes the original writer; disposing a style leaves it open. The writer's `NewLine` controls emitted separators and trailing newline character counts, including Windows CR/LF behavior. These methods write text directly; console markup, terminal decoration and automatic application verbosity setup remain part of the ongoing I/O port.
+
+The five original `OutputStyleTest` methods run unchanged against the pinned Laravel runtime (eight assertions). A deterministic fixture adds 1,152 native observations of string/iterable writes, nested styles, underlying writes, newline tracking and six verbosity levels. The fresh-package consumer verifies nested state and writer ownership.
+
 ## Completion
 
 `completion bash`, `completion fish` and `completion zsh` emit the embedded pinned scripts. They call `_complete` with `--shell`, repeated `--input`, `--current` and `--api-version`. The handler completes command names/aliases, options/negations, builtin values, namespace trees and rebased leaf input. Shell framing, descriptions and filesystem hints follow the native protocol; API version 2 enables path/directory markers.
@@ -108,7 +116,7 @@ new CommandArgumentDefinition("path", completion: (input, suggestions) =>
 
 The reference is Laravel 13.45.0 with pinned Symfony Console/String v8.2.3 and PHP 8.4.29. `tools/test-native-framework.ps1 -Suite console-application` executes all fourteen original application tests unchanged (49 assertions), including actual isolated-process kernel discovery and both original missing-input fixtures. PHP token inventory excludes embedded fake test declarations, comments and helper classes.
 
-The deterministic `console-application` fixture contains registrations/global definitions, 784 tokenizer vectors, actual prompt/help/list calls, 202 native cursor observations, 246 `_complete` calls, help/find error cases and alias execution. The exporter records the pinned upstream empty-token warning as observation data with a narrowly scoped handler; vendor code and the unchanged PHPUnit suite remain untouched. The source suite and fixture regeneration both pass locally. The console-focused suite currently passes 2,831 tests.
+The deterministic `console-application` fixture contains registrations/global definitions, 784 tokenizer vectors, actual prompt/help/list calls, 202 native cursor observations, 246 `_complete` calls, help/find error cases and alias execution. The exporter records the pinned upstream empty-token warning as observation data with a narrowly scoped handler; vendor code and the unchanged PHPUnit suite remain untouched. The source suite and fixture regeneration both pass locally. The console-focused suite currently passes 3,990 tests.
 
 RST option descriptions use the actual Symfony String mappings, ICU 77.1 Any-Latin, normalization/mark removal and generated Windows PHP iconv fallback observations. `console-ascii-data` regenerates the embedded table using the pinned Windows PHP runtime; 1,033 observations cover all static mappings, mixed scripts, combining marks, emoji and Unicode samples. The original Laravel transliteration pipeline keeps its original rules. The package includes the Symfony and ICU notices.
 
