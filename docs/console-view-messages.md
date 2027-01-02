@@ -26,4 +26,4 @@ Inside a command, `OutputComponents()` caches a factory for the current streams.
 
 The native reference suite passes all eleven original component methods with nineteen assertions. The message fixture records 644 factory invocations covering all seven message operations, labeled `Line` styles, ANSI output, Unicode, widths, scalar values, collection mutation, prior output and verbosity. Three CLR integration checks cover command factory lifetime, host roots and avoiding a terminal-sized temporary allocation for flexible leaders. Narrow-width PHP deprecations are recorded with an exact scoped handler; unrelated warnings fail fixture export. The nullable/typed CLR API does not emit PHP diagnostics. The Termwind MIT notice is pinned, included in the repository and checked inside the NuGet package.
 
-Question adapters remain subsequent factory work. The existing command message helpers continue to use their established direct-output behavior.
+The factory also provides [asynchronous component questions](console-component-questions.md). The existing command message helpers continue to use their established direct-output behavior.
