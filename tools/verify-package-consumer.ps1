@@ -215,6 +215,12 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         packagedDiagnostic.Write("diagnostic"); packagedErrorParent.Write("result");
         if (packagedErrorStdout.ToString() != "result" || packagedErrorStderr.ToString() != "diagnostic") throw new Exception("Packaged error styles lost channel selection.");
     }
+    using (var packagedIndicatorBuffer = new StringWriter { NewLine = "\n" })
+    {
+        var packagedIndicator = new ConsoleProgressIndicator(packagedIndicatorBuffer);
+        packagedIndicator.Start("Working"); packagedIndicator.Advance(); packagedIndicator.Finish("Done");
+        if (packagedIndicatorBuffer.ToString() != " Working\n Done\n\n" || packagedIndicator.IsStarted || !packagedIndicator.IsFinished) throw new Exception("Packaged indeterminate progress lost plain output or final state.");
+    }
     using (var packagedStyleProgressBuffer = new StringWriter { NewLine = "\n" })
     {
         using var packagedStyleProgress = new OutputStyle(packagedStyleProgressBuffer) { UseShadedProgressCharacters = false };
