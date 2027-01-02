@@ -9,6 +9,9 @@ $project = Join-Path $projectDirectory 'Consumer.csproj'
 $centralVersions = [xml](Get-Content (Join-Path $PSScriptRoot '../Directory.Packages.props') -Raw)
 $sqliteVersion = ($centralVersions.Project.ItemGroup.PackageVersion | Where-Object Include -eq 'Microsoft.Data.Sqlite').Version
 if (!$sqliteVersion) { throw 'The consumer SQLite provider must use the central package version.' }
+$styleReference = [Text.Json.JsonDocument]::Parse([IO.File]::ReadAllText((Join-Path $PSScriptRoot '../tests/LaravelDotnet.Tests/Fixtures/console-format-styles.json')))
+try { $styleEnvironmentFixture = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($styleReference.RootElement.GetProperty('environment').GetRawText())) }
+finally { $styleReference.Dispose() }
 
 @'
 <Project Sdk="Microsoft.NET.Sdk">
@@ -167,7 +170,31 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         styleBuffer.Write("still open");
         if (styleBuffer.ToString() != "visible" + Environment.NewLine + "still open") throw new Exception("Output style ownership changed.");
     }
-    Console.WriteLine("Verified packaged command metadata, scoped class calls, silent output, typed input, real pre-fed choices and nested output styles.");
+    var formatStyle = new ConsoleFormatStyle("#f57255", "#8993c0", new[] { "bold", "underscore" }, ConsoleColorMode.Ansi8, supportsHyperlinks: false);
+    if (formatStyle.Apply("text") != "\u001b[38;5;210;48;5;146;1;4mtext\u001b[39;49;22;24m") throw new Exception("Packaged RGB quantization or ordered style codes changed.");
+    var copyStyle = formatStyle.Clone(); copyStyle.SetForeground("red");
+    try { formatStyle.SetOption("bad"); throw new Exception("Packaged invalid style option was accepted."); }
+    catch (ArgumentException) { }
+    if (formatStyle.Apply("text") == copyStyle.Apply("text")) throw new Exception("Packaged clone shared style mutation.");
+    var styleVariables = new[] { "COLORTERM", "TERM", "TERMINAL_EMULATOR", "KONSOLE_VERSION", "IDEA_INITIAL_DIRECTORY" };
+    var previousStyleEnvironment = styleVariables.ToDictionary(name => name, Environment.GetEnvironmentVariable);
+    try
+    {
+        using var styleEnvironment = System.Text.Json.JsonDocument.Parse(Convert.FromBase64String("@STYLE_ENVIRONMENT_FIXTURE@"));
+        foreach (var row in styleEnvironment.RootElement.EnumerateArray())
+        {
+            foreach (var name in styleVariables) Environment.SetEnvironmentVariable(name, null);
+            var variables = row.GetProperty("variables");
+            if (variables.ValueKind == System.Text.Json.JsonValueKind.Object)
+                foreach (var variable in variables.EnumerateObject()) Environment.SetEnvironmentVariable(variable.Name, variable.Value.GetString());
+            var autoStyle = new ConsoleFormatStyle("#123").SetHref("url");
+            if (autoStyle.ColorMode.ToString() != row.GetProperty("mode").GetString() || autoStyle.Apply("X") != row.GetProperty("output").GetString()) throw new Exception("Packaged default color mode or hyperlink detection changed.");
+            Environment.SetEnvironmentVariable("TERMINAL_EMULATOR", "JetBrains-JediTerm");
+            if (autoStyle.Apply("X") != row.GetProperty("sticky").GetString()) throw new Exception("Packaged style did not retain its first hyperlink capability result.");
+        }
+    }
+    finally { foreach (var previous in previousStyleEnvironment) Environment.SetEnvironmentVariable(previous.Key, previous.Value); }
+    Console.WriteLine("Verified packaged command metadata, scoped class calls, silent output, typed input, real pre-fed choices, output state and ANSI styles.");
     await VerifyPackagedConsoleApplicationAsync();
 }
 static async Task VerifyPackagedConsoleApplicationAsync()
@@ -1683,7 +1710,7 @@ sealed class PackagedCurrentPasswordVerifier : ICurrentPasswordVerifier
     public async ValueTask<bool> VerifyAsync(object? value, string? guard, CancellationToken cancellationToken = default)
     { await Task.Yield(); cancellationToken.ThrowIfCancellationRequested(); return guard == "api" && Equals(value, "correct"); }
 }
-'@ | Set-Content -LiteralPath (Join-Path $projectDirectory 'Program.cs')
+'@.Replace('@STYLE_ENVIRONMENT_FIXTURE@', $styleEnvironmentFixture) | Set-Content -LiteralPath (Join-Path $projectDirectory 'Program.cs')
 dotnet restore $project --configfile (Join-Path $projectDirectory 'NuGet.config') --packages (Join-Path $PackageDirectory 'packages')
 $assets = Get-Content (Join-Path $projectDirectory 'obj/project.assets.json') -Raw | ConvertFrom-Json -AsHashtable
 $hashingSpecs = (Get-Content (Join-Path $PSScriptRoot 'upstream.json') -Raw | ConvertFrom-Json -AsHashtable).dependencies

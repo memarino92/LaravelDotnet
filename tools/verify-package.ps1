@@ -7,6 +7,8 @@ $outputDir = [IO.Directory]::CreateTempSubdirectory('laravel-package-')
 try {
     dotnet pack (Join-Path $root 'src/LaravelDotnet/LaravelDotnet.csproj') --configuration Release --no-build --no-restore --output $outputDir.FullName
     $packages = @($outputDir.GetFiles('*.nupkg'))
+    $colormath = (Get-Content (Join-Path $PSScriptRoot 'upstream.json') -Raw | ConvertFrom-Json -AsHashtable).dependencies.colormath
+    if ((Get-FileHash (Join-Path $root 'LICENSE.colormath.md')).Hash -ine $colormath.license.sha256) { throw 'The colormath notice differs from its pinned MIT source.' }
     if ($packages.Count -ne 1) { throw 'Expected one framework package.' }
     $zip = [IO.Compression.ZipFile]::OpenRead($packages[0].FullName)
     try {
@@ -15,7 +17,7 @@ try {
         $redisStream = $redisNotice.Open()
         try { $redisHash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($redisStream)) } finally { $redisStream.Dispose() }
         if ($redisHash -ne (Get-FileHash (Join-Path $root 'LICENSE.redis-client.md')).Hash) { throw 'The packaged Redis client notice differs from the repository.' }
-        foreach ($name in 'LICENSE', 'LICENSE.laravel.md', 'LICENSE.symfony.md', 'LICENSE.doctrine.md', 'LICENSE.unicode.md', 'LICENSE.timelib.md', 'LICENSE.egulias.md', 'LICENSE.icu.md', 'LICENSE.libmagic.md', 'LICENSE.libgnurx.md', 'LICENSE.avifinfo.md', 'LICENSE.pcre.md', 'LICENSE.php.md', 'LICENSE.zend.md', 'LICENSE.tcl.md', 'LICENSE.portable-ascii.md', 'LICENSE.icu-runtime.md', 'LICENSE.hashing.md', 'LICENSE.aws-sdk.md', 'LICENSE.uri.md', 'LICENSE.markdig.md', 'LICENSE.commonmark.md', 'LICENSE.carbon.md', 'third-party/libgnurx-source.zip', 'README.md') {
+        foreach ($name in 'LICENSE', 'LICENSE.laravel.md', 'LICENSE.symfony.md', 'LICENSE.colormath.md', 'LICENSE.doctrine.md', 'LICENSE.unicode.md', 'LICENSE.timelib.md', 'LICENSE.egulias.md', 'LICENSE.icu.md', 'LICENSE.libmagic.md', 'LICENSE.libgnurx.md', 'LICENSE.avifinfo.md', 'LICENSE.pcre.md', 'LICENSE.php.md', 'LICENSE.zend.md', 'LICENSE.tcl.md', 'LICENSE.portable-ascii.md', 'LICENSE.icu-runtime.md', 'LICENSE.hashing.md', 'LICENSE.aws-sdk.md', 'LICENSE.uri.md', 'LICENSE.markdig.md', 'LICENSE.commonmark.md', 'LICENSE.carbon.md', 'third-party/libgnurx-source.zip', 'README.md') {
             $entry = $zip.GetEntry($name)
             if (!$entry) { throw "The package is missing $name." }
             $stream = $entry.Open()

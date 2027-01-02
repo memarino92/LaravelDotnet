@@ -174,5 +174,35 @@
       "tests/Console/ConfiguresPromptsTest.php": "f1d558fc6ba50c730a5004cfa2350239ed17f620a02bbfc5276480e4fd13b028"
     },
     "inventoryDataProviders": true
+  },
+  "console-color": {
+    "package": "symfony/console",
+    "testFile": "Tests/ColorTest.php",
+    "files": {
+      "Tests/ColorTest.php": "ad8f960b7475484a0da4e5be0033023b41e19dcbcbf5edec8d9df7ba7ee1f388"
+    },
+    "runtimeFiles": {
+      "symfony/console/Color.php": "dd16929ef3d2d794aa0ba2e6727aa6936cf40ffc67f756ca0380a1f9734004ca",
+      "symfony/console/Terminal.php": "9a85ee807097da2a57f4b66c102c997e4491a2b605de405b6db04dcc5fd77212",
+      "symfony/console/Formatter/OutputFormatterStyle.php": "94ebd077bc6cd93771fdac9e63970d4fe37eb340392a89470f9fcc2d0c60c11c",
+      "symfony/console/Output/AnsiColorMode.php": "f570bb139f2c4806905f092c50a583e748c744b99938d0c7af5967a9fe8ee574"
+    },
+    "bootstrapFiles": [],
+    "dependency": "symfony-console"
+  },
+  "console-format-style": {
+    "package": "symfony/console",
+    "testFile": "Tests/Formatter/OutputFormatterStyleTest.php",
+    "files": {
+      "Tests/Formatter/OutputFormatterStyleTest.php": "024553da6c77a7ff00ce0dd130a06ed8a1a7abc10e6c98583d7656240a423943"
+    },
+    "runtimeFiles": {
+      "symfony/console/Color.php": "dd16929ef3d2d794aa0ba2e6727aa6936cf40ffc67f756ca0380a1f9734004ca",
+      "symfony/console/Terminal.php": "9a85ee807097da2a57f4b66c102c997e4491a2b605de405b6db04dcc5fd77212",
+      "symfony/console/Formatter/OutputFormatterStyle.php": "94ebd077bc6cd93771fdac9e63970d4fe37eb340392a89470f9fcc2d0c60c11c",
+      "symfony/console/Output/AnsiColorMode.php": "f570bb139f2c4806905f092c50a583e748c744b99938d0c7af5967a9fe8ee574"
+    },
+    "bootstrapFiles": [],
+    "dependency": "symfony-console"
   }
 }

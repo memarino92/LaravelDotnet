@@ -158,3 +158,5 @@ URI values adapt League URI component conventions and retain its [MIT notices](L
 Date and interval creation retain [Carbon's MIT notice](LICENSE.carbon.md); dates use pinned timezone transition observations from the PHP/timelib reference runtime.
 
 Native regex validation uses PCRE.NET and PCRE2, with their BSD and sljit notices in [LICENSE.pcre.md](LICENSE.pcre.md).
+
+ANSI color conversion retains the credited [colormath MIT notice](LICENSE.colormath.md), alongside the Symfony Console notice.
