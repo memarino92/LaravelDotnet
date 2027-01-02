@@ -1029,5 +1029,42 @@
       "symfony/console/Helper/TreeNode.php": "ff5a458167ed8169711fd34a4b1c1088a5658bf1cc4b8cbef67a17406e7f1695",
       "symfony/console/Helper/TreeStyle.php": "7fa9f773d127be265c42055d12bdf2b3142e30e0d600f4b161d843ad1bf9875b"
     }
+  },
+  "console-progress-indicator": {
+    "dependency": "symfony-console",
+    "package": "symfony/console",
+    "testFile": "Tests/Helper/ProgressIndicatorTest.php",
+    "bootstrapFiles": [],
+    "inventoryDataProviders": true,
+    "files": {
+      "Tests/Helper/ProgressIndicatorTest.php": "866692a6752a77f250076e1715f465aef2e2ad3028995f4dc38de1cbcca8acce"
+    },
+    "runtimeFiles": {
+      "symfony/console/Output/OutputInterface.php": "b6654574ab9cb57e6dc294bc824d4e02cced8b4d60e730228385123e3736b65a",
+      "symfony/console/Helper/ProgressBar.php": "752f996a78f5866755402a6a45dd2a8b6d465b5d5e6f80f16b29af8cefbd10b0",
+      "symfony/console/Color.php": "dd16929ef3d2d794aa0ba2e6727aa6936cf40ffc67f756ca0380a1f9734004ca",
+      "symfony/console/Output/AnsiColorMode.php": "f570bb139f2c4806905f092c50a583e748c744b99938d0c7af5967a9fe8ee574",
+      "laravel/framework/src/Illuminate/Console/OutputStyle.php": "6bbb7e1fd19da44690344576282912041a42b2ce830c1067691c99ee0fdb139c",
+      "symfony/string/ByteString.php": "c84efedcc3ed3cbbcf364d7dda1ef04bfc24b7f73353605ccfc65f1967493ad3",
+      "symfony/console/Formatter/OutputFormatterStyle.php": "94ebd077bc6cd93771fdac9e63970d4fe37eb340392a89470f9fcc2d0c60c11c",
+      "symfony/string/AbstractString.php": "cdbd319c1e863733d4dd160f4ccd71fc919ba0772b877d10a1ce3f9b540029cb",
+      "symfony/console/Output/StreamOutput.php": "5c22de2afe95f06d6716b08659dfd7aa267652e42b793e0170530ebeccdf8c04",
+      "symfony/console/Formatter/OutputFormatterStyleStack.php": "a43bfd30604abd2de70dea91b67c3463a039c1abae4b5964c39ae2dd46995dd1",
+      "symfony/console/Helper/Helper.php": "1d15aec15bdcabcfdfdddaafbd3ef4f6d0d45dad3922cf55b7829d7c8bb83dee",
+      "symfony/console/Output/ConsoleOutputInterface.php": "f1cb6fba007e13a1c5286e076bcab7ea88796248723d84207ee76ea51f100e9d",
+      "symfony/console/Terminal.php": "9a85ee807097da2a57f4b66c102c997e4491a2b605de405b6db04dcc5fd77212",
+      "symfony/string/UnicodeString.php": "343d7e474f20240787bbc6c02d36fae51aee2a84c44d524ff4f55aa1e3dc2160",
+      "symfony/console/Formatter/OutputFormatter.php": "b3000e762528fa3f159d07131921ef2b59d85c2887176de6b425cb0bcff3f17f",
+      "symfony/console/Output/ConsoleSectionOutput.php": "d1b442609eb1cac2de15b3683f7c8e5a13f1c3960f6a22e6bbb09b92f4da90ec",
+      "symfony/string/AbstractUnicodeString.php": "78541a0c8797e4b674e28dabf465438d12d82408795bed9f866058b882b75245",
+      "symfony/console/Output/Output.php": "08755acba41a948c7e30eb49531b6b993ef008a49ec11e7feb6db4d1d56a1ad4",
+      "symfony/console/Output/BufferedOutput.php": "79cbd94813642583c0784c21817e41cf3899661089b88298737b07a64ba7a599",
+      "symfony/console/Cursor.php": "1782e372ba454978134222cf5d0277eed2f0a65a3bc149ed89468b6ac0454e9f",
+      "symfony/console/Style/OutputStyle.php": "cd01cc382280504072dda895687c7ff7774b77189c2169fc9f231af499a3d23d",
+      "symfony/console/Style/SymfonyStyle.php": "4834c897ad44e0ce28f023f8e2039bc5e002285a07341b53ce260a6c419b3c45",
+      "symfony/console/Helper/OutputWrapper.php": "d053238055fc6001e92d14d97b7b2172ea6c91df796a2cae7a0924b37391a485",
+      "symfony/console/Output/TrimmedBufferOutput.php": "43419184ef988eb6e72a6a3a76b72f423c4d6c7de6eccc3dddd544067be42ef9",
+      "symfony/console/Helper/ProgressIndicator.php": "e3a644ebd45a5545c0245a42b213c4af6112666d258d819573cea24779d5531a"
+    }
   }
 }
