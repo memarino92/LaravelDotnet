@@ -5,6 +5,9 @@ namespace LaravelDotnet.ConsoleSupport;
 /// <summary>Console output thresholds shared by nested output styles.</summary>
 public enum ConsoleVerbosity { Silent = 8, Quiet = 16, Normal = 32, Verbose = 64, VeryVerbose = 128, Debug = 256 }
 
+[Flags]
+public enum ConsoleOutputOptions { Normal = 1, Raw = 2, Plain = 4, Quiet = 16, NormalVerbosity = 32, Verbose = 64, VeryVerbose = 128, Debug = 256 }
+
 /// <summary>A non-owning text writer with Laravel newline tracking and verbosity filtering.</summary>
 public sealed class OutputStyle : TextWriter
 {
@@ -12,9 +15,18 @@ public sealed class OutputStyle : TextWriter
     private ConsoleVerbosity verbosity = ConsoleVerbosity.Normal;
     private int newLinesWritten = 1;
     private bool newLineWritten;
+    private ConsoleFormatter formatter = new();
 
     public OutputStyle(TextWriter output) => this.output = output ?? throw new ArgumentNullException(nameof(output));
     public TextWriter GetOutput() => output;
+    public ConsoleFormatter Formatter
+    {
+        get => output is OutputStyle style ? style.Formatter : formatter;
+        set { ArgumentNullException.ThrowIfNull(value); if (output is OutputStyle style) style.Formatter = value; else formatter = value; }
+    }
+    public bool Decorated { get => !ReferenceEquals(output, TextWriter.Null) && Formatter.Decorated; set { if (!ReferenceEquals(output, TextWriter.Null)) Formatter.Decorated = value; } }
+    public TextWriter AsRawWriter() => new RawWriter(this);
+    internal static TextWriter Raw(TextWriter writer) => writer is OutputStyle style ? style.AsRawWriter() : writer;
     public override Encoding Encoding => output.Encoding;
     [System.Diagnostics.CodeAnalysis.AllowNull]
     public override string NewLine { get => output.NewLine; set => output.NewLine = value; }
@@ -35,38 +47,58 @@ public sealed class OutputStyle : TextWriter
     {
         ArgumentNullException.ThrowIfNull(message);
         Track(Trailing(message) + (newline ? 1 : 0));
-        Emit(message, newline, minimum, false);
+        Emit(message, newline, (ConsoleOutputOptions)(int)minimum, false);
     }
     public void WriteMessages(IEnumerable<string> messages, bool newline = false, ConsoleVerbosity minimum = ConsoleVerbosity.Normal)
     {
         ArgumentNullException.ThrowIfNull(messages);
         var snapshot = messages.ToArray();
         Track(Trailing(string.Concat(snapshot.Select(message => message + NewLine))) + (newline ? 1 : 0));
-        foreach (var message in snapshot) Emit(message, newline, minimum, false);
+        foreach (var message in snapshot) Emit(message, newline, (ConsoleOutputOptions)(int)minimum, false);
     }
     public void WriteLines(IEnumerable<string> messages, ConsoleVerbosity minimum = ConsoleVerbosity.Normal)
     {
         ArgumentNullException.ThrowIfNull(messages);
         var snapshot = messages.ToArray();
         if (Verbosity >= minimum) Track(Trailing(string.Concat(snapshot.Select(message => message + NewLine))) + 1);
-        foreach (var message in snapshot) Emit(message, true, minimum, true);
+        foreach (var message in snapshot) Emit(message, true, (ConsoleOutputOptions)(int)minimum, true);
     }
     public void WriteLine(string message, ConsoleVerbosity minimum)
     {
         ArgumentNullException.ThrowIfNull(message);
         if (Verbosity >= minimum) Track(Trailing(message) + 1);
-        Emit(message, true, minimum, true);
+        Emit(message, true, (ConsoleOutputOptions)(int)minimum, true);
+    }
+    public void WriteMessage(string message, bool newline, ConsoleOutputOptions options)
+    {
+        ArgumentNullException.ThrowIfNull(message); Track(Trailing(message) + (newline ? 1 : 0)); Emit(message, newline, options, false);
+    }
+    public void WriteMessages(IEnumerable<string> messages, bool newline, ConsoleOutputOptions options)
+    {
+        ArgumentNullException.ThrowIfNull(messages); var snapshot = messages.ToArray();
+        Track(Trailing(string.Concat(snapshot.Select(message => message + NewLine))) + (newline ? 1 : 0));
+        foreach (var message in snapshot) Emit(message, newline, options, false);
+    }
+    public void WriteLine(string message, ConsoleOutputOptions options)
+    {
+        ArgumentNullException.ThrowIfNull(message); if ((int)Verbosity >= (int)options) Track(Trailing(message) + 1); Emit(message, true, options, true);
+    }
+    public void WriteLines(IEnumerable<string> messages, ConsoleOutputOptions options)
+    {
+        ArgumentNullException.ThrowIfNull(messages); var snapshot = messages.ToArray();
+        if ((int)Verbosity >= (int)options) Track(Trailing(string.Concat(snapshot.Select(message => message + NewLine))) + 1);
+        foreach (var message in snapshot) Emit(message, true, options, true);
     }
     public void NewLines(int count = 1)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(count);
         Track(checked(newLinesWritten + count));
-        Emit(string.Concat(Enumerable.Repeat(NewLine, count)), false, ConsoleVerbosity.Normal, false);
+        Emit(string.Concat(Enumerable.Repeat(NewLine, count)), false, ConsoleOutputOptions.Normal, false);
     }
     public override void Write(string? value) => WriteMessage(value ?? "");
     public override void Write(char value) => WriteMessage(value.ToString());
     public override void Write(char[] buffer, int index, int count) => WriteMessage(new string(buffer, index, count));
-    public override void WriteLine(string? value) => WriteLine(value ?? "", ConsoleVerbosity.Normal);
+    public override void WriteLine(string? value) => WriteLine(value ?? "", ConsoleOutputOptions.Normal);
     public override void WriteLine() => WriteLine("");
     public override void Flush() => output.Flush();
     public override Task FlushAsync() => output.FlushAsync();
@@ -75,35 +107,70 @@ public sealed class OutputStyle : TextWriter
     public override Task WriteAsync(char value) => WriteAsync(value.ToString().AsMemory());
     public override Task WriteAsync(char[] buffer, int index, int count) => WriteAsync(buffer.AsMemory(index, count));
     public override Task WriteAsync(ReadOnlyMemory<char> buffer, CancellationToken cancellationToken = default)
+        => WriteWithOptionsAsync(buffer, false, ConsoleOutputOptions.Normal, cancellationToken);
+    public Task WriteWithOptionsAsync(ReadOnlyMemory<char> buffer, bool newline, ConsoleOutputOptions options, CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
-        Track(Trailing(buffer.ToString()));
-        return Verbosity >= ConsoleVerbosity.Normal ? output.WriteAsync(buffer, cancellationToken) : Task.CompletedTask;
+        var message = buffer.ToString();
+        if (!newline || (int)Verbosity >= (int)options) Track(Trailing(message) + (newline ? 1 : 0));
+        if (output is OutputStyle style) return style.WriteWithOptionsAsync(buffer, newline, options, cancellationToken);
+        if (!Visible(options)) return Task.CompletedTask;
+        var formatted = Format(message, options).AsMemory();
+        return newline ? output.WriteLineAsync(formatted, cancellationToken) : output.WriteAsync(formatted, cancellationToken);
     }
     public override Task WriteLineAsync() => WriteLineAsync(ReadOnlyMemory<char>.Empty);
     public override Task WriteLineAsync(string? value) => WriteLineAsync((value ?? "").AsMemory());
     public override Task WriteLineAsync(char value) => WriteLineAsync(value.ToString().AsMemory());
     public override Task WriteLineAsync(char[] buffer, int index, int count) => WriteLineAsync(buffer.AsMemory(index, count));
     public override Task WriteLineAsync(ReadOnlyMemory<char> buffer, CancellationToken cancellationToken = default)
-    {
-        cancellationToken.ThrowIfCancellationRequested();
-        if (Verbosity < ConsoleVerbosity.Normal) return Task.CompletedTask;
-        Track(Trailing(buffer.ToString()) + 1);
-        return output.WriteLineAsync(buffer, cancellationToken);
-    }
+        => WriteWithOptionsAsync(buffer, true, ConsoleOutputOptions.Normal, cancellationToken);
 
-    private void Emit(string message, bool newline, ConsoleVerbosity minimum, bool lineOperation)
+    private void Emit(string message, bool newline, ConsoleOutputOptions options, bool lineOperation)
     {
         if (output is OutputStyle style)
         {
-            if (lineOperation) style.WriteLine(message, minimum);
-            else style.WriteMessage(message, newline, minimum);
+            if (lineOperation) style.WriteLine(message, options);
+            else style.WriteMessage(message, newline, options);
         }
-        else if (Verbosity >= minimum)
+        else if (Visible(options))
         {
-            output.Write(message);
+            output.Write(Format(message, options));
             if (newline) output.Write(NewLine);
         }
+    }
+    private bool Visible(ConsoleOutputOptions options)
+    {
+        var minimum = (int)options & (16 | 32 | 64 | 128 | 256);
+        return (int)Verbosity >= (minimum == 0 ? 32 : minimum);
+    }
+    private string Format(string message, ConsoleOutputOptions options) => ((int)options & 7) switch
+    {
+        0 or 1 => Formatter.Format(message),
+        4 => new LaravelDotnet.Support.Stringable(Formatter.Format(message)).StripTags().ToString(),
+        _ => message,
+    };
+    private sealed class RawWriter(OutputStyle owner) : TextWriter
+    {
+        public override Encoding Encoding => owner.Encoding;
+        [System.Diagnostics.CodeAnalysis.AllowNull]
+        public override string NewLine { get => owner.NewLine; set => owner.NewLine = value; }
+        public override void Write(string? value) => owner.WriteMessage(value ?? "", false, ConsoleOutputOptions.Raw);
+        public override void Write(char value) => Write(value.ToString());
+        public override void Write(char[] buffer, int index, int count) => Write(new string(buffer, index, count));
+        public override void WriteLine(string? value) => owner.WriteLine(value ?? "", ConsoleOutputOptions.Raw);
+        public override void WriteLine() => WriteLine("");
+        public override Task WriteAsync(string? value) => WriteAsync((value ?? "").AsMemory());
+        public override Task WriteAsync(char value) => WriteAsync(value.ToString().AsMemory());
+        public override Task WriteAsync(char[] buffer, int index, int count) => WriteAsync(buffer.AsMemory(index, count));
+        public override Task WriteAsync(ReadOnlyMemory<char> buffer, CancellationToken cancellationToken = default) => owner.WriteWithOptionsAsync(buffer, false, ConsoleOutputOptions.Raw, cancellationToken);
+        public override Task WriteLineAsync() => WriteLineAsync(ReadOnlyMemory<char>.Empty);
+        public override Task WriteLineAsync(string? value) => WriteLineAsync((value ?? "").AsMemory());
+        public override Task WriteLineAsync(char value) => WriteLineAsync(value.ToString().AsMemory());
+        public override Task WriteLineAsync(char[] buffer, int index, int count) => WriteLineAsync(buffer.AsMemory(index, count));
+        public override Task WriteLineAsync(ReadOnlyMemory<char> buffer, CancellationToken cancellationToken = default) => owner.WriteWithOptionsAsync(buffer, true, ConsoleOutputOptions.Raw, cancellationToken);
+        public override void Flush() => owner.Flush();
+        public override Task FlushAsync() => owner.FlushAsync();
+        public override Task FlushAsync(CancellationToken cancellationToken) => owner.FlushAsync(cancellationToken);
     }
     private void Track(int count) { newLinesWritten = count; newLineWritten = count > 0; }
     private int Trailing(string message) => message.Length - message.TrimEnd(NewLine.ToCharArray()).Length;

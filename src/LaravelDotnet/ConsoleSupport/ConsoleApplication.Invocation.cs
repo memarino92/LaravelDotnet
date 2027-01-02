@@ -64,6 +64,7 @@ public sealed partial class ConsoleApplication
             var command = Get(name);
             ReleaseOwnedOutput(); lastOutput = output ?? (ownedOutput = new StringWriter(CultureInfo.InvariantCulture));
             var writer = lastOutput as OutputStyle ?? new OutputStyle(lastOutput);
+            if (options.Decorated is { } decorated) writer.Decorated = decorated;
             var shellVerbosity = ReadShellVerbosity();
             writer.Verbosity = options.Verbosity ?? shellVerbosity switch
             {

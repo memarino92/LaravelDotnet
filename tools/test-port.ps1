@@ -49,6 +49,7 @@ try {
         ./tools/fixtures.ps1 -Suite console-format-styles -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-width-data -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-formatter -Php $Php -Check
+        ./tools/fixtures.ps1 -Suite console-output -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-ascii-data -Php $Php -Check
     }
     python ./tools/generate-conditional-rule-builders.py --check

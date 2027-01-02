@@ -3298,6 +3298,15 @@
       "referenceFramework": true,
       "exporter": "export-console-formatter.php",
       "reference": true
+    },
+    "console-output": {
+      "dependency": "symfony-console",
+      "exporter": "export-console-output.php",
+      "reference": true,
+      "referenceFramework": true,
+      "files": {
+        "Tests/Output/OutputTest.php": "b122fcb95123914a158ba8a82c06e0e23173072c95c966a413c5a4e2a8d41198"
+      }
     }
   }
 }
