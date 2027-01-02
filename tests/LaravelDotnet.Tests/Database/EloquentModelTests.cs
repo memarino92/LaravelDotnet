@@ -411,6 +411,8 @@ public sealed class EloquentModelTests
         Assert.Equal(new DateTimeOffset(2020, 1, 2, 0, 0, 0, TimeSpan.Zero), user["birthday"]);
         Assert.Equal(new DateTimeOffset(2020, 1, 2, 3, 4, 5, TimeSpan.Zero), user["logged_at"]);
         Assert.Equal(0L, user["epoch"]);
+        Assert.Equal("2020-01-02T00:00:00.000000Z", user.ToDictionary()["birthday"]);
+        Assert.Equal("2020-01-02T03:04:05.000000Z", user.ToDictionary()["logged_at"]);
         user["logged_at"] = new DateTimeOffset(2020, 1, 2, 3, 4, 5, TimeSpan.Zero);
         Assert.Equal("2020-01-02 03:04:05", user.GetAttributes()["logged_at"]);
         Assert.True(user.IsClean("logged_at"));

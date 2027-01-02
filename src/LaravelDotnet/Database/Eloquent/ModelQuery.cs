@@ -310,6 +310,10 @@ public partial class ModelQuery<T> where T : Model, new()
     public IReadOnlyList<T> Get()
     {
         PrepareForRead();
+        return ReadPreparedModels();
+    }
+    private IReadOnlyList<T> ReadPreparedModels()
+    {
         ApplyScopes();
         var models = QueryBuilder.Get(connection, transaction: transaction).Select(Hydrate).ToArray();
         return SkipEagerLoads ? models : Load(models);

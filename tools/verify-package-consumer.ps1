@@ -221,6 +221,8 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         packagedSimpleSetup.CommandText = "create table items (id integer); insert into items values (1), (2), (3)"; packagedSimpleSetup.ExecuteNonQuery();
         var packagedQueryPage = new LaravelDotnet.Database.SqliteQueryBuilder("items").OrderBy("id").SimplePaginate(packagedSimpleDb, 2);
         if (packagedQueryPage.Count != 2 || !packagedQueryPage.HasMorePages) throw new Exception("Packaged simple query pagination lost look-ahead delivery.");
+        var packagedModelCursor = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb).CursorPaginate(2, cursorName: "after");
+        if (packagedModelCursor.Count != 2 || !Equals(packagedModelCursor.NextCursor!.Parameter("items.id"), 2L) || !packagedModelCursor.NextPageUrl!.StartsWith("/?after=")) throw new Exception("Packaged model cursor pagination lost qualified default ordering.");
     }
     var packagedCursorPage = new LaravelDotnet.Pagination.CursorPaginator<int>(new[] { 1, 2, 3 }, 2, id => new Dictionary<string, object?> { ["id"] = id }, null, new Dictionary<string, object?> { ["path"] = "/items/", ["cursorName"] = "after" });
     if (packagedCursorPage.NextPageUrl != "/items?after=" + packagedCursorPage.NextCursor!.Encode() || packagedCursorPage.ToDictionary()["prev_cursor"] is not null) throw new Exception("Packaged cursor paginator lost URL metadata.");
@@ -1855,6 +1857,7 @@ sealed class PackagedLifecycleModel : LaravelDotnet.Database.Eloquent.Model
     [LaravelDotnet.Database.Eloquent.Boot] public static void BootPackage() => AddGlobalScope<PackagedLifecycleModel>("package", _ => { });
 }
 sealed class PackagedQueuedModel : LaravelDotnet.Database.Eloquent.Model { public override string Table => "packaged_models"; }
+sealed class PackagedCursorModel : LaravelDotnet.Database.Eloquent.Model { public override string Table => "items"; }
 sealed class PackagedModelCommand : Queueable, IShouldQueue
 {
     public static string? Seen; public PackagedQueuedModel Model { get; set; } = null!;

@@ -25,6 +25,11 @@ public sealed class Cursor : IArrayable
         ? Arr.Copy(value) : throw new KeyNotFoundException($"Unable to find parameter [{name}] in pagination item.");
 
     public IReadOnlyList<object?> Parameters(IEnumerable<string> names) => names.Select(Parameter).ToArray();
+    internal bool TryGetParameter(string name, out object? value)
+    {
+        if (parameters.TryGetValue(name, out var stored)) { value = Arr.Copy(stored); return true; }
+        value = null; return false;
+    }
 
     public IReadOnlyDictionary<string, object?> ToDictionary()
     {

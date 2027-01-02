@@ -45,3 +45,14 @@ var page = new SqliteQueryBuilder("users").OrderBy("id")
     .SetPath("/users").SetCursorName("after");
 return Results.Json(page.ToDictionary());
 ```
+
+Model queries support `CursorPaginate(perPage: 15, cursor: cursor, cursorName: "after")`. Omitted or zero page sizes use the model's `PerPage` setting. Without explicit ordering, the model's qualified primary key supplies the order. Cursor pages hydrate models, apply scopes, eager load relations and use the caller's transaction; no count query is issued. Select every ordered attribute, and use a unique final ordering column to resolve ties. Date casts remain typed on models, serialize as UTC microsecond strings in page data, and use database date strings in cursor tokens. Models can override `SerializeDate` for their array/JSON date representation.
+
+Qualified ordering preserves full parameter names in new tokens (`users.id`, for example); query pagination also accepts earlier suffix-only tokens. Existing offsets are retained. Raw queries require explicit ordering and allow zero-sized pages. To choose a raw cursor name at construction, use `CursorPaginate(connection, perPage, cursor, "after", transaction: null)`; the original transaction overload remains available.
+
+```csharp
+var page = Model.Query<User>(connection)
+    .OrderBy("created_at").OrderBy("id")
+    .CursorPaginate(15, Cursor.FromEncoded(context.Request.Query["after"]), "after")
+    .SetPath("/users");
+```

@@ -416,7 +416,7 @@ public abstract partial class Model : LaravelDotnet.Routing.IUrlRoutable, IReadO
         var included = visible ?? new HashSet<string>(Visible, StringComparer.Ordinal);
         bool IsVisible(string key) => !excluded.Contains(key) && (included.Count == 0 || included.Contains(key));
         var result = attributes.Keys.Concat(Appends).Concat(appended).Distinct(StringComparer.Ordinal).Where(IsVisible)
-            .ToDictionary(key => key, GetAttribute, StringComparer.Ordinal);
+            .ToDictionary(key => key, SerializeAttribute, StringComparer.Ordinal);
         if (!path.Add(this)) return result;
         try
         {
@@ -435,6 +435,18 @@ public abstract partial class Model : LaravelDotnet.Routing.IUrlRoutable, IReadO
     }
 
     public string ToJson() => JsonSerializer.Serialize(ToDictionary());
+
+    protected virtual string SerializeDate(DateTimeOffset value) =>
+        value.UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm:ss.ffffff'Z'", CultureInfo.InvariantCulture);
+
+    private object? SerializeAttribute(string key)
+    {
+        var value = GetAttribute(key);
+        if (value is DateTimeOffset date && TryCast(key, out var cast) &&
+            cast is "date" or "immutable_date" or "datetime" or "immutable_datetime")
+            return SerializeDate(date);
+        return value;
+    }
 
     public bool IsFillable(string key)
     {
