@@ -65,7 +65,8 @@
       "symfony/console/Input/InputArgument.php": "3631a4194be3b214c1de1009caf6242670843593e5ae43e4b9d3cb371b3a70db",
       "symfony/console/Input/InputOption.php": "c6ba62225276e62e72020d7c1247776c694dd27e65e0cd07fc76fbf967cae039",
       "symfony/console/Question/ChoiceQuestion.php": "b9b7c2413d9508c5706b7dd9400f751e33653e2d97a4c930053369526112a3f2",
-      "symfony/console/Question/Question.php": "d3bb2aa9863c28e44db02437befeb0766f2ac1a4858a3bdaabd2e1f22e5f26ba"
+      "symfony/console/Question/Question.php": "d3bb2aa9863c28e44db02437befeb0766f2ac1a4858a3bdaabd2e1f22e5f26ba",
+      "symfony/console/Question/ConfirmationQuestion.php": "de3e85b106401387a3d86eb46f1b3da099aba7edf34c3817994de79cc80b22b8"
     }
   },
   "console-application": {

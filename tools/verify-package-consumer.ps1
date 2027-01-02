@@ -235,7 +235,16 @@ static async Task VerifyPackagedConsoleApplicationAsync()
     {
         if (await application.CallAsync("package:select-default --no-interaction", input: selectionInput) != 0 || application.Output() != "2" + Environment.NewLine || selectionInput.ReadToEnd() != "untouched\n") throw new Exception("Packaged noninteractive keyed selection default changed.");
     }
-    Console.WriteLine("Verified packaged application aliases, typed/string/named calls, five descriptors, Unicode ASCII assets, namespaces, verbosity, option defaults, prompts, typed selections and real completion protocols.");
+    application.Add(new PackagedConfirmationPrompt());
+    using (var confirmationInput = new StringReader("YeS\nuntouched\n"))
+    {
+        if (await application.CallAsync("package:confirm", input: confirmationInput) != 0 || !application.Output().EndsWith("yes" + Environment.NewLine, StringComparison.Ordinal) || confirmationInput.ReadToEnd() != "untouched\n") throw new Exception("Packaged confirmation normalization or reader ownership changed.");
+    }
+    using (var confirmationInput = new StringReader("untouched\n"))
+    {
+        if (await application.CallAsync("package:confirm --no-interaction", input: confirmationInput) != 0 || application.Output() != "no" + Environment.NewLine || confirmationInput.ReadToEnd() != "untouched\n") throw new Exception("Packaged disabled confirmation did not preserve the false default.");
+    }
+    Console.WriteLine("Verified packaged application aliases, typed/string/named calls, five descriptors, Unicode ASCII assets, namespaces, verbosity, option defaults, prompts, typed selections, confirmations and real completion protocols.");
 }
 static void VerifyPackagedDatabaseUnitContracts()
 {
@@ -1402,6 +1411,11 @@ sealed class PackagedVerbosityCommand : Command
     {
         Line("quiet", ConsoleVerbosity.Quiet); Info("debug", ConsoleVerbosity.Debug); return ValueTask.FromResult(0);
     }
+}
+sealed class PackagedConfirmationPrompt : Command
+{
+    protected override string Signature => "package:confirm";
+    protected override async ValueTask<int> HandleAsync(CancellationToken cancellationToken) { Info(await ConfirmAsync("Confirm") ? "yes" : "no"); return 0; }
 }
 sealed class PackagedSelectPrompt : Command
 {

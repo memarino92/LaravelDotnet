@@ -1,0 +1,871 @@
+{
+    "reference": "Actual pinned Laravel Command::confirm, Symfony ConfirmationQuestion normalization and EOF/input-state transitions with real streams.",
+    "cases": [
+        {
+            "fallback": false,
+            "interactive": false,
+            "feed": "",
+            "remaining": "",
+            "result": false,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": false,
+            "interactive": false,
+            "feed": "\n",
+            "remaining": "\n",
+            "result": false,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": false,
+            "interactive": false,
+            "feed": "yes\n",
+            "remaining": "yes\n",
+            "result": false,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": false,
+            "interactive": false,
+            "feed": "YES\n",
+            "remaining": "YES\n",
+            "result": false,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": false,
+            "interactive": false,
+            "feed": "y\n",
+            "remaining": "y\n",
+            "result": false,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": false,
+            "interactive": false,
+            "feed": "Y\n",
+            "remaining": "Y\n",
+            "result": false,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": false,
+            "interactive": false,
+            "feed": "yep\n",
+            "remaining": "yep\n",
+            "result": false,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": false,
+            "interactive": false,
+            "feed": "yellow\n",
+            "remaining": "yellow\n",
+            "result": false,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": false,
+            "interactive": false,
+            "feed": "no\n",
+            "remaining": "no\n",
+            "result": false,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": false,
+            "interactive": false,
+            "feed": "n\n",
+            "remaining": "n\n",
+            "result": false,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": false,
+            "interactive": false,
+            "feed": "N\n",
+            "remaining": "N\n",
+            "result": false,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": false,
+            "interactive": false,
+            "feed": "false\n",
+            "remaining": "false\n",
+            "result": false,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": false,
+            "interactive": false,
+            "feed": "true\n",
+            "remaining": "true\n",
+            "result": false,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": false,
+            "interactive": false,
+            "feed": "1\n",
+            "remaining": "1\n",
+            "result": false,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": false,
+            "interactive": false,
+            "feed": "0\n",
+            "remaining": "0\n",
+            "result": false,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": false,
+            "interactive": false,
+            "feed": "foo\n",
+            "remaining": "foo\n",
+            "result": false,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": false,
+            "interactive": false,
+            "feed": "  yes  \n",
+            "remaining": "  yes  \n",
+            "result": false,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": false,
+            "interactive": false,
+            "feed": "\tY\t\n",
+            "remaining": "\tY\t\n",
+            "result": false,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": false,
+            "interactive": false,
+            "feed": " \n",
+            "remaining": " \n",
+            "result": false,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": false,
+            "interactive": false,
+            "feed": "\u00ffyes\n",
+            "remaining": "\u00ffyes\n",
+            "result": false,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": false,
+            "interactive": false,
+            "feed": "\uff39\n",
+            "remaining": "\uff39\n",
+            "result": false,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": false,
+            "interactive": false,
+            "feed": "y\u0000suffix\n",
+            "remaining": "y\u0000suffix\n",
+            "result": false,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": false,
+            "interactive": false,
+            "feed": "YeS\nremaining\n",
+            "remaining": "YeS\nremaining\n",
+            "result": false,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": false,
+            "interactive": true,
+            "feed": "",
+            "remaining": "",
+            "result": false,
+            "finalInteractive": false,
+            "outputEmpty": false
+        },
+        {
+            "fallback": false,
+            "interactive": true,
+            "feed": "\n",
+            "remaining": "",
+            "result": false,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": false,
+            "interactive": true,
+            "feed": "yes\n",
+            "remaining": "",
+            "result": true,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": false,
+            "interactive": true,
+            "feed": "YES\n",
+            "remaining": "",
+            "result": true,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": false,
+            "interactive": true,
+            "feed": "y\n",
+            "remaining": "",
+            "result": true,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": false,
+            "interactive": true,
+            "feed": "Y\n",
+            "remaining": "",
+            "result": true,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": false,
+            "interactive": true,
+            "feed": "yep\n",
+            "remaining": "",
+            "result": true,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": false,
+            "interactive": true,
+            "feed": "yellow\n",
+            "remaining": "",
+            "result": true,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": false,
+            "interactive": true,
+            "feed": "no\n",
+            "remaining": "",
+            "result": false,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": false,
+            "interactive": true,
+            "feed": "n\n",
+            "remaining": "",
+            "result": false,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": false,
+            "interactive": true,
+            "feed": "N\n",
+            "remaining": "",
+            "result": false,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": false,
+            "interactive": true,
+            "feed": "false\n",
+            "remaining": "",
+            "result": false,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": false,
+            "interactive": true,
+            "feed": "true\n",
+            "remaining": "",
+            "result": false,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": false,
+            "interactive": true,
+            "feed": "1\n",
+            "remaining": "",
+            "result": false,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": false,
+            "interactive": true,
+            "feed": "0\n",
+            "remaining": "",
+            "result": false,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": false,
+            "interactive": true,
+            "feed": "foo\n",
+            "remaining": "",
+            "result": false,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": false,
+            "interactive": true,
+            "feed": "  yes  \n",
+            "remaining": "",
+            "result": true,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": false,
+            "interactive": true,
+            "feed": "\tY\t\n",
+            "remaining": "",
+            "result": true,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": false,
+            "interactive": true,
+            "feed": " \n",
+            "remaining": "",
+            "result": false,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": false,
+            "interactive": true,
+            "feed": "\u00ffyes\n",
+            "remaining": "",
+            "result": false,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": false,
+            "interactive": true,
+            "feed": "\uff39\n",
+            "remaining": "",
+            "result": false,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": false,
+            "interactive": true,
+            "feed": "y\u0000suffix\n",
+            "remaining": "",
+            "result": true,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": false,
+            "interactive": true,
+            "feed": "YeS\nremaining\n",
+            "remaining": "remaining\n",
+            "result": true,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": true,
+            "interactive": false,
+            "feed": "",
+            "remaining": "",
+            "result": true,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": true,
+            "interactive": false,
+            "feed": "\n",
+            "remaining": "\n",
+            "result": true,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": true,
+            "interactive": false,
+            "feed": "yes\n",
+            "remaining": "yes\n",
+            "result": true,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": true,
+            "interactive": false,
+            "feed": "YES\n",
+            "remaining": "YES\n",
+            "result": true,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": true,
+            "interactive": false,
+            "feed": "y\n",
+            "remaining": "y\n",
+            "result": true,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": true,
+            "interactive": false,
+            "feed": "Y\n",
+            "remaining": "Y\n",
+            "result": true,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": true,
+            "interactive": false,
+            "feed": "yep\n",
+            "remaining": "yep\n",
+            "result": true,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": true,
+            "interactive": false,
+            "feed": "yellow\n",
+            "remaining": "yellow\n",
+            "result": true,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": true,
+            "interactive": false,
+            "feed": "no\n",
+            "remaining": "no\n",
+            "result": true,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": true,
+            "interactive": false,
+            "feed": "n\n",
+            "remaining": "n\n",
+            "result": true,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": true,
+            "interactive": false,
+            "feed": "N\n",
+            "remaining": "N\n",
+            "result": true,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": true,
+            "interactive": false,
+            "feed": "false\n",
+            "remaining": "false\n",
+            "result": true,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": true,
+            "interactive": false,
+            "feed": "true\n",
+            "remaining": "true\n",
+            "result": true,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": true,
+            "interactive": false,
+            "feed": "1\n",
+            "remaining": "1\n",
+            "result": true,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": true,
+            "interactive": false,
+            "feed": "0\n",
+            "remaining": "0\n",
+            "result": true,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": true,
+            "interactive": false,
+            "feed": "foo\n",
+            "remaining": "foo\n",
+            "result": true,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": true,
+            "interactive": false,
+            "feed": "  yes  \n",
+            "remaining": "  yes  \n",
+            "result": true,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": true,
+            "interactive": false,
+            "feed": "\tY\t\n",
+            "remaining": "\tY\t\n",
+            "result": true,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": true,
+            "interactive": false,
+            "feed": " \n",
+            "remaining": " \n",
+            "result": true,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": true,
+            "interactive": false,
+            "feed": "\u00ffyes\n",
+            "remaining": "\u00ffyes\n",
+            "result": true,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": true,
+            "interactive": false,
+            "feed": "\uff39\n",
+            "remaining": "\uff39\n",
+            "result": true,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": true,
+            "interactive": false,
+            "feed": "y\u0000suffix\n",
+            "remaining": "y\u0000suffix\n",
+            "result": true,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": true,
+            "interactive": false,
+            "feed": "YeS\nremaining\n",
+            "remaining": "YeS\nremaining\n",
+            "result": true,
+            "finalInteractive": false,
+            "outputEmpty": true
+        },
+        {
+            "fallback": true,
+            "interactive": true,
+            "feed": "",
+            "remaining": "",
+            "result": true,
+            "finalInteractive": false,
+            "outputEmpty": false
+        },
+        {
+            "fallback": true,
+            "interactive": true,
+            "feed": "\n",
+            "remaining": "",
+            "result": true,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": true,
+            "interactive": true,
+            "feed": "yes\n",
+            "remaining": "",
+            "result": true,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": true,
+            "interactive": true,
+            "feed": "YES\n",
+            "remaining": "",
+            "result": true,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": true,
+            "interactive": true,
+            "feed": "y\n",
+            "remaining": "",
+            "result": true,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": true,
+            "interactive": true,
+            "feed": "Y\n",
+            "remaining": "",
+            "result": true,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": true,
+            "interactive": true,
+            "feed": "yep\n",
+            "remaining": "",
+            "result": true,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": true,
+            "interactive": true,
+            "feed": "yellow\n",
+            "remaining": "",
+            "result": true,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": true,
+            "interactive": true,
+            "feed": "no\n",
+            "remaining": "",
+            "result": false,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": true,
+            "interactive": true,
+            "feed": "n\n",
+            "remaining": "",
+            "result": false,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": true,
+            "interactive": true,
+            "feed": "N\n",
+            "remaining": "",
+            "result": false,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": true,
+            "interactive": true,
+            "feed": "false\n",
+            "remaining": "",
+            "result": false,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": true,
+            "interactive": true,
+            "feed": "true\n",
+            "remaining": "",
+            "result": false,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": true,
+            "interactive": true,
+            "feed": "1\n",
+            "remaining": "",
+            "result": false,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": true,
+            "interactive": true,
+            "feed": "0\n",
+            "remaining": "",
+            "result": false,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": true,
+            "interactive": true,
+            "feed": "foo\n",
+            "remaining": "",
+            "result": false,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": true,
+            "interactive": true,
+            "feed": "  yes  \n",
+            "remaining": "",
+            "result": true,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": true,
+            "interactive": true,
+            "feed": "\tY\t\n",
+            "remaining": "",
+            "result": true,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": true,
+            "interactive": true,
+            "feed": " \n",
+            "remaining": "",
+            "result": true,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": true,
+            "interactive": true,
+            "feed": "\u00ffyes\n",
+            "remaining": "",
+            "result": false,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": true,
+            "interactive": true,
+            "feed": "\uff39\n",
+            "remaining": "",
+            "result": false,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": true,
+            "interactive": true,
+            "feed": "y\u0000suffix\n",
+            "remaining": "",
+            "result": true,
+            "finalInteractive": true,
+            "outputEmpty": false
+        },
+        {
+            "fallback": true,
+            "interactive": true,
+            "feed": "YeS\nremaining\n",
+            "remaining": "remaining\n",
+            "result": true,
+            "finalInteractive": true,
+            "outputEmpty": false
+        }
+    ],
+    "sequences": [
+        {
+            "feed": "",
+            "remaining": "",
+            "results": [
+                false,
+                true
+            ],
+            "finalInteractive": false
+        },
+        {
+            "feed": "bad\n",
+            "remaining": "",
+            "results": [
+                false,
+                true
+            ],
+            "finalInteractive": false
+        },
+        {
+            "feed": "y\nn\nremaining\n",
+            "remaining": "remaining\n",
+            "results": [
+                true,
+                false
+            ],
+            "finalInteractive": true
+        },
+        {
+            "feed": "\n\n",
+            "remaining": "",
+            "results": [
+                false,
+                true
+            ],
+            "finalInteractive": true
+        }
+    ]
+}
