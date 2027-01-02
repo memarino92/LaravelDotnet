@@ -694,3 +694,17 @@ The tableless `select content` in this example reads the outer row's content, ma
 `SelectExpression` accepts a trusted SQL string or `SqlExpression`, wraps it in parentheses and assigns the supplied alias. Use `SelectRaw(sql, values)` or a bound `SelectSub` source for parameterized values.
 
 The `subquery-projections` reference fixture expands pinned integration cases `testSelectWithSubQuery`/`testAddSelectWithSubQuery` and unit cases `testSubSelect`, `testSubSelectResetBindings` and `testSelectExpression`. It checks native SQL, positional bindings and raw/model attributes for correlated, bound, union and tableless sources with appended or replaced projections.
+
+
+### Existence subquery sources
+
+`WhereExists`, `WhereNotExists`, `OrWhereExists` and `OrWhereNotExists` accept raw builders or callbacks configuring fresh tableless builders. Typed model queries accept raw, callback and model sources; model sources apply read preparation and scopes through `ToBase`. Pass `modelSource.ToBase()` when using a model source with a raw builder.
+
+```csharp
+var users = Model.Query<User>(connection).WhereExists(q => q.From("orders")
+    .WhereColumn("orders.user_id", "users.id").Where("active", 1)).Get();
+```
+
+Callbacks run once when the predicate is configured. SQL and bindings are captured independently, so later source changes and outer clones do not rerun callbacks or alter the captured source. Correlated predicates, nested sources, unions and empty results retain native SQLite existence semantics. An existence source's selected values may be null; existence depends on rows, not their projected values.
+
+The `existence-subqueries` fixture expands Laravel's pinned `DatabaseQueryBuilderTest::testWhereExists` across conjunctions, negation, raw/model roots, callback/builder/model sources, nested and union queries, empty results and a filtering global scope. It checks native SQL, positional bindings and selected IDs.

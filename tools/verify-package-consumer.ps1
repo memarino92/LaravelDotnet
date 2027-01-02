@@ -286,6 +286,11 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         var packagedProjection = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb).Select("id")
             .SelectSub(q => q.SelectRaw("?", "packaged"), "label").SelectExpression("1 + 1", "expr").OrderBy("id").Get();
         if (!Equals(packagedProjection[0]["label"], "packaged") || !Equals(packagedProjection[0]["expr"], 2L) || packagedProjection[0].ToDictionary().Count != 3) throw new Exception("Packaged projections lost model selection, callback bindings or expressions.");
+        var packagedExists = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb)
+            .WhereExists(q => q.From("items", "source").WhereColumn("source.id", "items.id").Where("source.id", 1)).Get();
+        var packagedNotExists = new LaravelDotnet.Database.SqliteQueryBuilder("items")
+            .WhereNotExists(q => q.SelectRaw("1").WhereRaw("1 = ?", 0)).Get(packagedSimpleDb);
+        if (packagedExists.Count != 1 || packagedNotExists.Count != 3) throw new Exception("Packaged existence callbacks lost correlated or tableless sources.");
     }
     var packagedCursorPage = new LaravelDotnet.Pagination.CursorPaginator<int>(new[] { 1, 2, 3 }, 2, id => new Dictionary<string, object?> { ["id"] = id }, null, new Dictionary<string, object?> { ["path"] = "/items/", ["cursorName"] = "after" });
     if (packagedCursorPage.NextPageUrl != "/items?after=" + packagedCursorPage.NextCursor!.Encode() || packagedCursorPage.ToDictionary()["prev_cursor"] is not null) throw new Exception("Packaged cursor paginator lost URL metadata.");
