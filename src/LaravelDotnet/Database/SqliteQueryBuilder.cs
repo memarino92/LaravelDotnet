@@ -690,7 +690,7 @@ public sealed partial class SqliteQueryBuilder
     public SqliteQueryBuilder OrWhereDate(string column, string comparison, object value) =>
         AddDateComparison("or", column, comparison, value);
 
-    private SqliteQueryBuilder AddDateComparison(string conjunction, string column, string comparison, object value)
+    private SqliteQueryBuilder AddDateComparison(string conjunction, object column, string comparison, object value)
     {
         object date = value switch
         {
@@ -714,7 +714,7 @@ public sealed partial class SqliteQueryBuilder
     public SqliteQueryBuilder OrWhereTime(string column, string comparison, object value) =>
         AddTimeComparison("or", column, comparison, value);
 
-    private SqliteQueryBuilder AddTimeComparison(string conjunction, string column, string comparison, object value)
+    private SqliteQueryBuilder AddTimeComparison(string conjunction, object column, string comparison, object value)
     {
         var culture = System.Globalization.CultureInfo.InvariantCulture;
         object time = value switch
@@ -759,7 +759,7 @@ public sealed partial class SqliteQueryBuilder
     public SqliteQueryBuilder OrWhereYear(string column, string comparison, object value) =>
         AddCalendarPart("or", column, comparison, "%Y", "yyyy", value);
 
-    private SqliteQueryBuilder AddCalendarPart(string conjunction, string column, string comparison, string format, string dateFormat, object value)
+    private SqliteQueryBuilder AddCalendarPart(string conjunction, object column, string comparison, string format, string dateFormat, object value)
     {
         var culture = System.Globalization.CultureInfo.InvariantCulture;
         object part = value switch
@@ -776,10 +776,11 @@ public sealed partial class SqliteQueryBuilder
         return AddFormattedComparison(conjunction, column, comparison, format, part);
     }
 
-    private SqliteQueryBuilder AddFormattedComparison(string conjunction, string column, string comparison, string format, object value)
+    private SqliteQueryBuilder AddFormattedComparison(string conjunction, object column, string comparison, string format, object value)
     {
         ValidateComparison(comparison);
-        AddPredicate(conjunction, $"strftime('{format}', {Wrap(column)}) {comparison} cast({Bind(value)} as text)");
+        var identifier = column is string name ? Wrap(name) : SqlExpressionText.Capture((ISqlExpression)column);
+        AddPredicate(conjunction, $"strftime('{format}', {identifier}) {comparison} cast({Bind(value)} as text)");
         return this;
     }
 

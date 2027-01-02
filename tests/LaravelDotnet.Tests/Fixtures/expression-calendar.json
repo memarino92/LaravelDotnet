@@ -1,0 +1,5956 @@
+{
+    "cases": [
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y-%m-%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('2015-12-21' as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y-%m-%d', datetime(created_at, '+1 day')) = cast('2015-12-21' as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y-%m-%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('2015-12-21' as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y-%m-%d', datetime(created_at, '+1 day')) = cast('2015-12-21' as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y-%m-%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('2015-12-21' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y-%m-%d', datetime(created_at, '+1 day')) = cast('2015-12-21' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y-%m-%d', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('2015-12-21' as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y-%m-%d', datetime(created_at, '+1 day')) >= cast('2015-12-21' as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y-%m-%d', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('2015-12-21' as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y-%m-%d', datetime(created_at, '+1 day')) >= cast('2015-12-21' as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y-%m-%d', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('2015-12-21' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y-%m-%d', datetime(created_at, '+1 day')) >= cast('2015-12-21' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y-%m-%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('2015-12-21' as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y-%m-%d', datetime(created_at, '+1 day')) = cast('2015-12-21' as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y-%m-%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('2015-12-21' as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y-%m-%d', datetime(created_at, '+1 day')) = cast('2015-12-21' as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y-%m-%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('2015-12-21' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y-%m-%d', datetime(created_at, '+1 day')) = cast('2015-12-21' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y-%m-%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('2015-12-21' as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y-%m-%d', datetime(created_at, '+1 day')) = cast('2015-12-21' as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y-%m-%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('2015-12-21' as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y-%m-%d', datetime(created_at, '+1 day')) = cast('2015-12-21' as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y-%m-%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('2015-12-21' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y-%m-%d', datetime(created_at, '+1 day')) = cast('2015-12-21' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y-%m-%d', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('2015-12-21' as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y-%m-%d', datetime(created_at, '+1 day')) >= cast('2015-12-21' as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y-%m-%d', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('2015-12-21' as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y-%m-%d', datetime(created_at, '+1 day')) >= cast('2015-12-21' as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y-%m-%d', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('2015-12-21' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y-%m-%d', datetime(created_at, '+1 day')) >= cast('2015-12-21' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y-%m-%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('2015-12-21' as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y-%m-%d', datetime(created_at, '+1 day')) = cast('2015-12-21' as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y-%m-%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('2015-12-21' as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y-%m-%d', datetime(created_at, '+1 day')) = cast('2015-12-21' as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y-%m-%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('2015-12-21' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Date",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y-%m-%d', datetime(created_at, '+1 day')) = cast('2015-12-21' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%H:%M:%S', coalesce(created_at, '2000-01-01 00:00:00')) = cast('22:00:00' as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%H:%M:%S', datetime(created_at, '+1 day')) = cast('22:00:00' as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%H:%M:%S', coalesce(created_at, '2000-01-01 00:00:00')) = cast('22:00:00' as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%H:%M:%S', datetime(created_at, '+1 day')) = cast('22:00:00' as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%H:%M:%S', coalesce(created_at, '2000-01-01 00:00:00')) = cast('22:00:00' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%H:%M:%S', datetime(created_at, '+1 day')) = cast('22:00:00' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%H:%M:%S', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('22:00:00' as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%H:%M:%S', datetime(created_at, '+1 day')) >= cast('22:00:00' as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%H:%M:%S', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('22:00:00' as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%H:%M:%S', datetime(created_at, '+1 day')) >= cast('22:00:00' as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%H:%M:%S', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('22:00:00' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%H:%M:%S', datetime(created_at, '+1 day')) >= cast('22:00:00' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%H:%M:%S', coalesce(created_at, '2000-01-01 00:00:00')) = cast('22:00:00' as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%H:%M:%S', datetime(created_at, '+1 day')) = cast('22:00:00' as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%H:%M:%S', coalesce(created_at, '2000-01-01 00:00:00')) = cast('22:00:00' as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%H:%M:%S', datetime(created_at, '+1 day')) = cast('22:00:00' as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%H:%M:%S', coalesce(created_at, '2000-01-01 00:00:00')) = cast('22:00:00' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%H:%M:%S', datetime(created_at, '+1 day')) = cast('22:00:00' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%H:%M:%S', coalesce(created_at, '2000-01-01 00:00:00')) = cast('22:00:00' as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%H:%M:%S', datetime(created_at, '+1 day')) = cast('22:00:00' as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%H:%M:%S', coalesce(created_at, '2000-01-01 00:00:00')) = cast('22:00:00' as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%H:%M:%S', datetime(created_at, '+1 day')) = cast('22:00:00' as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%H:%M:%S', coalesce(created_at, '2000-01-01 00:00:00')) = cast('22:00:00' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%H:%M:%S', datetime(created_at, '+1 day')) = cast('22:00:00' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%H:%M:%S', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('22:00:00' as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%H:%M:%S', datetime(created_at, '+1 day')) >= cast('22:00:00' as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%H:%M:%S', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('22:00:00' as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%H:%M:%S', datetime(created_at, '+1 day')) >= cast('22:00:00' as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%H:%M:%S', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('22:00:00' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%H:%M:%S', datetime(created_at, '+1 day')) >= cast('22:00:00' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%H:%M:%S', coalesce(created_at, '2000-01-01 00:00:00')) = cast('22:00:00' as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%H:%M:%S', datetime(created_at, '+1 day')) = cast('22:00:00' as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%H:%M:%S', coalesce(created_at, '2000-01-01 00:00:00')) = cast('22:00:00' as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%H:%M:%S', datetime(created_at, '+1 day')) = cast('22:00:00' as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%H:%M:%S', coalesce(created_at, '2000-01-01 00:00:00')) = cast('22:00:00' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Time",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%H:%M:%S', datetime(created_at, '+1 day')) = cast('22:00:00' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('21' as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%d', datetime(created_at, '+1 day')) = cast('21' as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('21' as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%d', datetime(created_at, '+1 day')) = cast('21' as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast(21 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%d', datetime(created_at, '+1 day')) = cast(21 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%d', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('21' as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%d', datetime(created_at, '+1 day')) >= cast('21' as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%d', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('21' as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%d', datetime(created_at, '+1 day')) >= cast('21' as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%d', coalesce(created_at, '2000-01-01 00:00:00')) >= cast(21 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%d', datetime(created_at, '+1 day')) >= cast(21 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('21' as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%d', datetime(created_at, '+1 day')) = cast('21' as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('21' as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%d', datetime(created_at, '+1 day')) = cast('21' as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast(21 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%d', datetime(created_at, '+1 day')) = cast(21 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": []
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('21' as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%d', datetime(created_at, '+1 day')) = cast('21' as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('21' as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%d', datetime(created_at, '+1 day')) = cast('21' as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast(21 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%d', datetime(created_at, '+1 day')) = cast(21 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%d', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('21' as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%d', datetime(created_at, '+1 day')) >= cast('21' as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%d', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('21' as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%d', datetime(created_at, '+1 day')) >= cast('21' as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%d', coalesce(created_at, '2000-01-01 00:00:00')) >= cast(21 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%d', datetime(created_at, '+1 day')) >= cast(21 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('21' as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%d', datetime(created_at, '+1 day')) = cast('21' as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('21' as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%d', datetime(created_at, '+1 day')) = cast('21' as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast(21 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Day",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%d', datetime(created_at, '+1 day')) = cast(21 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%m', coalesce(created_at, '2000-01-01 00:00:00')) = cast('12' as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%m', datetime(created_at, '+1 day')) = cast('12' as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%m', coalesce(created_at, '2000-01-01 00:00:00')) = cast('12' as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%m', datetime(created_at, '+1 day')) = cast('12' as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%m', coalesce(created_at, '2000-01-01 00:00:00')) = cast(12 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%m', datetime(created_at, '+1 day')) = cast(12 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%m', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('12' as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%m', datetime(created_at, '+1 day')) >= cast('12' as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%m', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('12' as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%m', datetime(created_at, '+1 day')) >= cast('12' as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%m', coalesce(created_at, '2000-01-01 00:00:00')) >= cast(12 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%m', datetime(created_at, '+1 day')) >= cast(12 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%m', coalesce(created_at, '2000-01-01 00:00:00')) = cast('12' as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%m', datetime(created_at, '+1 day')) = cast('12' as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%m', coalesce(created_at, '2000-01-01 00:00:00')) = cast('12' as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%m', datetime(created_at, '+1 day')) = cast('12' as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%m', coalesce(created_at, '2000-01-01 00:00:00')) = cast(12 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%m', datetime(created_at, '+1 day')) = cast(12 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%m', coalesce(created_at, '2000-01-01 00:00:00')) = cast('12' as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%m', datetime(created_at, '+1 day')) = cast('12' as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%m', coalesce(created_at, '2000-01-01 00:00:00')) = cast('12' as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%m', datetime(created_at, '+1 day')) = cast('12' as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%m', coalesce(created_at, '2000-01-01 00:00:00')) = cast(12 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%m', datetime(created_at, '+1 day')) = cast(12 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%m', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('12' as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%m', datetime(created_at, '+1 day')) >= cast('12' as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%m', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('12' as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%m', datetime(created_at, '+1 day')) >= cast('12' as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%m', coalesce(created_at, '2000-01-01 00:00:00')) >= cast(12 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%m', datetime(created_at, '+1 day')) >= cast(12 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%m', coalesce(created_at, '2000-01-01 00:00:00')) = cast('12' as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%m', datetime(created_at, '+1 day')) = cast('12' as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%m', coalesce(created_at, '2000-01-01 00:00:00')) = cast('12' as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%m', datetime(created_at, '+1 day')) = cast('12' as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%m', coalesce(created_at, '2000-01-01 00:00:00')) = cast(12 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Month",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%m', datetime(created_at, '+1 day')) = cast(12 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y', coalesce(created_at, '2000-01-01 00:00:00')) = cast(2015 as text)",
+            "bindings": [
+                0,
+                2015
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y', datetime(created_at, '+1 day')) = cast(2015 as text)",
+            "bindings": [
+                0,
+                2015
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y', coalesce(created_at, '2000-01-01 00:00:00')) = cast('2015' as text)",
+            "bindings": [
+                0,
+                "2015"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y', datetime(created_at, '+1 day')) = cast('2015' as text)",
+            "bindings": [
+                0,
+                "2015"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y', coalesce(created_at, '2000-01-01 00:00:00')) = cast(2015 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y', datetime(created_at, '+1 day')) = cast(2015 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y', coalesce(created_at, '2000-01-01 00:00:00')) >= cast(2015 as text)",
+            "bindings": [
+                0,
+                2015
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y', datetime(created_at, '+1 day')) >= cast(2015 as text)",
+            "bindings": [
+                0,
+                2015
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('2015' as text)",
+            "bindings": [
+                0,
+                "2015"
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y', datetime(created_at, '+1 day')) >= cast('2015' as text)",
+            "bindings": [
+                0,
+                "2015"
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y', coalesce(created_at, '2000-01-01 00:00:00')) >= cast(2015 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y', datetime(created_at, '+1 day')) >= cast(2015 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y', coalesce(created_at, '2000-01-01 00:00:00')) = cast(2015 as text)",
+            "bindings": [
+                0,
+                2015
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y', datetime(created_at, '+1 day')) = cast(2015 as text)",
+            "bindings": [
+                0,
+                2015
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y', coalesce(created_at, '2000-01-01 00:00:00')) = cast('2015' as text)",
+            "bindings": [
+                0,
+                "2015"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y', datetime(created_at, '+1 day')) = cast('2015' as text)",
+            "bindings": [
+                0,
+                "2015"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y', coalesce(created_at, '2000-01-01 00:00:00')) = cast(2015 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y', datetime(created_at, '+1 day')) = cast(2015 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y', coalesce(created_at, '2000-01-01 00:00:00')) = cast(2015 as text)",
+            "bindings": [
+                2,
+                2015
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y', datetime(created_at, '+1 day')) = cast(2015 as text)",
+            "bindings": [
+                2,
+                2015
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y', coalesce(created_at, '2000-01-01 00:00:00')) = cast('2015' as text)",
+            "bindings": [
+                2,
+                "2015"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y', datetime(created_at, '+1 day')) = cast('2015' as text)",
+            "bindings": [
+                2,
+                "2015"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y', coalesce(created_at, '2000-01-01 00:00:00')) = cast(2015 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y', datetime(created_at, '+1 day')) = cast(2015 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y', coalesce(created_at, '2000-01-01 00:00:00')) >= cast(2015 as text)",
+            "bindings": [
+                2,
+                2015
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y', datetime(created_at, '+1 day')) >= cast(2015 as text)",
+            "bindings": [
+                2,
+                2015
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('2015' as text)",
+            "bindings": [
+                2,
+                "2015"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y', datetime(created_at, '+1 day')) >= cast('2015' as text)",
+            "bindings": [
+                2,
+                "2015"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y', coalesce(created_at, '2000-01-01 00:00:00')) >= cast(2015 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y', datetime(created_at, '+1 day')) >= cast(2015 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y', coalesce(created_at, '2000-01-01 00:00:00')) = cast(2015 as text)",
+            "bindings": [
+                2,
+                2015
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y', datetime(created_at, '+1 day')) = cast(2015 as text)",
+            "bindings": [
+                2,
+                2015
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y', coalesce(created_at, '2000-01-01 00:00:00')) = cast('2015' as text)",
+            "bindings": [
+                2,
+                "2015"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y', datetime(created_at, '+1 day')) = cast('2015' as text)",
+            "bindings": [
+                2,
+                "2015"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y', coalesce(created_at, '2000-01-01 00:00:00')) = cast(2015 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "raw",
+            "family": "Year",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y', datetime(created_at, '+1 day')) = cast(2015 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y-%m-%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('2015-12-21' as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y-%m-%d', datetime(created_at, '+1 day')) = cast('2015-12-21' as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y-%m-%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('2015-12-21' as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y-%m-%d', datetime(created_at, '+1 day')) = cast('2015-12-21' as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y-%m-%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('2015-12-21' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y-%m-%d', datetime(created_at, '+1 day')) = cast('2015-12-21' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y-%m-%d', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('2015-12-21' as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y-%m-%d', datetime(created_at, '+1 day')) >= cast('2015-12-21' as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y-%m-%d', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('2015-12-21' as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y-%m-%d', datetime(created_at, '+1 day')) >= cast('2015-12-21' as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y-%m-%d', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('2015-12-21' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y-%m-%d', datetime(created_at, '+1 day')) >= cast('2015-12-21' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y-%m-%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('2015-12-21' as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y-%m-%d', datetime(created_at, '+1 day')) = cast('2015-12-21' as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y-%m-%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('2015-12-21' as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y-%m-%d', datetime(created_at, '+1 day')) = cast('2015-12-21' as text)",
+            "bindings": [
+                0,
+                "2015-12-21"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y-%m-%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('2015-12-21' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y-%m-%d', datetime(created_at, '+1 day')) = cast('2015-12-21' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y-%m-%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('2015-12-21' as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y-%m-%d', datetime(created_at, '+1 day')) = cast('2015-12-21' as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y-%m-%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('2015-12-21' as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y-%m-%d', datetime(created_at, '+1 day')) = cast('2015-12-21' as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y-%m-%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('2015-12-21' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y-%m-%d', datetime(created_at, '+1 day')) = cast('2015-12-21' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y-%m-%d', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('2015-12-21' as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y-%m-%d', datetime(created_at, '+1 day')) >= cast('2015-12-21' as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y-%m-%d', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('2015-12-21' as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y-%m-%d', datetime(created_at, '+1 day')) >= cast('2015-12-21' as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y-%m-%d', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('2015-12-21' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y-%m-%d', datetime(created_at, '+1 day')) >= cast('2015-12-21' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y-%m-%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('2015-12-21' as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y-%m-%d', datetime(created_at, '+1 day')) = cast('2015-12-21' as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y-%m-%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('2015-12-21' as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y-%m-%d', datetime(created_at, '+1 day')) = cast('2015-12-21' as text)",
+            "bindings": [
+                2,
+                "2015-12-21"
+            ],
+            "ids": [
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y-%m-%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('2015-12-21' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Date",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y-%m-%d', datetime(created_at, '+1 day')) = cast('2015-12-21' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%H:%M:%S', coalesce(created_at, '2000-01-01 00:00:00')) = cast('22:00:00' as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%H:%M:%S', datetime(created_at, '+1 day')) = cast('22:00:00' as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%H:%M:%S', coalesce(created_at, '2000-01-01 00:00:00')) = cast('22:00:00' as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%H:%M:%S', datetime(created_at, '+1 day')) = cast('22:00:00' as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%H:%M:%S', coalesce(created_at, '2000-01-01 00:00:00')) = cast('22:00:00' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%H:%M:%S', datetime(created_at, '+1 day')) = cast('22:00:00' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%H:%M:%S', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('22:00:00' as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%H:%M:%S', datetime(created_at, '+1 day')) >= cast('22:00:00' as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%H:%M:%S', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('22:00:00' as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%H:%M:%S', datetime(created_at, '+1 day')) >= cast('22:00:00' as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%H:%M:%S', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('22:00:00' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%H:%M:%S', datetime(created_at, '+1 day')) >= cast('22:00:00' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%H:%M:%S', coalesce(created_at, '2000-01-01 00:00:00')) = cast('22:00:00' as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%H:%M:%S', datetime(created_at, '+1 day')) = cast('22:00:00' as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%H:%M:%S', coalesce(created_at, '2000-01-01 00:00:00')) = cast('22:00:00' as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%H:%M:%S', datetime(created_at, '+1 day')) = cast('22:00:00' as text)",
+            "bindings": [
+                0,
+                "22:00:00"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%H:%M:%S', coalesce(created_at, '2000-01-01 00:00:00')) = cast('22:00:00' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%H:%M:%S', datetime(created_at, '+1 day')) = cast('22:00:00' as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%H:%M:%S', coalesce(created_at, '2000-01-01 00:00:00')) = cast('22:00:00' as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%H:%M:%S', datetime(created_at, '+1 day')) = cast('22:00:00' as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%H:%M:%S', coalesce(created_at, '2000-01-01 00:00:00')) = cast('22:00:00' as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%H:%M:%S', datetime(created_at, '+1 day')) = cast('22:00:00' as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%H:%M:%S', coalesce(created_at, '2000-01-01 00:00:00')) = cast('22:00:00' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%H:%M:%S', datetime(created_at, '+1 day')) = cast('22:00:00' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%H:%M:%S', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('22:00:00' as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%H:%M:%S', datetime(created_at, '+1 day')) >= cast('22:00:00' as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%H:%M:%S', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('22:00:00' as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%H:%M:%S', datetime(created_at, '+1 day')) >= cast('22:00:00' as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%H:%M:%S', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('22:00:00' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%H:%M:%S', datetime(created_at, '+1 day')) >= cast('22:00:00' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%H:%M:%S', coalesce(created_at, '2000-01-01 00:00:00')) = cast('22:00:00' as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%H:%M:%S', datetime(created_at, '+1 day')) = cast('22:00:00' as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%H:%M:%S', coalesce(created_at, '2000-01-01 00:00:00')) = cast('22:00:00' as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%H:%M:%S', datetime(created_at, '+1 day')) = cast('22:00:00' as text)",
+            "bindings": [
+                2,
+                "22:00:00"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%H:%M:%S', coalesce(created_at, '2000-01-01 00:00:00')) = cast('22:00:00' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Time",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%H:%M:%S', datetime(created_at, '+1 day')) = cast('22:00:00' as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('21' as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%d', datetime(created_at, '+1 day')) = cast('21' as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('21' as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%d', datetime(created_at, '+1 day')) = cast('21' as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast(21 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%d', datetime(created_at, '+1 day')) = cast(21 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%d', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('21' as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%d', datetime(created_at, '+1 day')) >= cast('21' as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%d', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('21' as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%d', datetime(created_at, '+1 day')) >= cast('21' as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%d', coalesce(created_at, '2000-01-01 00:00:00')) >= cast(21 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%d', datetime(created_at, '+1 day')) >= cast(21 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('21' as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%d', datetime(created_at, '+1 day')) = cast('21' as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('21' as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%d', datetime(created_at, '+1 day')) = cast('21' as text)",
+            "bindings": [
+                0,
+                "21"
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast(21 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%d', datetime(created_at, '+1 day')) = cast(21 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": []
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('21' as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%d', datetime(created_at, '+1 day')) = cast('21' as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('21' as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%d', datetime(created_at, '+1 day')) = cast('21' as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast(21 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%d', datetime(created_at, '+1 day')) = cast(21 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%d', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('21' as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%d', datetime(created_at, '+1 day')) >= cast('21' as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%d', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('21' as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%d', datetime(created_at, '+1 day')) >= cast('21' as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%d', coalesce(created_at, '2000-01-01 00:00:00')) >= cast(21 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%d', datetime(created_at, '+1 day')) >= cast(21 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('21' as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%d', datetime(created_at, '+1 day')) = cast('21' as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast('21' as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%d', datetime(created_at, '+1 day')) = cast('21' as text)",
+            "bindings": [
+                2,
+                "21"
+            ],
+            "ids": [
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%d', coalesce(created_at, '2000-01-01 00:00:00')) = cast(21 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Day",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%d', datetime(created_at, '+1 day')) = cast(21 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%m', coalesce(created_at, '2000-01-01 00:00:00')) = cast('12' as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%m', datetime(created_at, '+1 day')) = cast('12' as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%m', coalesce(created_at, '2000-01-01 00:00:00')) = cast('12' as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%m', datetime(created_at, '+1 day')) = cast('12' as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%m', coalesce(created_at, '2000-01-01 00:00:00')) = cast(12 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%m', datetime(created_at, '+1 day')) = cast(12 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%m', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('12' as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%m', datetime(created_at, '+1 day')) >= cast('12' as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%m', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('12' as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%m', datetime(created_at, '+1 day')) >= cast('12' as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%m', coalesce(created_at, '2000-01-01 00:00:00')) >= cast(12 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%m', datetime(created_at, '+1 day')) >= cast(12 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%m', coalesce(created_at, '2000-01-01 00:00:00')) = cast('12' as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%m', datetime(created_at, '+1 day')) = cast('12' as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%m', coalesce(created_at, '2000-01-01 00:00:00')) = cast('12' as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%m', datetime(created_at, '+1 day')) = cast('12' as text)",
+            "bindings": [
+                0,
+                "12"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%m', coalesce(created_at, '2000-01-01 00:00:00')) = cast(12 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%m', datetime(created_at, '+1 day')) = cast(12 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%m', coalesce(created_at, '2000-01-01 00:00:00')) = cast('12' as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%m', datetime(created_at, '+1 day')) = cast('12' as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%m', coalesce(created_at, '2000-01-01 00:00:00')) = cast('12' as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%m', datetime(created_at, '+1 day')) = cast('12' as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%m', coalesce(created_at, '2000-01-01 00:00:00')) = cast(12 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%m', datetime(created_at, '+1 day')) = cast(12 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%m', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('12' as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%m', datetime(created_at, '+1 day')) >= cast('12' as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%m', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('12' as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%m', datetime(created_at, '+1 day')) >= cast('12' as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%m', coalesce(created_at, '2000-01-01 00:00:00')) >= cast(12 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%m', datetime(created_at, '+1 day')) >= cast(12 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%m', coalesce(created_at, '2000-01-01 00:00:00')) = cast('12' as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%m', datetime(created_at, '+1 day')) = cast('12' as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%m', coalesce(created_at, '2000-01-01 00:00:00')) = cast('12' as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%m', datetime(created_at, '+1 day')) = cast('12' as text)",
+            "bindings": [
+                2,
+                "12"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%m', coalesce(created_at, '2000-01-01 00:00:00')) = cast(12 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Month",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%m', datetime(created_at, '+1 day')) = cast(12 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y', coalesce(created_at, '2000-01-01 00:00:00')) = cast(2015 as text)",
+            "bindings": [
+                0,
+                2015
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y', datetime(created_at, '+1 day')) = cast(2015 as text)",
+            "bindings": [
+                0,
+                2015
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y', coalesce(created_at, '2000-01-01 00:00:00')) = cast('2015' as text)",
+            "bindings": [
+                0,
+                "2015"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y', datetime(created_at, '+1 day')) = cast('2015' as text)",
+            "bindings": [
+                0,
+                "2015"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y', coalesce(created_at, '2000-01-01 00:00:00')) = cast(2015 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y', datetime(created_at, '+1 day')) = cast(2015 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y', coalesce(created_at, '2000-01-01 00:00:00')) >= cast(2015 as text)",
+            "bindings": [
+                0,
+                2015
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y', datetime(created_at, '+1 day')) >= cast(2015 as text)",
+            "bindings": [
+                0,
+                2015
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('2015' as text)",
+            "bindings": [
+                0,
+                "2015"
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y', datetime(created_at, '+1 day')) >= cast('2015' as text)",
+            "bindings": [
+                0,
+                "2015"
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y', coalesce(created_at, '2000-01-01 00:00:00')) >= cast(2015 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y', datetime(created_at, '+1 day')) >= cast(2015 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y', coalesce(created_at, '2000-01-01 00:00:00')) = cast(2015 as text)",
+            "bindings": [
+                0,
+                2015
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y', datetime(created_at, '+1 day')) = cast(2015 as text)",
+            "bindings": [
+                0,
+                2015
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y', coalesce(created_at, '2000-01-01 00:00:00')) = cast('2015' as text)",
+            "bindings": [
+                0,
+                "2015"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y', datetime(created_at, '+1 day')) = cast('2015' as text)",
+            "bindings": [
+                0,
+                "2015"
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y', coalesce(created_at, '2000-01-01 00:00:00')) = cast(2015 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": false,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 0 and strftime('%Y', datetime(created_at, '+1 day')) = cast(2015 as text)",
+            "bindings": [
+                0
+            ],
+            "ids": [
+                1
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y', coalesce(created_at, '2000-01-01 00:00:00')) = cast(2015 as text)",
+            "bindings": [
+                2,
+                2015
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y', datetime(created_at, '+1 day')) = cast(2015 as text)",
+            "bindings": [
+                2,
+                2015
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y', coalesce(created_at, '2000-01-01 00:00:00')) = cast('2015' as text)",
+            "bindings": [
+                2,
+                "2015"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y', datetime(created_at, '+1 day')) = cast('2015' as text)",
+            "bindings": [
+                2,
+                "2015"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y', coalesce(created_at, '2000-01-01 00:00:00')) = cast(2015 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": "=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y', datetime(created_at, '+1 day')) = cast(2015 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y', coalesce(created_at, '2000-01-01 00:00:00')) >= cast(2015 as text)",
+            "bindings": [
+                2,
+                2015
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y', datetime(created_at, '+1 day')) >= cast(2015 as text)",
+            "bindings": [
+                2,
+                2015
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y', coalesce(created_at, '2000-01-01 00:00:00')) >= cast('2015' as text)",
+            "bindings": [
+                2,
+                "2015"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y', datetime(created_at, '+1 day')) >= cast('2015' as text)",
+            "bindings": [
+                2,
+                "2015"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y', coalesce(created_at, '2000-01-01 00:00:00')) >= cast(2015 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": ">=",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y', datetime(created_at, '+1 day')) >= cast(2015 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y', coalesce(created_at, '2000-01-01 00:00:00')) = cast(2015 as text)",
+            "bindings": [
+                2,
+                2015
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "scalar",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y', datetime(created_at, '+1 day')) = cast(2015 as text)",
+            "bindings": [
+                2,
+                2015
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y', coalesce(created_at, '2000-01-01 00:00:00')) = cast('2015' as text)",
+            "bindings": [
+                2,
+                "2015"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "datetime",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y', datetime(created_at, '+1 day')) = cast('2015' as text)",
+            "bindings": [
+                2,
+                "2015"
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "coalesce(created_at, '2000-01-01 00:00:00')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y', coalesce(created_at, '2000-01-01 00:00:00')) = cast(2015 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        },
+        {
+            "kind": "model",
+            "family": "Year",
+            "or": true,
+            "comparison": "shorthand",
+            "valueKind": "expression",
+            "column": "datetime(created_at, '+1 day')",
+            "sql": "select * from \"events\" where \"id\" > 2 or strftime('%Y', datetime(created_at, '+1 day')) = cast(2015 as text)",
+            "bindings": [
+                2
+            ],
+            "ids": [
+                1,
+                3,
+                4
+            ]
+        }
+    ]
+}
