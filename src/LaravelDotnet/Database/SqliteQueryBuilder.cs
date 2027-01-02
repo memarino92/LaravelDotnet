@@ -5,8 +5,10 @@ namespace LaravelDotnet.Database;
 
 public sealed partial class SqliteQueryBuilder(string table)
 {
-    private readonly string from = Wrap(table);
-    private readonly string tableQualifier = Quote(GetTableName(table));
+    private string from = Wrap(table);
+    private string tableQualifier = Quote(GetTableName(table));
+    private readonly List<object?> fromValues = [];
+    internal bool HasSubquerySource { get; private set; }
     private readonly List<string> joins = [];
     internal bool HasJoins => joins.Count > 0;
     private int nextJoinScope;
@@ -45,6 +47,10 @@ public sealed partial class SqliteQueryBuilder(string table)
             offset = offset,
             groupLimit = groupLimit
         };
+        clone.from = from;
+        clone.tableQualifier = tableQualifier;
+        clone.HasSubquerySource = HasSubquerySource;
+        clone.fromValues.AddRange(fromValues.Select(CloneBinding));
         clone.joins.AddRange(joins);
         clone.selectValues.AddRange(selectValues.Select(CloneBinding));
         clone.groups.AddRange(groups);
@@ -65,6 +71,24 @@ public sealed partial class SqliteQueryBuilder(string table)
     }
 
     private static object? CloneBinding(object? value) => value is byte[] bytes ? bytes.ToArray() : value;
+
+    /// <summary>Replaces the source with an independently bound subquery snapshot.</summary>
+    public SqliteQueryBuilder FromSub(SqliteQueryBuilder query, string alias)
+    {
+        ArgumentNullException.ThrowIfNull(query); ArgumentException.ThrowIfNullOrEmpty(alias);
+        var snapshot = query.Clone();
+        fromValues.Clear();
+        var sql = ImportSubquery(snapshot, snapshot.ToSql(), value =>
+        {
+            var name = FormattableString.Invariant($"@f{fromValues.Count}");
+            fromValues.Add(value);
+            return name;
+        });
+        from = "(" + sql + ") as " + Quote(alias);
+        tableQualifier = Quote(alias);
+        HasSubquerySource = true;
+        return this;
+    }
 
     public SqliteQueryBuilder Select(params string[] columns)
     {
@@ -1532,6 +1556,7 @@ public sealed partial class SqliteQueryBuilder(string table)
         var command = connection.CreateCommand();
         command.CommandText = sql;
         command.Transaction = transaction;
+        for (var i = 0; i < fromValues.Count; i++) AddParameter(command, FormattableString.Invariant($"@f{i}"), fromValues[i]);
         if (includeSelect)
         {
             for (int i = 0; i < selectValues.Count; i++)

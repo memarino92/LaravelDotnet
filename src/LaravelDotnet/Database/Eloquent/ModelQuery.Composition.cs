@@ -2,6 +2,18 @@ namespace LaravelDotnet.Database.Eloquent;
 
 public partial class ModelQuery<T> where T : Model, new()
 {
+    public ModelQuery<T> FromSub(SqliteQueryBuilder query, string alias)
+    {
+        QueryBuilder.FromSub(query, alias);
+        return this;
+    }
+
+    public ModelQuery<T> FromSub<TOther>(ModelQuery<TOther> query, string alias) where TOther : Model, new()
+    {
+        ArgumentNullException.ThrowIfNull(query);
+        return FromSub(query.ToBase(), alias);
+    }
+
     /// <summary>Returns an independent SQL query with this model's read preparation and scopes applied.</summary>
     public SqliteQueryBuilder ToBase()
     {

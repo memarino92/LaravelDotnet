@@ -234,6 +234,10 @@ static async Task VerifyPackagedConsoleCommandsAsync()
         var packagedModelUnion = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb).Where("id", "<=", 1)
             .UnionAll(LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb).Where("id", ">", 1)).OrderBy("id");
         if (packagedModelUnion.ToBase().Count(packagedSimpleDb) != 3 || packagedModelUnion.CursorPaginate(2).Count != 2) throw new Exception("Packaged typed unions lost scoped base conversion or model hydration.");
+        var packagedDerived = new LaravelDotnet.Database.SqliteQueryBuilder("items").FromSub(packagedUnion, "derived").Where("derived.id", ">", 1);
+        var packagedModelSource = LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb)
+            .FromSub(LaravelDotnet.Database.Eloquent.Model.Query<PackagedCursorModel>(packagedSimpleDb).Where("id", ">", 1), "items").Oldest().Get();
+        if (packagedDerived.Count(packagedSimpleDb) != 2 || packagedModelSource.Count != 2 || !Equals(packagedModelSource[0]["id"], 2L)) throw new Exception("Packaged subquery sources lost bindings or model timestamp ordering.");
     }
     var packagedCursorPage = new LaravelDotnet.Pagination.CursorPaginator<int>(new[] { 1, 2, 3 }, 2, id => new Dictionary<string, object?> { ["id"] = id }, null, new Dictionary<string, object?> { ["path"] = "/items/", ["cursorName"] = "after" });
     if (packagedCursorPage.NextPageUrl != "/items?after=" + packagedCursorPage.NextCursor!.Encode() || packagedCursorPage.ToDictionary()["prev_cursor"] is not null) throw new Exception("Packaged cursor paginator lost URL metadata.");
