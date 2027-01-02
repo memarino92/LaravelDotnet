@@ -152,7 +152,22 @@ static async Task VerifyPackagedConsoleCommandsAsync()
     var definition = new CommandSignatureDefinition("manual", new[] { new CommandArgumentDefinition("user", required: true) }, new[] { new CommandOptionDefinition("token", valueRequired: true) });
     try { CommandInputBinder.Bind(definition, new[] { "Taylor", "--token" }); throw new Exception("Packaged required-value option accepted a missing value."); }
     catch (CommandInputException error) { if (error.Message != "The \"--token\" option requires a value.") throw; }
-    Console.WriteLine("Verified packaged command metadata, scoped class calls, silent output, typed input and real pre-fed choices.");
+    using (var styleBuffer = new StringWriter())
+    {
+        using (var inner = new OutputStyle(styleBuffer))
+        using (var style = new OutputStyle(inner))
+        {
+            if (style.NewLineWritten || style.NewLinesWritten != 1 || !ReferenceEquals(style.GetOutput(), inner)) throw new Exception("Initial output style state changed.");
+            style.WriteLine("hidden", ConsoleVerbosity.Debug);
+            if (style.NewLineWritten || styleBuffer.ToString() != "") throw new Exception("Suppressed line changed output state.");
+            style.Verbosity = ConsoleVerbosity.Debug;
+            style.WriteLine("visible", ConsoleVerbosity.Debug);
+            if (!inner.IsDebug || !style.NewLineWritten || style.NewLinesWritten != 1) throw new Exception("Nested output state changed.");
+        }
+        styleBuffer.Write("still open");
+        if (styleBuffer.ToString() != "visible" + Environment.NewLine + "still open") throw new Exception("Output style ownership changed.");
+    }
+    Console.WriteLine("Verified packaged command metadata, scoped class calls, silent output, typed input, real pre-fed choices and nested output styles.");
     await VerifyPackagedConsoleApplicationAsync();
 }
 static async Task VerifyPackagedConsoleApplicationAsync()

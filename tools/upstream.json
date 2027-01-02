@@ -3199,6 +3199,14 @@
         "tests/Console/Fixtures/FakeCommandWithInputPrompting.php": "ea26a5fd1d3d525ce836bfba5fc5c516591284ccc52811483a44b0e03c0819b0",
         "tests/Console/Fixtures/FakeCommandWithArrayInputPrompting.php": "887d924dcf2479ed7453f601bec198c881ba51f86c44f6307a885e23d0ae9f56"
       }
+    },
+    "console-output-style": {
+      "referenceFramework": true,
+      "files": {
+        "tests/Console/OutputStyleTest.php": "182ea64749b58138bc1cf140f76b354a245e6672f473d72ba6b11254afd23f31"
+      },
+      "exporter": "export-console-output-style.php",
+      "reference": true
     }
   }
 }

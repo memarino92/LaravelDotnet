@@ -117,5 +117,18 @@
       "symfony/console/Helper/DescriptorHelper.php": "be7c0087f4b019952b39b43437deeba76b1f217cf28dcb252a35631ac3cf22c2",
       "symfony/console/Helper/CommandInvocation.php": "46630c08c869cbdbc4b0c9d7efd402f937e5f6342157746a9daf40ae32307302"
     }
+  },
+  "console-output-style": {
+    "bootstrapFiles": [],
+    "testFile": "tests/Console/OutputStyleTest.php",
+    "files": {
+      "tests/Console/OutputStyleTest.php": "182ea64749b58138bc1cf140f76b354a245e6672f473d72ba6b11254afd23f31"
+    },
+    "runtimeFiles": {
+      "symfony/console/Style/OutputStyle.php": "cd01cc382280504072dda895687c7ff7774b77189c2169fc9f231af499a3d23d",
+      "symfony/console/Output/Output.php": "08755acba41a948c7e30eb49531b6b993ef008a49ec11e7feb6db4d1d56a1ad4",
+      "laravel/framework/src/Illuminate/Console/OutputStyle.php": "6bbb7e1fd19da44690344576282912041a42b2ce830c1067691c99ee0fdb139c",
+      "symfony/console/Style/SymfonyStyle.php": "4834c897ad44e0ce28f023f8e2039bc5e002285a07341b53ce260a6c419b3c45"
+    }
   }
 }
