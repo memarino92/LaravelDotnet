@@ -3234,6 +3234,14 @@
       "files": {
         "src/Illuminate/Console/Application.php": "93b0139168da8817ffd730513ad4ef625b5cb0c3abd1b4cdfe8bd1a5ed0d9f3c"
       }
+    },
+    "console-select-prompts": {
+      "reference": true,
+      "files": {
+        "tests/Console/ConfiguresPromptsTest.php": "f1d558fc6ba50c730a5004cfa2350239ed17f620a02bbfc5276480e4fd13b028"
+      },
+      "referenceFramework": true,
+      "exporter": "export-console-select-prompts.php"
     }
   }
 }

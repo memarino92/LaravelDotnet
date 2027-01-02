@@ -225,7 +225,17 @@ static async Task VerifyPackagedConsoleApplicationAsync()
     try { await application.CallAsync("package:required --quiet"); throw new Exception("Packaged quiet missing argument was accepted."); }
     catch (CommandInputException error) when (error.Message == "Not enough arguments (missing: \"name\").") { }
     if (application.Output() != "") throw new Exception("Packaged quiet missing-input validation emitted output.");
-    Console.WriteLine("Verified packaged application aliases, typed/string/named calls, five descriptors, Unicode ASCII assets, namespaces, verbosity, option defaults, noninteractive prompts and real completion protocols.");
+    application.Add(new PackagedSelectPrompt());
+    using (var selectionInput = new StringReader("2\nNone,A\nuntouched\n"))
+    {
+        if (await application.CallAsync("package:select", input: selectionInput) != 0 || !application.Output().EndsWith("2|a|1" + Environment.NewLine, StringComparison.Ordinal) || selectionInput.ReadToEnd() != "untouched\n") throw new Exception("Packaged typed selections, optional None or original answer positions changed.");
+    }
+    application.Add(new PackagedSelectDefault());
+    using (var selectionInput = new StringReader("untouched\n"))
+    {
+        if (await application.CallAsync("package:select-default --no-interaction", input: selectionInput) != 0 || application.Output() != "2" + Environment.NewLine || selectionInput.ReadToEnd() != "untouched\n") throw new Exception("Packaged noninteractive keyed selection default changed.");
+    }
+    Console.WriteLine("Verified packaged application aliases, typed/string/named calls, five descriptors, Unicode ASCII assets, namespaces, verbosity, option defaults, prompts, typed selections and real completion protocols.");
 }
 static void VerifyPackagedDatabaseUnitContracts()
 {
@@ -1391,6 +1401,26 @@ sealed class PackagedVerbosityCommand : Command
     protected override ValueTask<int> HandleAsync(CancellationToken cancellationToken)
     {
         Line("quiet", ConsoleVerbosity.Quiet); Info("debug", ConsoleVerbosity.Debug); return ValueTask.FromResult(0);
+    }
+}
+sealed class PackagedSelectPrompt : Command
+{
+    protected override string Signature => "package:select";
+    protected override async ValueTask<int> HandleAsync(CancellationToken cancellationToken)
+    {
+        var selected = await SelectAsync("Pick", new Dictionary<int, string> { [1] = "A", [2] = "B" });
+        var multiple = await MultiSelectAsync("Many", new Dictionary<string, string> { ["a"] = "A", ["b"] = "B" });
+        if (selected.Key != 2 || selected.Label != "B" || multiple.Count != 1 || multiple[0].Key != "a" || multiple[0].Label != "A" || multiple[0].SelectionIndex != 1) throw new Exception("Packaged generic selection lost CLR keys, labels or positions.");
+        Line(selected.Key + "|" + multiple[0].Key + "|" + multiple[0].SelectionIndex); return 0;
+    }
+}
+sealed class PackagedSelectDefault : Command
+{
+    protected override string Signature => "package:select-default";
+    protected override async ValueTask<int> HandleAsync(CancellationToken cancellationToken)
+    {
+        var selected = await SelectAsync("Pick", new Dictionary<int, string> { [1] = "A", [2] = "B" }, fallback: 2);
+        Line(selected.Key.ToString(System.Globalization.CultureInfo.InvariantCulture)); return 0;
     }
 }
 sealed class PackagedNoninteractivePrompt : Command

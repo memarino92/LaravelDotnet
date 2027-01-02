@@ -33,10 +33,13 @@ public partial class Command
             for (var index = 0; index < values.Length; index++) Output.WriteLine($" [{index.ToString(CultureInfo.InvariantCulture)}] {values[index]}");
             Output.Write(" > ");
             var answer = await Reader.ReadLineAsync(cancellationToken).ConfigureAwait(false);
-            if (answer is null && fallback is null)
+            cancellationToken.ThrowIfCancellationRequested();
+            if (answer is null)
             {
                 if (lastFailure is not null) System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw(lastFailure);
-                throw new InvalidOperationException("Aborted.");
+                input.IsInteractive = false;
+                if (fallback is null) throw new InvalidOperationException("Aborted.");
+                return ValidateChoices(values, fallback, multiple);
             }
             answer = answer?.Trim(' ', '\t', '\n', '\r', '\0', '\v');
             if (string.IsNullOrEmpty(answer)) answer = fallback ?? "";

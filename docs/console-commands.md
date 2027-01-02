@@ -59,3 +59,20 @@ Fresh NuGet verification exercises the public command/attribute APIs, typed inpu
 Noninteractive `AskAsync`, `ChoiceAsync` and `ChoicesAsync` return their defaults without writing prompts or consuming the reader. Choice defaults still pass through the native validator; absent defaults return null, reflected in the nullable return types. Required missing arguments are validated instead of prompted. Successful missing-argument prompts update the existing input object, preserving live command-chain identity while previously fetched argument dictionaries remain snapshots. Nested calls create their own input: a truthy inherited `--no-interaction` disables it, while quiet output and silent-call writers alone do not. A false-valued raw no-interaction key can therefore disable a top-level call while its nested child remains interactive, matching Laravel.
 
 The interactivity fixture observes 864 flat cases, 12 nested calls and 16 command-tree cases against the pinned Laravel runtime. It checks initialization state, required-argument closures, nullable defaults, validation errors, stream consumption and output suppression. Tree ancestors retain their native parser-input interactivity while the leaf receives the configured application state. The CLR regression covers initialization failure/cancellation, reuse and initialization-before-prompt order; package verification checks public input state, initialization and untouched noninteractive readers.
+
+`SelectAsync` and `MultiSelectAsync` provide Laravel Prompts fallback selection. List overloads return selected strings. Dictionary overloads retain the CLR key type in `ConsoleSelection<TKey>` records with `Key`, `Label` and `SelectionIndex`. The latter records the answer position before optional None entries were removed, preserving the native associative-array positions without losing them when exposing an ordered .NET list. Use a named `fallback:` argument for a single dictionary default.
+
+```csharp
+var selected = await SelectAsync("Environment", new Dictionary<int, string>
+{
+    [1] = "Development", [2] = "Production",
+}, fallback: 1);
+Info(selected.Key.ToString());
+var selectedFeatures = await MultiSelectAsync("Features", new[] { "mail", "queues" });
+```
+
+Options are copied before asynchronous reads. Labels take precedence over keys/indexes, duplicate labels report native ambiguity, comma-separated multiple selections retain order, and empty or invalid options/defaults follow native validation. Optional multiselect adds a None option; `required: true` omits it. An `IHostEnvironment` named Testing also omits the injected None, matching Laravel's testing fallback; subclasses can override `IsTestingPromptEnvironment`. Cancellation and bounded attempts are supported, and supplied readers/writers remain owned by the caller.
+
+Unlike the primitive `ChoiceAsync` helper, Laravel Prompts select/multiselect require a non-null result. Disabled input therefore needs a usable default; native null-result/type failures surface as `InvalidOperationException` with the reference message. Initial EOF disables input. EOF after an invalid answer rethrows that validation error instead of retrying an exhausted reader indefinitely. Explicitly set `Input().IsInteractive = true` when reusing the same input for another interactive session. The runtime test reader rejects a second EOF read, bounding regressions without growing output forever.
+
+The original `ConfiguresPromptsTest` runs unchanged: two methods expand to all 18 named provider cases. The fixture executes each original closure through its original real-command/real-stream helper, and adds 1,880 actual native calls covering keyed options, None filtering/positions, testing mode, defaults, EOF, interactivity and existing ask/choice helpers. CLR checks cover typed results, snapshots across asynchronous reads, reader/writer ownership and host environment integration. Prompt terminal decoration, richer validation callbacks and the remaining Laravel Prompts controls remain future slices.

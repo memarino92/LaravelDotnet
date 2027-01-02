@@ -4,6 +4,19 @@ namespace LaravelDotnetReference;
 /** Extract actual public test methods, excluding comments, string fixtures and helper classes. */
 final class NativeTestInventory
 {
+    /** Expand exact JUnit case names using the pinned PHPUnit metadata API. */
+    public static function caseNames(string $class,array $methods): array
+    {
+        $cases=[]; $providers=new \PHPUnit\Metadata\Api\DataProvider;
+        foreach ($methods as $method) {
+            $data=$providers->providedData($class,$method);
+            if ($data===null) { $cases[]=$method; continue; }
+            foreach (array_keys($data) as $key) $cases[]=is_int($key) ? sprintf('%s with data set #%d',$method,$key) : sprintf('%s with data set "%s"',$method,$key);
+        }
+        if (!$cases || count($cases)!==count(array_unique($cases))) throw new \RuntimeException('Native provider inventory contains no cases or duplicate case names.');
+        sort($cases,SORT_STRING); return $cases;
+    }
+
     public static function fromSource(string $source,string $class): array
     {
         $tokens=\PhpToken::tokenize($source,TOKEN_PARSE);

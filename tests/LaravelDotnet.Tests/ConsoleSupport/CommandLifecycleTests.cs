@@ -54,8 +54,10 @@ public sealed class CommandLifecycleTests
         Assert.Equal("no", await command.ChoiceAsync("Choose", ["yes", "no"])); Assert.Contains("Value \"wrong\" is invalid", output.ToString());
         command.SetReader(new StringReader("\n")); Assert.Equal("yes", await command.ChoiceAsync("Choose", ["yes", "no"], "0"));
         command.SetReader(TextReader.Null); Assert.Equal("no", await command.ChoiceAsync("Choose", ["yes", "no"], "1"));
+        Assert.False(command.Input().IsInteractive); Assert.Null(await command.ChoiceAsync("Choose", ["yes", "no"]));
+        command.Input().IsInteractive = true;
         var aborted = await Assert.ThrowsAsync<InvalidOperationException>(() => command.ChoiceAsync("Choose", ["yes", "no"]).AsTask()); Assert.Equal("Aborted.", aborted.Message);
-        command.SetReader(new StringReader("wrong\n")); await Assert.ThrowsAsync<ArgumentException>(() => command.ChoiceAsync("Choose", ["yes", "no"], attempts: 1).AsTask());
+        command.Input().IsInteractive = true; command.SetReader(new StringReader("wrong\n")); await Assert.ThrowsAsync<ArgumentException>(() => command.ChoiceAsync("Choose", ["yes", "no"], attempts: 1).AsTask());
         await Assert.ThrowsAsync<ArgumentException>(() => command.ChoiceAsync("Choose", ["yes"], attempts: 0).AsTask());
         await Assert.ThrowsAsync<InvalidOperationException>(() => command.ChoiceAsync("Choose", []).AsTask()); Assert.False(output.Disposed);
     }

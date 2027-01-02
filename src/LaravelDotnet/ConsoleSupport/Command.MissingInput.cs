@@ -39,7 +39,13 @@ public partial class Command
         if (!input.IsInteractive) return fallback;
         Output.Write(question + " ");
         var answer = await Reader.ReadLineAsync(cancellationToken).ConfigureAwait(false);
-        if (answer is null && fallback is null) throw new InvalidOperationException("Aborted.");
+        cancellationToken.ThrowIfCancellationRequested();
+        if (answer is null)
+        {
+            input.IsInteractive = false;
+            if (fallback is null) throw new InvalidOperationException("Aborted.");
+            return fallback;
+        }
         answer = answer?.Trim(' ', '\t', '\n', '\r', '\0', '\v');
         return string.IsNullOrEmpty(answer) ? fallback : answer;
     }
