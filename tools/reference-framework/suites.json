@@ -131,5 +131,18 @@
       "laravel/framework/src/Illuminate/Console/OutputStyle.php": "6bbb7e1fd19da44690344576282912041a42b2ce830c1067691c99ee0fdb139c",
       "symfony/console/Style/SymfonyStyle.php": "4834c897ad44e0ce28f023f8e2039bc5e002285a07341b53ce260a6c419b3c45"
     }
+  },
+  "console-missing-input": {
+    "runtimeFiles": {
+      "symfony/console/Input/ArrayInput.php": "b2b1853ed27908717f239f82990f9ca4f6f7d8b1ccdf3fb441743fdbc7869ab0",
+      "symfony/console/Input/InputDefinition.php": "f210e8445436375a547e999d5fc637e2c833441d8faeb64f12044f16760c4842",
+      "laravel/framework/src/Illuminate/Console/Concerns/PromptsForMissingInput.php": "8c0c476b208b3491c202d05f706a12d8c34d63d958bbdc53b5cad287fcf2368e",
+      "symfony/console/Input/InputOption.php": "c6ba62225276e62e72020d7c1247776c694dd27e65e0cd07fc76fbf967cae039"
+    },
+    "bootstrapFiles": [],
+    "testFile": "tests/Console/PromptsForMissingInputTest.php",
+    "files": {
+      "tests/Console/PromptsForMissingInputTest.php": "24fa59775746d3e9603e255c06b596e18cfabea115758643a2b560b13a081d94"
+    }
   }
 }

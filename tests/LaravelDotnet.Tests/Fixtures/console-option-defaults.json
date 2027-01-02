@@ -1,0 +1,229 @@
+{
+    "reference": "Original Laravel PromptsForMissingInputTest stub and the actual trait with array defaults; values are compared strictly, not by option presence.",
+    "cases": [
+        {
+            "parameters": [],
+            "changed": false
+        },
+        {
+            "parameters": {
+                "--force": false,
+                "--name": "default-name"
+            },
+            "changed": false
+        },
+        {
+            "parameters": {
+                "--force": null
+            },
+            "changed": true
+        },
+        {
+            "parameters": {
+                "--force": false
+            },
+            "changed": false
+        },
+        {
+            "parameters": {
+                "--force": true
+            },
+            "changed": true
+        },
+        {
+            "parameters": {
+                "--force": 0
+            },
+            "changed": true
+        },
+        {
+            "parameters": {
+                "--force": 1
+            },
+            "changed": true
+        },
+        {
+            "parameters": {
+                "--force": "0"
+            },
+            "changed": true
+        },
+        {
+            "parameters": {
+                "--force": "1"
+            },
+            "changed": true
+        },
+        {
+            "parameters": {
+                "--force": ""
+            },
+            "changed": true
+        },
+        {
+            "parameters": {
+                "--force": "default-name"
+            },
+            "changed": true
+        },
+        {
+            "parameters": {
+                "--force": "changed"
+            },
+            "changed": true
+        },
+        {
+            "parameters": {
+                "--force": []
+            },
+            "changed": true
+        },
+        {
+            "parameters": {
+                "--force": [
+                    "a",
+                    "b"
+                ]
+            },
+            "changed": true
+        },
+        {
+            "parameters": {
+                "--name": null
+            },
+            "changed": true
+        },
+        {
+            "parameters": {
+                "--name": false
+            },
+            "changed": true
+        },
+        {
+            "parameters": {
+                "--name": true
+            },
+            "changed": true
+        },
+        {
+            "parameters": {
+                "--name": 0
+            },
+            "changed": true
+        },
+        {
+            "parameters": {
+                "--name": 1
+            },
+            "changed": true
+        },
+        {
+            "parameters": {
+                "--name": "0"
+            },
+            "changed": true
+        },
+        {
+            "parameters": {
+                "--name": "1"
+            },
+            "changed": true
+        },
+        {
+            "parameters": {
+                "--name": ""
+            },
+            "changed": true
+        },
+        {
+            "parameters": {
+                "--name": "default-name"
+            },
+            "changed": false
+        },
+        {
+            "parameters": {
+                "--name": "changed"
+            },
+            "changed": true
+        },
+        {
+            "parameters": {
+                "--name": []
+            },
+            "changed": true
+        },
+        {
+            "parameters": {
+                "--name": [
+                    "a",
+                    "b"
+                ]
+            },
+            "changed": true
+        },
+        {
+            "parameters": [],
+            "array": true,
+            "changed": false
+        },
+        {
+            "parameters": {
+                "--tags": [
+                    "a",
+                    "b"
+                ]
+            },
+            "array": true,
+            "changed": false
+        },
+        {
+            "parameters": {
+                "--tags": [
+                    "b",
+                    "a"
+                ]
+            },
+            "array": true,
+            "changed": true
+        },
+        {
+            "parameters": {
+                "--tags": []
+            },
+            "array": true,
+            "changed": true
+        },
+        {
+            "parameters": {
+                "--tags": [
+                    "a",
+                    "b",
+                    "c"
+                ]
+            },
+            "array": true,
+            "changed": true
+        },
+        {
+            "parameters": {
+                "--tags": {
+                    "0": "a",
+                    "2": "b"
+                }
+            },
+            "array": true,
+            "changed": true
+        },
+        {
+            "parameters": {
+                "--tags": [
+                    "a",
+                    true
+                ]
+            },
+            "array": true,
+            "changed": true
+        }
+    ]
+}
