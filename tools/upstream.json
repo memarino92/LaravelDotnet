@@ -314,6 +314,14 @@
         "Helper/QuestionHelper.php": "9299a201811a4e95579180afef8ce7e6d9a3c8e55d3df4bce15104d3a1f5ffbc",
         "Question/ConfirmationQuestion.php": "de3e85b106401387a3d86eb46f1b3da099aba7edf34c3817994de79cc80b22b8"
       }
+    },
+    "colormath": {
+      "license": {
+        "spdx": "MIT",
+        "sha256": "ab1cd8a3d0e92e1f69e95e8ca839127c52d4bd32fa2824d683d0dc66cc8fe21f"
+      },
+      "repository": "ajalt/colormath",
+      "commit": "e464e0da1b014976736cf97250063248fc77b8e7"
     }
   },
   "fixtures": {
@@ -3251,6 +3259,16 @@
       },
       "referenceFramework": true,
       "reference": true
+    },
+    "console-format-styles": {
+      "exporter": "export-console-format-styles.php",
+      "referenceFramework": true,
+      "reference": true,
+      "files": {
+        "Tests/ColorTest.php": "ad8f960b7475484a0da4e5be0033023b41e19dcbcbf5edec8d9df7ba7ee1f388",
+        "Tests/Formatter/OutputFormatterStyleTest.php": "024553da6c77a7ff00ce0dd130a06ed8a1a7abc10e6c98583d7656240a423943"
+      },
+      "dependency": "symfony-console"
     }
   }
 }

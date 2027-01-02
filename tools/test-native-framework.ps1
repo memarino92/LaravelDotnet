@@ -6,6 +6,8 @@ $reference = Join-Path $PSScriptRoot 'reference-framework'
 $upstream = Get-Content (Join-Path $PSScriptRoot 'upstream.json') -Raw | ConvertFrom-Json -AsHashtable
 $spec = (Get-Content (Join-Path $reference 'suites.json') -Raw | ConvertFrom-Json -AsHashtable)[$Suite]
 if (!$spec) { throw "Unknown full native test suite [$Suite]." }
+$sourceSpec = if ($spec.dependency) { $upstream.dependencies[$spec.dependency] } else { $upstream }
+if (!$sourceSpec.repository -or !$sourceSpec.commit) { throw 'The native suite must reference a pinned source repository.' }
 $autoload = Join-Path $reference 'vendor/autoload.php'
 if (!(Test-Path -LiteralPath $autoload)) { throw 'Install tools/reference-framework/composer.lock before running the full native tests.' }
 $installed = Get-Content (Join-Path $reference 'vendor/composer/installed.json') -Raw | ConvertFrom-Json
@@ -16,6 +18,10 @@ foreach ($entry in $requirements.GetEnumerator()) {
 }
 $framework = @($installed.packages | Where-Object name -eq 'laravel/framework')
 if ($framework.Count -ne 1 -or $framework[0].source.reference -cne $upstream.commit) { throw 'The full native runtime must use the pinned Laravel commit.' }
+if ($spec.dependency) {
+    $component = @($installed.packages | Where-Object name -eq $spec.package)
+    if ($component.Count -ne 1 -or $component[0].source.reference -cne $sourceSpec.commit) { throw 'The native component runtime must match its pinned source commit.' }
+}
 foreach ($entry in $spec.runtimeFiles.GetEnumerator()) {
     if ((Get-FileHash (Join-Path $reference "vendor/$($entry.Key)") -Algorithm SHA256).Hash -ine $entry.Value) { throw "Native runtime changed: $($entry.Key)" }
 }
@@ -32,7 +38,7 @@ try {
     foreach ($entry in $spec.files.GetEnumerator()) {
         $path = Resolve-NativeSourcePath $entry.Key
         [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($path)) | Out-Null
-        Invoke-WebRequest "https://raw.githubusercontent.com/$($upstream.repository)/$($upstream.commit)/$($entry.Key)" -OutFile $path -TimeoutSec 30
+        Invoke-WebRequest "https://raw.githubusercontent.com/$($sourceSpec.repository)/$($sourceSpec.commit)/$($entry.Key)" -OutFile $path -TimeoutSec 30
         if ((Get-FileHash $path -Algorithm SHA256).Hash -ine $entry.Value) { throw "Native test source changed: $($entry.Key)" }
     }
     if (!$spec.files.ContainsKey($spec.testFile)) { throw 'The native test file must be a hash-pinned source.' }
